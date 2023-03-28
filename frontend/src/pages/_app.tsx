@@ -7,6 +7,10 @@ import {
 import { useState } from "react";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
+// We want to hide some features and tools in production so we look at the
+// environment variable to determine if we are in development or production
+const environment = process.env.NODE_ENV;
+
 export default function App({ Component, pageProps }: AppProps) {
 	const [queryClient] = useState(
 		() =>
@@ -28,7 +32,7 @@ export default function App({ Component, pageProps }: AppProps) {
 			<Hydrate state={pageProps.dehydratedState}>
 				<Component {...pageProps} />
 			</Hydrate>
-			<ReactQueryDevtools />
+			{environment === "development" && <ReactQueryDevtools />}
 		</QueryClientProvider>
 	);
 }
