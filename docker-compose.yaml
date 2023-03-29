@@ -3,6 +3,7 @@ version: "3.8"
 services:
     backend:
         container_name: backend
+        platform: linux/amd64
         build:
             context: ./backend
         volumes:
@@ -11,8 +12,11 @@ services:
             - 8000:8000
         depends_on:
             - database
+        networks:
+            - quizmaster
     frontend:
         container_name: frontend
+        platform: linux/amd64
         build:
             context: ./frontend
         volumes:
@@ -21,6 +25,8 @@ services:
             - 3000:3000
         depends_on:
             - backend
+        networks:
+            - quizmaster
     database:
         container_name: database
         image: postgres
@@ -30,3 +36,10 @@ services:
             - POSTGRES_DB=postgres
         ports:
             - 5432:5432
+        networks:
+            - quizmaster
+
+networks:
+    quizmaster:
+        driver: bridge
+        name: quizmaster
