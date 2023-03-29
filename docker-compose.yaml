@@ -9,6 +9,8 @@ services:
             - ./backend:/app
         ports:
             - 8000:8000
+        depends_on:
+            - database
     frontend:
         container_name: frontend
         build:
@@ -17,3 +19,14 @@ services:
             - ./frontend:/app
         ports:
             - 3000:3000
+        depends_on:
+            - backend
+    database:
+        container_name: database
+        image: postgres
+        environment:
+            - POSTGRES_PASSWORD=postgres
+            - POSTGRES_USER=postgres
+            - POSTGRES_DB=postgres
+        ports:
+            - 5432:5432
