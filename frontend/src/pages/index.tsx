@@ -1,17 +1,19 @@
 import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 
 export default function Home() {
-	const quizId = "1";
+	const userId = "1";
 
 	const { data, isError, error, isLoading } = useQuery({
-		queryKey: ["getQuiz", quizId],
+		queryKey: ["getUser", userId],
 		queryFn: () =>
-			fetch(`http://localhost:8000/quiz/${quizId}`).then((res) =>
-				res.json()
-			),
+			axios.get(`http://localhost:8000/users/${userId}`).then((res) => {
+				console.log(res.data);
+				return res.data;
+			}),
 	});
 
-	let quiz = data?.quiz;
+	let user = data;
 
 	if (isLoading) {
 		return <div>Loading...</div>;
@@ -21,5 +23,5 @@ export default function Home() {
 		return <pre>An error has happened</pre>;
 	}
 
-	return <div>{`This is quiz: ${quiz}`}</div>;
+	return <div>{`This is user: ${JSON.stringify(user)}`}</div>;
 }
