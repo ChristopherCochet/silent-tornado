@@ -8,7 +8,6 @@ export default function Home() {
 		queryKey: ["getUser", userId],
 		queryFn: () =>
 			axios.get(`http://localhost:8000/users/${userId}`).then((res) => {
-				console.log(res.data);
 				return res.data;
 			}),
 	});
