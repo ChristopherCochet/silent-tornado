@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import user, quiz
-from db import models, database
+from .routers import user, quiz, auth
+from .db import models, database
 
 # We need to whitelist the origins that we want to allow
 # to make requests to our API. In this case, we are allowing
@@ -43,3 +43,4 @@ async def health_check():
 
 app.include_router(user.router)
 app.include_router(quiz.router)
+app.include_router(auth.router)
