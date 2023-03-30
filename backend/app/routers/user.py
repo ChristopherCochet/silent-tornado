@@ -1,5 +1,5 @@
 from typing import List
-from sql import crud, schemas, database
+from db import crud, schemas, database
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
