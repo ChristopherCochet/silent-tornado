@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import timedelta, datetime
 from sqlalchemy.orm import Session
 
 from ..config import settings
@@ -46,7 +46,7 @@ def verify_token(token: str, response: Response):
         value=token,
         httponly=True,
         samesite="none",
-        max_age=timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS),
+        max_age=timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS).total_seconds(),
     )
 
     return {"message": "User successfully logged in", "token": token}
