@@ -1,5 +1,7 @@
+from .middleware.security import SecurityMiddleware
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import HTTPBearer
 from .routers import user, quiz, auth
 from .db import models, database
 
@@ -26,6 +28,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+app.add_middleware(SecurityMiddleware)
 
 
 def get_db():

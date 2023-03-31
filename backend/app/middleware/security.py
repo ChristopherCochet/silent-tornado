@@ -1,0 +1,41 @@
+from ..db.crud.user import get_user
+from ..utils.security import decode_access_token
+from fastapi import Request, Depends
+from fastapi.responses import JSONResponse
+
+from ..db import database
+
+
+async def get_current_user(auth_token: str):
+    if not auth_token:
+        return None
+    payload = decode_access_token(auth_token)
+    user_id = payload.get("id")
+
+    user = get_user(db=database.SessionLocal(), user_id=user_id)
+    if not user:
+        return None
+    return user
+
+
+class SecurityMiddleware:
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        request = Request(scope, receive=receive)
+        if request.url.path not in [
+            "/auth/passwordless/request-login",
+            "/auth/passwordless/verify-login",
+        ]:
+            auth_cookie = request.cookies.get("auth_token")
+            user = await get_current_user(auth_cookie)
+            if not user:
+                response = JSONResponse(
+                    {"detail": "Not authenticated"}, status_code=401
+                )
+                await response(scope, receive, send)
+                return
+            request.state.user = user
+
+        return await self.app(scope, receive, send)

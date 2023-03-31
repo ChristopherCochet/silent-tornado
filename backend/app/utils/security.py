@@ -4,26 +4,50 @@ from app.config import settings
 from jose import jwt
 
 
-def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
+def generate_jwt(
+    data: dict,
+    algorithm: str = settings.ALGORITHM,
+    secret_key: str = settings.ACCESS_TOKEN_SECRET_KEY,
+    expires_delta: timedelta = timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS),
+):
     to_encode = data.copy()
-    if expires_delta:
-        expire = datetime.utcnow() + expires_delta
-    else:
-        expire = datetime.utcnow() + timedelta(
-            minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
-        )
+    expire = datetime.utcnow() + expires_delta
+
     to_encode.update({"exp": expire})
-    encoded_jwt = jwt.encode(
-        to_encode, settings.SECRET_KEY, algorithm=settings.ALGORITHM
-    )
+    encoded_jwt = jwt.encode(to_encode, secret_key, algorithm)
     return encoded_jwt
 
 
-def decode_token(token: str):
+def decode_jwt(
+    token: str,
+    algorithm: str = settings.ALGORITHM,
+    secret_key: str = settings.ACCESS_TOKEN_SECRET_KEY,
+):
     try:
-        payload = jwt.decode(
-            token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM]
-        )
+        payload = jwt.decode(token, secret_key, algorithms=[algorithm])
         return payload
     except jwt.JWTError:
         return None
+
+
+def create_access_token(data: dict):
+    return generate_jwt(data)
+
+
+def decode_access_token(token: str):
+    return decode_jwt(token)
+
+
+def create_invite_token(data: dict):
+    return generate_jwt(
+        data,
+        algorithm=settings.ALGORITHM,
+        secret_key=settings.INVITE_TOKEN_SECRET_KEY,
+        expires_delta=timedelta(minutes=settings.INVITE_TOKEN_EXPIRE_MINUTES),
+    )
+
+
+def decode_invite_token(token: str):
+    return decode_jwt(
+        token, algorithm=settings.ALGORITHM, secret_key=settings.INVITE_TOKEN_SECRET_KEY
+    )
