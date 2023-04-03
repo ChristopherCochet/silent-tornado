@@ -18,16 +18,19 @@ async def get_current_user(auth_token: str):
     return user
 
 
+paths = [
+    "/auth/passwordless/request-login",
+    "/auth/passwordless/verify-login",
+]
+
+
 class SecurityMiddleware:
     def __init__(self, app):
         self.app = app
 
     async def __call__(self, scope, receive, send):
         request = Request(scope, receive=receive)
-        if request.url.path not in [
-            "/auth/passwordless/request-login",
-            "/auth/passwordless/verify-login",
-        ]:
+        if request.url.path not in paths:
             auth_cookie = request.cookies.get("auth_token")
             user = await get_current_user(auth_cookie)
             if not user:

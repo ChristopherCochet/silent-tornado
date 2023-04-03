@@ -40,5 +40,7 @@ def read_user(user_id: int, db: Session = Depends(database.get_db)):
 @router.get("/me")
 def read_user_me(request: Request, db: Session = Depends(database.get_db)):
     current_user = request.state.user
+    if current_user is None:
+        raise HTTPException(status_code=401, detail="Not authenticated")
 
     return current_user

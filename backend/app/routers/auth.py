@@ -1,6 +1,8 @@
 from datetime import timedelta, datetime
 from sqlalchemy.orm import Session
 
+from ..utils.email import send_mail
+
 from ..config import settings
 from ..db import database
 from ..utils.security import (
@@ -26,9 +28,22 @@ def request_login(email: str, db: Session = Depends(database.get_db)):
 
     token = create_invite_token(token_info)
 
-    # TODO: Send email with token
+    data = {
+        "verificationUrl": f"{settings.FRONTEND_URL}/auth/verify-login/{token}",
+    }
 
-    return {"token": token}
+    try:
+        send_mail(
+            data,
+            subject="hello world!",
+            template_id=settings.SENDGRID_INVITE_TEMPLATE_ID,
+            recipients="tevci93@gmail.com",
+        )
+    except Exception as e:
+        print(e)
+        raise HTTPException(status_code=500, detail="Email could not be sent")
+
+    return "Email sent to user"
 
 
 @router.post("/auth/passwordless/verify-login")
@@ -36,8 +51,7 @@ def verify_token(token: str, response: Response):
     token_info = decode_invite_token(token)
 
     if token_info is None:
-        response.status_code = 401
-        return {"message": "Invalid token"}
+        raise HTTPException(status_code=401, detail="Invalid token")
 
     token = create_access_token(token_info)
 
@@ -49,4 +63,6 @@ def verify_token(token: str, response: Response):
         max_age=timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS).total_seconds(),
     )
 
-    return {"message": "User successfully logged in", "token": token}
+    print(token_info["id"])
+
+    return f"User {token_info['id']} successfully logged in"
