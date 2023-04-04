@@ -1,5 +1,5 @@
 # Base image
-FROM node:16-bullseye
+FROM node:18-bullseye
 
 # Set working directory
 WORKDIR /app

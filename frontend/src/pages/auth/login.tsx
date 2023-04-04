@@ -1,23 +1,22 @@
-import axios from "axios";
+import { useLogin } from "@/services";
 import { useState } from "react";
 
 export default () => {
 	const [email, setEmail] = useState("mike@mike.com");
 
-	const onClickRequest = async (e: any) => {
-		await axios
-			.post(
-				`http://localhost:8000/auth/passwordless/request-login?email=${email}`
-			)
-			.then((res) => {
-				console.log(res);
-				return;
-			});
-	};
+	const { login, isLoading, error } = useLogin();
+
+	if (isLoading) {
+		return <div>Loading...</div>;
+	}
+
+	if (error) {
+		return <pre>An error has happened</pre>;
+	}
 
 	return (
 		<>
-			<button onClick={onClickRequest}>Request</button>
+			<button onClick={() => login({ email })}>Request</button>
 		</>
 	);
 };

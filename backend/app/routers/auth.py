@@ -46,7 +46,7 @@ def request_login(email: str, db: Session = Depends(database.get_db)):
     return "Email sent to user"
 
 
-@router.post("/auth/passwordless/verify-login")
+@router.get("/auth/passwordless/verify-login")
 def verify_token(token: str, response: Response):
     token_info = decode_invite_token(token)
 
@@ -62,7 +62,5 @@ def verify_token(token: str, response: Response):
         samesite="none",
         max_age=timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS).total_seconds(),
     )
-
-    print(token_info["id"])
 
     return f"User {token_info['id']} successfully logged in"

@@ -6,6 +6,7 @@ import {
 } from "@tanstack/react-query";
 import { useState } from "react";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { AuthProvider } from "@/context";
 
 // We want to hide some features and tools in production so we look at the
 // environment variable to determine if we are in development or production
@@ -30,7 +31,9 @@ export default function App({ Component, pageProps }: AppProps) {
 	return (
 		<QueryClientProvider client={queryClient}>
 			<Hydrate state={pageProps.dehydratedState}>
-				<Component {...pageProps} />
+				<AuthProvider>
+					<Component {...pageProps} />
+				</AuthProvider>
 			</Hydrate>
 			{environment === "development" && <ReactQueryDevtools />}
 		</QueryClientProvider>

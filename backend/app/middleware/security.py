@@ -37,8 +37,8 @@ class SecurityMiddleware:
                 response = JSONResponse(
                     {"detail": "Not authenticated"}, status_code=401
                 )
-                await response(scope, receive, send)
-                return
+                return await response(scope, receive, send)
+
             request.state.user = user
 
         return await self.app(scope, receive, send)

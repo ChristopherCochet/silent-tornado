@@ -1,37 +1,42 @@
 import axios from "axios";
-import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { GetServerSideProps, InferGetServerSidePropsType } from "next";
 
-export default () => {
-	const router = useRouter();
-	const { token } = router.query;
+export default (
+	props: InferGetServerSidePropsType<typeof getServerSideProps>
+) => {
+	const { data } = props;
+	return <div>{JSON.stringify(data)}</div>;
+};
 
-	const [data, setData] = useState<any>(null);
-	const [error, setError] = useState<any>(null);
-
-	const onClickVerify = async () => {
-		try {
-			const result = await axios.post(
-				`http://localhost:8000/auth/passwordless/verify-login?token=${token}`,
-				{},
-				{
-					withCredentials: true,
-				}
-			);
-
-			console.log(result);
-			setData(result.data);
-		} catch (error) {
-			console.log(error);
-			setError(error);
+const verifyLogin = async (
+	verificationToken?: string,
+	cookieHeader?: string
+) => {
+	const response = await axios.get(
+		`http://backend:8000/auth/passwordless/verify-login?token=${verificationToken}`,
+		{
+			withCredentials: true,
+			headers: {
+				Cookie: cookieHeader,
+			},
 		}
+	);
+	return response;
+};
+
+export const getServerSideProps: GetServerSideProps = async (context) => {
+	const { token } = context.query;
+
+	const { data, headers } = await verifyLogin(
+		token as string,
+		context.req.headers.cookie
+	);
+	const authCookie = headers["set-cookie"]!;
+	context.res.setHeader("Set-Cookie", authCookie);
+
+	return {
+		props: {
+			data,
+		},
 	};
-
-	useEffect(() => {
-		if (token) {
-			onClickVerify();
-		}
-	}, [token]);
-
-	return error ? <div>error</div> : <div>{JSON.stringify(data)}</div>;
 };
