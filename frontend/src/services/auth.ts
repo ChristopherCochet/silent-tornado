@@ -22,7 +22,7 @@ export const useMe = () => {
 };
 
 export const useLogin = () => {
-	const { mutate, isLoading, error } = useMutation<
+	const { mutate, isLoading, error, isSuccess } = useMutation<
 		User,
 		AxiosError,
 		{
@@ -46,6 +46,7 @@ export const useLogin = () => {
 		login: mutate,
 		isLoading,
 		error: mutateError,
+		isSuccess,
 	};
 };
 

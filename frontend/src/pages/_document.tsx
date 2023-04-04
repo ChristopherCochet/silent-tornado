@@ -1,19 +1,19 @@
-import * as React from "react";
-import Document, {
-	Html,
-	Head,
-	Main,
-	NextScript,
-	DocumentProps,
-	DocumentContext,
-} from "next/document";
 import createEmotionServer from "@emotion/server/create-instance";
 import { AppType } from "next/app";
+import Document, {
+	DocumentContext,
+	DocumentProps,
+	Head,
+	Html,
+	Main,
+	NextScript,
+} from "next/document";
+import * as React from "react";
 
-import { MyAppProps } from "./_app";
 import { roboto } from "@/utils/styles";
-import theme from "@/utils/styles/theme";
 import createEmotionCache from "@/utils/styles/createEmotionCache";
+import theme from "@/utils/styles/theme";
+import { MyAppProps } from "./_app";
 
 interface MyDocumentProps extends DocumentProps {
 	emotionStyleTags: JSX.Element[];

@@ -1,16 +1,16 @@
-import type { AppProps } from "next/app";
+import { AuthProvider } from "@/context";
+import createEmotionCache from "@/utils/styles/createEmotionCache";
+import theme from "@/utils/styles/theme";
+import { EmotionCache, ThemeProvider } from "@emotion/react";
+import { CssBaseline } from "@mui/material";
 import {
 	Hydrate,
 	QueryClient,
 	QueryClientProvider,
 } from "@tanstack/react-query";
-import { useState } from "react";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { AuthProvider } from "@/context";
-import createEmotionCache from "@/utils/styles/createEmotionCache";
-import { EmotionCache, ThemeProvider } from "@emotion/react";
-import theme from "@/utils/styles/theme";
-import { CssBaseline } from "@mui/material";
+import type { AppProps } from "next/app";
+import { useState } from "react";
 
 // We want to hide some features and tools in production so we look at the
 // environment variable to determine if we are in development or production
