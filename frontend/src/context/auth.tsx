@@ -21,12 +21,12 @@ const AuthContext = createContext<AuthContextType>({
 export const useAuthContext = () => useContext(AuthContext);
 
 const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-	const { data, isLoading, error } = useMe();
+	const { me } = useMe();
 
 	return (
 		<AuthContext.Provider
 			value={{
-				me: data,
+				me,
 				login: () => Promise.resolve(),
 				logout: () => Promise.resolve(),
 			}}

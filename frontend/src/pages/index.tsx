@@ -1,7 +1,9 @@
+import { DrawerLayout } from "@/components/DrawerLayout";
 import { useMe } from "@/services";
+import { Card, CardContent } from "@mui/material";
 
 export default function Home() {
-	const { data } = useMe();
+	const { me } = useMe();
 
-	return <div>{`This is user: ${JSON.stringify(data)}`}</div>;
+	return <DrawerLayout></DrawerLayout>;
 }

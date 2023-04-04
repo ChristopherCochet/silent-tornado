@@ -14,7 +14,7 @@ export const useMe = () => {
 	});
 
 	return {
-		data: data || null,
+		me: data || null,
 		isLoading,
 		error: error?.response?.data || error?.message,
 		isError,
