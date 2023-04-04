@@ -7,12 +7,27 @@ import {
 import { useState } from "react";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { AuthProvider } from "@/context";
+import createEmotionCache from "@/utils/styles/createEmotionCache";
+import { EmotionCache, ThemeProvider } from "@emotion/react";
+import theme from "@/utils/styles/theme";
+import { CssBaseline } from "@mui/material";
 
 // We want to hide some features and tools in production so we look at the
 // environment variable to determine if we are in development or production
 const environment = process.env.NODE_ENV;
 
-export default function App({ Component, pageProps }: AppProps) {
+// Client-side cache, shared for the whole session of the user in the browser.
+const clientSideEmotionCache = createEmotionCache();
+
+export interface MyAppProps extends AppProps {
+	emotionCache?: EmotionCache;
+}
+
+export default function App({
+	Component,
+	emotionCache = clientSideEmotionCache,
+	pageProps,
+}: MyAppProps) {
 	const [queryClient] = useState(
 		() =>
 			new QueryClient({
@@ -32,7 +47,11 @@ export default function App({ Component, pageProps }: AppProps) {
 		<QueryClientProvider client={queryClient}>
 			<Hydrate state={pageProps.dehydratedState}>
 				<AuthProvider>
-					<Component {...pageProps} />
+					<ThemeProvider theme={theme}>
+						{/* CssBaseline kickstart an elegant, consistent, and simple baseline to build upon. */}
+						<CssBaseline />
+						<Component {...pageProps} />
+					</ThemeProvider>
 				</AuthProvider>
 			</Hydrate>
 			{environment === "development" && <ReactQueryDevtools />}

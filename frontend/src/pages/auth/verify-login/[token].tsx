@@ -12,6 +12,8 @@ const verifyLogin = async (
 	verificationToken?: string,
 	cookieHeader?: string
 ) => {
+	// Since we are using server side props, we need to use the backend's domain name here,
+	// because the frontend is running in a different container.
 	const response = await axios.get(
 		`http://backend:8000/auth/passwordless/verify-login?token=${verificationToken}`,
 		{
@@ -31,7 +33,8 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 		token as string,
 		context.req.headers.cookie
 	);
-	const authCookie = headers["set-cookie"]!;
+
+	const authCookie = headers["set-cookie"] as string[];
 	context.res.setHeader("Set-Cookie", authCookie);
 
 	return {
