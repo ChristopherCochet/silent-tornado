@@ -1,12 +1,12 @@
 import axios from "axios";
 import { GetServerSideProps, InferGetServerSidePropsType } from "next";
 
-export default (
+export default function VerifyToken(
 	props: InferGetServerSidePropsType<typeof getServerSideProps>
-) => {
+) {
 	const { data } = props;
 	return <div>{JSON.stringify(data)}</div>;
-};
+}
 
 const verifyLogin = async (
 	verificationToken?: string,

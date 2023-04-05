@@ -1,20 +1,32 @@
-import { useMe } from "@/services";
-import AdbIcon from "@mui/icons-material/Adb";
-import AppBar from "@mui/material/AppBar";
-import Avatar from "@mui/material/Avatar";
-import Box from "@mui/material/Box";
-import IconButton from "@mui/material/IconButton";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
-import Toolbar from "@mui/material/Toolbar";
-import Tooltip from "@mui/material/Tooltip";
-import Typography from "@mui/material/Typography";
+import { useAuthContext } from "@/context";
+import {
+	Logout as LogoutIcon,
+	Settings as SettingsIcon,
+} from "@mui/icons-material";
+import {
+	AppBar,
+	Avatar,
+	Box,
+	IconButton,
+	ListItemIcon,
+	ListItemText,
+	Menu,
+	MenuItem,
+	Toolbar,
+	Tooltip,
+	Typography,
+} from "@mui/material";
+import { useRouter } from "next/router";
+
 import { useState } from "react";
 
-const settings = ["Profile", "Account", "Dashboard", "Logout"];
-
+const options = [
+	{ title: "Settings", icon: <SettingsIcon />, url: "/user/settings" },
+	{ title: "Logout", icon: <LogoutIcon />, url: "/auth/logout" },
+];
 export function Navbar() {
-	const { me } = useMe();
+	const { me } = useAuthContext();
+	const router = useRouter();
 
 	const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
 
@@ -33,8 +45,7 @@ export function Navbar() {
 				zIndex: (theme) => theme.zIndex.drawer + 1,
 			}}
 		>
-			<Toolbar disableGutters sx={{ marginX: 2 }}>
-				<AdbIcon sx={{ display: { xs: "none", md: "flex" }, mr: 1 }} />
+			<Toolbar disableGutters sx={{ marginX: 3 }}>
 				<Typography
 					variant="h6"
 					noWrap
@@ -53,7 +64,6 @@ export function Navbar() {
 					QUIZMASTER
 				</Typography>
 
-				<AdbIcon sx={{ display: { xs: "flex", md: "none" }, mr: 1 }} />
 				<Typography
 					variant="h5"
 					noWrap
@@ -96,14 +106,16 @@ export function Navbar() {
 						open={Boolean(anchorElUser)}
 						onClose={handleCloseUserMenu}
 					>
-						{settings.map((setting) => (
+						{options.map((option) => (
 							<MenuItem
-								key={setting}
-								onClick={handleCloseUserMenu}
+								key={option.title}
+								onClick={() => {
+									router.push(option.url);
+									handleCloseUserMenu();
+								}}
 							>
-								<Typography textAlign="center">
-									{setting}
-								</Typography>
+								<ListItemIcon>{option.icon}</ListItemIcon>
+								<ListItemText primary={option.title} />
 							</MenuItem>
 						))}
 					</Menu>

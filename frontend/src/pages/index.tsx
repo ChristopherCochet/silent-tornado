@@ -1,5 +1,5 @@
-import { DrawerLayout } from "@/components/DrawerLayout";
+import { AppShell } from "@/components/AppShell";
 
 export default function Home() {
-	return <DrawerLayout></DrawerLayout>;
+	return <AppShell></AppShell>;
 }
