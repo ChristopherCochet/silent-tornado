@@ -1,6 +1,6 @@
 from ..db.crud.user import get_user
 from ..utils.security import decode_access_token
-from fastapi import Request, Depends
+from fastapi import Request
 from fastapi.responses import JSONResponse
 
 from ..db import database
