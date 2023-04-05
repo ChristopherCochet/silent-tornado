@@ -1,4 +1,5 @@
 import { useAuthContext } from "@/context";
+import { useNavigation } from "@/hooks";
 import {
 	Logout as LogoutIcon,
 	Settings as SettingsIcon,
@@ -16,7 +17,6 @@ import {
 	Tooltip,
 	Typography,
 } from "@mui/material";
-import { useRouter } from "next/router";
 
 import { useState } from "react";
 
@@ -26,7 +26,7 @@ const options = [
 ];
 export function Navbar() {
 	const { me } = useAuthContext();
-	const router = useRouter();
+	const router = useNavigation();
 
 	const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
 

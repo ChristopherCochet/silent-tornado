@@ -1,5 +1,7 @@
+import { useNavigation } from "@/hooks";
 import {
 	Home as HomeIcon,
+	Quiz as QuizIcon,
 	Settings as SettingsIcon,
 } from "@mui/icons-material";
 import {
@@ -12,13 +14,12 @@ import {
 	ListItemText,
 	Toolbar,
 } from "@mui/material";
-import { useRouter } from "next/router";
 import { ReactNode } from "react";
 import { Navbar } from "./Navbar";
 
 const drawerWidth = 240;
 
-type CurrentPage = "home" | "user-settings";
+type CurrentPage = "home" | "quiz" | "user-settings";
 
 interface Props {
 	children?: ReactNode;
@@ -33,6 +34,12 @@ const options = [
 		icon: <HomeIcon />,
 	},
 	{
+		title: "Quiz",
+		slug: "quiz",
+		url: "/quiz",
+		icon: <QuizIcon />,
+	},
+	{
 		title: "User Settings",
 		slug: "user-settings",
 		url: "/user/settings",
@@ -42,7 +49,7 @@ const options = [
 
 export function AppShell(props: Props) {
 	const { children, currentPage = "home" } = props;
-	const router = useRouter();
+	const router = useNavigation();
 	return (
 		<Box sx={{ display: "flex" }}>
 			<CssBaseline />
