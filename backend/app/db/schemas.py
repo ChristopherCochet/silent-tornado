@@ -8,7 +8,7 @@ class QuizBase(BaseModel):
 
 
 class QuizCreate(QuizBase):
-    user_id: int
+    pass
 
 
 class Quiz(QuizBase):

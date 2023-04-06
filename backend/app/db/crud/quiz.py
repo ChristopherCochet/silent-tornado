@@ -11,9 +11,9 @@ def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100):
     return db.query(models.Quiz).offset(skip).limit(limit).all()
 
 
-def create_quiz(db: Session, quiz: schemas.QuizCreate):
+def create_quiz(db: Session, quiz: schemas.QuizCreate, user_id: int):
     db_quiz = models.Quiz(
-        title=quiz.title, description=quiz.description, user_id=quiz.user_id
+        title=quiz.title, description=quiz.description, user_id=user_id
     )
     db.add(db_quiz)
     db.commit()

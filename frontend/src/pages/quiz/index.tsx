@@ -1,13 +1,11 @@
 import { AppShell } from "@/components/AppShell";
-import { FormDialog } from "@/components/FormDialog";
-import { Button, List, ListItem } from "@mui/material";
+import { CreateQuizFormDialog } from "@/components/CreateQuizForm";
+import { QuizCard } from "@/components/QuizCard";
+import { Quiz } from "@/interfaces/Quiz";
+import { Button, Grid, Stack } from "@mui/material";
 import axios from "axios";
 import { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { useState } from "react";
-
-const CreateQuizForm = () => {
-	return <>Hehehe</>;
-};
 
 export default function QuizzesPage(
 	props: InferGetServerSidePropsType<typeof getServerSideProps>
@@ -17,24 +15,27 @@ export default function QuizzesPage(
 
 	return (
 		<AppShell currentPage="quiz">
-			<List>
-				{quizzes.map((quiz: any) => (
-					<ListItem key={quiz.id}>{quiz.title}</ListItem>
-				))}
-			</List>
-			<div>
-				<Button onClick={() => setFormDialogOpen(true)}>
-					Create new quiz
-				</Button>
-				<FormDialog
-					open={formDialogOpen}
-					onClose={() => setFormDialogOpen(false)}
-					onSubmit={() => setFormDialogOpen(false)}
-					title="Create new quiz"
-					description="Enter the name of the quiz"
-					form={<CreateQuizForm />}
-				/>
-			</div>
+			<Stack spacing={2}>
+				<Grid container direction="row">
+					{quizzes.map((quiz: Quiz) => (
+						<Grid key={quiz.id} item xs={6}>
+							<QuizCard quiz={quiz} />
+						</Grid>
+					))}
+				</Grid>
+				<div>
+					<Button
+						variant="outlined"
+						onClick={() => setFormDialogOpen(true)}
+					>
+						Create new quiz
+					</Button>
+					<CreateQuizFormDialog
+						open={formDialogOpen}
+						onClose={() => setFormDialogOpen(false)}
+					/>
+				</div>
+			</Stack>
 		</AppShell>
 	);
 }

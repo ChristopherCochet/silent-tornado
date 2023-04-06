@@ -20,7 +20,7 @@ async def get_quizzes(db: Session = Depends(database.get_db)):
     return db_quizzes
 
 
-@router.post("/create-quiz", response_model=schemas.Quiz)
+@router.post("/quiz", response_model=schemas.Quiz)
 async def create_new_quiz(
     quiz: schemas.QuizCreate, request: Request, db: Session = Depends(database.get_db)
 ):
