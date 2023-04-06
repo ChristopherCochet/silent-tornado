@@ -11,6 +11,11 @@ class Settings(BaseSettings):
     INVITE_TOKEN_SECRET_KEY: str
     INVITE_TOKEN_EXPIRE_MINUTES: int
     SENDGRID_INVITE_TEMPLATE_ID: str
+    POSTGRES_USER_NAME: str
+    POSTGRES_PASSWORD: str
+    POSTGRES_HOST: str
+    POSTGRES_PORT: int
+    POSTGRES_DB: str
 
     class Config:
         env_file = ".env"

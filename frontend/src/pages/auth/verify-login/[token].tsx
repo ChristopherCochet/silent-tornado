@@ -15,7 +15,7 @@ const verifyLogin = async (
 	// Since we are using server side props, we need to use the backend's domain name here,
 	// because the frontend is running in a different container.
 	const response = await axios.get(
-		`http://backend:8000/auth/passwordless/verify-login?token=${verificationToken}`,
+		`${process.env.BACKEND_URL_SERVER_SIDE}/auth/passwordless/verify-login?token=${verificationToken}`,
 		{
 			withCredentials: true,
 			headers: {

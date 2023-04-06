@@ -2,13 +2,10 @@ from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-POSTGRES_USER_NAME = "postgres"
-POSTGRES_PASSWORD = "postgres"
-POSTGRES_HOST = "database"
-POSTGRES_PORT = int(5432)
-POSTGRES_DB = "postgres"
+from ..config import settings
 
-SQLALCHEMY_DATABASE_URI = f"postgresql://{POSTGRES_USER_NAME}:{POSTGRES_PASSWORD}@{POSTGRES_HOST}:{POSTGRES_PORT}/{POSTGRES_DB}"
+
+SQLALCHEMY_DATABASE_URI = f"postgresql://{settings.POSTGRES_USER_NAME}:{settings.POSTGRES_PASSWORD}@{settings.POSTGRES_HOST}:{settings.POSTGRES_PORT}/{settings.POSTGRES_DB}"
 
 engine = create_engine(SQLALCHEMY_DATABASE_URI)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

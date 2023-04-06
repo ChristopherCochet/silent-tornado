@@ -6,9 +6,12 @@ export const useMe = () => {
 	const { data, isLoading, error, isError } = useQuery<User, AxiosError>({
 		queryKey: ["me"],
 		queryFn: async () => {
-			const response = await axios.get(`http://localhost:8000/me`, {
-				withCredentials: true,
-			});
+			const response = await axios.get(
+				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/me`,
+				{
+					withCredentials: true,
+				}
+			);
 			return response.data;
 		},
 	});
@@ -34,7 +37,7 @@ export const useLogin = () => {
 			const { email } = data;
 
 			const response = await axios.post(
-				`http://localhost:8000/auth/passwordless/request-login?email=${email}`
+				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/passwordless/request-login?email=${email}`
 			);
 			return response.data;
 		},
@@ -59,7 +62,7 @@ export const useVerifyLogin = ({
 		queryKey: ["verifyLogin"],
 		queryFn: async () => {
 			const response = await axios.get(
-				`http://localhost:8000/auth/passwordless/verify-login?token=${verificationToken}`,
+				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/passwordless/verify-login?token=${verificationToken}`,
 				{
 					withCredentials: true,
 				}

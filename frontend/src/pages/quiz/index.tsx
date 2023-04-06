@@ -40,12 +40,15 @@ export default function QuizzesPage(
 }
 
 const getAllQuizzes = async (cookieHeader: string) => {
-	const response = await axios.get(`http://backend:8000/quiz`, {
-		withCredentials: true,
-		headers: {
-			Cookie: cookieHeader,
-		},
-	});
+	const response = await axios.get(
+		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz`,
+		{
+			withCredentials: true,
+			headers: {
+				Cookie: cookieHeader,
+			},
+		}
+	);
 
 	return response;
 };

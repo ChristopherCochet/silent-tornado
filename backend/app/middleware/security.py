@@ -21,6 +21,9 @@ async def get_current_user(auth_token: str):
 paths = [
     "/auth/passwordless/request-login",
     "/auth/passwordless/verify-login",
+    "/docs",
+    "/redoc",
+    "/openapi.json",
 ]
 
 

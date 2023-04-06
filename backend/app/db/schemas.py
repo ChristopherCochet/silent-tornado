@@ -1,3 +1,4 @@
+from enum import Enum
 from pydantic import BaseModel
 
 
@@ -101,11 +102,16 @@ class ScoreTier(ScoreTierBase):
         orm_mode = True
 
 
+class UserRole(str, Enum):
+    TAKER = "taker"
+    CREATOR = "creator"
+
+
 class UserBase(BaseModel):
     email: str
     name: str
     avatar: str
-    role: str
+    role: UserRole
 
 
 class UserCreate(UserBase):
