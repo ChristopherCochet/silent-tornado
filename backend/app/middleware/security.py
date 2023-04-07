@@ -18,7 +18,7 @@ async def get_current_user(auth_token: str):
     return user
 
 
-paths = [
+excluded_paths = [
     "/auth/passwordless/request-login",
     "/auth/passwordless/verify-login",
     "/docs",
@@ -33,7 +33,9 @@ class SecurityMiddleware:
 
     async def __call__(self, scope, receive, send):
         request = Request(scope, receive=receive)
-        if request.url.path not in paths:
+        if request.method == "OPTIONS":
+            return await self.app(scope, receive, send)
+        if request.url.path not in excluded_paths:
             auth_cookie = request.cookies.get("auth_token")
             user = await get_current_user(auth_cookie)
             if not user:
