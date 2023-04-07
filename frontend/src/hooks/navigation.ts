@@ -7,5 +7,6 @@ export const useNavigation = () => {
 		push: (path: string) => {
 			router.push(path);
 		},
+		refresh: () => router.replace(router.asPath),
 	};
 };

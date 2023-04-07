@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { TextFieldController } from "./input/TextFieldController";
 
+import { useNavigation } from "@/hooks";
 import { useCreateQuiz } from "@/services/quiz";
 import { LoadingButton } from "@mui/lab";
 import {
@@ -21,6 +22,7 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 	const { open, onClose } = props;
 
 	const { createQuiz, isLoading } = useCreateQuiz();
+	const router = useNavigation();
 
 	const defaultValues = {
 		title: "",
@@ -34,6 +36,7 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 
 	const onSubmit = (input: { title: string; description: string }) => {
 		createQuiz(input);
+		router.refresh();
 	};
 
 	const onEnter = () => {
@@ -65,6 +68,8 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 						<TextFieldController
 							name="description"
 							label="Description"
+							multiline
+							minRows={3}
 							variant="outlined"
 							control={control}
 						/>

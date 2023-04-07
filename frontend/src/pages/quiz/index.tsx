@@ -2,7 +2,7 @@ import { AppShell } from "@/components/AppShell";
 import { CreateQuizFormDialog } from "@/components/CreateQuizForm";
 import { QuizCard } from "@/components/QuizCard";
 import { Quiz } from "@/interfaces/Quiz";
-import { Button, Grid, Stack } from "@mui/material";
+import { Button, Stack } from "@mui/material";
 import axios from "axios";
 import { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { useState } from "react";
@@ -16,13 +16,11 @@ export default function QuizzesPage(
 	return (
 		<AppShell currentPage="quiz">
 			<Stack spacing={2}>
-				<Grid container direction="row">
+				<Stack spacing={2}>
 					{quizzes.map((quiz: Quiz) => (
-						<Grid key={quiz.id} item xs={6}>
-							<QuizCard quiz={quiz} />
-						</Grid>
+						<QuizCard key={quiz.id} quiz={quiz} />
 					))}
-				</Grid>
+				</Stack>
 				<div>
 					<Button
 						variant="outlined"

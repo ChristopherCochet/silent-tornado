@@ -8,11 +8,22 @@ def get_quiz_by_id(db: Session, quiz_id: int):
 
 
 def get_all_quizzes_by_user(db: Session, user_id: int):
-    return db.query(models.Quiz).filter(models.Quiz.user_id == user_id).all()
+    return (
+        db.query(models.Quiz)
+        .filter(models.Quiz.user_id == user_id)
+        .order_by(models.Quiz.id.desc())
+        .all()
+    )
 
 
 def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100):
-    return db.query(models.Quiz).offset(skip).limit(limit).all()
+    return (
+        db.query(models.Quiz)
+        .order_by(models.Quiz.id.desc())
+        .offset(skip)
+        .limit(limit)
+        .all()
+    )
 
 
 def create_quiz(db: Session, quiz: schemas.QuizUpdate, user_id: int):
