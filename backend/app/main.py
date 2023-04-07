@@ -12,9 +12,8 @@ from .db import models, database
 # the origins, but for the sake of simplicity, we will hardcode
 # them here for now.
 origins = [
-    "http://localhost",
+    "http://127.0.0.1:3000",
     "http://localhost:3000",
-    "http://localhost:8080",
 ]
 
 models.Base.metadata.create_all(bind=database.engine)
