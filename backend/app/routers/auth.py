@@ -15,8 +15,10 @@ from fastapi import APIRouter, HTTPException, Depends, Response
 
 router = APIRouter()
 
+router.prefix = "/auth"
 
-@router.post("/auth/passwordless/request-login")
+
+@router.post("/passwordless/request-login")
 def request_login(email: str, db: Session = Depends(database.get_db)):
     user = get_user_by_email(db, email)
     if user is None:
@@ -46,7 +48,7 @@ def request_login(email: str, db: Session = Depends(database.get_db)):
     return "Email sent to user"
 
 
-@router.get("/auth/passwordless/verify-login")
+@router.get("/passwordless/verify-login")
 def verify_token(token: str, response: Response):
     token_info = decode_invite_token(token)
 

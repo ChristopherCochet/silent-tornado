@@ -14,6 +14,7 @@ export const useMe = () => {
 			);
 			return response.data;
 		},
+		refetchInterval: 1000 * 60 * 5,
 	});
 
 	return {

@@ -11,6 +11,10 @@ class QuizCreate(QuizBase):
     pass
 
 
+class QuizUpdate(QuizBase):
+    pass
+
+
 class Quiz(QuizBase):
     id: int
     user_id: int
@@ -25,6 +29,10 @@ class QuestionBase(BaseModel):
 
 class QuestionCreate(QuestionBase):
     quiz_id: int
+
+
+class QuestionUpdate(QuestionBase):
+    pass
 
 
 class Question(QuestionBase):
@@ -42,6 +50,10 @@ class ChoiceBase(BaseModel):
 
 class ChoiceCreate(ChoiceBase):
     question_id: int
+
+
+class ChouceUpdate(ChoiceBase):
+    pass
 
 
 class Choice(ChoiceBase):
@@ -62,6 +74,10 @@ class SubmissionCreate(SubmissionBase):
     pass
 
 
+class SubmissionUpdate(SubmissionBase):
+    pass
+
+
 class Submission(SubmissionBase):
     id: int
 
@@ -79,6 +95,10 @@ class AnswerCreate(AnswerBase):
     pass
 
 
+class AnswerUpdate(AnswerBase):
+    pass
+
+
 class Answer(AnswerBase):
     id: int
 
@@ -92,6 +112,10 @@ class ScoreTierBase(BaseModel):
 
 
 class ScoreTierCreate(ScoreTierBase):
+    pass
+
+
+class ScoreTierUpdate(ScoreTierBase):
     pass
 
 
@@ -115,6 +139,10 @@ class UserBase(BaseModel):
 
 
 class UserCreate(UserBase):
+    pass
+
+
+class UserUpdate(UserBase):
     pass
 
 
