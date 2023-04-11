@@ -87,7 +87,9 @@ export function Navbar() {
 				<Box sx={{ flexGrow: 0 }}>
 					<Tooltip title="Open settings">
 						<IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-							<Avatar alt={me?.name} src={me?.avatar} />
+							<Avatar alt={me?.name}>{`${
+								me?.name.split(" ")[0][0]
+							}${me?.name.split(" ")[1][0]}`}</Avatar>
 						</IconButton>
 					</Tooltip>
 					<Menu

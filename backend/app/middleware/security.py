@@ -1,4 +1,4 @@
-from ..db.crud.user import get_user
+from ..db.crud.user import get_user_by_id
 from ..utils.security import decode_access_token
 from fastapi import Request
 from fastapi.responses import JSONResponse
@@ -12,7 +12,7 @@ async def get_current_user(auth_token: str):
     payload = decode_access_token(auth_token)
     user_id = payload.get("id")
 
-    user = get_user(db=database.SessionLocal(), user_id=user_id)
+    user = get_user_by_id(db=database.SessionLocal(), user_id=user_id)
     if not user:
         return None
     return user
@@ -21,6 +21,7 @@ async def get_current_user(auth_token: str):
 excluded_paths = [
     "/auth/passwordless/request-login",
     "/auth/passwordless/verify-login",
+    "/auth/register",
     "/docs",
     "/redoc",
     "/openapi.json",

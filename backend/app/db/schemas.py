@@ -4,7 +4,16 @@ from pydantic import BaseModel
 
 class QuizBase(BaseModel):
     title: str
-    description: str
+    slug: str
+    introduction: str = None
+    show_company_logo: bool = False
+    background_image_url: str = None
+    main_color: str = None
+    low_score_text: str = None
+    medium_score_text: str = None
+    high_score_text: str = None
+    low_medium_cutoff: int = None
+    medium_high_cutoff: int = None
 
 
 class QuizCreate(QuizBase):
@@ -43,20 +52,20 @@ class Question(QuestionBase):
         orm_mode = True
 
 
-class ChoiceBase(BaseModel):
+class QuestionOptionBase(BaseModel):
     text: str
     weight: int
 
 
-class ChoiceCreate(ChoiceBase):
+class QuestionOptionCreate(QuestionOptionBase):
     question_id: int
 
 
-class ChouceUpdate(ChoiceBase):
+class QuestionOptionUpdate(QuestionOptionBase):
     pass
 
 
-class Choice(ChoiceBase):
+class QuestionOption(QuestionOptionBase):
     id: int
     question_id: int
 
@@ -65,8 +74,7 @@ class Choice(ChoiceBase):
 
 
 class SubmissionBase(BaseModel):
-    quiz_id: int
-    user_id: int
+    email: str
     score: int
 
 
@@ -80,6 +88,7 @@ class SubmissionUpdate(SubmissionBase):
 
 class Submission(SubmissionBase):
     id: int
+    quiz_id: int
 
     class Config:
         orm_mode = True
@@ -87,7 +96,7 @@ class Submission(SubmissionBase):
 
 class AnswerBase(BaseModel):
     question_id: int
-    choice_id: int
+    question_option_id: int
     submission_id: int
 
 
@@ -106,36 +115,9 @@ class Answer(AnswerBase):
         orm_mode = True
 
 
-class ScoreTierBase(BaseModel):
-    score: int
-    tier: str
-
-
-class ScoreTierCreate(ScoreTierBase):
-    pass
-
-
-class ScoreTierUpdate(ScoreTierBase):
-    pass
-
-
-class ScoreTier(ScoreTierBase):
-    id: int
-
-    class Config:
-        orm_mode = True
-
-
-class UserRole(str, Enum):
-    TAKER = "taker"
-    CREATOR = "creator"
-
-
 class UserBase(BaseModel):
     email: str
     name: str
-    avatar: str
-    role: UserRole
 
 
 class UserCreate(UserBase):
@@ -148,7 +130,33 @@ class UserUpdate(UserBase):
 
 class User(UserBase):
     id: int
+    company_id: int
     quizzes: list[Quiz] = []
+
+    class Config:
+        orm_mode = True
+
+
+class CompanyBase(BaseModel):
+    name: str
+    website: str = None
+    logo_url: str = None
+    stripe_customer_id: str = None
+    api_key: str = None
+    api_secret: str = None
+
+
+class CompanyCreate(CompanyBase):
+    pass
+
+
+class CompanyUpdate(CompanyBase):
+    pass
+
+
+class Company(CompanyBase):
+    id: int
+    users: list[User] = []
 
     class Config:
         orm_mode = True

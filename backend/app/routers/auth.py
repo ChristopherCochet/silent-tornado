@@ -1,6 +1,8 @@
 from datetime import timedelta, datetime
 from sqlalchemy.orm import Session
 
+from ..db import schemas
+
 from ..utils.email import send_mail
 
 from ..config import settings
@@ -10,7 +12,7 @@ from ..utils.security import (
     create_invite_token,
     decode_invite_token,
 )
-from ..db.crud.user import get_user_by_email
+from ..db.crud.user import create_user, get_user_by_email
 from fastapi import APIRouter, HTTPException, Depends, Response
 
 router = APIRouter()
@@ -66,3 +68,17 @@ def verify_token(token: str, response: Response):
     )
 
     return f"User {token_info['id']} successfully logged in"
+
+
+@router.get("/logout")
+def logout(response: Response):
+    response.delete_cookie(key="auth_token")
+    return "Successfully logged out"
+
+
+@router.post("/register")
+def register_user(user: schemas.UserCreate, db: Session = Depends(database.get_db)):
+    db_user = get_user_by_email(db, email=user.email)
+    if db_user:
+        raise HTTPException(status_code=400, detail="Email already registered")
+    return create_user(db=db, user=user)

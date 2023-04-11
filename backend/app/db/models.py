@@ -1,6 +1,8 @@
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, String
-from sqlalchemy.orm import relationship
-from .database import Base
+from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
+from sqlalchemy.orm import relationship, backref
+from sqlalchemy.ext.declarative import declarative_base
+
+Base = declarative_base()
 
 
 class User(Base):
@@ -9,12 +11,22 @@ class User(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String)
     email = Column(String, unique=True, index=True)
-    avatar = Column(String)
-    role = Column(String)
+    company_id = Column(Integer, ForeignKey("companies.id"))
 
-    quizzes = relationship("Quiz", back_populates="user")
-    submissions = relationship("Submission", back_populates="user")
-    answers = relationship("Answer", back_populates="user")
+    company = relationship("Company", backref=backref("users"))
+    quizzes = relationship("Quiz", backref=backref("user"))
+
+
+class Company(Base):
+    __tablename__ = "companies"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String)
+    website = Column(String, nullable=True)
+    logo_url = Column(String, nullable=True)
+    stripe_customer_id = Column(String, nullable=True)
+    api_key = Column(String, nullable=True)
+    api_secret = Column(String, nullable=True)
 
 
 class Quiz(Base):
@@ -22,13 +34,20 @@ class Quiz(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String)
-    description = Column(String)
+    slug = Column(String, unique=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"))
-    user = relationship("User", back_populates="quizzes")
+    introduction = Column(String, nullable=True)
+    show_company_logo = Column(Boolean, default=False)
+    background_image_url = Column(String, nullable=True)
+    main_color = Column(String, nullable=True)
+    low_score_text = Column(String, nullable=True)
+    medium_score_text = Column(String, nullable=True)
+    high_score_text = Column(String, nullable=True)
+    low_medium_cutoff = Column(Integer, nullable=True)
+    medium_high_cutoff = Column(Integer, nullable=True)
 
-    questions = relationship("Question", back_populates="quiz")
-    submissions = relationship("Submission", back_populates="quiz")
-    score_tiers = relationship("ScoreTier", back_populates="quiz")
+    questions = relationship("Question", backref=backref("quiz"))
+    submissions = relationship("Submission", backref=backref("quiz"))
 
 
 class Question(Base):
@@ -37,54 +56,32 @@ class Question(Base):
     id = Column(Integer, primary_key=True, index=True)
     text = Column(String)
     quiz_id = Column(Integer, ForeignKey("quizzes.id"))
-    quiz = relationship("Quiz", back_populates="questions")
-    choices = relationship("Choice", back_populates="question")
-    answers = relationship("Answer", back_populates="question")
+    question_options = relationship("QuestionOption", backref=backref("question"))
 
 
-class Choice(Base):
-    __tablename__ = "choices"
+class QuestionOption(Base):
+    __tablename__ = "question_options"
 
     id = Column(Integer, primary_key=True, index=True)
     text = Column(String)
-    weight = Column(Integer)
+    score = Column(Integer)
     question_id = Column(Integer, ForeignKey("questions.id"))
-    question = relationship("Question", back_populates="choices")
-    answers = relationship("Answer", back_populates="choice")
 
 
 class Submission(Base):
     __tablename__ = "submissions"
 
     id = Column(Integer, primary_key=True, index=True)
+    email = Column(String)
     quiz_id = Column(Integer, ForeignKey("quizzes.id"))
-    quiz = relationship("Quiz", back_populates="submissions")
-    user_id = Column(Integer, ForeignKey("users.id"))
-    user = relationship("User", back_populates="submissions")
     score = Column(Integer)
-    answers = relationship("Answer", back_populates="submission")
+    answers = relationship("Answer", backref=backref("submission"))
 
 
 class Answer(Base):
     __tablename__ = "answers"
 
     id = Column(Integer, primary_key=True, index=True)
-    choice_id = Column(Integer, ForeignKey("choices.id"))
-    choice = relationship("Choice", back_populates="answers")
+    option_id = Column(Integer, ForeignKey("question_options.id"))
     question_id = Column(Integer, ForeignKey("questions.id"))
-    question = relationship("Question", back_populates="answers")
-    user_id = Column(Integer, ForeignKey("users.id"))
-    user = relationship("User", back_populates="answers")
     submission_id = Column(Integer, ForeignKey("submissions.id"))
-    submission = relationship("Submission", back_populates="answers")
-
-
-class ScoreTier(Base):
-    __tablename__ = "score_tiers"
-
-    id = Column(Integer, primary_key=True, index=True)
-    quiz_id = Column(Integer, ForeignKey("quizzes.id"))
-    quiz = relationship("Quiz", back_populates="score_tiers")
-    min_score = Column(Integer)
-    max_score = Column(Integer)
-    text = Column(String)

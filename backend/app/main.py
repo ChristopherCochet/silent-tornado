@@ -2,7 +2,7 @@ from .middleware.security import SecurityMiddleware
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer
-from .routers import user, quiz, auth
+from .routers import user, quiz, auth, company
 from .db import models, database
 
 # We need to whitelist the origins that we want to allow
@@ -48,3 +48,4 @@ async def health_check():
 app.include_router(user.router)
 app.include_router(quiz.router)
 app.include_router(auth.router)
+app.include_router(company.router)
