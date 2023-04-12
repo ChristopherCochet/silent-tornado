@@ -16,7 +16,7 @@ def get_user_by_id(db: Session, user_id: int):
 
 
 def create_user(db: Session, user: schemas.UserCreate):
-    db_user = models.User(email=user.email, name=user.name)
+    db_user = models.User(email=user.email, name=user.name, company_id=user.company_id)
     db.add(db_user)
     db.commit()
     db.refresh(db_user)

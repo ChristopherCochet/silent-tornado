@@ -115,28 +115,6 @@ class Answer(AnswerBase):
         orm_mode = True
 
 
-class UserBase(BaseModel):
-    email: str
-    name: str
-
-
-class UserCreate(UserBase):
-    pass
-
-
-class UserUpdate(UserBase):
-    pass
-
-
-class User(UserBase):
-    id: int
-    company_id: int
-    quizzes: list[Quiz] = []
-
-    class Config:
-        orm_mode = True
-
-
 class CompanyBase(BaseModel):
     name: str
     website: str = None
@@ -156,7 +134,32 @@ class CompanyUpdate(CompanyBase):
 
 class Company(CompanyBase):
     id: int
-    users: list[User] = []
+
+    class Config:
+        orm_mode = True
+
+
+class UserBase(BaseModel):
+    email: str
+    name: str
+
+
+class UserCreate(UserBase):
+    company_id: int
+
+
+class UserUpdate(UserBase):
+    pass
+
+
+class UserRegister(UserBase):
+    company_name: str
+
+
+class User(UserBase):
+    id: int
+    quizzes: list[Quiz] = []
+    company: Company
 
     class Config:
         orm_mode = True

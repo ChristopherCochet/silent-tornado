@@ -1,6 +1,10 @@
 from datetime import timedelta, datetime
 from sqlalchemy.orm import Session
 
+from ..helpers.auth import check_existing_email
+
+from ..db.crud.company import create_company
+
 from ..dependencies.security import get_current_user
 
 from ..db import schemas
@@ -82,9 +86,19 @@ def logout(
 
 
 @router.post("/register")
-def register_user(user: schemas.UserCreate, db: Session = Depends(database.get_db)):
-    db_user = get_user_by_email(db, email=user.email)
-    if db_user:
-        raise HTTPException(status_code=400, detail="Email already registered")
+def register_user(
+    registration_data: schemas.UserRegister, db: Session = Depends(database.get_db)
+):
+    check_existing_email(db=db, email=registration_data.email)
 
-    return create_user(db=db, user=user)
+    db_company = create_company(
+        db=db, company=schemas.CompanyCreate(name=registration_data.company_name)
+    )
+
+    user_registration_data = schemas.UserCreate(
+        email=registration_data.email,
+        name=registration_data.name,
+        company_id=db_company.id,
+    )
+
+    return create_user(db=db, user=user_registration_data)
