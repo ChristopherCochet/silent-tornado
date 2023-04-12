@@ -1,14 +1,15 @@
 from ..db.crud.user import get_user_by_id
 from ..utils.security import decode_access_token
+from ..config import settings
+
 from fastapi import Request, Depends, HTTPException
-from fastapi.responses import JSONResponse
 
 from ..db import database
 
 
 async def get_auth_token(request: Request):
     """This dependency retrieves the auth token from the request"""
-    auth_token = request.cookies.get("access_token")
+    auth_token = request.cookies.get(settings.AUTH_TOKEN_COOKIE_NAME)
     if not auth_token:
         raise HTTPException(status_code=401, detail="Not authenticated")
     return auth_token

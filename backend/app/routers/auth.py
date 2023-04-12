@@ -62,7 +62,7 @@ def verify_token(token: str, response: Response):
     token = create_access_token(token_info)
 
     response.set_cookie(
-        key="auth_token",
+        key=settings.AUTH_TOKEN_COOKIE_NAME,
         value=token,
         httponly=True,
         samesite="none",

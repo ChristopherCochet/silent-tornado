@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     DOCS_URL: str
     REDOC_URL: str
     # Auth
+    AUTH_TOKEN_COOKIE_NAME: str
     ALGORITHM: str
     ACCESS_TOKEN_SECRET_KEY: str
     ACCESS_TOKEN_EXPIRE_DAYS: int
