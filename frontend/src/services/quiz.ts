@@ -4,7 +4,6 @@ import axios, { AxiosError } from "axios";
 
 interface CreateQuizInput {
 	title: string;
-	description: string;
 }
 
 export const useCreateQuiz = () => {
@@ -15,13 +14,12 @@ export const useCreateQuiz = () => {
 	>({
 		mutationKey: ["createQuiz"],
 		mutationFn: async (data) => {
-			const { title, description } = data;
+			const { title } = data;
 
 			const response = await axios.post(
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz`,
 				{
 					title,
-					description,
 				},
 				{
 					withCredentials: true,

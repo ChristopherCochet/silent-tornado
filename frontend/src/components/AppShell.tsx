@@ -12,10 +12,8 @@ import {
 	ListItemButton,
 	ListItemIcon,
 	ListItemText,
-	Toolbar,
 } from "@mui/material";
 import { ReactNode } from "react";
-import { Navbar } from "./Navbar";
 
 const drawerWidth = 240;
 
@@ -53,7 +51,6 @@ export function AppShell(props: Props) {
 	return (
 		<Box sx={{ display: "flex" }}>
 			<CssBaseline />
-			<Navbar />
 			<Drawer
 				variant="permanent"
 				sx={{
@@ -65,7 +62,7 @@ export function AppShell(props: Props) {
 					},
 				}}
 			>
-				<Toolbar />
+				{/* <Toolbar /> */}
 				<Box sx={{ overflow: "auto" }}>
 					<List>
 						{options.map((option) => (
@@ -82,7 +79,7 @@ export function AppShell(props: Props) {
 				</Box>
 			</Drawer>
 			<Box component="main" sx={{ flexGrow: 1, p: 3 }}>
-				<Toolbar />
+				{/* <Toolbar /> */}
 				{children}
 			</Box>
 		</Box>

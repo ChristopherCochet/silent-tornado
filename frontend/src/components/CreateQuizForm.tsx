@@ -26,15 +26,13 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 
 	const defaultValues = {
 		title: "",
-		description: "",
 	};
 
 	const { control, handleSubmit, reset } = useForm<{
 		title: string;
-		description: string;
 	}>({ defaultValues });
 
-	const onSubmit = (input: { title: string; description: string }) => {
+	const onSubmit = (input: { title: string }) => {
 		createQuiz(input);
 		router.refresh();
 	};
@@ -62,14 +60,6 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 						<TextFieldController
 							name="title"
 							label="Title"
-							variant="outlined"
-							control={control}
-						/>
-						<TextFieldController
-							name="description"
-							label="Description"
-							multiline
-							minRows={3}
 							variant="outlined"
 							control={control}
 						/>

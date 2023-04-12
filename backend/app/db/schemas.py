@@ -4,7 +4,7 @@ from pydantic import BaseModel
 
 class QuizBase(BaseModel):
     title: str
-    slug: str
+    slug: str = None
     introduction: str = None
     show_company_logo: bool = False
     background_image_url: str = None

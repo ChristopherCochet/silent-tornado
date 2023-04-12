@@ -27,9 +27,7 @@ def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100):
 
 
 def create_quiz(db: Session, quiz: schemas.QuizUpdate, user_id: int):
-    db_quiz = models.Quiz(
-        title=quiz.title, description=quiz.description, user_id=user_id
-    )
+    db_quiz = models.Quiz(title=quiz.title, user_id=user_id)
     db.add(db_quiz)
     db.commit()
     db.refresh(db_quiz)
