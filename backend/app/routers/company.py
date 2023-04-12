@@ -1,4 +1,5 @@
 from typing import List
+from ..dependencies.security import get_current_user
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 from ..db import schemas, database
@@ -12,7 +13,14 @@ router = APIRouter()
 
 
 @router.get("/company/{company_id}", response_model=schemas.Company)
-def read_company(company_id: int, db: Session = Depends(database.get_db)):
+def read_company(
+    company_id: int,
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
+):
+    if current_user.company_id != company_id:
+        raise HTTPException(status_code=403, detail="Not allowed")
+
     db_company = get_company_by_id(db, company_id=company_id)
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
@@ -24,7 +32,11 @@ def update(
     company_id: int,
     company: schemas.CompanyUpdate,
     db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
 ):
+    if current_user.company_id != company_id:
+        raise HTTPException(status_code=403, detail="Not allowed")
+
     db_company = get_company_by_id(db, company_id=company_id)
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")

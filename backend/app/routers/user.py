@@ -1,12 +1,10 @@
 from typing import List
+from ..dependencies.security import get_current_user
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 from ..db import schemas, database
 from ..db.crud.user import (
     get_user_by_id,
-    get_user_by_email,
-    get_all_users,
-    create_user,
     update_user,
 )
 
@@ -15,7 +13,11 @@ router = APIRouter()
 
 
 @router.get("/user/{user_id}", response_model=schemas.User)
-def read_user(user_id: int, db: Session = Depends(database.get_db)):
+def read_user(
+    user_id: int,
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
+):
     db_user = get_user_by_id(db, user_id=user_id)
     if db_user is None:
         raise HTTPException(status_code=404, detail="User not found")
@@ -24,7 +26,10 @@ def read_user(user_id: int, db: Session = Depends(database.get_db)):
 
 @router.put("/user/{user_id}", response_model=schemas.User)
 def update(
-    user_id: int, user: schemas.UserUpdate, db: Session = Depends(database.get_db)
+    user_id: int,
+    user: schemas.UserUpdate,
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
 ):
     db_user = get_user_by_id(db, user_id=user_id)
     if db_user is None:
@@ -34,8 +39,9 @@ def update(
 
 
 @router.get("/me")
-def read_user_me(request: Request):
-    current_user = request.state.user
+def read_user_me(
+    current_user: schemas.User = Depends(get_current_user),
+):
     if current_user is None:
         return None
     return current_user

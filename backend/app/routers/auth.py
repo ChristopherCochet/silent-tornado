@@ -1,6 +1,8 @@
 from datetime import timedelta, datetime
 from sqlalchemy.orm import Session
 
+from ..dependencies.security import get_current_user
+
 from ..db import schemas
 
 from ..utils.email import send_mail
@@ -71,7 +73,10 @@ def verify_token(token: str, response: Response):
 
 
 @router.get("/logout")
-def logout(response: Response):
+def logout(
+    response: Response,
+    current_user: schemas.User = Depends(get_current_user),
+):
     response.delete_cookie(key="auth_token")
     return "Successfully logged out"
 
@@ -81,4 +86,5 @@ def register_user(user: schemas.UserCreate, db: Session = Depends(database.get_d
     db_user = get_user_by_email(db, email=user.email)
     if db_user:
         raise HTTPException(status_code=400, detail="Email already registered")
+
     return create_user(db=db, user=user)

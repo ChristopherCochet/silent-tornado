@@ -1,3 +1,4 @@
+from ..dependencies.security import get_current_user
 from ..db.crud.quiz import (
     create_quiz,
     delete_quiz,
@@ -15,21 +16,29 @@ router.prefix = "/quiz"
 
 
 @router.get("/", response_model=list[schemas.Quiz])
-async def get_quizzes(db: Session = Depends(database.get_db)):
+async def get_quizzes(
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
+):
     db_quizzes = get_all_quizzes(db)
     return db_quizzes
 
 
 @router.post("/", response_model=schemas.Quiz)
 async def create_new_quiz(
-    quiz: schemas.QuizCreate, request: Request, db: Session = Depends(database.get_db)
+    quiz: schemas.QuizCreate,
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
 ):
-    current_user = request.state.user
     return create_quiz(db=db, quiz=quiz, user_id=current_user.id)
 
 
 @router.get("/{quiz_id}", response_model=schemas.Quiz)
-async def get_quiz(quiz_id: int, db: Session = Depends(database.get_db)):
+async def get_quiz(
+    quiz_id: int,
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
+):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
@@ -38,7 +47,10 @@ async def get_quiz(quiz_id: int, db: Session = Depends(database.get_db)):
 
 @router.put("/{quiz_id}", response_model=schemas.Quiz)
 async def update(
-    quiz_id: int, quiz: schemas.QuizCreate, db: Session = Depends(database.get_db)
+    quiz_id: int,
+    quiz: schemas.QuizCreate,
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
 ):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
     if db_quiz is None:
@@ -48,7 +60,11 @@ async def update(
 
 
 @router.delete("/{quiz_id}")
-async def delete(quiz_id: int, db: Session = Depends(database.get_db)):
+async def delete(
+    quiz_id: int,
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
+):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")

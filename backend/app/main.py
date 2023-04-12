@@ -1,4 +1,3 @@
-from .middleware.security import SecurityMiddleware
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer
@@ -27,9 +26,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-app.add_middleware(SecurityMiddleware)
 
 
 def get_db():
