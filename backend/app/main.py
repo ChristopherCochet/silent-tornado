@@ -1,6 +1,6 @@
+from .config import settings
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.security import HTTPBearer
 from .routers import user, quiz, auth, company
 from .db import models, database
 
@@ -17,7 +17,7 @@ origins = [
 
 models.Base.metadata.create_all(bind=database.engine)
 
-app = FastAPI()
+app = FastAPI(docs_url=settings.DOCS_URL, redoc_url=settings.REDOC_URL)
 
 app.add_middleware(
     CORSMiddleware,
