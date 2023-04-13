@@ -30,19 +30,19 @@ const options = [
 	{
 		title: "Home",
 		slug: "home",
-		url: "/",
+		url: "/dashboard/",
 		icon: <HomeIcon />,
 	},
 	{
 		title: "Quiz",
 		slug: "quiz",
-		url: "/quiz",
+		url: "/dashboard/quiz",
 		icon: <QuizIcon />,
 	},
 	{
 		title: "User Settings",
 		slug: "user-settings",
-		url: "/user/settings",
+		url: "/dashboard/user/settings",
 		icon: <SettingsIcon />,
 	},
 ];

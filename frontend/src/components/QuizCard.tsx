@@ -13,7 +13,7 @@ export const QuizCard = (props: Props) => {
 	return (
 		<Card sx={{ minWidth: 300 }}>
 			<CardActionArea
-				onClick={() => router.push(`/quiz/${quiz.id}`)}
+				onClick={() => router.push(`/dashboard/quiz/${quiz.id}`)}
 				sx={{ flexGrow: 1 }}
 			>
 				<CardHeader title={quiz.id + ") " + quiz.title} />
