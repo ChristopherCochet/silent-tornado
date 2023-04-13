@@ -26,7 +26,6 @@ class QuizUpdate(QuizBase):
 
 class Quiz(QuizBase):
     id: int
-    user_id: int
 
     class Config:
         orm_mode = True

@@ -2,13 +2,13 @@ from ..dependencies.security import get_current_user
 from ..db.crud.quiz import (
     create_quiz,
     delete_quiz,
-    get_all_quizzes,
+    get_all_quizzes_by_user,
     get_quiz_by_id,
     update_quiz,
 )
 from ..db import schemas, database
 from sqlalchemy.orm import Session
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException
 
 router = APIRouter()
 
@@ -16,11 +16,11 @@ router.prefix = "/quiz"
 
 
 @router.get("/", response_model=list[schemas.Quiz])
-async def get_quizzes(
+async def get_quizzes_by_user(
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),
 ):
-    db_quizzes = get_all_quizzes(db)
+    db_quizzes = get_all_quizzes_by_user(db, user_id=current_user.id)
     return db_quizzes
 
 
