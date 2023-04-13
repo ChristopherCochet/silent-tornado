@@ -1,24 +1,27 @@
-import axios from "axios";
-import { cookies } from "next/headers";
+"use client";
+import { useQuery } from "@tanstack/react-query";
 
 const verifyLogin = async (params) => {
-	const cookieHeader = cookies().getAll().toString();
-
-	const response = await axios.get(
-		`${process.env.BACKEND_URL_SERVER_SIDE}/auth/passwordless/verify-login?token=${params.token}`,
+	const response = await fetch(
+		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/passwordless/verify-login?token=${params.token}`,
 		{
-			withCredentials: true,
-			headers: {
-				Cookie: cookieHeader,
-			},
+			credentials: "include",
+			cache: "no-cache",
 		}
 	);
 
-	return response.data;
+	return response.json();
 };
 
-export default async function VerifyToken({ params }) {
-	const data = await verifyLogin(params);
+export default function VerifyToken({ params }) {
+	const { data, isLoading, error } = useQuery({
+		queryKey: ["verifyLogin", params],
+		queryFn: () => verifyLogin(params),
+	});
+
+	if (isLoading) return <div>Loading...</div>;
+
+	if (error) return <div>{error.toString()}</div>;
 
 	return <div>{JSON.stringify(data)}</div>;
 }

@@ -1,4 +1,3 @@
-import axios from "axios";
 import { cookies } from "next/headers";
 
 export const getMe = async () => {
@@ -6,14 +5,15 @@ export const getMe = async () => {
 
 	if (!auth_token) return { me: null };
 
-	const response = await axios.get(
-		`${process.env.BACKEND_URL_SERVER_SIDE}/me`,
-		{
-			withCredentials: true,
-			headers: {
-				Cookie: `${auth_token.name}=${auth_token.value}`,
-			},
-		}
-	);
-	return { me: response.data };
+	const response = await fetch(`${process.env.BACKEND_URL_SERVER_SIDE}/me`, {
+		credentials: "include",
+		headers: {
+			Cookie: `${auth_token.name}=${auth_token.value}`,
+		},
+		next: {
+			revalidate: 5 * 60,
+		},
+	});
+
+	return { me: response.json() };
 };
