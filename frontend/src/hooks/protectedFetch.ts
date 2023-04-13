@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-const useProtectedFetch = (url: string, options?: Partial<RequestInit>) => {
+const protectedFetch = (url: string, options?: Partial<RequestInit>) => {
 	const auth_token = cookies().get("auth_token") || { name: "", value: "" };
 
 	return fetch(url, {
@@ -12,4 +12,4 @@ const useProtectedFetch = (url: string, options?: Partial<RequestInit>) => {
 	});
 };
 
-export default useProtectedFetch;
+export default protectedFetch;

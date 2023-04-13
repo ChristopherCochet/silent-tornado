@@ -1,8 +1,8 @@
 import { AppShell } from "@/components/AppShell";
-import useProtectedFetch from "@/hooks/protectedFetch";
+import protectedFetch from "@/hooks/protectedFetch";
 
 const getQuizById = async (quizId: string) => {
-	const response = await useProtectedFetch(
+	const response = await protectedFetch(
 		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/${quizId}`
 	);
 

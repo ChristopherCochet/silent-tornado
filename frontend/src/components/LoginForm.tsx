@@ -1,6 +1,6 @@
 "use client";
 
-import { useLogin } from "@/services";
+import { useLogin } from "@/services/auth.client";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { LoadingButton } from "@mui/lab";
 import {
