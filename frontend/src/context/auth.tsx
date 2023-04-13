@@ -1,3 +1,4 @@
+"use client";
 import { User } from "@/interfaces/User";
 import { useMe } from "@/services";
 import { createContext, useContext } from "react";

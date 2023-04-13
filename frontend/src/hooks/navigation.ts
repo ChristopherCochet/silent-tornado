@@ -1,4 +1,8 @@
-import { useRouter } from "next/router";
+import {
+	redirect as NextRedirect,
+	usePathname,
+	useRouter,
+} from "next/navigation";
 
 export const useNavigation = () => {
 	const router = useRouter();
@@ -7,6 +11,10 @@ export const useNavigation = () => {
 		push: (path: string) => {
 			router.push(path);
 		},
-		refresh: () => router.replace(router.asPath),
+		pathName: usePathname(),
+		refresh: () => router.refresh(),
+		redirect: (path: string) => {
+			NextRedirect(path);
+		},
 	};
 };

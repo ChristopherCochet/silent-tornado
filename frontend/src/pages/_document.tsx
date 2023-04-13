@@ -10,7 +10,6 @@ import Document, {
 } from "next/document";
 import * as React from "react";
 
-import { roboto } from "@/utils/styles";
 import createEmotionCache from "@/utils/styles/createEmotionCache";
 import theme from "@/utils/styles/theme";
 import { MyAppProps } from "./_app";
@@ -21,7 +20,7 @@ interface MyDocumentProps extends DocumentProps {
 
 export default function MyDocument({ emotionStyleTags }: MyDocumentProps) {
 	return (
-		<Html lang="en" className={roboto.className}>
+		<Html lang="en">
 			<Head>
 				{/* PWA primary color */}
 				<meta name="theme-color" content={theme.palette.primary.main} />

@@ -1,3 +1,5 @@
+"use client";
+
 import { useNavigation } from "@/hooks";
 import {
 	Home as HomeIcon,
