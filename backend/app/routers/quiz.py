@@ -16,7 +16,7 @@ router.prefix = "/quiz"
 
 
 @router.get("/", response_model=list[schemas.Quiz])
-async def get_quizzes_by_user(
+async def get_all_by_user(
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),
 ):
@@ -24,25 +24,24 @@ async def get_quizzes_by_user(
     return db_quizzes
 
 
-@router.post("/", response_model=schemas.Quiz)
-async def create_new_quiz(
-    quiz: schemas.QuizCreate,
-    db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
-):
-    return create_quiz(db=db, quiz=quiz, user_id=current_user.id)
-
-
 @router.get("/{quiz_id}", response_model=schemas.Quiz)
-async def get_quiz(
+async def get(
     quiz_id: int,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
 ):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
     return db_quiz
+
+
+@router.post("/", response_model=schemas.Quiz)
+async def create(
+    quiz: schemas.QuizCreate,
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
+):
+    return create_quiz(db=db, quiz=quiz, user_id=current_user.id)
 
 
 @router.put("/{quiz_id}", response_model=schemas.Quiz)

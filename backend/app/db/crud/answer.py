@@ -7,14 +7,6 @@ def get_answer_by_id(db: Session, answer_id: int):
     return db.query(models.Answer).filter(models.Answer.id == answer_id).first()
 
 
-def get_answer_by_submission_id(db: Session, submission_id: int):
-    return (
-        db.query(models.Answer)
-        .filter(models.Answer.submission_id == submission_id)
-        .all()
-    )
-
-
 def create_answer(db: Session, answer: schemas.AnswerCreate, question_id: int):
     db_answer = models.Answer(answer=answer.answer, question_id=question_id)
     db.add(db_answer)

@@ -13,7 +13,7 @@ router = APIRouter()
 
 
 @router.get("/company/{company_id}", response_model=schemas.Company)
-def read_company(
+def get(
     company_id: int,
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),

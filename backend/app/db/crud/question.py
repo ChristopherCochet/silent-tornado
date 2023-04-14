@@ -7,10 +7,6 @@ def get_question_by_id(db: Session, question_id: int):
     return db.query(models.Question).filter(models.Question.id == question_id).first()
 
 
-def get_question_by_quiz_id(db: Session, quiz_id: int):
-    return db.query(models.Question).filter(models.Question.quiz_id == quiz_id).all()
-
-
 def create_question(db: Session, question: schemas.QuestionCreate, quiz_id: int):
     db_question = models.Question(question=question, quiz_id=quiz_id)
     db.add(db_question)

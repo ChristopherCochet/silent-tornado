@@ -13,7 +13,7 @@ router = APIRouter()
 
 
 @router.get("/user/{user_id}", response_model=schemas.User)
-def read_user(
+def get(
     user_id: int,
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),
@@ -44,7 +44,7 @@ def update(
 
 
 @router.get("/me")
-def read_user_me(
+def get_me(
     current_user: schemas.User = Depends(get_current_user),
 ):
     if current_user is None:

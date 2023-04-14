@@ -1,0 +1,52 @@
+from ..dependencies.security import get_current_user
+from ..db.crud.answer import delete_answer, get_answer_by_id, update_answer
+from ..db import schemas, database
+from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, HTTPException
+
+
+router = APIRouter()
+
+router.prefix = "/answer"
+
+
+@router.get("/{answer_id}")
+def get(
+    answer_id: int,
+    db: Session = Depends(database.get_db),
+):
+    db_answer = get_answer_by_id(db, answer_id=answer_id)
+    if db_answer is None:
+        raise HTTPException(status_code=404, detail="Answer not found")
+    return db_answer
+
+
+@router.put("/{answer_id}")
+def update(
+    answer_id: int,
+    answer: schemas.AnswerCreate,
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
+):
+    db_answer = get_answer_by_id(db, answer_id=answer_id)
+    if db_answer is None:
+        raise HTTPException(status_code=404, detail="Answer not found")
+    update_answer(
+        db,
+        answer_id=answer_id,
+        answer=answer,
+    )
+    return db_answer
+
+
+@router.delete("/{answer_id}")
+def delete(
+    answer_id: int,
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
+):
+    db_answer = get_answer_by_id(db, answer_id=answer_id)
+    if db_answer is None:
+        raise HTTPException(status_code=404, detail="Answer not found")
+    delete_answer(db, answer_id=answer_id)
+    return db_answer
