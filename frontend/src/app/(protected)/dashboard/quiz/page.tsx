@@ -1,4 +1,3 @@
-import { AppShell } from "@/components/AppShell";
 import protectedFetch from "@/utils/protectedFetch";
 import QuizLayout from "./QuizLayout";
 
@@ -13,9 +12,5 @@ const getAllQuizzes = async () => {
 export default async function QuizzesPage() {
 	const { quizzes } = await getAllQuizzes();
 
-	return (
-		<AppShell currentPage="quiz">
-			<QuizLayout quizzes={quizzes} />
-		</AppShell>
-	);
+	return <QuizLayout quizzes={quizzes} />;
 }

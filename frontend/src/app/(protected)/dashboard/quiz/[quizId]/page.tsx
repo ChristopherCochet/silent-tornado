@@ -1,4 +1,3 @@
-import { AppShell } from "@/components/AppShell";
 import protectedFetch from "@/utils/protectedFetch";
 
 const getQuizById = async (quizId: string) => {
@@ -14,9 +13,5 @@ export default async function QuizPage({ params }) {
 
 	const quiz = await getQuizById(quizId);
 
-	return (
-		<AppShell currentPage="quiz">
-			<h1>Quiz Page: {quiz.id}</h1>
-		</AppShell>
-	);
+	return <h1>Quiz Page: {quiz.id}</h1>;
 }

@@ -1,3 +1,4 @@
+import { AppShell } from "@/components/AppShell";
 import { getMe } from "@/services/auth";
 import { redirect } from "next/navigation";
 
@@ -8,5 +9,5 @@ export default async function AuthLayout({ children }) {
 		redirect("/auth/login");
 	}
 
-	return <section>{children}</section>;
+	return <AppShell>{children}</AppShell>;
 }

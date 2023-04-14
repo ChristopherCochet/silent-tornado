@@ -19,37 +19,32 @@ import { ReactNode } from "react";
 
 const drawerWidth = 240;
 
-type CurrentPage = "home" | "quiz" | "user-settings";
-
 interface Props {
 	children?: ReactNode;
-	currentPage?: CurrentPage;
 }
 
 const options = [
 	{
 		title: "Home",
-		slug: "home",
-		url: "/dashboard/",
+		url: "/dashboard",
 		icon: <HomeIcon />,
 	},
 	{
 		title: "Quiz",
-		slug: "quiz",
 		url: "/dashboard/quiz",
 		icon: <QuizIcon />,
 	},
 	{
 		title: "User Settings",
-		slug: "user-settings",
 		url: "/dashboard/user/settings",
 		icon: <SettingsIcon />,
 	},
 ];
 
 export function AppShell(props: Props) {
-	const { children, currentPage = "home" } = props;
+	const { children } = props;
 	const router = useNavigation();
+
 	return (
 		<Box sx={{ display: "flex" }}>
 			<CssBaseline />
@@ -64,14 +59,13 @@ export function AppShell(props: Props) {
 					},
 				}}
 			>
-				{/* <Toolbar /> */}
 				<Box sx={{ overflow: "auto" }}>
 					<List>
 						{options.map((option) => (
 							<ListItemButton
 								key={option.title}
 								onClick={() => router.push(option.url)}
-								selected={currentPage === option.slug}
+								selected={router.pathName === option.url}
 							>
 								<ListItemIcon>{option.icon}</ListItemIcon>
 								<ListItemText primary={option.title} />
@@ -81,7 +75,6 @@ export function AppShell(props: Props) {
 				</Box>
 			</Drawer>
 			<Box component="main" sx={{ flexGrow: 1, p: 3 }}>
-				{/* <Toolbar /> */}
 				{children}
 			</Box>
 		</Box>
