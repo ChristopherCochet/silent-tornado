@@ -12,14 +12,17 @@ def create_company(db: Session, company: schemas.CompanyCreate):
     db.add(db_company)
     db.commit()
     db.refresh(db_company)
+    print(f"Company {db_company.id} created successfully")
     return db_company
 
 
 def update_company(db: Session, company_id: int, company: schemas.CompanyUpdate):
     db_company = get_company_by_id(db, company_id=company_id)
-    db_company.name = company.name
+    for key, value in company.dict().items():
+        setattr(db_company, key, value)
     db.commit()
     db.refresh(db_company)
+    print(f"Company {db_company.id} updated successfully")
     return db_company
 
 
@@ -27,4 +30,5 @@ def delete_company(db: Session, company_id: int):
     db_company = get_company_by_id(db, company_id=company_id)
     db.delete(db_company)
     db.commit()
+    print(f"Company {db_company.id} deleted successfully")
     return db_company

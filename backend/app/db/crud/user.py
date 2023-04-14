@@ -25,7 +25,8 @@ def create_user(db: Session, user: schemas.UserCreate):
 
 def update_user(db: Session, user_id: int, user: schemas.UserUpdate):
     db_user = get_user_by_id(db, user_id=user_id)
-    db_user.name = user.name
+    for attr, value in user.dict().items():
+        setattr(db_user, attr, value)
     db.commit()
     db.refresh(db_user)
     return db_user

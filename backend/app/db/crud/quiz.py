@@ -37,8 +37,8 @@ def create_quiz(db: Session, quiz: schemas.QuizUpdate, user_id: int):
 
 def update_quiz(db: Session, quiz_id: int, quiz: schemas.QuizCreate):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
-    db_quiz.title = quiz.title
-    db_quiz.description = quiz.description
+    for attr, value in quiz.dict().items():
+        setattr(db_quiz, attr, value)
     db.commit()
     db.refresh(db_quiz)
     print(f"Quiz {db_quiz.id} updated successfully")

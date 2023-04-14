@@ -1,0 +1,42 @@
+from sqlalchemy.orm import Session
+
+from .. import models, schemas
+
+
+def get_answer_by_id(db: Session, answer_id: int):
+    return db.query(models.Answer).filter(models.Answer.id == answer_id).first()
+
+
+def get_answer_by_submission_id(db: Session, submission_id: int):
+    return (
+        db.query(models.Answer)
+        .filter(models.Answer.submission_id == submission_id)
+        .all()
+    )
+
+
+def create_answer(db: Session, answer: schemas.AnswerCreate, question_id: int):
+    db_answer = models.Answer(answer=answer.answer, question_id=question_id)
+    db.add(db_answer)
+    db.commit()
+    db.refresh(db_answer)
+    print(f"Answer {db_answer.id} created successfully")
+    return db_answer
+
+
+def update_answer(db: Session, answer_id: int, answer: schemas.AnswerCreate):
+    db_answer = get_answer_by_id(db, answer_id=answer_id)
+    for key, value in answer.dict().items():
+        setattr(db_answer, key, value)
+    db.commit()
+    db.refresh(db_answer)
+    print(f"Answer {db_answer.id} updated successfully")
+    return db_answer
+
+
+def delete_answer(db: Session, answer_id: int):
+    db_answer = get_answer_by_id(db, answer_id=answer_id)
+    db.delete(db_answer)
+    db.commit()
+    print(f"Answer {db_answer.id} deleted successfully")
+    return db_answer
