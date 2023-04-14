@@ -1,7 +1,16 @@
 from .config import settings
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .routers import user, quiz, auth, company
+from .routers import (
+    user,
+    quiz,
+    auth,
+    company,
+    question,
+    question_option,
+    answer,
+    submission,
+)
 from .db import models, database
 
 # We need to whitelist the origins that we want to allow
@@ -41,7 +50,11 @@ async def health_check():
     return "Server is running at port 8000"
 
 
-app.include_router(user.router)
-app.include_router(quiz.router)
 app.include_router(auth.router)
+app.include_router(user.router)
 app.include_router(company.router)
+app.include_router(quiz.router)
+app.include_router(question.router)
+app.include_router(question_option.router)
+app.include_router(answer.router)
+app.include_router(submission.router)
