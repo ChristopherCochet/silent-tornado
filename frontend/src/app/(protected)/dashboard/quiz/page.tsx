@@ -1,5 +1,5 @@
 import { AppShell } from "@/components/AppShell";
-import protectedFetch from "@/hooks/protectedFetch";
+import protectedFetch from "@/utils/protectedFetch";
 import QuizLayout from "./QuizLayout";
 
 const getAllQuizzes = async () => {

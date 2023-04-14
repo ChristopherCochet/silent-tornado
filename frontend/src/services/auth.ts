@@ -1,4 +1,4 @@
-import protectedFetch from "@/hooks/protectedFetch";
+import protectedFetch from "@/utils/protectedFetch";
 
 export const getMe = async () => {
 	const response = await protectedFetch(
