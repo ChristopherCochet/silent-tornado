@@ -1,11 +1,7 @@
 "use client";
 
 import { useNavigation } from "@/hooks";
-import {
-	Home as HomeIcon,
-	Quiz as QuizIcon,
-	Settings as SettingsIcon,
-} from "@mui/icons-material";
+
 import {
 	Box,
 	CssBaseline,
@@ -19,30 +15,19 @@ import { ReactNode } from "react";
 
 const drawerWidth = 240;
 
+type Option = {
+	title: string;
+	url: string;
+	icon: ReactNode;
+};
+
 interface Props {
 	children?: ReactNode;
+	options: Option[];
 }
 
-const options = [
-	{
-		title: "Home",
-		url: "/dashboard",
-		icon: <HomeIcon />,
-	},
-	{
-		title: "Quiz",
-		url: "/dashboard/quiz",
-		icon: <QuizIcon />,
-	},
-	{
-		title: "User Settings",
-		url: "/dashboard/user/settings",
-		icon: <SettingsIcon />,
-	},
-];
-
 export function AppShell(props: Props) {
-	const { children } = props;
+	const { children, options } = props;
 	const router = useNavigation();
 
 	return (

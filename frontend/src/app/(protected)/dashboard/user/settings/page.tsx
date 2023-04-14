@@ -1,7 +1,9 @@
+import Settings from "./Settings";
+
 type Props = {};
 
 const UserSettingsPage = (props: Props) => {
-	return <div>UserSettingsPage</div>;
+	return <Settings />;
 };
 
 export default UserSettingsPage;
