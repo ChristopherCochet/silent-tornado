@@ -1,5 +1,6 @@
 from ..dependencies.security import get_current_user
 from ..db.crud.question_option import (
+    create_question_option,
     delete_question_option,
     get_question_option_by_id,
     update_question_option,
@@ -23,6 +24,16 @@ def get(
     )
     if db_question_option is None:
         raise HTTPException(status_code=404, detail="Question option not found")
+    return db_question_option
+
+
+@router.post("/")
+def create(
+    question_option: schemas.QuestionOptionCreate,
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
+):
+    db_question_option = create_question_option(db=db, question_option=question_option)
     return db_question_option
 
 

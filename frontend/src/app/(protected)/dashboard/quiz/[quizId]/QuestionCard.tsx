@@ -2,19 +2,11 @@
 
 import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
-import {
-	Card,
-	CardContent,
-	CardHeader,
-	FormControl,
-	FormControlLabel,
-	Radio,
-	RadioGroup,
-	Stack,
-	Typography,
-} from "@mui/material";
-import { ChangeEvent, useState, useTransition } from "react";
+import { Card, CardContent, CardHeader } from "@mui/material";
+import { useState, useTransition } from "react";
 import DeleteQuestionWarningDialog from "./DeleteQuestionWarningDialog";
+import EditQuestionCard from "./EditQuestionCard";
+import PreviewQuestionCard from "./PreviewQuestionCard";
 import QuestionCardHeaderAction from "./QuestionCardHeaderAction";
 
 type Props = {
@@ -28,18 +20,13 @@ const QuestionCard = (props: Props) => {
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
-	const [value, setValue] = useState(options[0]?.text ?? "");
-	const [showPreview, setShowPreview] = useState(false);
+	const [isEditing, setIsEditing] = useState(false);
 	const [openDeleteWarningDialog, setOpenDeleteWarningDialog] =
 		useState(false);
 
 	const [isLoading, setIsLoading] = useState(false);
 
 	const isMutating = isLoading || isPending;
-
-	const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-		setValue((event.target as HTMLInputElement).value);
-	};
 
 	const handleClickDelete = async () => {
 		setIsLoading(true);
@@ -65,8 +52,8 @@ const QuestionCard = (props: Props) => {
 				action={
 					<>
 						<QuestionCardHeaderAction
-							showPreview={showPreview}
-							setShowPreview={setShowPreview}
+							isEditing={isEditing}
+							setIsEditing={setIsEditing}
 							handleClickDelete={() =>
 								setOpenDeleteWarningDialog(true)
 							}
@@ -83,26 +70,11 @@ const QuestionCard = (props: Props) => {
 				}
 			/>
 			<CardContent>
-				<Stack spacing={1}>
-					<Typography>{text}</Typography>
-					<FormControl>
-						<RadioGroup
-							aria-labelledby="demo-controlled-radio-buttons-group"
-							name="controlled-radio-buttons-group"
-							value={value}
-							onChange={handleChange}
-						>
-							{options.map((option) => (
-								<FormControlLabel
-									key={option.id}
-									value={option.text}
-									control={<Radio />}
-									label={option.text}
-								/>
-							))}
-						</RadioGroup>
-					</FormControl>
-				</Stack>
+				{isEditing ? (
+					<EditQuestionCard question={question} />
+				) : (
+					<PreviewQuestionCard question={question} />
+				)}
 			</CardContent>
 		</Card>
 	);

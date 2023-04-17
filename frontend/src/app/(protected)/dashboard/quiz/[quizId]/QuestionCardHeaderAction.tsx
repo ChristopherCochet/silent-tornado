@@ -4,22 +4,22 @@ import { Delete, Edit, Preview } from "@mui/icons-material";
 import { IconButton, Stack } from "@mui/material";
 
 type Props = {
-	showPreview: boolean;
-	setShowPreview: (showPreview: boolean) => void;
+	isEditing: boolean;
+	setIsEditing: (isEditing: boolean) => void;
 	handleClickDelete: () => void;
 };
 
 const QuestionCardHeaderAction = (props: Props) => {
-	const { showPreview, setShowPreview, handleClickDelete } = props;
+	const { isEditing, setIsEditing, handleClickDelete } = props;
 
 	const handleClickTogglePreview = () => {
-		setShowPreview(!showPreview);
+		setIsEditing(!isEditing);
 	};
 
 	return (
 		<Stack direction="row" spacing={1}>
 			<IconButton onClick={handleClickTogglePreview}>
-				{showPreview ? <Preview /> : <Edit />}
+				{isEditing ? <Preview /> : <Edit />}
 			</IconButton>
 			<IconButton onClick={handleClickDelete}>
 				<Delete />
