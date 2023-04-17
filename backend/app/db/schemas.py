@@ -1,4 +1,3 @@
-from enum import Enum
 from pydantic import BaseModel
 
 
@@ -24,13 +23,6 @@ class QuizUpdate(QuizBase):
     pass
 
 
-class Quiz(QuizBase):
-    id: int
-
-    class Config:
-        orm_mode = True
-
-
 class QuestionBase(BaseModel):
     text: str
 
@@ -43,17 +35,9 @@ class QuestionUpdate(QuestionBase):
     pass
 
 
-class Question(QuestionBase):
-    id: int
-    quiz_id: int
-
-    class Config:
-        orm_mode = True
-
-
 class QuestionOptionBase(BaseModel):
     text: str
-    weight: int
+    score: int
 
 
 class QuestionOptionCreate(QuestionOptionBase):
@@ -62,14 +46,6 @@ class QuestionOptionCreate(QuestionOptionBase):
 
 class QuestionOptionUpdate(QuestionOptionBase):
     pass
-
-
-class QuestionOption(QuestionOptionBase):
-    id: int
-    question_id: int
-
-    class Config:
-        orm_mode = True
 
 
 class SubmissionBase(BaseModel):
@@ -85,14 +61,6 @@ class SubmissionUpdate(SubmissionBase):
     pass
 
 
-class Submission(SubmissionBase):
-    id: int
-    quiz_id: int
-
-    class Config:
-        orm_mode = True
-
-
 class AnswerBase(BaseModel):
     question_id: int
     question_option_id: int
@@ -105,13 +73,6 @@ class AnswerCreate(AnswerBase):
 
 class AnswerUpdate(AnswerBase):
     pass
-
-
-class Answer(AnswerBase):
-    id: int
-
-    class Config:
-        orm_mode = True
 
 
 class CompanyBase(BaseModel):
@@ -131,13 +92,6 @@ class CompanyUpdate(CompanyBase):
     pass
 
 
-class Company(CompanyBase):
-    id: int
-
-    class Config:
-        orm_mode = True
-
-
 class UserBase(BaseModel):
     email: str
     name: str
@@ -153,6 +107,55 @@ class UserUpdate(UserBase):
 
 class UserRegister(UserBase):
     company_name: str
+
+
+class QuestionOption(QuestionOptionBase):
+    id: int
+    question_id: int
+
+    class Config:
+        orm_mode = True
+
+
+class Question(QuestionBase):
+    id: int
+    quiz_id: int
+    question_options: list[QuestionOption] = []
+
+    class Config:
+        orm_mode = True
+
+
+class Answer(AnswerBase):
+    id: int
+    submission_id: int
+
+    class Config:
+        orm_mode = True
+
+
+class Submission(SubmissionBase):
+    id: int
+    quiz_id: int
+    answers: list[Answer] = []
+
+    class Config:
+        orm_mode = True
+
+
+class Company(CompanyBase):
+    id: int
+
+    class Config:
+        orm_mode = True
+
+
+class Quiz(QuizBase):
+    id: int
+    questions: list[Question] = []
+
+    class Config:
+        orm_mode = True
 
 
 class User(UserBase):

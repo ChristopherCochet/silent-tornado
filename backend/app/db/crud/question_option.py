@@ -19,12 +19,8 @@ def get_question_option_by_question_id(db: Session, question_id: int):
     )
 
 
-def create_question_option(
-    db: Session, question_option: schemas.QuestionOptionCreate, question_id: int
-):
-    db_question_option = models.QuestionOption(
-        question_option=question_option, question_id=question_id
-    )
+def create_question_option(db: Session, question_option: schemas.QuestionOptionCreate):
+    db_question_option = models.QuestionOption(**question_option.dict())
     db.add(db_question_option)
     db.commit()
     db.refresh(db_question_option)

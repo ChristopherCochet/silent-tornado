@@ -1,3 +1,4 @@
+from ..db.crud.question_option import create_question_option
 from ..db.crud.question import (
     create_question,
     delete_question,
@@ -27,12 +28,19 @@ def get(
 
 @router.post("/")
 def create(
-    question: schemas.QuestionCreate,
-    quiz_id: int,
+    question_create_input: schemas.QuestionCreate,
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),
 ):
-    return create_question(db=db, question=question, quiz_id=quiz_id)
+    db_question = create_question(db=db, question_create_input=question_create_input)
+    for i in range(4):
+        default_question_option = schemas.QuestionOptionCreate(
+            question_id=db_question.id, text=f"Option {i+1}", score=0
+        )
+
+        create_question_option(db=db, question_option=default_question_option)
+
+    return db_question
 
 
 @router.put("/{question_id}")
@@ -45,7 +53,7 @@ def update(
     db_question = get_question_by_id(db, question_id=question_id)
     if db_question is None:
         raise HTTPException(status_code=404, detail="Question not found")
-    update_question(db, question_id=question_id, question=question)
+    update_question(db, question_id=question_id, question_update_input=question)
     return db_question
 
 

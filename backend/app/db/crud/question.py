@@ -7,8 +7,8 @@ def get_question_by_id(db: Session, question_id: int):
     return db.query(models.Question).filter(models.Question.id == question_id).first()
 
 
-def create_question(db: Session, question: schemas.QuestionCreate, quiz_id: int):
-    db_question = models.Question(question=question, quiz_id=quiz_id)
+def create_question(db: Session, question_create_input: schemas.QuestionCreate):
+    db_question = models.Question(**question_create_input.dict())
     db.add(db_question)
     db.commit()
     db.refresh(db_question)
@@ -16,9 +16,11 @@ def create_question(db: Session, question: schemas.QuestionCreate, quiz_id: int)
     return db_question
 
 
-def update_question(db: Session, question_id: int, question: schemas.QuestionCreate):
+def update_question(
+    db: Session, question_id: int, question_update_input: schemas.QuestionUpdate
+):
     db_question = get_question_by_id(db, question_id=question_id)
-    for attr, value in question.dict().items():
+    for attr, value in question_update_input.dict().items():
         setattr(db_question, attr, value)
     db.commit()
     db.refresh(db_question)

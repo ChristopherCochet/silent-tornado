@@ -1,4 +1,4 @@
-export interface QuestionOptions {
+export interface QuestionOption {
 	id: number;
 	text: string;
 	score: number;

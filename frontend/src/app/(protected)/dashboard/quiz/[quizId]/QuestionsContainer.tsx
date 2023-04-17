@@ -12,8 +12,6 @@ type Props = {
 const QuestionsContainer = (props: Props) => {
 	const { quiz } = props;
 
-	console.log(quiz);
-
 	return (
 		<Stack spacing={2}>
 			<QuestionList />

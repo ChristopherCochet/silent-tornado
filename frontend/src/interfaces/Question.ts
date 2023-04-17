@@ -1,7 +1,7 @@
-import { QuestionOptions } from "./QuestionOptions";
+import { QuestionOption } from "./QuestionOption";
 
 export interface Question {
 	id: number;
 	text: string;
-	options: QuestionOptions[];
+	options: QuestionOption[];
 }
