@@ -1,6 +1,7 @@
 "use client";
 
 import { Question } from "@/interfaces/Question";
+import { useDeleteQuestion } from "@/services/question";
 import {
 	Card,
 	CardContent,
@@ -13,6 +14,8 @@ import {
 	Typography,
 } from "@mui/material";
 import { ChangeEvent, useState } from "react";
+import DeleteQuestionWarningDialog from "./DeleteQuestionWarningDialog";
+import QuestionCardHeaderAction from "./QuestionCardHeaderAction";
 
 type Props = {
 	question: Question;
@@ -23,15 +26,44 @@ const QuestionCard = (props: Props) => {
 
 	const { id, text, options } = question;
 
-	const [value, setValue] = useState("female");
+	const [value, setValue] = useState(options[0]?.text ?? "");
+	const [showPreview, setShowPreview] = useState(false);
+	const [openDeleteWarningDialog, setOpenDeleteWarningDialog] =
+		useState(false);
+
+	const { deleteQuestion } = useDeleteQuestion(id);
 
 	const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
 		setValue((event.target as HTMLInputElement).value);
 	};
 
+	const handleClickDelete = () => {
+		deleteQuestion();
+	};
+
 	return (
 		<Card>
-			<CardHeader title={`Question ${id}`} />
+			<CardHeader
+				title={`Question ${id}`}
+				action={
+					<>
+						<QuestionCardHeaderAction
+							showPreview={showPreview}
+							setShowPreview={setShowPreview}
+							handleClickDelete={() =>
+								setOpenDeleteWarningDialog(true)
+							}
+						/>
+						<DeleteQuestionWarningDialog
+							open={openDeleteWarningDialog}
+							handleClose={() =>
+								setOpenDeleteWarningDialog(false)
+							}
+							handleDelete={handleClickDelete}
+						/>
+					</>
+				}
+			/>
 			<CardContent>
 				<Stack spacing={1}>
 					<Typography>{text}</Typography>
@@ -42,12 +74,12 @@ const QuestionCard = (props: Props) => {
 							value={value}
 							onChange={handleChange}
 						>
-							{options.map((choice) => (
+							{options.map((option) => (
 								<FormControlLabel
-									key={choice.id}
-									value={choice.text}
+									key={option.id}
+									value={option.text}
 									control={<Radio />}
-									label={choice.text}
+									label={option.text}
 								/>
 							))}
 						</RadioGroup>
