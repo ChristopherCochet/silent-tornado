@@ -17,7 +17,7 @@ export const QuizCard = (props: Props) => {
 				sx={{ flexGrow: 1 }}
 			>
 				<CardHeader title={quiz.id + ") " + quiz.title} />
-				<CardContent>{quiz.description}</CardContent>
+				<CardContent>{quiz.introduction}</CardContent>
 			</CardActionArea>
 		</Card>
 	);

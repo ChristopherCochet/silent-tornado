@@ -20,7 +20,7 @@ type Props = {
 const QuestionCard = (props: Props) => {
 	const { question } = props;
 
-	const { title, choices } = question;
+	const { text, options } = question;
 
 	const [value, setValue] = useState("female");
 
@@ -30,7 +30,7 @@ const QuestionCard = (props: Props) => {
 
 	return (
 		<Card>
-			<CardHeader title={title} />
+			<CardHeader title={text} />
 			<CardContent>
 				<FormControl>
 					<FormLabel id="demo-controlled-radio-buttons-group">
@@ -42,12 +42,12 @@ const QuestionCard = (props: Props) => {
 						value={value}
 						onChange={handleChange}
 					>
-						{choices.map((choice) => (
+						{options.map((choice) => (
 							<FormControlLabel
 								key={choice.id}
-								value={choice.title}
+								value={choice.text}
 								control={<Radio />}
-								label={choice.title}
+								label={choice.text}
 							/>
 						))}
 					</RadioGroup>

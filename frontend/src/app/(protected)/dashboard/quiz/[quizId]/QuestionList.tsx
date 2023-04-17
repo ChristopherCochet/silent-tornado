@@ -12,12 +12,12 @@ const QuestionList = (props: Props) => {
 		questions = [
 			{
 				id: "1",
-				title: "Question 1",
-				choices: [
-					{ id: "1", title: "Choice 1", isCorrect: true },
-					{ id: "2", title: "Choice 2", isCorrect: false },
-					{ id: "3", title: "Choice 3", isCorrect: false },
-					{ id: "4", title: "Choice 4", isCorrect: false },
+				text: "Question 1",
+				options: [
+					{ id: "1", text: "Choice 1", score: 100 },
+					{ id: "2", text: "Choice 2", score: 0 },
+					{ id: "3", text: "Choice 3", score: 0 },
+					{ id: "4", text: "Choice 4", score: 0 },
 				],
 			},
 		],
