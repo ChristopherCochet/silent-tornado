@@ -1,7 +1,7 @@
 "use client";
 
 import { Quiz } from "@/interfaces/Quiz";
-import { Stack } from "@mui/material";
+import { Skeleton, Stack } from "@mui/material";
 import AddQuestionButton from "./AddQuestionButton";
 import QuestionList from "./QuestionList";
 
@@ -18,6 +18,16 @@ const QuestionsContainer = (props: Props) => {
 		<Stack spacing={2}>
 			<QuestionList questions={questions} />
 			<AddQuestionButton quizId={quizId} />
+		</Stack>
+	);
+};
+
+export const QuestionsContainerSkeleton = () => {
+	return (
+		<Stack spacing={2}>
+			{[...Array(5)].map((_, index) => (
+				<Skeleton key={index} variant="rectangular" height={300} />
+			))}
 		</Stack>
 	);
 };

@@ -1,7 +1,7 @@
 "use client";
 
+import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
-import { useDeleteQuestion } from "@/services/question";
 import {
 	Card,
 	CardContent,
@@ -13,7 +13,7 @@ import {
 	Stack,
 	Typography,
 } from "@mui/material";
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useState, useTransition } from "react";
 import DeleteQuestionWarningDialog from "./DeleteQuestionWarningDialog";
 import QuestionCardHeaderAction from "./QuestionCardHeaderAction";
 
@@ -25,20 +25,37 @@ const QuestionCard = (props: Props) => {
 	const { question } = props;
 
 	const { id, text, options } = question;
+	const [isPending, startTransition] = useTransition();
+	const router = useNavigation();
 
 	const [value, setValue] = useState(options[0]?.text ?? "");
 	const [showPreview, setShowPreview] = useState(false);
 	const [openDeleteWarningDialog, setOpenDeleteWarningDialog] =
 		useState(false);
 
-	const { deleteQuestion } = useDeleteQuestion(id);
+	const [isLoading, setIsLoading] = useState(false);
+
+	const isMutating = isLoading || isPending;
 
 	const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
 		setValue((event.target as HTMLInputElement).value);
 	};
 
-	const handleClickDelete = () => {
-		deleteQuestion();
+	const handleClickDelete = async () => {
+		setIsLoading(true);
+		await fetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question/${id}`,
+			{
+				method: "DELETE",
+				credentials: "include",
+			}
+		);
+		await new Promise((resolve) => setTimeout(resolve, 500));
+		setIsLoading(false);
+		startTransition(() => {
+			router.refresh();
+			setOpenDeleteWarningDialog(false);
+		});
 	};
 
 	return (
@@ -60,6 +77,7 @@ const QuestionCard = (props: Props) => {
 								setOpenDeleteWarningDialog(false)
 							}
 							handleDelete={handleClickDelete}
+							disabled={isMutating}
 						/>
 					</>
 				}

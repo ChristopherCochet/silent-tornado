@@ -1,3 +1,4 @@
+import { LoadingButton } from "@mui/lab";
 import {
 	Button,
 	Dialog,
@@ -11,10 +12,11 @@ type Props = {
 	open: boolean;
 	handleClose: () => void;
 	handleDelete: () => void;
+	disabled?: boolean;
 };
 
 const DeleteQuestionWarningDialog = (props: Props) => {
-	const { open, handleClose, handleDelete } = props;
+	const { open, handleClose, handleDelete, disabled } = props;
 	return (
 		<Dialog open={open} onClose={handleClose}>
 			<DialogTitle>Delete Question</DialogTitle>
@@ -27,16 +29,15 @@ const DeleteQuestionWarningDialog = (props: Props) => {
 				<Button onClick={handleClose} color="inherit">
 					Cancel
 				</Button>
-				<Button
-					onClick={() => {
-						handleDelete();
-						handleClose();
-					}}
+				<LoadingButton
+					onClick={handleDelete}
 					autoFocus
 					color="error"
+					disabled={disabled}
+					loading={disabled}
 				>
 					Delete
-				</Button>
+				</LoadingButton>
 			</DialogActions>
 		</Dialog>
 	);
