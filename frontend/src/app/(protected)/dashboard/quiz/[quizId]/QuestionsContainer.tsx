@@ -12,12 +12,12 @@ type Props = {
 const QuestionsContainer = (props: Props) => {
 	const { quiz } = props;
 
-	const { questions = [] } = quiz;
+	const { id: quizId, questions = [] } = quiz;
 
 	return (
 		<Stack spacing={2}>
 			<QuestionList questions={questions} />
-			<AddQuestionButton />
+			<AddQuestionButton quizId={quizId} />
 		</Stack>
 	);
 };

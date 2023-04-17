@@ -2,23 +2,18 @@ import { Question } from "@/interfaces/Question";
 import { useMutation } from "@tanstack/react-query";
 import axios, { AxiosError } from "axios";
 
-interface CreateQuestionInput {
-	quizId: string;
-}
-
-export const useCreateQuestion = (input: CreateQuestionInput) => {
-	const { quizId } = input;
+export const useCreateQuestion = (quizId: number) => {
 	const { mutate, isLoading, error, isSuccess } = useMutation<
 		Question,
-		AxiosError,
-		CreateQuestionInput
+		AxiosError
 	>({
 		mutationKey: ["createQuiz"],
 		mutationFn: async () => {
 			const response = await axios.post(
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question`,
 				{
-					quizId,
+					quiz_id: quizId,
+					text: "New Question",
 				},
 				{
 					withCredentials: true,

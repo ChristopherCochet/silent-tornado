@@ -1,22 +1,33 @@
 "use client";
 
+import { useCreateQuestion } from "@/services/question";
 import { Add } from "@mui/icons-material";
-import { Button } from "@mui/material";
+import { LoadingButton } from "@mui/lab";
 
-type Props = {};
+type Props = {
+	quizId: number;
+};
 
 const AddQuestionButton = (props: Props) => {
-	const handleClick = () => {};
+	const { quizId } = props;
+
+	const { createQuestion, isLoading } = useCreateQuestion(quizId);
+
+	const handleClick = () => {
+		createQuestion();
+	};
 
 	return (
 		<div>
-			<Button
+			<LoadingButton
 				variant="contained"
 				startIcon={<Add />}
 				onClick={handleClick}
+				disabled={isLoading}
+				loading={isLoading}
 			>
 				Add Question
-			</Button>
+			</LoadingButton>
 		</div>
 	);
 };
