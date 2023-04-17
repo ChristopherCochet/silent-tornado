@@ -7,9 +7,10 @@ import {
 	CardHeader,
 	FormControl,
 	FormControlLabel,
-	FormLabel,
 	Radio,
 	RadioGroup,
+	Stack,
+	Typography,
 } from "@mui/material";
 import { ChangeEvent, useState } from "react";
 
@@ -20,7 +21,7 @@ type Props = {
 const QuestionCard = (props: Props) => {
 	const { question } = props;
 
-	const { text, options } = question;
+	const { id, text, options } = question;
 
 	const [value, setValue] = useState("female");
 
@@ -30,28 +31,28 @@ const QuestionCard = (props: Props) => {
 
 	return (
 		<Card>
-			<CardHeader title={text} />
+			<CardHeader title={`Question ${id}`} />
 			<CardContent>
-				<FormControl>
-					<FormLabel id="demo-controlled-radio-buttons-group">
-						Select One
-					</FormLabel>
-					<RadioGroup
-						aria-labelledby="demo-controlled-radio-buttons-group"
-						name="controlled-radio-buttons-group"
-						value={value}
-						onChange={handleChange}
-					>
-						{options.map((choice) => (
-							<FormControlLabel
-								key={choice.id}
-								value={choice.text}
-								control={<Radio />}
-								label={choice.text}
-							/>
-						))}
-					</RadioGroup>
-				</FormControl>
+				<Stack spacing={1}>
+					<Typography>{text}</Typography>
+					<FormControl>
+						<RadioGroup
+							aria-labelledby="demo-controlled-radio-buttons-group"
+							name="controlled-radio-buttons-group"
+							value={value}
+							onChange={handleChange}
+						>
+							{options.map((choice) => (
+								<FormControlLabel
+									key={choice.id}
+									value={choice.text}
+									control={<Radio />}
+									label={choice.text}
+								/>
+							))}
+						</RadioGroup>
+					</FormControl>
+				</Stack>
 			</CardContent>
 		</Card>
 	);

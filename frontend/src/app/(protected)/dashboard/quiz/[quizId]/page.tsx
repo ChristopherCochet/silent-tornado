@@ -1,6 +1,4 @@
 import protectedFetch from "@/utils/protectedFetch";
-import AddQuestionButton from "./AddQuestionButton";
-import QuestionList from "./QuestionList";
 import QuestionsContainer from "./QuestionsContainer";
 
 const getQuizById = async (quizId: string) => {
@@ -8,7 +6,7 @@ const getQuizById = async (quizId: string) => {
 		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/${quizId}`
 	);
 
-	return response.json();
+	return response;
 };
 
 export default async function QuizPage({ params }) {
@@ -16,10 +14,5 @@ export default async function QuizPage({ params }) {
 
 	const quiz = await getQuizById(quizId);
 
-	return (
-		<QuestionsContainer>
-			<QuestionList />
-			<AddQuestionButton />
-		</QuestionsContainer>
-	);
+	return <QuestionsContainer quiz={quiz} />;
 }

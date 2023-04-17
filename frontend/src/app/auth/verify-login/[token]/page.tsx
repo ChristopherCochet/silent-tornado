@@ -10,7 +10,7 @@ const verifyLogin = async (params) => {
 		}
 	);
 
-	return response.json();
+	return response;
 };
 
 export default function VerifyToken({ params }) {

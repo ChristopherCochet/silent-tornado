@@ -1,16 +1,25 @@
 "use client";
 
+import { Quiz } from "@/interfaces/Quiz";
 import { Stack } from "@mui/material";
-import { ReactNode } from "react";
+import AddQuestionButton from "./AddQuestionButton";
+import QuestionList from "./QuestionList";
 
 type Props = {
-	children: ReactNode;
+	quiz: Quiz;
 };
 
 const QuestionsContainer = (props: Props) => {
-	const { children } = props;
+	const { quiz } = props;
 
-	return <Stack spacing={2}>{children}</Stack>;
+	console.log(quiz);
+
+	return (
+		<Stack spacing={2}>
+			<QuestionList />
+			<AddQuestionButton />
+		</Stack>
+	);
 };
 
 export default QuestionsContainer;

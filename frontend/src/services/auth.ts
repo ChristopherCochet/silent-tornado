@@ -1,7 +1,7 @@
 import protectedFetch from "@/utils/protectedFetch";
 
 export const getMe = async () => {
-	const response = await protectedFetch(
+	const me = await protectedFetch(
 		`${process.env.BACKEND_URL_SERVER_SIDE}/me`,
 		{
 			next: {
@@ -10,5 +10,5 @@ export const getMe = async () => {
 		}
 	);
 
-	return { me: await response.json() };
+	return { me };
 };

@@ -2,11 +2,11 @@ import protectedFetch from "@/utils/protectedFetch";
 import QuizLayout from "./QuizLayout";
 
 const getAllQuizzes = async () => {
-	const response = await protectedFetch(
+	const quizzes = await protectedFetch(
 		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz`
 	);
 
-	return { quizzes: await response.json() };
+	return { quizzes };
 };
 
 export default async function QuizzesPage() {
