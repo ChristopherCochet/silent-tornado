@@ -120,7 +120,7 @@ class QuestionOption(QuestionOptionBase):
 class Question(QuestionBase):
     id: int
     quiz_id: int
-    question_options: list[QuestionOption] = []
+    options: list[QuestionOption] = []
 
     class Config:
         orm_mode = True

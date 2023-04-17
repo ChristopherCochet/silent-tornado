@@ -12,9 +12,11 @@ type Props = {
 const QuestionsContainer = (props: Props) => {
 	const { quiz } = props;
 
+	const { questions = [] } = quiz;
+
 	return (
 		<Stack spacing={2}>
-			<QuestionList />
+			<QuestionList questions={questions} />
 			<AddQuestionButton />
 		</Stack>
 	);

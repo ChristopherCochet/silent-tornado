@@ -56,7 +56,7 @@ class Question(Base):
     id = Column(Integer, primary_key=True, index=True)
     text = Column(String)
     quiz_id = Column(Integer, ForeignKey("quizzes.id"))
-    question_options = relationship("QuestionOption", backref=backref("question"))
+    options = relationship("QuestionOption", backref=backref("question"))
 
 
 class QuestionOption(Base):
