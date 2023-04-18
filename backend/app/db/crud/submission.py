@@ -11,8 +11,13 @@ def get_submission_by_id(db: Session, submission_id: int):
     )
 
 
-def get_submissions(db: Session, skip: int = 0, limit: int = 100):
-    return db.query(models.Submission).offset(skip).limit(limit).all()
+def get_submissions_by_quiz_id(db: Session, quiz_id: int):
+    return (
+        db.query(models.Submission)
+        .filter(models.Submission.quiz_id == quiz_id)
+        .order_by(models.Submission.id)
+        .all()
+    )
 
 
 def create_submission(db: Session, submission: schemas.SubmissionCreate):

@@ -1,7 +1,9 @@
+from ..db.crud.quiz import get_quiz_by_id
 from ..dependencies.security import get_current_user
 from ..db.crud.submission import (
     delete_submission,
     get_submission_by_id,
+    get_submissions_by_quiz_id,
     update_submission,
 )
 from ..db import schemas, database
@@ -14,11 +16,16 @@ router.prefix = "/submission"
 
 
 @router.get("/")
-def get_all(
+def get_all_by_quiz_id(
+    quiz_id: int,
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),
 ):
-    return db.query(schemas.Submission).all()
+    db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
+    if db_quiz.user_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Forbidden")
+
+    return get_submissions_by_quiz_id(db, quiz_id=quiz_id)
 
 
 @router.get("/{submission_id}")

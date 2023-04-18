@@ -15,6 +15,7 @@ def get_question_option_by_question_id(db: Session, question_id: int):
     return (
         db.query(models.QuestionOption)
         .filter(models.QuestionOption.question_id == question_id)
+        .order_by(models.QuestionOption.id)
         .all()
     )
 
