@@ -37,7 +37,7 @@ class QuestionUpdate(QuestionBase):
 
 class QuestionOptionBase(BaseModel):
     text: str = None
-    score: int = 0
+    score: int = None
 
 
 class QuestionOptionCreate(QuestionOptionBase):

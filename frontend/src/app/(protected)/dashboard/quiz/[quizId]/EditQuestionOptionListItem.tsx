@@ -32,17 +32,18 @@ const EditQuestionOptionListItem = (props: Props) => {
 	const router = useNavigation();
 
 	const defaultValues = {
-		text: option.text,
-		score: option.score,
+		...option,
 	};
+
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			console.log(data);
+			const body = JSON.stringify({ ...defaultValues, ...data });
+
 			await fetch(
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question_option/${option.id}`,
 				{
-					body: JSON.stringify(data),
+					body,
 					headers: {
 						"Content-Type": "application/json",
 					},
@@ -50,6 +51,10 @@ const EditQuestionOptionListItem = (props: Props) => {
 					credentials: "include",
 				}
 			);
+
+			startTransition(() => {
+				router.refresh();
+			});
 		},
 		mode: "onChange",
 	});
