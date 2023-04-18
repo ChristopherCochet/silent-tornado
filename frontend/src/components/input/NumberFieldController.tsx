@@ -1,47 +1,70 @@
-import { FieldPath, FieldValues } from "react-hook-form";
-import {
-	TextFieldController,
-	TextFieldControllerProps,
-} from "./TextFieldController";
+import { TextField } from "@mui/material";
+import merge from "lodash/merge";
+import { useState } from "react";
+import { Controller } from "react-hook-form";
+import { TextFieldControllerProps } from "./TextFieldController";
 
-export type NumberFieldControllerProps<
-	TFieldValues extends FieldValues = FieldValues,
-	TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
-> = TextFieldControllerProps<TFieldValues, TName> & {
-	min?: number;
-	max?: number;
-};
+export function NumberFieldController(props: TextFieldControllerProps) {
+	const {
+		control,
+		name,
+		controllerProps,
+		helperText,
+		variant = "outlined",
+		...rest
+	} = props;
+	const [stringValue, setStringValue] = useState("");
 
-export function NumberFieldController<
-	TFieldValues extends FieldValues = FieldValues,
-	TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
->({ min, max, ...props }: NumberFieldControllerProps<TFieldValues, TName>) {
-	const validate = (value: string) => {
-		const num = Number(value);
-		if (isNaN(num)) {
-			return "Value must be a number";
-		}
-		if (min != null && num < min) {
-			return `Value must be greater than or equal to ${min}`;
-		}
-		if (max != null && num > max) {
-			return `Value must be less than or equal to ${max}`;
-		}
-		return true;
-	};
+	const updatedControllerProps = merge(
+		{
+			rules: {
+				required: props.required ? "This field is required" : false,
+				validate: (value: number) =>
+					isNaN(value) ? "Invalid number" : true,
+			},
+		},
+		controllerProps || {}
+	);
 
 	return (
-		<TextFieldController
-			{...props}
-			type="number"
-			inputProps={{
-				min: min != null ? min.toString() : undefined,
-				max: max != null ? max.toString() : undefined,
-			}}
-			controllerProps={{
-				rules: {
-					validate,
-				},
+		<Controller
+			name={name}
+			control={control}
+			{...updatedControllerProps}
+			render={({
+				field: { onChange, value },
+				fieldState: { isDirty, error },
+			}) => {
+				// construct the error text
+				const helperErrorText = Boolean(error)
+					? error?.message || ""
+					: helperText;
+
+				let renderedStringValue = stringValue;
+				if (!isDirty && stringValue === "") {
+					renderedStringValue = value === null ? "" : String(value);
+				}
+				return (
+					<TextField
+						variant={variant}
+						error={Boolean(error)}
+						helperText={helperErrorText}
+						value={renderedStringValue}
+						onChange={(evt) => {
+							setStringValue(evt.target.value || "");
+							const val =
+								evt.target.value !== ""
+									? Number(evt.target.value || "")
+									: null;
+							onChange({
+								target: {
+									value: val,
+								},
+							});
+						}}
+						{...rest}
+					/>
+				);
 			}}
 		/>
 	);

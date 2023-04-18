@@ -1,4 +1,5 @@
 import { TextField, TextFieldProps } from "@mui/material";
+import merge from "lodash/merge";
 import {
 	Control,
 	Controller,
@@ -36,6 +37,15 @@ export function TextFieldController<
 	} = props;
 	const { errors } = useFormState({ control });
 
+	const updatedControllerProps = merge(
+		{
+			rules: {
+				required: props.required ? "This field is required" : false,
+			},
+		},
+		controllerProps || {}
+	);
+
 	// construct the error text
 	const error = Boolean((errors as any)[name]);
 	const helperErrorText = error
@@ -46,7 +56,7 @@ export function TextFieldController<
 		<Controller
 			name={name as any}
 			control={control}
-			{...controllerProps}
+			{...updatedControllerProps}
 			render={({ field: { onChange, value } }) => (
 				<TextField
 					value={value || ""}

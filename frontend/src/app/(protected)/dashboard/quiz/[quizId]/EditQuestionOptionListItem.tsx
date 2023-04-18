@@ -80,11 +80,13 @@ const EditQuestionOptionListItem = (props: Props) => {
 					control={control}
 					name="text"
 					label="Option text"
+					required
 				/>
 				<NumberFieldController
 					control={control}
 					name="score"
 					label="Assigned score"
+					required
 				/>
 			</Stack>
 
