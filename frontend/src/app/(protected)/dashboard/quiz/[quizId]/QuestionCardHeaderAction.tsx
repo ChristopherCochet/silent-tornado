@@ -1,6 +1,6 @@
 "use client";
 
-import { Delete, Edit, Preview } from "@mui/icons-material";
+import { Delete, Edit, Visibility } from "@mui/icons-material";
 import { IconButton, Stack } from "@mui/material";
 
 type Props = {
@@ -19,7 +19,7 @@ const QuestionCardHeaderAction = (props: Props) => {
 	return (
 		<Stack direction="row" spacing={1}>
 			<IconButton onClick={handleClickTogglePreview}>
-				{isEditing ? <Preview /> : <Edit />}
+				{isEditing ? <Visibility /> : <Edit />}
 			</IconButton>
 			<IconButton onClick={handleClickDelete}>
 				<Delete />

@@ -40,7 +40,7 @@ def create(
 @router.put("/{question_option_id}")
 def update(
     question_option_id: int,
-    question_option: schemas.QuestionOptionCreate,
+    question_option: schemas.QuestionOptionUpdate,
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),
 ):

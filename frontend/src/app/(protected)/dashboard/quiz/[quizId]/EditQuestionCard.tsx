@@ -2,8 +2,10 @@
 
 import { useAutosaveForm } from "@/components/input/Autosave";
 import { TextFieldController } from "@/components/input/TextFieldController";
+import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
 import { List, Stack } from "@mui/material";
+import { useTransition } from "react";
 import AddQuestionOptionButton from "./AddQuestionOptionButton";
 import EditQuestionOptionListItem from "./EditQuestionOptionListItem";
 
@@ -15,15 +17,31 @@ const EditQuestionCard = (props: Props) => {
 	const { question } = props;
 	const { text, options } = question;
 
+	const [isPending, startTransition] = useTransition();
+
+	const router = useNavigation();
+
 	const defaultValues = {
 		text,
-		options,
 	};
 
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			console.log(data);
+			await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question/${question.id}`,
+				{
+					body: JSON.stringify(data),
+					headers: {
+						"Content-Type": "application/json",
+					},
+					method: "PUT",
+					credentials: "include",
+				}
+			);
+			startTransition(() => {
+				router.refresh();
+			});
 		},
 		mode: "onChange",
 	});

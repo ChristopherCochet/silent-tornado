@@ -46,14 +46,16 @@ def create(
 @router.put("/{question_id}")
 def update(
     question_id: int,
-    question: schemas.QuestionCreate,
+    question_update_input: schemas.QuestionUpdate,
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),
 ):
     db_question = get_question_by_id(db, question_id=question_id)
     if db_question is None:
         raise HTTPException(status_code=404, detail="Question not found")
-    update_question(db, question_id=question_id, question_update_input=question)
+    update_question(
+        db, question_id=question_id, question_update_input=question_update_input
+    )
     return db_question
 
 

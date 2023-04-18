@@ -1,5 +1,9 @@
 "use client";
 
+import { useAutosaveForm } from "@/components/input/Autosave";
+import { NumberFieldController } from "@/components/input/NumberFieldController";
+import { TextFieldController } from "@/components/input/TextFieldController";
+import { useNavigation } from "@/hooks";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { Delete } from "@mui/icons-material";
 import {
@@ -8,10 +12,10 @@ import {
 	ListItemButton,
 	ListItemIcon,
 	ListItemSecondaryAction,
-	ListItemText,
 	Radio,
+	Stack,
 } from "@mui/material";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import DeleteQuestionOptionWarningDialog from "./DeleteQuestionOptionWarningDialog";
 
 type Props = {
@@ -23,6 +27,32 @@ const EditQuestionOptionListItem = (props: Props) => {
 
 	const [hovered, setHovered] = useState(false);
 	const [deleteOptionDialogOpen, setDeleteOptionDialogOpen] = useState(false);
+
+	const [isPending, startTransition] = useTransition();
+	const router = useNavigation();
+
+	const defaultValues = {
+		text: option.text,
+		score: option.score,
+	};
+	const { control } = useAutosaveForm({
+		defaultValues,
+		onSave: async (data) => {
+			console.log(data);
+			await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question_option/${option.id}`,
+				{
+					body: JSON.stringify(data),
+					headers: {
+						"Content-Type": "application/json",
+					},
+					method: "PUT",
+					credentials: "include",
+				}
+			);
+		},
+		mode: "onChange",
+	});
 
 	const handleMouseEnter = () => {
 		setHovered(true);
@@ -40,7 +70,19 @@ const EditQuestionOptionListItem = (props: Props) => {
 			<ListItemIcon>
 				<Radio color="primary" checked={false} />
 			</ListItemIcon>
-			<ListItemText primary={option.text} />
+			<Stack direction="row" spacing={1}>
+				<TextFieldController
+					control={control}
+					name="text"
+					label="Option text"
+				/>
+				<NumberFieldController
+					control={control}
+					name="score"
+					label="Assigned score"
+				/>
+			</Stack>
+
 			<ListItemSecondaryAction>
 				<Box
 					sx={{
