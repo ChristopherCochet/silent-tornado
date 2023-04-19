@@ -19,8 +19,12 @@ router.prefix = "/quiz"
 async def get_all_by_user(
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),
+    skip: int = 0,
+    limit: int = 100,
 ):
-    db_quizzes = get_all_quizzes_by_user(db, user_id=current_user.id)
+    db_quizzes = get_all_quizzes_by_user(
+        db, user_id=current_user.id, skip=skip, limit=limit
+    )
     return db_quizzes
 
 

@@ -7,11 +7,13 @@ def get_quiz_by_id(db: Session, quiz_id: int):
     return db.query(models.Quiz).filter(models.Quiz.id == quiz_id).first()
 
 
-def get_all_quizzes_by_user(db: Session, user_id: int):
+def get_all_quizzes_by_user(db: Session, user_id: int, skip: int = 0, limit: int = 100):
     return (
         db.query(models.Quiz)
         .filter(models.Quiz.user_id == user_id)
         .order_by(models.Quiz.id)
+        .offset(skip)
+        .limit(limit)
         .all()
     )
 
