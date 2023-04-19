@@ -1,8 +1,8 @@
 "use client";
 import { AppShell } from "@/components/AppShell";
 import {
+	Business as CompanyIcon,
 	Home as HomeIcon,
-	Quiz as QuizIcon,
 	Settings as SettingsIcon,
 } from "@mui/icons-material";
 import { ReactNode } from "react";
@@ -14,13 +14,13 @@ const options = [
 		icon: <HomeIcon />,
 	},
 	{
-		title: "Quiz",
-		url: "/dashboard/quiz",
-		icon: <QuizIcon />,
+		title: "My Company",
+		url: "/dashboard/company",
+		icon: <CompanyIcon />,
 	},
 	{
-		title: "User Settings",
-		url: "/dashboard/user/settings",
+		title: "Settings",
+		url: "/dashboard/settings",
 		icon: <SettingsIcon />,
 	},
 ];
