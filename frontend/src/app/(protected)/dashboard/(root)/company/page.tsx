@@ -1,9 +1,16 @@
-import Company from "./Company";
+import protectedFetch from "@/utils/protectedFetch";
+import CompanySettings from "./CompanySettings";
 
-type Props = {};
+const getCompany = async () => {
+	const company = await protectedFetch(
+		`${process.env.BACKEND_URL_SERVER_SIDE}/company`
+	);
 
-const CompanyPage = (props: Props) => {
-	return <Company />;
+	return { company };
 };
 
-export default CompanyPage;
+export default async function CompanyHomepage() {
+	const { company } = await getCompany();
+
+	return <CompanySettings company={company} />;
+}

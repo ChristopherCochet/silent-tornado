@@ -11,8 +11,21 @@ from ..db.crud.company import (
 
 router = APIRouter()
 
+router.prefix = "/company"
 
-@router.get("/company/{company_id}", response_model=schemas.Company)
+
+@router.get("/", response_model=schemas.Company)
+def get_company_by_user(
+    db: Session = Depends(database.get_db),
+    current_user: schemas.User = Depends(get_current_user),
+):
+    db_company = get_company_by_id(db, company_id=current_user.company_id)
+    if db_company is None:
+        raise HTTPException(status_code=404, detail="Company not found")
+    return db_company
+
+
+@router.get("/{company_id}", response_model=schemas.Company)
 def get(
     company_id: int,
     db: Session = Depends(database.get_db),
@@ -27,7 +40,7 @@ def get(
     return db_company
 
 
-@router.put("/company/{company_id}", response_model=schemas.Company)
+@router.put("/{company_id}", response_model=schemas.Company)
 def update(
     company_id: int,
     company: schemas.CompanyUpdate,
