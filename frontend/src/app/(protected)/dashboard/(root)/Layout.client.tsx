@@ -1,5 +1,5 @@
+import { SidebarOption } from "@/app/(components)/AppShell";
 import DrawerLayout from "@/app/(components)/DrawerLayout";
-import { SidebarOption } from "@/components/AppShell";
 import {
 	Business as CompanyIcon,
 	Home as HomeIcon,

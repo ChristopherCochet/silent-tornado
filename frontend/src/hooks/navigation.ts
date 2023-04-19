@@ -1,5 +1,6 @@
 import {
 	redirect as NextRedirect,
+	useParams,
 	usePathname,
 	useRouter,
 } from "next/navigation";
@@ -12,6 +13,7 @@ export const useNavigation = () => {
 			router.push(path);
 		},
 		pathName: usePathname(),
+		params: useParams(),
 		back: () => router.back(),
 		refresh: () => router.refresh(),
 		redirect: (path: string) => {

@@ -1,5 +1,5 @@
 "use client";
-import { AppShell, SidebarOption } from "@/components/AppShell";
+import { AppShell, SidebarOption } from "@/app/(components)/AppShell";
 import { ReactNode } from "react";
 
 interface Props {

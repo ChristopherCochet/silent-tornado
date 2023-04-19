@@ -1,6 +1,7 @@
 "use client";
+import { SidebarOption } from "@/app/(components)/AppShell";
 import DrawerLayout from "@/app/(components)/DrawerLayout";
-import { SidebarOption } from "@/components/AppShell";
+import { useNavigation } from "@/hooks";
 import {
 	Home as HomeIcon,
 	Settings as SettingsIcon,
@@ -15,7 +16,9 @@ interface Props {
 
 const Layout = (props: Props) => {
 	const { children } = props;
-	const urlPrefix = "/dashboard/quiz";
+	const { params } = useNavigation();
+
+	const urlPrefix = `/dashboard/quiz/${params.quizId}`;
 
 	const options: SidebarOption[] = [
 		{

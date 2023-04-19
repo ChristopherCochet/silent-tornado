@@ -1,7 +1,7 @@
 "use client";
 
-import { useAutosaveForm } from "@/components/input/Autosave";
-import { TextFieldController } from "@/components/input/TextFieldController";
+import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
+import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
 import { User } from "@/interfaces/User";
 import { Card, CardContent, CardHeader, Stack } from "@mui/material";

@@ -1,7 +1,7 @@
 "use client";
 
+import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useForm } from "react-hook-form";
-import { TextFieldController } from "./input/TextFieldController";
 
 import { useNavigation } from "@/hooks";
 import { useCreateQuiz } from "@/services/quiz";

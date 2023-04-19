@@ -1,8 +1,8 @@
 "use client";
 
-import { useAutosaveForm } from "@/components/input/Autosave";
-import { NumberFieldController } from "@/components/input/NumberFieldController";
-import { TextFieldController } from "@/components/input/TextFieldController";
+import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
+import { NumberFieldController } from "@/app/(components)/(input)/NumberFieldController";
+import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { Delete } from "@mui/icons-material";
