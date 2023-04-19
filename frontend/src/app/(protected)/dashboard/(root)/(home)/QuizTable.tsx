@@ -21,7 +21,7 @@ const QuizTable = (props: Props) => {
 		},
 	];
 
-	return <DataTable rows={quizzes} columns={columns} />;
+	return <DataTable rows={quizzes} columns={columns} showToolbar />;
 };
 
 export default QuizTable;

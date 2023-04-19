@@ -2,21 +2,23 @@
 
 import { useNavigation } from "@/hooks";
 import { Paper } from "@mui/material";
-import { DataGrid, GridColDef } from "@mui/x-data-grid";
+import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
+import { NoRowsOverlay } from "./NoRowsOverlay";
 
 interface DataTableProps<T> {
 	rows: T[];
 	columns: GridColDef[];
+	showToolbar?: boolean;
 }
 
 function DataTable<T>(props: DataTableProps<T>) {
-	const { rows, columns } = props;
+	const { rows, columns, showToolbar = false } = props;
 	const router = useNavigation();
 
 	return (
 		<Paper
 			sx={{
-				height: 400,
+				height: 500,
 				width: "100%",
 			}}
 		>
@@ -27,6 +29,12 @@ function DataTable<T>(props: DataTableProps<T>) {
 					router.push(`/dashboard/quiz/${params.row.id}`)
 				}
 				rowSelection={false}
+				autoPageSize
+				pageSizeOptions={[5, 10, 25]}
+				slots={{
+					noRowsOverlay: NoRowsOverlay,
+					toolbar: showToolbar ? GridToolbar : () => null,
+				}}
 				sx={{
 					// Add a bgcolor on row hover
 					"& .MuiDataGrid-row:hover": {
@@ -38,8 +46,6 @@ function DataTable<T>(props: DataTableProps<T>) {
 						outline: "none",
 					},
 				}}
-				autoPageSize
-				pageSizeOptions={[5, 10, 25]}
 			/>
 		</Paper>
 	);
