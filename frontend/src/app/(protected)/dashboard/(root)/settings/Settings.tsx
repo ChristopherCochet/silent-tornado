@@ -1,11 +1,71 @@
 "use client";
 
-import { Typography } from "@mui/material";
+import { useAutosaveForm } from "@/components/input/Autosave";
+import { TextFieldController } from "@/components/input/TextFieldController";
+import { useNavigation } from "@/hooks";
+import { User } from "@/interfaces/User";
+import { Card, CardContent, CardHeader, Stack } from "@mui/material";
+import { useTransition } from "react";
 
-type Props = {};
+type Props = {
+	user: User;
+};
 
 const Settings = (props: Props) => {
-	return <Typography variant="h5">User settings</Typography>;
+	const { user } = props;
+
+	const [isPending, startTransition] = useTransition();
+	const router = useNavigation();
+
+	const defaultValues = {
+		...user,
+	};
+
+	const { control } = useAutosaveForm({
+		defaultValues,
+		onSave: async (data) => {
+			const body = JSON.stringify({ ...defaultValues, ...data });
+
+			await fetch(
+				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/user/${user.id}`,
+				{
+					body,
+					headers: {
+						"Content-Type": "application/json",
+					},
+					method: "PUT",
+					credentials: "include",
+				}
+			);
+			startTransition(() => {
+				router.refresh();
+			});
+		},
+		mode: "onChange",
+	});
+
+	return (
+		<Card>
+			<CardHeader title="User settings" />
+			<CardContent>
+				<Stack spacing={2}>
+					<TextFieldController
+						fullWidth
+						name="name"
+						control={control}
+						label="Full name"
+					/>
+					<TextFieldController
+						fullWidth
+						name="email"
+						control={control}
+						label="Email"
+						disabled
+					/>
+				</Stack>
+			</CardContent>
+		</Card>
+	);
 };
 
 export default Settings;

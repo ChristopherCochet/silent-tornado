@@ -1,9 +1,7 @@
+import { getMe } from "@/services/auth";
 import Settings from "./Settings";
 
-type Props = {};
-
-const UserSettingsPage = (props: Props) => {
-	return <Settings />;
-};
-
-export default UserSettingsPage;
+export default async function UserSettingsPage() {
+	const { me } = await getMe();
+	return <Settings user={me} />;
+}

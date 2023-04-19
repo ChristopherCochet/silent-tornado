@@ -33,7 +33,7 @@ def update(
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),
 ):
-    if current_user != user_id:
+    if current_user.id != user_id:
         raise HTTPException(status_code=403, detail="Forbidden")
 
     db_user = get_user_by_id(db, user_id=user_id)

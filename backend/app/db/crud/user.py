@@ -22,6 +22,7 @@ def create_user(db: Session, user: schemas.UserCreate):
     db.add(db_user)
     db.commit()
     db.refresh(db_user)
+    print(f"User {db_user.id} created successfully")
     return db_user
 
 
@@ -31,4 +32,5 @@ def update_user(db: Session, user_id: int, user: schemas.UserUpdate):
         setattr(db_user, attr, value)
     db.commit()
     db.refresh(db_user)
+    print(f"User {db_user.id} updated successfully")
     return db_user
