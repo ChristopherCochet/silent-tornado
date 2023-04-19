@@ -1,5 +1,5 @@
 import protectedFetch from "@/utils/protectedFetch";
-import QuestionsContainer from "./QuestionsContainer";
+import QuestionsContainer from "./(question)/QuestionsContainer";
 
 const getQuizById = async (quizId: string) => {
 	const response = await protectedFetch(

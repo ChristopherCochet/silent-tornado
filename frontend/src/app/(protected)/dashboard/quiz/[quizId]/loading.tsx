@@ -1,4 +1,4 @@
-import { QuestionsContainerSkeleton } from "./QuestionsContainer";
+import { QuestionsContainerSkeleton } from "./(question)/QuestionsContainer";
 
 type Props = {};
 

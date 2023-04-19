@@ -1,10 +1,12 @@
 "use client";
 
 import { useNavigation } from "@/hooks";
+import { ChevronLeft } from "@mui/icons-material";
 
 import {
 	Box,
 	CssBaseline,
+	Divider,
 	Drawer,
 	List,
 	ListItemButton,
@@ -15,15 +17,15 @@ import { ReactNode } from "react";
 
 const drawerWidth = 240;
 
-type Option = {
+export interface SidebarOption {
 	title: string;
 	url: string;
 	icon: ReactNode;
-};
+}
 
 interface Props {
 	children?: ReactNode;
-	options: Option[];
+	options: SidebarOption[];
 }
 
 export function AppShell(props: Props) {
@@ -46,6 +48,16 @@ export function AppShell(props: Props) {
 			>
 				<Box sx={{ overflow: "auto" }}>
 					<List>
+						<Divider />
+						<ListItemButton
+							onClick={() => router.push("/dashboard")}
+						>
+							<ListItemIcon>
+								<ChevronLeft />
+							</ListItemIcon>
+							<ListItemText primary="BACK" />
+						</ListItemButton>
+						<Divider />
 						{options.map((option) => (
 							<ListItemButton
 								key={option.title}

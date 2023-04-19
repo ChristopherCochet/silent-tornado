@@ -12,6 +12,7 @@ export const useNavigation = () => {
 			router.push(path);
 		},
 		pathName: usePathname(),
+		back: () => router.back(),
 		refresh: () => router.refresh(),
 		redirect: (path: string) => {
 			NextRedirect(path);

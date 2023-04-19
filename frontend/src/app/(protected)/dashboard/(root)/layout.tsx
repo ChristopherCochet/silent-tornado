@@ -1,5 +1,7 @@
-import DrawerLayout from "./DrawerLayout";
+"use client";
+
+import Layout from "./Layout.client";
 
 export default async function DashboardLayout({ children }) {
-	return <DrawerLayout>{children}</DrawerLayout>;
+	return <Layout>{children}</Layout>;
 }

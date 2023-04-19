@@ -6,8 +6,8 @@ import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
 import { List, Stack } from "@mui/material";
 import { useTransition } from "react";
-import AddQuestionOptionButton from "./AddQuestionOptionButton";
-import EditQuestionOptionListItem from "./EditQuestionOptionListItem";
+import AddQuestionOptionButton from "../(question_options)/AddQuestionOptionButton";
+import EditQuestionOptionListItem from "../(question_options)/EditQuestionOptionListItem";
 
 type Props = {
 	question: Question;
@@ -57,7 +57,10 @@ const EditQuestionCard = (props: Props) => {
 			/>
 			<List>
 				{options.map((option) => (
-					<EditQuestionOptionListItem option={option} />
+					<EditQuestionOptionListItem
+						key={option.id}
+						option={option}
+					/>
 				))}
 			</List>
 			<AddQuestionOptionButton question={question} />
