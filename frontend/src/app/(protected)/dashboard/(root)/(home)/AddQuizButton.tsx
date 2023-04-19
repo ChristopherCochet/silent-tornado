@@ -2,12 +2,14 @@
 
 import { CreateQuizFormDialog } from "@/components/CreateQuizForm";
 import { Add } from "@mui/icons-material";
-import { Button } from "@mui/material";
+import { Button, ButtonProps } from "@mui/material";
 import { useState } from "react";
 
-type Props = {};
+type Props = ButtonProps & {};
 
 const AddQuizButton = (props: Props) => {
+	const { ...buttonProps } = props;
+
 	const [formDialogOpen, setFormDialogOpen] = useState(false);
 
 	return (
@@ -16,6 +18,7 @@ const AddQuizButton = (props: Props) => {
 				startIcon={<Add />}
 				variant="contained"
 				onClick={() => setFormDialogOpen(true)}
+				{...buttonProps}
 			>
 				Create new quiz
 			</Button>

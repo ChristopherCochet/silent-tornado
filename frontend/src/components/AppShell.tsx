@@ -59,7 +59,7 @@ export function AppShell(props: Props) {
 					</List>
 				</Box>
 			</Drawer>
-			<Box component="main" sx={{ flexGrow: 1, p: 3 }}>
+			<Box component="main" sx={{ flexGrow: 1, p: 3, height: "100vh" }}>
 				{children}
 			</Box>
 		</Box>

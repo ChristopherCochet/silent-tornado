@@ -1,5 +1,5 @@
 import protectedFetch from "@/utils/protectedFetch";
-import { Home } from "./Home";
+import { DashboardHome } from "./DashboardHome";
 
 const getAllQuizzes = async () => {
 	const quizzes = await protectedFetch(
@@ -12,5 +12,5 @@ const getAllQuizzes = async () => {
 export default async function DashboardHomepage() {
 	const { quizzes } = await getAllQuizzes();
 
-	return <Home quizzes={quizzes} />;
+	return <DashboardHome quizzes={quizzes} />;
 }
