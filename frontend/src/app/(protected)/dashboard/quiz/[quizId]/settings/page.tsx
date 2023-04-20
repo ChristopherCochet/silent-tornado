@@ -1,7 +1,19 @@
-type Props = {};
+import protectedFetch from "@/utils/protectedFetch";
+import { Settings } from "./Settings";
 
-const Settings = (props: Props) => {
-	return <div>Settings</div>;
+const getQuizById = async (quizId: string) => {
+	const response = await protectedFetch(
+		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/${quizId}`
+	);
+
+	return response;
 };
 
-export default Settings;
+const Page = async ({ params }) => {
+	const { quizId } = params;
+	const quiz = await getQuizById(quizId);
+
+	return <Settings quiz={quiz} />;
+};
+
+export default Page;

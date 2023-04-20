@@ -1,7 +1,9 @@
+import { Tiers } from "./Tiers";
+
 type Props = {};
 
-const Tiers = (props: Props) => {
-	return <div>Tiers</div>;
+const TiersPage = (props: Props) => {
+	return <Tiers />;
 };
 
-export default Tiers;
+export default TiersPage;
