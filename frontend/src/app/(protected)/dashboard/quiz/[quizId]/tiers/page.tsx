@@ -1,9 +1,18 @@
+import protectedFetch from "@/utils/protectedFetch";
 import { Tiers } from "./Tiers";
 
-type Props = {};
+const getQuizById = async (quizId: string) => {
+	const response = await protectedFetch(
+		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/${quizId}`
+	);
 
-const TiersPage = (props: Props) => {
-	return <Tiers />;
+	return response;
+};
+
+const TiersPage = async ({ params }) => {
+	const { quizId } = params;
+	const quiz = await getQuizById(quizId);
+	return <Tiers quiz={quiz} />;
 };
 
 export default TiersPage;

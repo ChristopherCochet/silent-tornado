@@ -3,9 +3,9 @@ import { SidebarOption } from "@/app/(components)/AppShell";
 import DrawerLayout from "@/app/(components)/DrawerLayout";
 import { useNavigation } from "@/hooks";
 import {
-	Home as HomeIcon,
+	Quiz as QuestionsIcon,
 	Settings as SettingsIcon,
-	Book as SubmissionIcon,
+	Assessment as SubmissionIcon,
 	FormatListNumbered as TierIcon,
 } from "@mui/icons-material";
 import { ReactNode } from "react";
@@ -24,7 +24,7 @@ const Layout = (props: Props) => {
 		{
 			title: "Questions",
 			url: urlPrefix,
-			icon: <HomeIcon />,
+			icon: <QuestionsIcon />,
 		},
 		{
 			title: "Tiers",
@@ -43,7 +43,11 @@ const Layout = (props: Props) => {
 		},
 	];
 
-	return <DrawerLayout options={options}>{children}</DrawerLayout>;
+	return (
+		<DrawerLayout options={options} showBackButton>
+			{children}
+		</DrawerLayout>
+	);
 };
 
 export default Layout;

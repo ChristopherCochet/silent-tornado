@@ -11,9 +11,10 @@ const protectedFetch = async (url: string, options?: Partial<RequestInit>) => {
 			Cookie: `${auth_token.name}=${auth_token.value}`,
 		},
 	})
-		.then((response) => {
+		.then(async (response) => {
 			if (response.ok) {
-				return response.json().then(convertKeysToCamelCase);
+				const obj = await response.json();
+				return convertKeysToCamelCase(obj);
 			} else {
 				throw new Error(`HTTP error! status: ${response.status}`);
 			}

@@ -26,10 +26,11 @@ export interface SidebarOption {
 interface Props {
 	children?: ReactNode;
 	options: SidebarOption[];
+	showBackButton?: boolean;
 }
 
 export function AppShell(props: Props) {
-	const { children, options } = props;
+	const { children, options, showBackButton = false } = props;
 	const router = useNavigation();
 
 	return (
@@ -48,16 +49,20 @@ export function AppShell(props: Props) {
 			>
 				<Box sx={{ overflow: "auto" }}>
 					<List>
-						<Divider />
-						<ListItemButton
-							onClick={() => router.push("/dashboard")}
-						>
-							<ListItemIcon>
-								<ChevronLeft />
-							</ListItemIcon>
-							<ListItemText primary="BACK" />
-						</ListItemButton>
-						<Divider />
+						{showBackButton && (
+							<>
+								<Divider />
+								<ListItemButton
+									onClick={() => router.push("/dashboard")}
+								>
+									<ListItemIcon>
+										<ChevronLeft />
+									</ListItemIcon>
+									<ListItemText primary="BACK" />
+								</ListItemButton>
+								<Divider />
+							</>
+						)}
 						{options.map((option) => (
 							<ListItemButton
 								key={option.title}

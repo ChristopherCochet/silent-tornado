@@ -5,12 +5,17 @@ import { ReactNode } from "react";
 interface Props {
 	children?: ReactNode;
 	options: SidebarOption[];
+	showBackButton?: boolean;
 }
 
 const DrawerLayout = (props: Props) => {
-	const { children, options } = props;
+	const { children, options, showBackButton } = props;
 
-	return <AppShell options={options}>{children}</AppShell>;
+	return (
+		<AppShell options={options} showBackButton={showBackButton}>
+			{children}
+		</AppShell>
+	);
 };
 
 export default DrawerLayout;

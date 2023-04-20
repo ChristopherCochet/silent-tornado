@@ -3,6 +3,7 @@ import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
 import { Company } from "@/interfaces/Company";
+import mutateFetch from "@/utils/mutateFetch";
 import { Card, CardContent, CardHeader, Stack } from "@mui/material";
 import { useTransition } from "react";
 
@@ -23,11 +24,10 @@ const CompanySettings = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			const body = JSON.stringify({ ...defaultValues, ...data });
-			await fetch(
+			await mutateFetch(
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${company.id}`,
 				{
-					body,
+					data: { ...defaultValues, ...data },
 					headers: {
 						"Content-Type": "application/json",
 					},

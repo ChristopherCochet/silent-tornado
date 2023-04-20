@@ -5,6 +5,7 @@ import { SwitchController } from "@/app/(components)/(input)/SwitchController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
+import mutateFetch from "@/utils/mutateFetch";
 import { Card, CardContent, CardHeader, Stack } from "@mui/material";
 import { useTransition } from "react";
 
@@ -25,12 +26,10 @@ export const Settings = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			const body = JSON.stringify({ ...defaultValues, ...data });
-			console.log(body);
-			await fetch(
+			await mutateFetch(
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quiz.id}`,
 				{
-					body,
+					data: { ...defaultValues, ...data },
 					headers: {
 						"Content-Type": "application/json",
 					},

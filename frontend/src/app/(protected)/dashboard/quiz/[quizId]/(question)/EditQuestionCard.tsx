@@ -4,6 +4,7 @@ import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
+import mutateFetch from "@/utils/mutateFetch";
 import { List, Stack } from "@mui/material";
 import { useTransition } from "react";
 import AddQuestionOptionButton from "../(question_options)/AddQuestionOptionButton";
@@ -28,10 +29,10 @@ const EditQuestionCard = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			await fetch(
+			await mutateFetch(
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question/${question.id}`,
 				{
-					body: JSON.stringify(data),
+					data,
 					headers: {
 						"Content-Type": "application/json",
 					},

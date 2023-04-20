@@ -5,6 +5,7 @@ import { NumberFieldController } from "@/app/(components)/(input)/NumberFieldCon
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
 import { QuestionOption } from "@/interfaces/QuestionOption";
+import mutateFetch from "@/utils/mutateFetch";
 import { Delete } from "@mui/icons-material";
 import {
 	Box,
@@ -38,12 +39,10 @@ const EditQuestionOptionListItem = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			const body = JSON.stringify({ ...defaultValues, ...data });
-
-			await fetch(
+			await mutateFetch(
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question_option/${option.id}`,
 				{
-					body,
+					data: { ...defaultValues, ...data },
 					headers: {
 						"Content-Type": "application/json",
 					},
