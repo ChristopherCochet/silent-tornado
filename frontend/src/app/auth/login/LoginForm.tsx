@@ -1,6 +1,6 @@
 "use client";
 
-import { useLogin } from "@/services/auth.client";
+import mutateFetch from "@/utils/mutateFetch";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { LoadingButton } from "@mui/lab";
 import {
@@ -12,6 +12,7 @@ import {
 	TextField,
 	Typography,
 } from "@mui/material";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 interface LoginFormFields {
@@ -21,12 +22,24 @@ interface LoginFormFields {
 export default function LoginForm() {
 	const { register, handleSubmit } = useForm<LoginFormFields>();
 
-	const { login, isLoading, isSuccess } = useLogin();
+	const [isLoading, setIsLoading] = useState(false);
+	const [isSuccess, setIsSuccess] = useState(false);
 
-	const onSubmit = (data: LoginFormFields) => {
-		login({
-			email: data.email,
-		});
+	const onSubmit = async (data: LoginFormFields) => {
+		setIsLoading(true);
+
+		const response = await mutateFetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/passwordless/request-login?email=${data.email}`,
+			{
+				method: "POST",
+			}
+		);
+
+		if (response.ok) {
+			setIsSuccess(true);
+		}
+
+		setIsLoading(false);
 	};
 
 	return (
@@ -84,7 +97,7 @@ export default function LoginForm() {
 						</Alert>
 					) : (
 						<Alert severity="info" sx={{ mt: 4, width: "100%" }}>
-							Welcome to Quizmaster, to login, fill in your email
+							Welcome to Leadspotr, to login, fill in your email
 							and click the signin button. We will send a magic
 							link to your email.
 						</Alert>
