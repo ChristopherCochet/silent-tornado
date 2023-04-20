@@ -4,7 +4,7 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import { useForm } from "react-hook-form";
 
 import { useNavigation } from "@/hooks";
-import { useCreateQuiz } from "@/services/quiz";
+import mutateFetch from "@/utils/mutateFetch";
 import { LoadingButton } from "@mui/lab";
 import {
 	Button,
@@ -14,6 +14,7 @@ import {
 	DialogTitle,
 	Stack,
 } from "@mui/material";
+import { useState, useTransition } from "react";
 
 interface CreateQuizFormDialogProps {
 	open: boolean;
@@ -23,8 +24,10 @@ interface CreateQuizFormDialogProps {
 export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 	const { open, onClose } = props;
 
-	const { createQuiz, isLoading } = useCreateQuiz();
 	const router = useNavigation();
+	const [isLoading, setIsLoading] = useState(false);
+	const [isPending, startTransition] = useTransition();
+	const isMutating = isLoading || isPending;
 
 	const defaultValues = {
 		title: "",
@@ -34,9 +37,20 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 		title: string;
 	}>({ defaultValues });
 
-	const onSubmit = (input: { title: string }) => {
-		createQuiz(input);
-		router.refresh();
+	const onSubmit = async (input: { title: string }) => {
+		setIsLoading(true);
+		await mutateFetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz`,
+			{
+				data: input,
+				method: "POST",
+				credentials: "include",
+			}
+		);
+		setIsLoading(false);
+		startTransition(() => {
+			router.refresh();
+		});
 	};
 
 	const onEnter = () => {
@@ -75,7 +89,8 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 						onClick={onClose}
 						type="submit"
 						variant="outlined"
-						disabled={isLoading}
+						disabled={isMutating}
+						loading={isMutating}
 					>
 						Submit
 					</LoadingButton>

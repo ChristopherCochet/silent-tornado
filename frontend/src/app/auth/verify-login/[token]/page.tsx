@@ -1,6 +1,3 @@
-"use client";
-import { useQuery } from "@tanstack/react-query";
-
 const verifyLogin = async (params) => {
 	const response = await fetch(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/passwordless/verify-login?token=${params.token}`,
@@ -13,15 +10,10 @@ const verifyLogin = async (params) => {
 	return response;
 };
 
-export default function VerifyToken({ params }) {
-	const { data, isLoading, error } = useQuery({
-		queryKey: ["verifyLogin", params],
-		queryFn: () => verifyLogin(params),
-	});
+export default async function VerifyToken({ params }) {
+	const response = await verifyLogin(params);
 
-	if (isLoading) return <div>Loading...</div>;
-
-	if (error) return <div>{error.toString()}</div>;
+	const data = await response.json();
 
 	return <div>{JSON.stringify(data)}</div>;
 }
