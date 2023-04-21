@@ -7,6 +7,10 @@ def get_quiz_by_id(db: Session, quiz_id: int):
     return db.query(models.Quiz).filter(models.Quiz.id == quiz_id).first()
 
 
+def get_quiz_by_slug(db: Session, slug: str):
+    return db.query(models.Quiz).filter(models.Quiz.slug == slug).first()
+
+
 def get_all_quizzes_by_user(db: Session, user_id: int, skip: int = 0, limit: int = 100):
     return (
         db.query(models.Quiz)

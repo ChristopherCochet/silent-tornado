@@ -3,7 +3,7 @@ import { Tiers } from "./Tiers";
 
 const getQuizById = async (quizId: string) => {
 	const response = await protectedFetch(
-		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/${quizId}`
+		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/id/${quizId}`
 	);
 
 	return response;

@@ -4,6 +4,7 @@ from ..db.crud.quiz import (
     delete_quiz,
     get_all_quizzes_by_user,
     get_quiz_by_id,
+    get_quiz_by_slug,
     update_quiz,
 )
 from ..db import schemas, database
@@ -15,7 +16,7 @@ router = APIRouter()
 router.prefix = "/quiz"
 
 
-@router.get("/", response_model=list[schemas.Quiz])
+@router.get("/all", response_model=list[schemas.Quiz])
 async def get_all_by_user(
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),
@@ -28,7 +29,15 @@ async def get_all_by_user(
     return db_quizzes
 
 
-@router.get("/{quiz_id}", response_model=schemas.Quiz)
+@router.get("/slug/{slug}", response_model=schemas.Quiz)
+async def get_by_slug(slug: str, db: Session = Depends(database.get_db)):
+    db_quiz = get_quiz_by_slug(db, slug=slug)
+    if db_quiz is None:
+        raise HTTPException(status_code=404, detail="Quiz not found")
+    return db_quiz
+
+
+@router.get("/id/{quiz_id}", response_model=schemas.Quiz)
 async def get(
     quiz_id: int,
     db: Session = Depends(database.get_db),
