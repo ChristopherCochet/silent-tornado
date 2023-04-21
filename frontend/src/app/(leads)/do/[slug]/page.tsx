@@ -6,7 +6,7 @@ const LeadPage = async ({ params }) => {
 
 	const quiz: Quiz = await getQuizBySlug(slug);
 
-	return <div>{quiz.id}</div>;
+	return <div></div>;
 };
 
 export default LeadPage;
