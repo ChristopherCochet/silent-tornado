@@ -15,6 +15,7 @@ import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
 import { HeadingNode, QuoteNode } from "@lexical/rich-text";
 import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
 
+import { EditorState } from "lexical";
 import AutoLinkPlugin from "./(plugins)/AutoLinkPlugin";
 import CodeHighlightPlugin from "./(plugins)/CodeHighlightPlugin";
 import OnChangePlugin from "./(plugins)/OnChangePlugin";
@@ -28,42 +29,45 @@ function Placeholder() {
 
 interface LexicalRichTextInputProps {
 	placeholder?: string;
-	onChange: (value: { editorState: any; content: string }) => void;
+	onChange: (value: EditorState) => void;
 	value: any;
 }
 
 export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
 	const { value, onChange } = props;
 
-	const editorConfig = {
-		namespace: "RichTextEditor",
-		...(value && {
-			editorState:
-				typeof value !== "string" ? JSON.stringify(value) : value,
-		}),
-		// The editor theme
-		theme,
-		// Handling of errors during update
-		onError(error) {
-			throw error;
-		},
-		// Any custom nodes go here
-		nodes: [
-			HeadingNode,
-			ListNode,
-			ListItemNode,
-			QuoteNode,
-			CodeNode,
-			CodeHighlightNode,
-			TableNode,
-			TableCellNode,
-			TableRowNode,
-			AutoLinkNode,
-			LinkNode,
-		],
-	};
 	return (
-		<LexicalComposer initialConfig={editorConfig}>
+		<LexicalComposer
+			initialConfig={{
+				namespace: "RichTextEditor",
+				...(value && {
+					editorState:
+						typeof value !== "string"
+							? JSON.stringify(value)
+							: value,
+				}),
+				// The editor theme
+				theme,
+				// Handling of errors during update
+				onError(error) {
+					throw error;
+				},
+				// Any custom nodes go here
+				nodes: [
+					HeadingNode,
+					ListNode,
+					ListItemNode,
+					QuoteNode,
+					CodeNode,
+					CodeHighlightNode,
+					TableNode,
+					TableCellNode,
+					TableRowNode,
+					AutoLinkNode,
+					LinkNode,
+				],
+			}}
+		>
 			<div className="editor-container">
 				<ToolbarPlugin />
 

@@ -1,10 +1,9 @@
 "use client";
-import LexicalRichTextInput from "@/app/(components)/(input)/(lexical)/LexicalRichTextInput";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
+import { LexicalController } from "@/app/(components)/(input)/LexicalController";
 import { SliderRangeController } from "@/app/(components)/(input)/SliderRangeController";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
-import mutateFetch from "@/utils/mutateFetch";
 import { Card, CardContent, CardHeader, Stack } from "@mui/material";
 import { useTransition } from "react";
 
@@ -24,28 +23,27 @@ export const Tiers = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			const { cutoffRange, ...rest } = data;
-			const [lowMediumCutoff, mediumHighCutoff] = cutoffRange!;
-
-			await mutateFetch(
-				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quiz.id}`,
-				{
-					data: {
-						...defaultValues,
-						lowMediumCutoff,
-						mediumHighCutoff,
-						...rest,
-					},
-					headers: {
-						"Content-Type": "application/json",
-					},
-					method: "PUT",
-					credentials: "include",
-				}
-			);
-			startTransition(() => {
-				router.refresh();
-			});
+			// const { cutoffRange, ...rest } = data;
+			// const [lowMediumCutoff, mediumHighCutoff] = cutoffRange!;
+			// await mutateFetch(
+			// 	`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quiz.id}`,
+			// 	{
+			// 		data: {
+			// 			...defaultValues,
+			// 			lowMediumCutoff,
+			// 			mediumHighCutoff,
+			// 			...rest,
+			// 		},
+			// 		headers: {
+			// 			"Content-Type": "application/json",
+			// 		},
+			// 		method: "PUT",
+			// 		credentials: "include",
+			// 	}
+			// );
+			// startTransition(() => {
+			// 	router.refresh();
+			// });
 		},
 		mode: "onChange",
 	});
@@ -63,7 +61,7 @@ export const Tiers = (props: Props) => {
 						max={100}
 						valueLabelDisplay="auto"
 					/>
-					<LexicalRichTextInput />
+					<LexicalController control={control} name="lowScoreText" />
 				</Stack>
 			</CardContent>
 		</Card>

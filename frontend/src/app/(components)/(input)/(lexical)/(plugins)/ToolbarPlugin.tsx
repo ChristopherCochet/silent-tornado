@@ -1,5 +1,6 @@
 "use client";
 
+import { copyToClipboard } from "@lexical/clipboard";
 import {
 	$createCodeNode,
 	$isCodeNode,
@@ -435,6 +436,14 @@ function BlockOptionsDropdownList({
 			<button className="item" onClick={formatCode}>
 				<span className="icon code" />
 				<span className="text">Code Block</span>
+				{blockType === "code" && <span className="active" />}
+			</button>
+			<button
+				className="item"
+				onClick={(event) => copyToClipboard(editor, event)}
+			>
+				<span className="icon code" />
+				<span className="text">Copy</span>
 				{blockType === "code" && <span className="active" />}
 			</button>
 		</div>
