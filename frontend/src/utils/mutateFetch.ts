@@ -1,5 +1,5 @@
 import convertKeysToSnakeCase from "./camelToSnakeCase";
-import convertKeysToCamelCase from "./snakeToCamelCase";
+import customFetch from "./customFetch";
 
 interface MutateFetchOptions extends RequestInit {
 	data?: any;
@@ -17,19 +17,7 @@ const mutateFetch = async <T>(url: string, options?: MutateFetchOptions) => {
 		headers: { "Content-Type": "application/json", ...options?.headers },
 	};
 
-	return fetch(url, options)
-		.then(async (response) => {
-			if (response.ok) {
-				const obj = await response.json();
-				return convertKeysToCamelCase(obj);
-			} else {
-				throw new Error(`HTTP error! status: ${response.status}`);
-			}
-		})
-		.catch((error) => {
-			console.error(error);
-			throw error;
-		});
+	return customFetch(url, options);
 };
 
 export default mutateFetch;

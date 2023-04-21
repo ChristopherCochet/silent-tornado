@@ -29,20 +29,20 @@ async def get_all_by_user(
     return db_quizzes
 
 
-@router.get("/slug/{slug}", response_model=schemas.Quiz)
-async def get_by_slug(slug: str, db: Session = Depends(database.get_db)):
-    db_quiz = get_quiz_by_slug(db, slug=slug)
-    if db_quiz is None:
-        raise HTTPException(status_code=404, detail="Quiz not found")
-    return db_quiz
-
-
 @router.get("/id/{quiz_id}", response_model=schemas.Quiz)
 async def get(
     quiz_id: int,
     db: Session = Depends(database.get_db),
 ):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
+    if db_quiz is None:
+        raise HTTPException(status_code=404, detail="Quiz not found")
+    return db_quiz
+
+
+@router.get("/slug/{slug}", response_model=schemas.Quiz)
+async def get_by_slug(slug: str, db: Session = Depends(database.get_db)):
+    db_quiz = get_quiz_by_slug(db, slug=slug)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
     return db_quiz
