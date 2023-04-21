@@ -1,4 +1,5 @@
 "use client";
+import LexicalRichTextInput from "@/app/(components)/(input)/(lexical)/LexicalRichTextInput";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { SliderRangeController } from "@/app/(components)/(input)/SliderRangeController";
 import { useNavigation } from "@/hooks";
@@ -62,6 +63,7 @@ export const Tiers = (props: Props) => {
 						max={100}
 						valueLabelDisplay="auto"
 					/>
+					<LexicalRichTextInput />
 				</Stack>
 			</CardContent>
 		</Card>

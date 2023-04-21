@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     POSTGRES_HOST: str
     POSTGRES_PORT: int
     POSTGRES_DB: str
+    # GOOGLE_APPLICATION_CREDENTIALS: str
 
     class Config:
         env_file = ".env"
