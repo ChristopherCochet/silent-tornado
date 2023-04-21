@@ -15,6 +15,7 @@ import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
 import { HeadingNode, QuoteNode } from "@lexical/rich-text";
 import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
 
+import { Card, CardContent } from "@mui/material";
 import { EditorState } from "lexical";
 import AutoLinkPlugin from "./(plugins)/AutoLinkPlugin";
 import CodeHighlightPlugin from "./(plugins)/CodeHighlightPlugin";
@@ -68,14 +69,11 @@ export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
 				],
 			}}
 		>
-			<div className="editor-container">
+			<Card>
 				<ToolbarPlugin />
-
-				<div className="editor-inner">
+				<CardContent>
 					<RichTextPlugin
-						contentEditable={
-							<ContentEditable className="editor-input" />
-						}
+						contentEditable={<ContentEditable />}
 						placeholder={<Placeholder />}
 						ErrorBoundary={LexicalErrorBoundary}
 					/>
@@ -87,8 +85,8 @@ export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
 					<LinkPlugin />
 					<AutoLinkPlugin />
 					<MarkdownShortcutPlugin transformers={TRANSFORMERS} />
-				</div>
-			</div>
+				</CardContent>
+			</Card>
 			<OnChangePlugin onChange={onChange} />
 		</LexicalComposer>
 	);

@@ -1,3 +1,4 @@
+"use client";
 import { OnChangePlugin as LexicalOnchangePlugin } from "@lexical/react/LexicalOnChangePlugin";
 import { EditorState, LexicalEditor } from "lexical";
 
