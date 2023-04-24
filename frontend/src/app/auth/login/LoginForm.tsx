@@ -12,6 +12,7 @@ import {
 	TextField,
 	Typography,
 } from "@mui/material";
+import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -130,6 +131,12 @@ export default function LoginForm() {
 						>
 							Sign In
 						</LoadingButton>
+					</Box>
+					<Box>
+						<Typography variant="body2" color="text.secondary">
+							Don't have an account?{" "}
+							<Link href="/auth/signup">Sign Up</Link>
+						</Typography>
 					</Box>
 				</Box>
 			</Grid>

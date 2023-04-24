@@ -1,45 +1,63 @@
-version: "3.8"
+# version: "3.8"
 
+# services:
+#     backend:
+#         container_name: backend
+#         platform: linux/amd64
+#         build:
+#             context: ./backend
+#         volumes:
+#             - ./backend:/app
+#         ports:
+#             - 8000:8000
+#         depends_on:
+#             - database
+#         networks:
+#             - quizmaster
+#     frontend:
+#         container_name: frontend
+#         platform: linux/amd64
+#         build:
+#             context: ./frontend
+#         volumes:
+#             - ./frontend:/app
+#         ports:
+#             - 3000:3000
+#         depends_on:
+#             - backend
+#         networks:
+#             - quizmaster
+#     database:
+#         container_name: database
+#         image: postgres
+#         environment:
+#             - POSTGRES_PASSWORD=postgres
+#             - POSTGRES_USER=postgres
+#             - POSTGRES_DB=postgres
+#         ports:
+#             - 5432:5432
+#         networks:
+#             - quizmaster
+
+# networks:
+#     quizmaster:
+#         driver: bridge
+#         name: quizmaster
+
+version: "3.9"
 services:
-    backend:
-        container_name: backend
-        platform: linux/amd64
-        build:
-            context: ./backend
-        volumes:
-            - ./backend:/app
-        ports:
-            - 8000:8000
-        depends_on:
-            - database
-        networks:
-            - quizmaster
-    frontend:
-        container_name: frontend
-        platform: linux/amd64
-        build:
-            context: ./frontend
-        volumes:
-            - ./frontend:/app
-        ports:
-            - 3000:3000
-        depends_on:
-            - backend
-        networks:
-            - quizmaster
-    database:
-        container_name: database
-        image: postgres
+    db:
+        image: postgres:latest
         environment:
-            - POSTGRES_PASSWORD=postgres
-            - POSTGRES_USER=postgres
-            - POSTGRES_DB=postgres
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres
+            POSTGRES_DB: postgres
         ports:
             - 5432:5432
-        networks:
-            - quizmaster
-
-networks:
-    quizmaster:
-        driver: bridge
-        name: quizmaster
+    pgadmin:
+        image: dpage/pgadmin4:latest
+        environment:
+            PGADMIN_DEFAULT_EMAIL: admin@pgadmin.com
+            PGADMIN_DEFAULT_PASSWORD: admin
+        ports:
+            - "5050:80"

@@ -1,0 +1,172 @@
+"use client";
+
+import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import mutateFetch from "@/utils/mutateFetch";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
+import { LoadingButton } from "@mui/lab";
+import {
+	Alert,
+	Avatar,
+	Box,
+	Grid,
+	Paper,
+	Stack,
+	Typography,
+} from "@mui/material";
+import Link from "next/link";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+
+interface LoginFormFields {
+	email: string;
+	name: string;
+	companyName: string;
+}
+
+export default function SignupForm() {
+	const { control, handleSubmit } = useForm<LoginFormFields>();
+
+	const [isLoading, setIsLoading] = useState(false);
+	const [isSuccess, setIsSuccess] = useState(false);
+
+	const onSubmit = async (data: LoginFormFields) => {
+		setIsLoading(true);
+
+		const response = await mutateFetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/register`,
+			{
+				method: "POST",
+				data,
+			}
+		);
+
+		if (response.ok) {
+			setIsSuccess(true);
+		}
+
+		setIsLoading(false);
+	};
+
+	return (
+		<Grid container component="main" sx={{ height: "100vh" }}>
+			<Grid
+				item
+				xs={false}
+				sm={4}
+				md={7}
+				sx={{
+					backgroundImage: "url(https://source.unsplash.com/random)",
+					backgroundRepeat: "no-repeat",
+					backgroundColor: (t) =>
+						t.palette.mode === "light"
+							? t.palette.grey[50]
+							: t.palette.grey[900],
+					backgroundSize: "cover",
+					backgroundPosition: "center",
+				}}
+			/>
+			<Grid
+				item
+				xs={12}
+				sm={8}
+				md={5}
+				component={Paper}
+				elevation={6}
+				square
+			>
+				<Box
+					sx={{
+						my: 8,
+						mx: 4,
+						display: "flex",
+						flexDirection: "column",
+						alignItems: "center",
+					}}
+				>
+					<Avatar sx={{ m: 1, bgcolor: "secondary.main" }}>
+						<LockOutlinedIcon />
+					</Avatar>
+					<Typography component="h1" variant="h5">
+						Sign up
+					</Typography>
+					{isSuccess ? (
+						<Alert
+							severity="success"
+							sx={{
+								mt: 4,
+								width: "100%",
+								textAlign: "center",
+							}}
+						>
+							A magic link has been sent to your email!
+						</Alert>
+					) : (
+						<Alert severity="info" sx={{ mt: 4, width: "100%" }}>
+							Welcome to Leadspotr, to login, fill in your email
+							and click the signin button. We will send a magic
+							link to your email.
+						</Alert>
+					)}
+					<Box
+						component="form"
+						noValidate
+						onSubmit={handleSubmit(onSubmit)}
+						sx={{ mt: 2 }}
+						width="100%"
+					>
+						<Stack spacing={2}>
+							<TextFieldController
+								control={control}
+								name="email"
+								required
+								fullWidth
+								id="email"
+								label="Email Address"
+								autoComplete="email"
+								autoFocus
+								disabled={isSuccess}
+							/>
+							<TextFieldController
+								control={control}
+								name="name"
+								required
+								fullWidth
+								id="name"
+								label="Full name"
+								autoFocus
+								disabled={isSuccess}
+							/>
+							<TextFieldController
+								control={control}
+								name="companyName"
+								required
+								fullWidth
+								id="companyName"
+								label="Company Name"
+								autoFocus
+								disabled={isSuccess}
+							/>
+						</Stack>
+
+						<LoadingButton
+							type="submit"
+							fullWidth
+							variant="contained"
+							loading={isLoading}
+							sx={{ mt: 3, mb: 2 }}
+							disabled={isSuccess}
+						>
+							Sign Up
+						</LoadingButton>
+					</Box>
+					<Box>
+						<Typography variant="body2" color="text.secondary">
+							Already have an account?{" "}
+							<Link href="/auth/login">Sign in</Link>
+						</Typography>
+					</Box>
+				</Box>
+			</Grid>
+		</Grid>
+	);
+}
