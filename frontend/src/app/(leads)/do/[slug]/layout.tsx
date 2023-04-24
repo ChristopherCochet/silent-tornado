@@ -1,4 +1,3 @@
-import { Quiz } from "@/interfaces/Quiz";
 import { getQuizBySlug } from "@/services/quiz";
 import { ReactNode } from "react";
 import Layout from "./Layout.client";
@@ -13,7 +12,7 @@ const LeadsLayout = async (props: Props) => {
 
 	const { slug } = params;
 
-	const quiz: Quiz = await getQuizBySlug(slug);
+	const quiz = await getQuizBySlug(slug);
 
 	return <Layout quiz={quiz}>{children}</Layout>;
 };
