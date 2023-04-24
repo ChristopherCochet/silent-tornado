@@ -18,7 +18,7 @@ const Layout = (props: Props) => {
 	const options = questions.map((question, index) => {
 		return {
 			title: `Question ${index + 1}`,
-			url: `/leads/do/${quiz.slug}?questionId=${question.id}`,
+			url: `/do/${quiz.slug}?id=${index}`,
 			icon: <CircledNumberIcon index={index + 1} />,
 		};
 	});

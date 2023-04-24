@@ -43,14 +43,7 @@ import {
 	SELECTION_CHANGE_COMMAND,
 	UNDO_COMMAND,
 } from "lexical";
-import {
-	LegacyRef,
-	useCallback,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 const LowPriority = 1;
@@ -103,7 +96,7 @@ function positionEditorElement(editor, rect) {
 
 function FloatingLinkEditor({ editor }) {
 	const editorRef = useRef(null);
-	const inputRef = useRef<LegacyRef<HTMLInputElement> | undefined>(null);
+	const inputRef = useRef<HTMLInputElement>(null);
 	const mouseDownRef = useRef(false);
 	const [linkUrl, setLinkUrl] = useState("");
 	const [isEditMode, setEditMode] = useState(false);
@@ -285,7 +278,7 @@ function BlockOptionsDropdownList({
 	toolbarRef,
 	setShowBlockOptionsDropDown,
 }) {
-	const dropDownRef = useRef(null);
+	const dropDownRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
 		const toolbar = toolbarRef.current;
@@ -440,7 +433,7 @@ function BlockOptionsDropdownList({
 			</button>
 			<button
 				className="item"
-				onClick={(event) => copyToClipboard(editor, event)}
+				onClick={(event: any) => copyToClipboard(editor, event)}
 			>
 				<span className="icon code" />
 				<span className="text">Copy</span>
@@ -584,7 +577,7 @@ export default function ToolbarPlugin() {
 			<button
 				disabled={!canUndo}
 				onClick={() => {
-					editor.dispatchCommand(UNDO_COMMAND);
+					editor.dispatchCommand(UNDO_COMMAND, void 0);
 				}}
 				className="toolbar-item spaced"
 				aria-label="Undo"
@@ -594,7 +587,7 @@ export default function ToolbarPlugin() {
 			<button
 				disabled={!canRedo}
 				onClick={() => {
-					editor.dispatchCommand(REDO_COMMAND);
+					editor.dispatchCommand(REDO_COMMAND, void 0);
 				}}
 				className="toolbar-item"
 				aria-label="Redo"

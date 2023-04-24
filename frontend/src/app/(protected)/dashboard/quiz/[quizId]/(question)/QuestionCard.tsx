@@ -11,10 +11,11 @@ import QuestionCardHeaderAction from "./QuestionCardHeaderAction";
 
 type Props = {
 	question: Question;
+	isEditable?: boolean;
 };
 
 const QuestionCard = (props: Props) => {
-	const { question } = props;
+	const { question, isEditable = false } = props;
 
 	const { id, text, options } = question;
 	const [isPending, startTransition] = useTransition();
@@ -29,6 +30,8 @@ const QuestionCard = (props: Props) => {
 	const isMutating = isLoading || isPending;
 
 	const handleClickDelete = async () => {
+		if (!isEditable) return;
+
 		setIsLoading(true);
 		await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question/${id}`,
@@ -50,23 +53,25 @@ const QuestionCard = (props: Props) => {
 			<CardHeader
 				title={`Question ${id}`}
 				action={
-					<>
-						<QuestionCardHeaderAction
-							isEditing={isEditing}
-							setIsEditing={setIsEditing}
-							handleClickDelete={() =>
-								setOpenDeleteWarningDialog(true)
-							}
-						/>
-						<DeleteQuestionWarningDialog
-							open={openDeleteWarningDialog}
-							handleClose={() =>
-								setOpenDeleteWarningDialog(false)
-							}
-							handleDelete={handleClickDelete}
-							disabled={isMutating}
-						/>
-					</>
+					isEditable && (
+						<>
+							<QuestionCardHeaderAction
+								isEditing={isEditing}
+								setIsEditing={setIsEditing}
+								handleClickDelete={() =>
+									setOpenDeleteWarningDialog(true)
+								}
+							/>
+							<DeleteQuestionWarningDialog
+								open={openDeleteWarningDialog}
+								handleClose={() =>
+									setOpenDeleteWarningDialog(false)
+								}
+								handleDelete={handleClickDelete}
+								disabled={isMutating}
+							/>
+						</>
+					)
 				}
 			/>
 			<CardContent>

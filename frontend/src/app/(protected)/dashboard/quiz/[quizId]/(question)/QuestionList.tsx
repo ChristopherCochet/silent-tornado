@@ -14,7 +14,11 @@ const QuestionList = (props: Props) => {
 	return (
 		<Stack spacing={2}>
 			{questions.map((question) => (
-				<QuestionCard key={question.id} question={question} />
+				<QuestionCard
+					key={question.id}
+					question={question}
+					isEditable
+				/>
 			))}
 		</Stack>
 	);
