@@ -16,10 +16,20 @@ const DoQuiz = (props: Props) => {
 	const { quiz } = props;
 	const { questions = [] } = quiz;
 
-	const [submission, setSubmission] = useLocalStorage("submission", {
-		quizId: quiz.id,
-		answers: [] as Answer[],
-	} as Submission);
+	const [submission, setSubmission] = useLocalStorage(
+		`submission(quiz_slug=${quiz.slug})`,
+		{
+			quizId: quiz.id,
+			answers: [
+				...questions.map((question) => {
+					return {
+						questionId: question.id,
+						optionId: question.options[0].id,
+					};
+				}),
+			] as Partial<Answer>[],
+		} as Submission
+	);
 
 	return (
 		<Stack spacing={2}>
@@ -46,6 +56,7 @@ const DoQuiz = (props: Props) => {
 									return answer;
 								}
 							);
+							console.log(newAnswers);
 							setSubmission({
 								...submission,
 								answers: newAnswers,
