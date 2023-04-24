@@ -21,7 +21,7 @@ def get_submissions_by_quiz_id(db: Session, quiz_id: int):
 
 
 def create_submission(db: Session, submission: schemas.SubmissionCreate):
-    db_submission = models.Submission(**submission.dict())
+    db_submission = models.Submission(quiz_id=submission.quiz_id)
     db.add(db_submission)
     db.commit()
     db.refresh(db_submission)

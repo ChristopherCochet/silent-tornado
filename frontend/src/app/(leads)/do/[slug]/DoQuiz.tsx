@@ -19,12 +19,11 @@ const DoQuiz = (props: Props) => {
 	const [submission, setSubmission] = useLocalStorage(
 		`submission(quiz_slug=${quiz.slug})`,
 		{
-			quizId: quiz.id,
 			answers: [
 				...questions.map((question) => {
 					return {
 						questionId: question.id,
-						optionId: question.options[0].id,
+						questionOptionId: question.options[0].id,
 					};
 				}),
 			] as Partial<Answer>[],
@@ -41,22 +40,21 @@ const DoQuiz = (props: Props) => {
 						selectedAnswer={
 							submission.answers?.find(
 								(answer) => answer.questionId === question.id
-							)?.optionId
+							)?.questionOptionId
 						}
-						onChangeAnswer={(optionId: number) => {
+						onChangeAnswer={(questionOptionId: number) => {
 							const newAnswers = submission.answers.map(
 								(answer: Answer) => {
 									if (answer.questionId === question.id) {
 										return {
 											...answer,
 											questionId: question.id,
-											optionId,
+											questionOptionId,
 										};
 									}
 									return answer;
 								}
 							);
-							console.log(newAnswers);
 							setSubmission({
 								...submission,
 								answers: newAnswers,
@@ -65,7 +63,7 @@ const DoQuiz = (props: Props) => {
 					/>
 				);
 			})}
-			<SubmitQuizCard quiz={quiz} />
+			<SubmitQuizCard quiz={quiz} submission={submission} />
 		</Stack>
 	);
 };

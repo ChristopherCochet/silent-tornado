@@ -1,6 +1,9 @@
+from ..helpers.submission import compute_submission_score
+from ..db.crud.answer import create_answer
 from ..db.crud.quiz import get_quiz_by_id
 from ..dependencies.security import get_current_user
 from ..db.crud.submission import (
+    create_submission,
     delete_submission,
     get_submission_by_id,
     get_submissions_by_quiz_id,
@@ -13,6 +16,23 @@ from fastapi import APIRouter, Depends, HTTPException
 router = APIRouter()
 
 router.prefix = "/submission"
+
+
+@router.post("/")
+def create(
+    submission: schemas.SubmissionCreate,
+    db: Session = Depends(database.get_db),
+):
+    db_submission = create_submission(db=db, submission=submission)
+    # Create answers for submission
+    for answer in submission.answers:
+        answer.submission_id = db_submission.id
+        create_answer(db=db, answer=answer)
+
+    # Compute score for submission
+    compute_submission_score(db=db, submission_id=db_submission.id)
+
+    return db_submission
 
 
 @router.get("/")
@@ -42,7 +62,7 @@ def get(
 @router.put("/{submission_id}")
 def update(
     submission_id: int,
-    submission: schemas.SubmissionCreate,
+    submission: schemas.SubmissionUpdate,
     db: Session = Depends(database.get_db),
     current_user: schemas.User = Depends(get_current_user),
 ):

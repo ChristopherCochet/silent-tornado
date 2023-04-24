@@ -48,23 +48,10 @@ class QuestionOptionUpdate(QuestionOptionBase):
     pass
 
 
-class SubmissionBase(BaseModel):
-    email: str
-    score: int
-
-
-class SubmissionCreate(SubmissionBase):
-    pass
-
-
-class SubmissionUpdate(SubmissionBase):
-    pass
-
-
 class AnswerBase(BaseModel):
     question_id: int
     question_option_id: int
-    submission_id: int
+    submission_id: int = None
 
 
 class AnswerCreate(AnswerBase):
@@ -72,6 +59,19 @@ class AnswerCreate(AnswerBase):
 
 
 class AnswerUpdate(AnswerBase):
+    pass
+
+
+class SubmissionBase(BaseModel):
+    email: str
+    answers: list[AnswerBase]
+
+
+class SubmissionCreate(SubmissionBase):
+    quiz_id: int
+
+
+class SubmissionUpdate(SubmissionBase):
     pass
 
 
@@ -137,7 +137,7 @@ class Answer(AnswerBase):
 class Submission(SubmissionBase):
     id: int
     quiz_id: int
-    answers: list[Answer] = []
+    score: int
 
     class Config:
         orm_mode = True
