@@ -14,7 +14,7 @@ type Props = {
 	question: Question;
 };
 
-const EditQuestionCard = (props: Props) => {
+const EditQuestion = (props: Props) => {
 	const { question } = props;
 	const { text, options } = question;
 
@@ -69,4 +69,4 @@ const EditQuestionCard = (props: Props) => {
 	);
 };
 
-export default EditQuestionCard;
+export default EditQuestion;

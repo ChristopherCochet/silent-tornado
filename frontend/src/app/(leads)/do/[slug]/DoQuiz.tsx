@@ -1,7 +1,10 @@
 "use client";
 
 import QuestionCard from "@/app/(protected)/dashboard/quiz/[quizId]/(question)/QuestionCard";
+import { useLocalStorage } from "@/hooks/localStorage";
+import { Answer } from "@/interfaces/Answer";
 import { Quiz } from "@/interfaces/Quiz";
+import { Submission } from "@/interfaces/Submission";
 import { Stack } from "@mui/material";
 import SubmitQuizCard from "./SubmitQuizCard";
 
@@ -13,11 +16,44 @@ const DoQuiz = (props: Props) => {
 	const { quiz } = props;
 	const { questions = [] } = quiz;
 
+	const [submission, setSubmission] = useLocalStorage("submission", {
+		quizId: quiz.id,
+		answers: [] as Answer[],
+	} as Submission);
+
 	return (
 		<Stack spacing={2}>
-			{questions.map((question, index) => (
-				<QuestionCard question={question} key={`question_${index}`} />
-			))}
+			{questions.map((question, index) => {
+				return (
+					<QuestionCard
+						question={question}
+						key={`question_${index}`}
+						selectedAnswer={
+							submission.answers?.find(
+								(answer) => answer.questionId === question.id
+							)?.optionId
+						}
+						onChangeAnswer={(optionId: number) => {
+							const newAnswers = submission.answers.map(
+								(answer: Answer) => {
+									if (answer.questionId === question.id) {
+										return {
+											...answer,
+											questionId: question.id,
+											optionId,
+										};
+									}
+									return answer;
+								}
+							);
+							setSubmission({
+								...submission,
+								answers: newAnswers,
+							});
+						}}
+					/>
+				);
+			})}
 			<SubmitQuizCard quiz={quiz} />
 		</Stack>
 	);

@@ -5,17 +5,24 @@ import { Question } from "@/interfaces/Question";
 import { Card, CardContent, CardHeader } from "@mui/material";
 import { useState, useTransition } from "react";
 import DeleteQuestionWarningDialog from "./DeleteQuestionWarningDialog";
-import EditQuestionCard from "./EditQuestionCard";
-import PreviewQuestionCard from "./PreviewQuestionCard";
+import EditQuestion from "./EditQuestion";
+import PreviewQuestion from "./PreviewQuestion";
 import QuestionCardHeaderAction from "./QuestionCardHeaderAction";
 
 type Props = {
 	question: Question;
 	isEditable?: boolean;
+	selectedAnswer?: number;
+	onChangeAnswer?: (value: number) => void;
 };
 
 const QuestionCard = (props: Props) => {
-	const { question, isEditable = false } = props;
+	const {
+		question,
+		isEditable = false,
+		selectedAnswer,
+		onChangeAnswer,
+	} = props;
 
 	const { id, text, options } = question;
 	const [isPending, startTransition] = useTransition();
@@ -76,9 +83,13 @@ const QuestionCard = (props: Props) => {
 			/>
 			<CardContent>
 				{isEditing ? (
-					<EditQuestionCard question={question} />
+					<EditQuestion question={question} />
 				) : (
-					<PreviewQuestionCard question={question} />
+					<PreviewQuestion
+						question={question}
+						selectedAnswer={selectedAnswer}
+						onChangeAnswer={onChangeAnswer}
+					/>
 				)}
 			</CardContent>
 		</Card>

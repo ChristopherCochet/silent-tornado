@@ -13,16 +13,21 @@ import { ChangeEvent, useState } from "react";
 
 type Props = {
 	question: Question;
+	selectedAnswer?: number;
+	onChangeAnswer?: (value: number) => void;
 };
 
-const PreviewQuestionCard = (props: Props) => {
-	const { question } = props;
+const PreviewQuestion = (props: Props) => {
+	const { question, selectedAnswer = null, onChangeAnswer } = props;
 	const { text, options } = question;
-	const [value, setValue] = useState(options[0]?.text ?? "");
+	const [value, setValue] = useState<number | null>(selectedAnswer);
 
 	const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-		setValue((event.target as HTMLInputElement).value);
+		setValue(Number(event.target.value));
+
+		if (onChangeAnswer) onChangeAnswer(Number(event.target.value));
 	};
+
 	return (
 		<Stack spacing={1}>
 			<Typography>{text}</Typography>
@@ -33,18 +38,20 @@ const PreviewQuestionCard = (props: Props) => {
 					value={value}
 					onChange={handleChange}
 				>
-					{options.map((option) => (
-						<FormControlLabel
-							key={option.id}
-							value={option.text}
-							control={<Radio />}
-							label={option.text}
-						/>
-					))}
+					{options.map((option) => {
+						return (
+							<FormControlLabel
+								key={option.id}
+								value={option.id}
+								control={<Radio />}
+								label={option.text}
+							/>
+						);
+					})}
 				</RadioGroup>
 			</FormControl>
 		</Stack>
 	);
 };
 
-export default PreviewQuestionCard;
+export default PreviewQuestion;
