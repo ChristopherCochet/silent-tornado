@@ -1,8 +1,10 @@
 from sqlalchemy.orm import Session
+from ..db.crud.question_option import (
+    get_question_option_by_id,
+)
 from fastapi import HTTPException
 from ..db.crud.submission import get_submission_by_id
 from ..db.crud.answer import get_answers_by_submission_id
-from ..db.crud.question import get_question_by_id
 
 
 def compute_submission_score(db: Session, submission_id: int):
@@ -14,11 +16,13 @@ def compute_submission_score(db: Session, submission_id: int):
 
     score = 0
     for db_answer in db_answers:
-        db_question_options = get_question_by_id(
-            db, question_id=db_answer.question_id
-        ).options
         db_answer_option = db_answer.question_option_id
-        score = score + db_question_options[db_answer_option].score
+        score = (
+            score
+            + get_question_option_by_id(
+                db=db, question_option_id=db_answer_option
+            ).score
+        )
 
     print(f"The score for submission {submission_id} is {score}")
 

@@ -42,12 +42,12 @@ const QuestionCard = (props: Props) => {
 				<PreviewQuestion
 					question={question}
 					selectedAnswer={
-						submission.answers?.find(
+						submission?.answers?.find(
 							(answer) => answer.questionId === question.id
 						)?.questionOptionId!
 					}
 					onChangeAnswer={(questionOptionId: number) => {
-						const newAnswers = submission.answers.map(
+						const newAnswers = submission?.answers.map(
 							(answer: Answer) => {
 								if (answer.questionId === question.id) {
 									return {
