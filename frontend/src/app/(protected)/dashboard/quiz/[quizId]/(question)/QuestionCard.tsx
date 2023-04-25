@@ -12,17 +12,10 @@ import QuestionCardHeaderAction from "./QuestionCardHeaderAction";
 type Props = {
 	question: Question;
 	isEditable?: boolean;
-	selectedAnswer?: number;
-	onChangeAnswer?: (value: number) => void;
 };
 
 const QuestionCard = (props: Props) => {
-	const {
-		question,
-		isEditable = false,
-		selectedAnswer,
-		onChangeAnswer,
-	} = props;
+	const { question, isEditable = false } = props;
 
 	const { id, text, options } = question;
 	const [isPending, startTransition] = useTransition();
@@ -85,11 +78,7 @@ const QuestionCard = (props: Props) => {
 				{isEditing ? (
 					<EditQuestion question={question} />
 				) : (
-					<PreviewQuestion
-						question={question}
-						selectedAnswer={selectedAnswer}
-						onChangeAnswer={onChangeAnswer}
-					/>
+					<PreviewQuestion question={question} />
 				)}
 			</CardContent>
 		</Card>

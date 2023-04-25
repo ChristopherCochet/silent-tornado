@@ -1,11 +1,12 @@
 "use client";
 
-import QuestionCard from "@/app/(protected)/dashboard/quiz/[quizId]/(question)/QuestionCard";
 import { useLocalStorage } from "@/hooks/localStorage";
 import { Answer } from "@/interfaces/Answer";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
 import { Stack } from "@mui/material";
+import { useState } from "react";
+import QuestionCard from "./QuestionCard";
 import SubmitQuizCard from "./SubmitQuizCard";
 
 type Props = {
@@ -15,6 +16,8 @@ type Props = {
 const DoQuiz = (props: Props) => {
 	const { quiz } = props;
 	const { questions = [] } = quiz;
+
+	const [activeStep, setActiveStep] = useState(0);
 
 	const [submission, setSubmission] = useLocalStorage(
 		`submission(quiz_slug=${quiz.slug})`,
@@ -32,38 +35,21 @@ const DoQuiz = (props: Props) => {
 
 	return (
 		<Stack spacing={2}>
-			{questions.map((question, index) => {
-				return (
-					<QuestionCard
-						question={question}
-						key={`question_${index}`}
-						selectedAnswer={
-							submission.answers?.find(
-								(answer) => answer.questionId === question.id
-							)?.questionOptionId
-						}
-						onChangeAnswer={(questionOptionId: number) => {
-							const newAnswers = submission.answers.map(
-								(answer: Answer) => {
-									if (answer.questionId === question.id) {
-										return {
-											...answer,
-											questionId: question.id,
-											questionOptionId,
-										};
-									}
-									return answer;
-								}
-							);
-							setSubmission({
-								...submission,
-								answers: newAnswers,
-							});
-						}}
-					/>
-				);
-			})}
-			<SubmitQuizCard quiz={quiz} submission={submission} />
+			{activeStep < questions.length && (
+				<QuestionCard
+					question={questions[activeStep]}
+					index={activeStep}
+					handlePrevious={() => setActiveStep(activeStep - 1)}
+					handleNext={() => setActiveStep(activeStep + 1)}
+					submission={submission}
+					setSubmission={setSubmission}
+					totalSteps={questions.length}
+				/>
+			)}
+
+			{activeStep === questions.length && (
+				<SubmitQuizCard quiz={quiz} submission={submission} />
+			)}
 		</Stack>
 	);
 };
