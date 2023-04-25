@@ -5,18 +5,29 @@ import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
 import mutateFetch from "@/utils/mutateFetch";
+import { ChevronLeft } from "@mui/icons-material";
+import SendIcon from "@mui/icons-material/Send";
 import { LoadingButton } from "@mui/lab";
-import { Card, CardActions, CardContent, CardHeader } from "@mui/material";
+import {
+	Box,
+	Button,
+	Card,
+	CardActions,
+	CardContent,
+	CardHeader,
+	LinearProgress,
+} from "@mui/material";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 
 type Props = {
 	quiz: Quiz;
 	submission: Submission;
+	handleClickPrevious: () => void;
 };
 
 const SubmitQuizCard = (props: Props) => {
-	const { quiz, submission } = props;
+	const { quiz, submission, handleClickPrevious } = props;
 
 	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
@@ -62,19 +73,33 @@ const SubmitQuizCard = (props: Props) => {
 						fullWidth
 					/>
 				</CardContent>
-				<CardActions
-					sx={{
-						justifyContent: "flex-end",
-					}}
-				>
-					<LoadingButton
-						loading={isMutating}
-						disabled={isMutating}
-						type="submit"
-						variant="contained"
+				<CardActions>
+					<Box
+						width="100%"
+						justifyContent="space-between"
+						alignItems="center"
+						display="flex"
 					>
-						Submit
-					</LoadingButton>
+						<Button
+							size="small"
+							onClick={handleClickPrevious}
+							startIcon={<ChevronLeft />}
+						>
+							Previous
+						</Button>
+						<Box sx={{ width: "60%" }}>
+							<LinearProgress variant="determinate" value={100} />
+						</Box>
+						<LoadingButton
+							loading={isMutating}
+							disabled={isMutating}
+							type="submit"
+							variant="contained"
+							startIcon={<SendIcon />}
+						>
+							Submit
+						</LoadingButton>
+					</Box>
 				</CardActions>
 			</form>
 		</Card>

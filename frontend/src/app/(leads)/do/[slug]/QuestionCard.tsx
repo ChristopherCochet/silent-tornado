@@ -19,8 +19,8 @@ type Props = {
 	submission: Submission;
 	setSubmission: (submission: Submission) => void;
 	index: number;
-	handlePrevious: () => void;
-	handleNext: () => void;
+	handleClickPrevious: () => void;
+	handleClickNext: () => void;
 	totalSteps: number;
 };
 
@@ -28,8 +28,8 @@ const QuestionCard = (props: Props) => {
 	const {
 		question,
 		index,
-		handlePrevious,
-		handleNext,
+		handleClickPrevious,
+		handleClickNext,
 		submission,
 		setSubmission,
 		totalSteps,
@@ -75,7 +75,7 @@ const QuestionCard = (props: Props) => {
 				>
 					<Button
 						size="small"
-						onClick={handlePrevious}
+						onClick={handleClickPrevious}
 						startIcon={<ChevronLeft />}
 						disabled={index === 0}
 					>
@@ -89,7 +89,7 @@ const QuestionCard = (props: Props) => {
 					</Box>
 					<Button
 						size="small"
-						onClick={handleNext}
+						onClick={handleClickNext}
 						endIcon={<ChevronRight />}
 					>
 						Next

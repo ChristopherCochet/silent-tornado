@@ -33,14 +33,17 @@ const DoQuiz = (props: Props) => {
 		} as Submission
 	);
 
+	const handleClickPrevious = () => setActiveStep(activeStep - 1);
+	const handleClickNext = () => setActiveStep(activeStep + 1);
+
 	return (
 		<Stack spacing={2}>
 			{activeStep < questions.length && (
 				<QuestionCard
 					question={questions[activeStep]}
 					index={activeStep}
-					handlePrevious={() => setActiveStep(activeStep - 1)}
-					handleNext={() => setActiveStep(activeStep + 1)}
+					handleClickPrevious={handleClickPrevious}
+					handleClickNext={handleClickNext}
 					submission={submission}
 					setSubmission={setSubmission}
 					totalSteps={questions.length}
@@ -48,7 +51,11 @@ const DoQuiz = (props: Props) => {
 			)}
 
 			{activeStep === questions.length && (
-				<SubmitQuizCard quiz={quiz} submission={submission} />
+				<SubmitQuizCard
+					quiz={quiz}
+					submission={submission}
+					handleClickPrevious={handleClickPrevious}
+				/>
 			)}
 		</Stack>
 	);
