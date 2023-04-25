@@ -13,14 +13,14 @@ import { ChangeEvent, useState } from "react";
 
 type Props = {
 	question: Question;
-	selectedAnswer?: number;
+	selectedAnswer: number;
 	onChangeAnswer?: (value: number) => void;
 };
 
 const PreviewQuestion = (props: Props) => {
-	const { question, selectedAnswer = null, onChangeAnswer } = props;
+	const { question, selectedAnswer, onChangeAnswer } = props;
 	const { text, options } = question;
-	const [value, setValue] = useState<number | null>(selectedAnswer);
+	const [value, setValue] = useState<number>(selectedAnswer);
 
 	const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
 		setValue(Number(event.target.value));

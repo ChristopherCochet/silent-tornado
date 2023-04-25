@@ -44,7 +44,7 @@ const QuestionCard = (props: Props) => {
 					selectedAnswer={
 						submission.answers?.find(
 							(answer) => answer.questionId === question.id
-						)?.questionOptionId
+						)?.questionOptionId!
 					}
 					onChangeAnswer={(questionOptionId: number) => {
 						const newAnswers = submission.answers.map(

@@ -47,6 +47,7 @@ const SubmitQuizCard = (props: Props) => {
 		const newSubmission = {
 			...submission,
 			...data,
+			quizId: quiz.id,
 		};
 
 		setIsLoading(true);
