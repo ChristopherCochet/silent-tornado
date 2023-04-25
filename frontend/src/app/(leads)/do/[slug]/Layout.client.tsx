@@ -1,8 +1,7 @@
 "use client";
 
-import { CircledNumberIcon } from "@/app/(components)/CircledNumberIcon";
-import DrawerLayout from "@/app/(components)/DrawerLayout";
 import { Quiz } from "@/interfaces/Quiz";
+import { Container } from "@mui/material";
 import { ReactNode } from "react";
 
 type Props = {
@@ -13,7 +12,7 @@ type Props = {
 const Layout = (props: Props) => {
 	const { children, quiz } = props;
 
-	const { questions = [] } = quiz;
+	/* 	const { questions = [] } = quiz;
 
 	const options = questions.map((question, index) => {
 		return {
@@ -21,9 +20,10 @@ const Layout = (props: Props) => {
 			url: `/do/${quiz.slug}?id=${index}`,
 			icon: <CircledNumberIcon index={index + 1} />,
 		};
-	});
+	}); */
 
-	return <DrawerLayout options={options}>{children}</DrawerLayout>;
+	// return <DrawerLayout options={options}>{children}</DrawerLayout>;
+	return <Container sx={{ my: 4 }}>{children}</Container>;
 };
 
 export default Layout;
