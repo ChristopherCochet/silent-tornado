@@ -1,13 +1,14 @@
 from sqlalchemy.orm import Session
 
-from .. import models, schemas
+from .. import models
+from ..schemas.question import QuestionCreate, QuestionUpdate
 
 
 def get_question_by_id(db: Session, question_id: int):
     return db.query(models.Question).filter(models.Question.id == question_id).first()
 
 
-def create_question(db: Session, question_create_input: schemas.QuestionCreate):
+def create_question(db: Session, question_create_input: QuestionCreate):
     db_question = models.Question(**question_create_input.dict())
     db.add(db_question)
     db.commit()
@@ -17,7 +18,9 @@ def create_question(db: Session, question_create_input: schemas.QuestionCreate):
 
 
 def update_question(
-    db: Session, question_id: int, question_update_input: schemas.QuestionUpdate
+    db: Session,
+    question_id: int,
+    question_update_input: QuestionUpdate,
 ):
     db_question = get_question_by_id(db, question_id=question_id)
     for attr, value in question_update_input.dict().items():

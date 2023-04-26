@@ -6,7 +6,10 @@ from ..db.crud.question import (
     update_question,
 )
 from ..dependencies.security import get_current_user
-from ..db import schemas, database
+from ..db import database
+from ..db.schemas.question import QuestionCreate, QuestionUpdate
+from ..db.schemas.question_option import QuestionOptionCreate
+from ..db.schemas.user import User
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -28,13 +31,13 @@ def get(
 
 @router.post("/")
 def create(
-    question_create_input: schemas.QuestionCreate,
+    question_create_input: QuestionCreate,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     db_question = create_question(db=db, question_create_input=question_create_input)
     for i in range(4):
-        default_question_option = schemas.QuestionOptionCreate(
+        default_question_option = QuestionOptionCreate(
             question_id=db_question.id, text=f"Option {i+1}", score=0
         )
 
@@ -46,9 +49,9 @@ def create(
 @router.put("/{question_id}")
 def update(
     question_id: int,
-    question_update_input: schemas.QuestionUpdate,
+    question_update_input: QuestionUpdate,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     db_question = get_question_by_id(db, question_id=question_id)
     if db_question is None:
@@ -63,7 +66,7 @@ def update(
 def delete(
     question_id: int,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     db_question = get_question_by_id(db, question_id=question_id)
     if db_question is None:

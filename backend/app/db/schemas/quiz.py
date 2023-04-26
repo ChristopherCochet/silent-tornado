@@ -1,0 +1,32 @@
+from pydantic import BaseModel
+from .question import Question
+
+
+class QuizBase(BaseModel):
+    title: str
+    slug: str = None
+    introduction: str = None
+    show_company_logo: bool = False
+    background_image_url: str = None
+    main_color: str = None
+    low_score_text: str = None
+    medium_score_text: str = None
+    high_score_text: str = None
+    low_medium_cutoff: int = None
+    medium_high_cutoff: int = None
+
+
+class QuizCreate(QuizBase):
+    pass
+
+
+class QuizUpdate(QuizBase):
+    pass
+
+
+class Quiz(QuizBase):
+    id: int
+    questions: list[Question] = []
+
+    class Config:
+        orm_mode = True

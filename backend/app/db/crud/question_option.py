@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 
-from .. import models, schemas
+from .. import models
+from ..schemas.question_option import QuestionOptionCreate, QuestionOptionUpdate
 
 
 def get_question_option_by_id(db: Session, question_option_id: int):
@@ -20,7 +21,7 @@ def get_question_option_by_question_id(db: Session, question_id: int):
     )
 
 
-def create_question_option(db: Session, question_option: schemas.QuestionOptionCreate):
+def create_question_option(db: Session, question_option: QuestionOptionCreate):
     db_question_option = models.QuestionOption(**question_option.dict())
     db.add(db_question_option)
     db.commit()
@@ -30,7 +31,9 @@ def create_question_option(db: Session, question_option: schemas.QuestionOptionC
 
 
 def update_question_option(
-    db: Session, question_option_id: int, question_option: schemas.QuestionOptionCreate
+    db: Session,
+    question_option_id: int,
+    question_option: QuestionOptionUpdate,
 ):
     db_question_option = get_question_option_by_id(
         db, question_option_id=question_option_id

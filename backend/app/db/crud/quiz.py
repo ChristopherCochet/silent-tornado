@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 
-from .. import models, schemas
+from .. import models
+from ..schemas.quiz import QuizCreate, QuizUpdate
 
 
 def get_quiz_by_id(db: Session, quiz_id: int):
@@ -28,7 +29,7 @@ def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100):
     )
 
 
-def create_quiz(db: Session, quiz: schemas.QuizUpdate, user_id: int):
+def create_quiz(db: Session, quiz: QuizCreate, user_id: int):
     db_quiz = models.Quiz(title=quiz.title, user_id=user_id)
     db.add(db_quiz)
     db.commit()
@@ -37,7 +38,7 @@ def create_quiz(db: Session, quiz: schemas.QuizUpdate, user_id: int):
     return db_quiz
 
 
-def update_quiz(db: Session, quiz_id: int, quiz: schemas.QuizCreate):
+def update_quiz(db: Session, quiz_id: int, quiz: QuizUpdate):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
     for attr, value in quiz.dict().items():
         setattr(db_quiz, attr, value)

@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 
-from .. import models, schemas
+from .. import models
+from ..schemas.submission import SubmissionCreate, SubmissionUpdate
 
 
 def get_submission_by_id(db: Session, submission_id: int):
@@ -20,7 +21,7 @@ def get_submissions_by_quiz_id(db: Session, quiz_id: int):
     )
 
 
-def create_submission(db: Session, submission: schemas.SubmissionCreate):
+def create_submission(db: Session, submission: SubmissionCreate):
     db_submission = models.Submission(quiz_id=submission.quiz_id)
     db.add(db_submission)
     db.commit()
@@ -28,7 +29,7 @@ def create_submission(db: Session, submission: schemas.SubmissionCreate):
     return db_submission
 
 
-def update_submission(db: Session, submission: schemas.SubmissionUpdate):
+def update_submission(db: Session, submission: SubmissionUpdate):
     db_submission = get_submission_by_id(db, submission_id=submission.id)
     for key, value in submission.dict().items():
         setattr(db_submission, key, value)

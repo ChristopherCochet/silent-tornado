@@ -1,6 +1,8 @@
 from ..dependencies.security import get_current_user
 from ..db.crud.answer import delete_answer, get_answer_by_id, update_answer
-from ..db import schemas, database
+from ..db.schemas.answer import AnswerUpdate
+from ..db.schemas.user import User
+from ..db import database
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -24,9 +26,9 @@ def get(
 @router.put("/{answer_id}")
 def update(
     answer_id: int,
-    answer: schemas.AnswerCreate,
+    answer: AnswerUpdate,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     db_answer = get_answer_by_id(db, answer_id=answer_id)
     if db_answer is None:
@@ -43,7 +45,7 @@ def update(
 def delete(
     answer_id: int,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     db_answer = get_answer_by_id(db, answer_id=answer_id)
     if db_answer is None:

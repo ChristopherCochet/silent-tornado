@@ -1,8 +1,9 @@
-from typing import List
-from ..dependencies.security import get_current_user
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from ..db import schemas, database
+
+from ..dependencies.security import get_current_user
+from ..db import database
+from ..db.schemas.user import User, UserUpdate
 from ..db.crud.user import (
     get_user_by_id,
     update_user,
@@ -12,11 +13,11 @@ from ..db.crud.user import (
 router = APIRouter()
 
 
-@router.get("/user/{user_id}", response_model=schemas.User)
+@router.get("/user/{user_id}", response_model=User)
 def get(
     user_id: int,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     if current_user.id != user_id:
         raise HTTPException(status_code=403, detail="Forbidden")
@@ -26,12 +27,12 @@ def get(
     return db_user
 
 
-@router.put("/user/{user_id}", response_model=schemas.User)
+@router.put("/user/{user_id}", response_model=User)
 def update(
     user_id: int,
-    user_update_data: schemas.UserUpdate,
+    user_update_data: UserUpdate,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     if current_user.id != user_id:
         raise HTTPException(status_code=403, detail="Forbidden")
@@ -45,7 +46,7 @@ def update(
 
 @router.get("/me")
 def get_me(
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     if current_user is None:
         return None

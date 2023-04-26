@@ -9,7 +9,9 @@ from ..db.crud.submission import (
     get_submissions_by_quiz_id,
     update_submission,
 )
-from ..db import schemas, database
+from ..db import database
+from ..db.schemas.submission import SubmissionUpdate, SubmissionCreate, Submission
+from ..db.schemas.user import User
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -20,7 +22,7 @@ router.prefix = "/submission"
 
 @router.post("/")
 def create(
-    submission: schemas.SubmissionCreate,
+    submission: SubmissionCreate,
     db: Session = Depends(database.get_db),
 ):
     db_submission = create_submission(db=db, submission=submission)
@@ -39,7 +41,7 @@ def create(
 def get_all_by_quiz_id(
     quiz_id: int,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
     if db_quiz.user_id != current_user.id:
@@ -62,9 +64,9 @@ def get(
 @router.put("/{submission_id}")
 def update(
     submission_id: int,
-    submission: schemas.SubmissionUpdate,
+    submission: SubmissionUpdate,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     db_submission = get_submission_by_id(db, submission_id=submission_id)
     if db_submission is None:
@@ -81,7 +83,7 @@ def update(
 def delete(
     submission_id: int,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     db_submission = get_submission_by_id(db, submission_id=submission_id)
     if db_submission is None:

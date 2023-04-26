@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 
-from .. import models, schemas
+from .. import models
+from ..schemas.user import UserCreate, UserUpdate
 
 
 def get_user_by_email(db: Session, email: str):
@@ -17,7 +18,7 @@ def get_user_by_id(db: Session, user_id: int):
     return db.query(models.User).filter(models.User.id == user_id).first()
 
 
-def create_user(db: Session, user: schemas.UserCreate):
+def create_user(db: Session, user: UserCreate):
     db_user = models.User(email=user.email, name=user.name, company_id=user.company_id)
     db.add(db_user)
     db.commit()
@@ -26,7 +27,7 @@ def create_user(db: Session, user: schemas.UserCreate):
     return db_user
 
 
-def update_user(db: Session, user_id: int, user: schemas.UserUpdate):
+def update_user(db: Session, user_id: int, user: UserUpdate):
     db_user = get_user_by_id(db, user_id=user_id)
     for attr, value in user.dict().items():
         setattr(db_user, attr, value)

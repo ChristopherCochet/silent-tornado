@@ -7,7 +7,8 @@ from ..db.crud.company import create_company
 
 from ..dependencies.security import get_current_user
 
-from ..db import schemas
+from ..db.schemas.user import UserCreate, UserRegister, User
+from ..db.schemas.company import CompanyCreate
 
 from ..utils.email import send_mail
 
@@ -79,7 +80,7 @@ def verify_token(token: str, response: Response):
 @router.get("/logout")
 def logout(
     response: Response,
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     response.delete_cookie(key="auth_token")
     return "Successfully logged out"
@@ -87,15 +88,16 @@ def logout(
 
 @router.post("/register")
 def register_user(
-    registration_data: schemas.UserRegister, db: Session = Depends(database.get_db)
+    registration_data: UserRegister, db: Session = Depends(database.get_db)
 ):
     check_existing_email(db=db, email=registration_data.email)
 
     db_company = create_company(
-        db=db, company=schemas.CompanyCreate(name=registration_data.company_name)
+        db=db,
+        company=CompanyCreate(name=registration_data.company_name),
     )
 
-    user_registration_data = schemas.UserCreate(
+    user_registration_data = UserCreate(
         email=registration_data.email,
         name=registration_data.name,
         company_id=db_company.id,

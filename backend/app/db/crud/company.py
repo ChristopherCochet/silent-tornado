@@ -1,13 +1,14 @@
 from sqlalchemy.orm import Session
 
-from .. import models, schemas
+from .. import models
+from ..schemas.company import CompanyCreate, CompanyUpdate
 
 
 def get_company_by_id(db: Session, company_id: int):
     return db.query(models.Company).filter(models.Company.id == company_id).first()
 
 
-def create_company(db: Session, company: schemas.CompanyCreate):
+def create_company(db: Session, company: CompanyCreate):
     db_company = models.Company(name=company.name)
     db.add(db_company)
     db.commit()
@@ -16,7 +17,7 @@ def create_company(db: Session, company: schemas.CompanyCreate):
     return db_company
 
 
-def update_company(db: Session, company_id: int, company: schemas.CompanyUpdate):
+def update_company(db: Session, company_id: int, company: CompanyUpdate):
     db_company = get_company_by_id(db, company_id=company_id)
     for key, value in company.dict().items():
         setattr(db_company, key, value)

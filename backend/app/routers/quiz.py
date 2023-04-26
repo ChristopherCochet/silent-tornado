@@ -7,7 +7,9 @@ from ..db.crud.quiz import (
     get_quiz_by_slug,
     update_quiz,
 )
-from ..db import schemas, database
+from ..db import database
+from ..db.schemas.quiz import QuizUpdate, QuizCreate, Quiz
+from ..db.schemas.user import User
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
 
@@ -16,10 +18,10 @@ router = APIRouter()
 router.prefix = "/quiz"
 
 
-@router.get("/all", response_model=list[schemas.Quiz])
+@router.get("/all", response_model=list[Quiz])
 async def get_all_by_user(
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
     skip: int = 0,
     limit: int = 100,
 ):
@@ -29,7 +31,7 @@ async def get_all_by_user(
     return db_quizzes
 
 
-@router.get("/id/{quiz_id}", response_model=schemas.Quiz)
+@router.get("/id/{quiz_id}", response_model=Quiz)
 async def get(
     quiz_id: int,
     db: Session = Depends(database.get_db),
@@ -40,7 +42,7 @@ async def get(
     return db_quiz
 
 
-@router.get("/slug/{slug}", response_model=schemas.Quiz)
+@router.get("/slug/{slug}", response_model=Quiz)
 async def get_by_slug(slug: str, db: Session = Depends(database.get_db)):
     db_quiz = get_quiz_by_slug(db, slug=slug)
     if db_quiz is None:
@@ -48,21 +50,21 @@ async def get_by_slug(slug: str, db: Session = Depends(database.get_db)):
     return db_quiz
 
 
-@router.post("/", response_model=schemas.Quiz)
+@router.post("/", response_model=Quiz)
 async def create(
-    quiz: schemas.QuizCreate,
+    quiz: QuizCreate,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     return create_quiz(db=db, quiz=quiz, user_id=current_user.id)
 
 
-@router.put("/{quiz_id}", response_model=schemas.Quiz)
+@router.put("/{quiz_id}", response_model=Quiz)
 async def update(
     quiz_id: int,
-    quiz: schemas.QuizCreate,
+    quiz: QuizCreate,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
     if db_quiz is None:
@@ -75,7 +77,7 @@ async def update(
 async def delete(
     quiz_id: int,
     db: Session = Depends(database.get_db),
-    current_user: schemas.User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
     if db_quiz is None:
