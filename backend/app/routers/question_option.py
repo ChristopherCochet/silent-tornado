@@ -6,7 +6,11 @@ from ..db.crud.question_option import (
     update_question_option,
 )
 from ..db import database
-from ..db.schemas.question_option import QuestionOptionUpdate, QuestionOptionCreate
+from ..db.schemas.question_option import (
+    QuestionOptionUpdate,
+    QuestionOptionCreate,
+    QuestionOption,
+)
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
@@ -16,7 +20,7 @@ router = APIRouter()
 router.prefix = "/question_option"
 
 
-@router.get("/{question_option_id}")
+@router.get("/{question_option_id}", response_model=QuestionOption)
 def get(
     question_option_id: int,
     db: Session = Depends(database.get_db),
@@ -29,7 +33,7 @@ def get(
     return db_question_option
 
 
-@router.post("/")
+@router.post("/", response_model=QuestionOption)
 def create(
     question_option: QuestionOptionCreate,
     db: Session = Depends(database.get_db),
@@ -39,7 +43,7 @@ def create(
     return db_question_option
 
 
-@router.put("/{question_option_id}")
+@router.put("/{question_option_id}", response_model=QuestionOption)
 def update(
     question_option_id: int,
     question_option: QuestionOptionUpdate,

@@ -39,7 +39,7 @@ const SubmitQuizCard = (props: Props) => {
 		...submission,
 	};
 
-	const { control, handleSubmit } = useForm<Submission>({
+	const { control, handleSubmit } = useForm<Partial<Submission>>({
 		defaultValues,
 	});
 

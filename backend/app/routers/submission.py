@@ -27,17 +27,17 @@ def create(
 ):
     db_submission = create_submission(db=db, submission=submission)
     # Create answers for submission
-    for answer in submission.answers:
-        answer.submission_id = db_submission.id
-        create_answer(db=db, answer=answer)
+    # for answer in submission.answers:
+    #     answer.submission_id = db_submission.id
+    #     create_answer(db=db, answer=answer)
 
     # Compute score for submission
-    compute_submission_score(db=db, submission_id=db_submission.id)
+    # compute_submission_score(db=db, submission_id=db_submission.id)
 
     return db_submission
 
 
-@router.get("/all")
+@router.get("/all", response_model=Submission)
 def get_all_by_quiz_id(
     quiz_id: int,
     db: Session = Depends(database.get_db),
@@ -50,7 +50,7 @@ def get_all_by_quiz_id(
     return get_submissions_by_quiz_id(db, quiz_id=quiz_id)
 
 
-@router.get("/id/{submission_id}")
+@router.get("/id/{submission_id}", response_model=Submission)
 def get(
     submission_id: int,
     db: Session = Depends(database.get_db),
@@ -61,7 +61,7 @@ def get(
     return db_submission
 
 
-@router.put("/{submission_id}")
+@router.put("/{submission_id}", response_model=Submission)
 def update(
     submission_id: int,
     submission: SubmissionUpdate,

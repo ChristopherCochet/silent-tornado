@@ -1,6 +1,4 @@
 "use client";
-import PreviewQuestion from "@/app/(protected)/dashboard/quiz/[quizId]/(question)/PreviewQuestion";
-import { Answer } from "@/interfaces/Answer";
 import { Question } from "@/interfaces/Question";
 import { Submission } from "@/interfaces/Submission";
 import { ChevronLeft, ChevronRight } from "@mui/icons-material";
@@ -13,11 +11,11 @@ import {
 	CardHeader,
 	LinearProgress,
 } from "@mui/material";
+import QuestionPreview from "./QuestionPreview";
 
 type Props = {
 	question: Question;
 	submission: Submission;
-	setSubmission: (submission: Submission) => void;
 	index: number;
 	handleClickPrevious: () => void;
 	handleClickNext: () => void;
@@ -31,7 +29,6 @@ const QuestionCard = (props: Props) => {
 		handleClickPrevious,
 		handleClickNext,
 		submission,
-		setSubmission,
 		totalSteps,
 	} = props;
 
@@ -39,32 +36,7 @@ const QuestionCard = (props: Props) => {
 		<Card>
 			<CardHeader title={`Question ${index + 1}`} />
 			<CardContent>
-				<PreviewQuestion
-					question={question}
-					selectedAnswer={
-						submission?.answers?.find(
-							(answer) => answer.questionId === question.id
-						)?.questionOptionId!
-					}
-					onChangeAnswer={(questionOptionId: number) => {
-						const newAnswers = submission?.answers.map(
-							(answer: Answer) => {
-								if (answer.questionId === question.id) {
-									return {
-										...answer,
-										questionId: question.id,
-										questionOptionId,
-									};
-								}
-								return answer;
-							}
-						);
-						setSubmission({
-							...submission,
-							answers: newAnswers,
-						});
-					}}
-				/>
+				<QuestionPreview question={question} submission={submission} />
 			</CardContent>
 			<CardActions>
 				<Box

@@ -3,12 +3,12 @@ from pydantic import BaseModel
 
 
 class SubmissionBase(BaseModel):
-    email: str
-    answers: list[Answer] = []
+    quiz_id: int
+    email: str = None
 
 
 class SubmissionCreate(SubmissionBase):
-    quiz_id: int
+    pass
 
 
 class SubmissionUpdate(SubmissionBase):
@@ -17,8 +17,8 @@ class SubmissionUpdate(SubmissionBase):
 
 class Submission(SubmissionBase):
     id: int
-    quiz_id: int
-    score: int
+    score: int = None
+    answers: list[Answer] = []
 
     class Config:
         orm_mode = True

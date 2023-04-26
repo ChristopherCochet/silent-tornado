@@ -17,7 +17,6 @@ class AnswerUpdate(AnswerBase):
 
 class Answer(AnswerBase):
     id: int
-    submission_id: int
 
     class Config:
         orm_mode = True

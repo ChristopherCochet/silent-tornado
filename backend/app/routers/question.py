@@ -7,7 +7,7 @@ from ..db.crud.question import (
 )
 from ..dependencies.security import get_current_user
 from ..db import database
-from ..db.schemas.question import QuestionCreate, QuestionUpdate
+from ..db.schemas.question import QuestionCreate, QuestionUpdate, Question
 from ..db.schemas.question_option import QuestionOptionCreate
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
@@ -18,7 +18,7 @@ router = APIRouter()
 router.prefix = "/question"
 
 
-@router.get("/{question_id}")
+@router.get("/{question_id}", response_model=Question)
 def get(
     question_id: int,
     db: Session = Depends(database.get_db),
@@ -29,7 +29,7 @@ def get(
     return db_question
 
 
-@router.post("/")
+@router.post("/", response_model=Question)
 def create(
     question_create_input: QuestionCreate,
     db: Session = Depends(database.get_db),
@@ -46,7 +46,7 @@ def create(
     return db_question
 
 
-@router.put("/{question_id}")
+@router.put("/{question_id}", response_model=Question)
 def update(
     question_id: int,
     question_update_input: QuestionUpdate,

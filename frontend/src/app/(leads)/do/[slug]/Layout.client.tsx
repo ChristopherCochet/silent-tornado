@@ -10,19 +10,8 @@ type Props = {
 };
 
 const Layout = (props: Props) => {
-	const { children, quiz } = props;
+	const { children } = props;
 
-	/* 	const { questions = [] } = quiz;
-
-	const options = questions.map((question, index) => {
-		return {
-			title: `Question ${index + 1}`,
-			url: `/do/${quiz.slug}?id=${index}`,
-			icon: <CircledNumberIcon index={index + 1} />,
-		};
-	}); */
-
-	// return <DrawerLayout options={options}>{children}</DrawerLayout>;
 	return <Container sx={{ my: 4 }}>{children}</Container>;
 };
 

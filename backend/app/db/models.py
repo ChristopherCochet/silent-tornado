@@ -56,6 +56,7 @@ class Question(Base):
     id = Column(Integer, primary_key=True, index=True)
     text = Column(String)
     quiz_id = Column(Integer, ForeignKey("quizzes.id"))
+
     options = relationship("QuestionOption", backref=backref("question"))
 
 
@@ -75,6 +76,7 @@ class Submission(Base):
     email = Column(String)
     quiz_id = Column(Integer, ForeignKey("quizzes.id"))
     score = Column(Integer)
+
     answers = relationship("Answer", backref=backref("submission"))
 
 

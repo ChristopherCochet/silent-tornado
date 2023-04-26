@@ -1,6 +1,11 @@
 from ..dependencies.security import get_current_user
-from ..db.crud.answer import delete_answer, get_answer_by_id, update_answer
-from ..db.schemas.answer import AnswerUpdate
+from ..db.crud.answer import (
+    create_answer,
+    delete_answer,
+    get_answer_by_id,
+    update_answer,
+)
+from ..db.schemas.answer import AnswerCreate, AnswerUpdate, Answer
 from ..db.schemas.user import User
 from ..db import database
 from sqlalchemy.orm import Session
@@ -12,7 +17,15 @@ router = APIRouter()
 router.prefix = "/answer"
 
 
-@router.get("/{answer_id}")
+@router.post("/", response_model=Answer)
+def create(
+    answer: AnswerCreate,
+    db: Session = Depends(database.get_db),
+):
+    return create_answer(db, answer=answer)
+
+
+@router.get("/{answer_id}", response_model=Answer)
 def get(
     answer_id: int,
     db: Session = Depends(database.get_db),
@@ -23,7 +36,7 @@ def get(
     return db_answer
 
 
-@router.put("/{answer_id}")
+@router.put("/{answer_id}", response_model=Answer)
 def update(
     answer_id: int,
     answer: AnswerUpdate,
