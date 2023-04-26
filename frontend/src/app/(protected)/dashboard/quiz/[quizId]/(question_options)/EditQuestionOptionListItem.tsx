@@ -9,7 +9,6 @@ import mutateFetch from "@/utils/mutateFetch";
 import { Delete } from "@mui/icons-material";
 import {
 	Box,
-	Icon,
 	IconButton,
 	ListItemButton,
 	ListItemIcon,
@@ -73,9 +72,7 @@ const EditQuestionOptionListItem = (props: Props) => {
 			onMouseLeave={handleMouseLeave}
 		>
 			<ListItemIcon>
-				<Icon>
-					<Radio color="primary" checked={false} />
-				</Icon>
+				<Radio color="primary" checked={false} />
 			</ListItemIcon>
 			<Stack direction="row" spacing={1}>
 				<TextFieldController
