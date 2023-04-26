@@ -35,7 +35,7 @@ def create(
     return db_submission
 
 
-@router.get("/")
+@router.get("/all")
 def get_all_by_quiz_id(
     quiz_id: int,
     db: Session = Depends(database.get_db),
@@ -48,7 +48,7 @@ def get_all_by_quiz_id(
     return get_submissions_by_quiz_id(db, quiz_id=quiz_id)
 
 
-@router.get("/{submission_id}")
+@router.get("/id/{submission_id}")
 def get(
     submission_id: int,
     db: Session = Depends(database.get_db),
