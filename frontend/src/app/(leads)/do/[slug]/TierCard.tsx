@@ -13,14 +13,13 @@ type Props = {
 const TierCard = (props: Props) => {
 	const { quiz, submission } = props;
 
-	console.log(findTier(quiz, submission?.score || 0));
+	const value = findTier(quiz, submission?.score || 0);
+
 	return (
 		<Card>
 			<CardHeader title="Results" />
 			<CardContent>
-				<LexicalReadOnly
-					value={findTier(quiz, submission?.score || 0)}
-				/>
+				<LexicalReadOnly value={value} />
 			</CardContent>
 		</Card>
 	);

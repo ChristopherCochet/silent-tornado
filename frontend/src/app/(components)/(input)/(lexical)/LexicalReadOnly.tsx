@@ -12,14 +12,17 @@ import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
 import { Placeholder } from "./LexicalRichTextInput";
 import theme from "./Theme";
 
+import { EditorState } from "lexical";
+import GenerateHtmlPlugin from "./(plugins)/GenerateHtmlPlugin";
 import "./styles.css";
 
 type Props = {
-	value?: string;
+	value?: EditorState;
 };
 
 const LexicalReadOnly = (props: Props) => {
 	const { value } = props;
+
 	return (
 		<LexicalComposer
 			initialConfig={{
@@ -55,6 +58,7 @@ const LexicalReadOnly = (props: Props) => {
 				placeholder={<Placeholder />}
 				ErrorBoundary={LexicalErrorBoundary}
 			/>
+			<GenerateHtmlPlugin />
 		</LexicalComposer>
 	);
 };

@@ -27,12 +27,6 @@ const QuestionPreview = (props: Props) => {
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
-	console.log(
-		(submission?.answers || []).find(
-			(answer) => answer.questionId === question.id
-		)
-	);
-
 	const [value, setValue] = useState(
 		(submission?.answers || [])
 			.find((answer) => answer.questionId === question.id)
