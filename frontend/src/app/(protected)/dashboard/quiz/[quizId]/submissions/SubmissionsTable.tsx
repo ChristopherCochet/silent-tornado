@@ -1,6 +1,7 @@
 "use client";
 
 import DataTable from "@/app/(components)/DataTable";
+import { useNavigation } from "@/hooks";
 import { Submission } from "@/interfaces/Submission";
 import { GridColDef } from "@mui/x-data-grid";
 
@@ -10,8 +11,9 @@ type Props = {
 
 const SubmissionsTable = (props: Props) => {
 	const { submissions } = props;
+	const router = useNavigation();
 
-	console.log(submissions);
+	const quizId = router.params.quizId;
 
 	const columns: GridColDef<Submission>[] = [
 		{ field: "id", headerName: "ID", width: 70 },
@@ -21,10 +23,14 @@ const SubmissionsTable = (props: Props) => {
 
 	return (
 		<DataTable
-			title="submissions"
 			rows={submissions}
 			columns={columns}
 			showToolbar
+			onRowClick={(params, event) =>
+				router.push(
+					`/dashboard/quiz/${quizId}/submissions/${params.row.id}`
+				)
+			}
 		/>
 	);
 };

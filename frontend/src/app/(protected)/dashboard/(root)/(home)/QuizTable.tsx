@@ -1,5 +1,6 @@
 "use client";
 import DataTable from "@/app/(components)/DataTable";
+import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import { GridColDef } from "@mui/x-data-grid";
 
@@ -9,6 +10,7 @@ type Props = {
 
 const QuizTable = (props: Props) => {
 	const { quizzes } = props;
+	const router = useNavigation();
 
 	const columns: GridColDef[] = [
 		{ field: "id", headerName: "ID", width: 70 },
@@ -22,7 +24,14 @@ const QuizTable = (props: Props) => {
 	];
 
 	return (
-		<DataTable title="quiz" rows={quizzes} columns={columns} showToolbar />
+		<DataTable
+			rows={quizzes}
+			columns={columns}
+			showToolbar
+			onRowClick={(params, event) =>
+				router.push(`/dashboard/quiz/${params.row.id}`)
+			}
+		/>
 	);
 };
 

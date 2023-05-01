@@ -2,18 +2,22 @@
 
 import { useNavigation } from "@/hooks";
 import { Paper } from "@mui/material";
-import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
+import {
+	DataGrid,
+	DataGridProps,
+	GridColDef,
+	GridToolbar,
+} from "@mui/x-data-grid";
 import { NoRowsOverlay } from "./NoRowsOverlay";
 
-interface DataTableProps<T> {
-	title: string;
+interface DataTableProps<T> extends DataGridProps {
 	rows: T[];
 	columns: GridColDef[];
 	showToolbar?: boolean;
 }
 
 function DataTable<T>(props: DataTableProps<T>) {
-	const { title, rows, columns, showToolbar = false } = props;
+	const { rows, columns, showToolbar = false, onRowClick, ...rest } = props;
 	const router = useNavigation();
 
 	return (
@@ -26,9 +30,7 @@ function DataTable<T>(props: DataTableProps<T>) {
 			<DataGrid
 				rows={rows}
 				columns={columns}
-				onRowClick={(params, event) =>
-					router.push(`/dashboard/${title}/${params.row.id}`)
-				}
+				onRowClick={onRowClick}
 				rowSelection={false}
 				autoPageSize
 				pageSizeOptions={[5, 10, 25]}
