@@ -2,21 +2,23 @@ from pydantic import BaseModel
 
 
 class AnswerBase(BaseModel):
-    question_id: int
-    question_option_id: int
-    submission_id: int = None
+    pass
 
 
 class AnswerCreate(AnswerBase):
-    pass
+    submission_id: int
+    question_id: int
 
 
 class AnswerUpdate(AnswerBase):
-    pass
+    question_option_id: int = None
 
 
 class Answer(AnswerBase):
     id: int
+    submission_id: int
+    question_id: int
+    question_option_id: int = None
 
     class Config:
         orm_mode = True

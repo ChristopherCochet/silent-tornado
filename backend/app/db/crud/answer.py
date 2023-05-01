@@ -16,8 +16,8 @@ def get_answers_by_submission_id(db: Session, submission_id: int):
     )
 
 
-def create_answer(db: Session, answer: AnswerCreate):
-    db_answer = models.Answer(**answer.dict())
+def create_answer(db: Session, answer_create_input: AnswerCreate):
+    db_answer = models.Answer(**answer_create_input.dict())
     db.add(db_answer)
     db.commit()
     db.refresh(db_answer)

@@ -19,7 +19,14 @@ const SubmissionsTable = (props: Props) => {
 		{ field: "score", headerName: "Total score", flex: 1 },
 	];
 
-	return <DataTable rows={submissions} columns={columns} showToolbar />;
+	return (
+		<DataTable
+			title="submissions"
+			rows={submissions}
+			columns={columns}
+			showToolbar
+		/>
+	);
 };
 
 export default SubmissionsTable;

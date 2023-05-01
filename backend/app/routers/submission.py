@@ -1,3 +1,4 @@
+from ..db.schemas.answer import AnswerCreate
 from ..helpers.submission import compute_submission_score
 from ..db.crud.answer import create_answer
 from ..db.crud.quiz import get_quiz_by_id
@@ -22,22 +23,27 @@ router.prefix = "/submission"
 
 @router.post("/")
 def create(
-    submission: SubmissionCreate,
+    create_submission_input: SubmissionCreate,
     db: Session = Depends(database.get_db),
 ):
-    db_submission = create_submission(db=db, submission=submission)
-    # Create answers for submission
-    # for answer in submission.answers:
-    #     answer.submission_id = db_submission.id
-    #     create_answer(db=db, answer=answer)
+    db_questions = get_quiz_by_id(db, quiz_id=create_submission_input.quiz_id).questions
 
-    # Compute score for submission
-    # compute_submission_score(db=db, submission_id=db_submission.id)
+    db_submission = create_submission(
+        db=db, create_submission_input=create_submission_input
+    )
+    # Create answers for submission
+    for question in db_questions:
+        # Create answer create input dict with question id and submission id
+        answer_create_input = AnswerCreate(
+            question_id=question.id, submission_id=db_submission.id
+        )
+
+        create_answer(db=db, answer_create_input=answer_create_input)
 
     return db_submission
 
 
-@router.get("/all", response_model=Submission)
+@router.get("/all")
 def get_all_by_quiz_id(
     quiz_id: int,
     db: Session = Depends(database.get_db),
@@ -64,7 +70,7 @@ def get(
 @router.put("/{submission_id}", response_model=Submission)
 def update(
     submission_id: int,
-    submission: SubmissionUpdate,
+    update_submission_input: SubmissionUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -74,7 +80,7 @@ def update(
     update_submission(
         db,
         submission_id=submission_id,
-        submission=submission,
+        update_submission_input=update_submission_input,
     )
     return db_submission
 

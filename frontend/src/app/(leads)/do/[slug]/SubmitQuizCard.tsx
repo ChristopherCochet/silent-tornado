@@ -47,13 +47,12 @@ const SubmitQuizCard = (props: Props) => {
 		const newSubmission = {
 			...submission,
 			...data,
-			quizId: quiz.id,
 		};
 
 		setIsLoading(true);
 		await mutateFetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission`,
-			{ data: newSubmission, method: "POST", credentials: "include" }
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission/${submission.id}`,
+			{ data: newSubmission, method: "PUT", credentials: "include" }
 		);
 		setIsLoading(false);
 		startTransition(() => {

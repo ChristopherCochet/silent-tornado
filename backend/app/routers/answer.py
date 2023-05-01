@@ -17,14 +17,6 @@ router = APIRouter()
 router.prefix = "/answer"
 
 
-@router.post("/", response_model=Answer)
-def create(
-    answer: AnswerCreate,
-    db: Session = Depends(database.get_db),
-):
-    return create_answer(db, answer=answer)
-
-
 @router.get("/{answer_id}", response_model=Answer)
 def get(
     answer_id: int,

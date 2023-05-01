@@ -6,13 +6,14 @@ import { DataGrid, GridColDef, GridToolbar } from "@mui/x-data-grid";
 import { NoRowsOverlay } from "./NoRowsOverlay";
 
 interface DataTableProps<T> {
+	title: string;
 	rows: T[];
 	columns: GridColDef[];
 	showToolbar?: boolean;
 }
 
 function DataTable<T>(props: DataTableProps<T>) {
-	const { rows, columns, showToolbar = false } = props;
+	const { title, rows, columns, showToolbar = false } = props;
 	const router = useNavigation();
 
 	return (
@@ -26,7 +27,7 @@ function DataTable<T>(props: DataTableProps<T>) {
 				rows={rows}
 				columns={columns}
 				onRowClick={(params, event) =>
-					router.push(`/dashboard/quiz/${params.row.id}`)
+					router.push(`/dashboard/${title}/${params.row.id}`)
 				}
 				rowSelection={false}
 				autoPageSize

@@ -3,7 +3,7 @@
 import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
 import { Submission } from "@/interfaces/Submission";
-import { createAnswerForSubmission } from "@/services/answer.client";
+import { updateAnswer } from "@/services/answer.client";
 import {
 	FormControl,
 	FormControlLabel,
@@ -26,18 +26,25 @@ const QuestionPreview = (props: Props) => {
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
-	const answer = (submission?.answers || []).find(
-		(answer) => answer.questionId === question.id
+	console.log(
+		(submission?.answers || []).find(
+			(answer) => answer.questionId === question.id
+		)
 	);
 
 	const [value, setValue] = useState(
-		answer?.questionOptionId.toString() ?? ""
+		(submission?.answers || [])
+			.find((answer) => answer.questionId === question.id)
+			?.questionOptionId?.toString() ?? ""
 	);
 
 	const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
 		setValue((event.target as HTMLInputElement).value);
 
-		await createAnswerForSubmission({
+		await updateAnswer({
+			id: (submission?.answers || []).find(
+				(answer) => answer.questionId === question.id
+			)?.id,
 			submissionId: submission.id,
 			questionId: question.id,
 			questionOptionId: parseInt(
