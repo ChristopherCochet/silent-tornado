@@ -68,7 +68,7 @@ def get(
 
 
 @router.put("/{submission_id}", response_model=Submission)
-def update(
+def submit_quiz(
     submission_id: int,
     update_submission_input: SubmissionUpdate,
     db: Session = Depends(database.get_db),
@@ -82,6 +82,9 @@ def update(
         submission_id=submission_id,
         update_submission_input=update_submission_input,
     )
+
+    # Update score
+    compute_submission_score(db, submission_id=submission_id)
     return db_submission
 
 
