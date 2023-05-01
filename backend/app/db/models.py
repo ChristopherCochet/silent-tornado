@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
+from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, DateTime
 from sqlalchemy.orm import relationship, backref
 from sqlalchemy.ext.declarative import declarative_base
 
@@ -76,6 +76,7 @@ class Submission(Base):
     email = Column(String)
     quiz_id = Column(Integer, ForeignKey("quizzes.id"))
     score = Column(Integer)
+    submitted_date = Column(DateTime, nullable=True)
 
     answers = relationship("Answer", backref=backref("submission"))
 

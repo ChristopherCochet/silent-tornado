@@ -24,7 +24,7 @@ import ToolbarPlugin from "./(plugins)/ToolbarPlugin";
 import theme from "./Theme";
 import "./styles.css";
 
-function Placeholder() {
+export function Placeholder() {
 	return <div className="editor-placeholder">Enter some rich text...</div>;
 }
 

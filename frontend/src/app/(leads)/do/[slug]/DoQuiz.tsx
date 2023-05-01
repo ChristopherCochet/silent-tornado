@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 
 import LoadingSpinner from "@/app/(components)/LoadingSpinner";
 import QuestionStepper from "./QuestionStepper";
+import SubmissionPreview from "./SubmissionPreview";
 
 type Props = {
 	quiz: Quiz;
@@ -48,7 +49,11 @@ const DoQuiz = (props: Props) => {
 		return <LoadingSpinner />;
 	}
 
-	return <QuestionStepper quiz={quiz} submission={submission} />;
+	return !!submission.submittedDate ? (
+		<SubmissionPreview quiz={quiz} submission={submission} />
+	) : (
+		<QuestionStepper quiz={quiz} submission={submission} />
+	);
 };
 
 export default DoQuiz;

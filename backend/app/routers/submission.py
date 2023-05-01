@@ -15,6 +15,7 @@ from ..db.schemas.submission import SubmissionUpdate, SubmissionCreate, Submissi
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
+from datetime import datetime
 
 router = APIRouter()
 
@@ -72,12 +73,13 @@ def submit_quiz(
     submission_id: int,
     update_submission_input: SubmissionUpdate,
     db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
 ):
     db_submission = get_submission_by_id(db, submission_id=submission_id)
     if db_submission is None:
         raise HTTPException(status_code=404, detail="Submission not found")
-    update_submission(
+
+    update_submission_input.submitted_date = datetime.now()
+    db_submission = update_submission(
         db,
         submission_id=submission_id,
         update_submission_input=update_submission_input,

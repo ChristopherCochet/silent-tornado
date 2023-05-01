@@ -36,7 +36,11 @@ const QuestionCard = (props: Props) => {
 		<Card>
 			<CardHeader title={`Question ${index + 1}`} />
 			<CardContent>
-				<QuestionPreview question={question} submission={submission} />
+				<QuestionPreview
+					question={question}
+					submission={submission}
+					readOnly={!!submission.submittedDate}
+				/>
 			</CardContent>
 			<CardActions>
 				<Box

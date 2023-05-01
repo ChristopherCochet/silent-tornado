@@ -1,10 +1,12 @@
 from .answer import Answer
 from pydantic import BaseModel
+from datetime import datetime
 
 
 class SubmissionBase(BaseModel):
     quiz_id: int
     email: str = None
+    submitted_date: datetime = None
 
 
 class SubmissionCreate(SubmissionBase):

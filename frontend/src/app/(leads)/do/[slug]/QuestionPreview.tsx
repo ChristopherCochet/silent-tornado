@@ -17,10 +17,11 @@ import { ChangeEvent, useState, useTransition } from "react";
 type Props = {
 	question: Question;
 	submission: Submission;
+	readOnly?: boolean;
 };
 
 const QuestionPreview = (props: Props) => {
-	const { question, submission } = props;
+	const { question, submission, readOnly } = props;
 	const { text, options } = question;
 
 	const [isPending, startTransition] = useTransition();
@@ -39,6 +40,7 @@ const QuestionPreview = (props: Props) => {
 	);
 
 	const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
+		if (readOnly) return;
 		setValue((event.target as HTMLInputElement).value);
 
 		await updateAnswer({
@@ -70,6 +72,7 @@ const QuestionPreview = (props: Props) => {
 								value={option.id}
 								control={<Radio />}
 								label={option.text}
+								disabled={readOnly}
 							/>
 						);
 					})}

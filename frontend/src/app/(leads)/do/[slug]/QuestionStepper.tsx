@@ -16,6 +16,8 @@ const QuestionStepper = (props: Props) => {
 	const { quiz, submission } = props;
 	const { questions = [] } = quiz;
 
+	const submitted = !!submission?.submittedDate;
+
 	const [activeStep, setActiveStep] = useState(0);
 
 	const handleClickPrevious = () => setActiveStep(activeStep - 1);
@@ -34,7 +36,7 @@ const QuestionStepper = (props: Props) => {
 				/>
 			)}
 
-			{activeStep === questions.length && (
+			{activeStep === questions.length && !submitted && (
 				<SubmitQuizCard
 					quiz={quiz}
 					submission={submission}
