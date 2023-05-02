@@ -1,6 +1,6 @@
 "use client";
-import { SidebarOption } from "@/app/(components)/AppShell";
-import DrawerLayout from "@/app/(components)/DrawerLayout";
+
+import DrawerLayout, { SidebarOption } from "@/app/(components)/DrawerLayout";
 import { useNavigation } from "@/hooks";
 import {
 	Quiz as QuestionsIcon,

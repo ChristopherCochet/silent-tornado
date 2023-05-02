@@ -29,11 +29,15 @@ export default function LoginForm() {
 
 	const onSubmit = async (data: LoginFormFields) => {
 		setError(null);
+		if (!data) return;
+
 		setIsLoading(true);
-		await login(data.email)
+		await login(data?.email)
 			.then((response: Response) => {
 				if (response.status === 404) {
 					setError("User not found");
+				} else if (response.status === 500) {
+					setError("Something went wrong");
 				} else {
 					setIsSuccess(true);
 				}

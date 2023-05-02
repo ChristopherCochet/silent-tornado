@@ -52,7 +52,7 @@ def request_login(email: str, db: Session = Depends(database.get_db)):
         )
     except Exception as e:
         print(e)
-        raise HTTPException(status_code=500, detail="Email could not be sent")
+        return {"status": 500, "message": "Something went wrong"}
 
     return "Email sent to user"
 
