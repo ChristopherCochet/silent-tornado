@@ -22,7 +22,7 @@ function DataTable<T>(props: DataTableProps<T>) {
 		<Paper
 			sx={{
 				width: "100%",
-				minHeight: 200,
+				height: 500,
 			}}
 		>
 			<DataGrid
