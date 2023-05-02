@@ -15,15 +15,15 @@ const SubmissionPreview = (props: Props) => {
 
 	return (
 		<Stack spacing={2}>
-			{submission?.answers?.map((answer) => (
+			{submission?.answers?.map((answer, index) => (
 				<Card key={answer.id}>
-					<CardHeader title={`Question ${answer.questionId}`} />
+					<CardHeader title={`Question ${index + 1}`} />
 					<CardContent>
 						<QuestionPreview
 							question={
 								(quiz?.questions || []).find(
 									(question) =>
-										question?.id === answer.questionId
+										question?.id === answer?.questionId
 								)!
 							}
 							submission={submission}

@@ -22,19 +22,17 @@ type Props = {
 
 const QuestionPreview = (props: Props) => {
 	const { question, submission, readOnly } = props;
-	const { text, options } = question;
 
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
 	const [value, setValue] = useState(
 		(submission?.answers || [])
-			.find((answer) => answer.questionId === question.id)
-			?.questionOptionId?.toString() ?? ""
+			.find((answer) => answer?.questionId === question?.id)
+			?.questionOptionId?.toString() || ""
 	);
 
 	const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
-		if (readOnly) return;
 		setValue((event.target as HTMLInputElement).value);
 
 		await updateAnswer({
@@ -51,7 +49,7 @@ const QuestionPreview = (props: Props) => {
 
 	return (
 		<Stack spacing={1}>
-			<Typography>{text}</Typography>
+			<Typography>{question?.text || ""}</Typography>
 			<FormControl>
 				<RadioGroup
 					aria-labelledby="demo-controlled-radio-buttons-group"
@@ -59,13 +57,13 @@ const QuestionPreview = (props: Props) => {
 					value={value}
 					onChange={handleChange}
 				>
-					{options.map((option) => {
+					{(question?.options || []).map((option) => {
 						return (
 							<FormControlLabel
-								key={option.id}
-								value={option.id}
+								key={option?.id}
+								value={option?.id}
 								control={<Radio />}
-								label={option.text}
+								label={option?.text}
 								disabled={readOnly}
 							/>
 						);

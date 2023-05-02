@@ -76,7 +76,7 @@ const Layout = (props: Props) => {
 	const footerComponent = (
 		<ListItemButton
 			key="test-quiz"
-			onClick={() => router.push(`/do/${quiz.slug}`)}
+			onClick={() => router.newTab(`/do/${quiz.slug}`)}
 		>
 			<ListItemIcon>
 				<PsychologyAltIcon />

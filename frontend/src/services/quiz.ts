@@ -10,7 +10,12 @@ export const getQuizById = async (quizId: string): Promise<Quiz> => {
 
 export const getQuizBySlug = async (slug: string): Promise<Quiz> => {
 	return customFetch(
-		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/slug/${slug}`
+		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/slug/${slug}`,
+		{
+			next: {
+				revalidate: 60,
+			},
+		}
 	);
 };
 

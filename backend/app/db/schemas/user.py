@@ -22,7 +22,6 @@ class UserRegister(UserBase):
 
 class User(UserBase):
     id: int
-    quizzes: list[Quiz] = []
     company: Company
 
     class Config:

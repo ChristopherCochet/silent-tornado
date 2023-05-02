@@ -57,6 +57,7 @@ const SubmitQuizCard = (props: Props) => {
 		setIsLoading(false);
 		startTransition(() => {
 			router.refresh();
+			router.hardReload();
 		});
 	};
 
@@ -92,7 +93,11 @@ const SubmitQuizCard = (props: Props) => {
 						</Box>
 						<LoadingButton
 							loading={isMutating}
-							disabled={isMutating}
+							disabled={
+								isMutating ||
+								!!submission.email ||
+								!!submission.submittedDate
+							}
 							type="submit"
 							variant="contained"
 							startIcon={<SendIcon />}

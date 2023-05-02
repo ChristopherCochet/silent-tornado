@@ -49,7 +49,7 @@ const DoQuiz = (props: Props) => {
 		return <LoadingSpinner />;
 	}
 
-	return !!submission.submittedDate ? (
+	return !!submission?.submittedDate ? (
 		<SubmissionPreview quiz={quiz} submission={submission} />
 	) : (
 		<QuestionStepper quiz={quiz} submission={submission} />
