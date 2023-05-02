@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	redirect as NextRedirect,
 	useParams,

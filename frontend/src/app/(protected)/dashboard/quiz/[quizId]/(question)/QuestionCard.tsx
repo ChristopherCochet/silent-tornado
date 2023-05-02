@@ -22,7 +22,7 @@ const QuestionCard = (props: Props) => {
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
-	const [isEditing, setIsEditing] = useState(true);
+	const [isEditing, setIsEditing] = useState(false);
 	const [openDeleteWarningDialog, setOpenDeleteWarningDialog] =
 		useState(false);
 
@@ -50,7 +50,7 @@ const QuestionCard = (props: Props) => {
 	};
 
 	return (
-		<Card>
+		<Card onClick={() => setIsEditing(true)}>
 			<CardHeader
 				title={`Question ${index + 1}`}
 				action={

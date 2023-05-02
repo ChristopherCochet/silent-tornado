@@ -1,6 +1,7 @@
 "use client";
 
 import DrawerLayout, { SidebarOption } from "@/app/(components)/DrawerLayout";
+import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import {
 	Quiz as QuestionsIcon,
@@ -8,8 +9,16 @@ import {
 	Assessment as SubmissionIcon,
 	FormatListNumbered as TierIcon,
 } from "@mui/icons-material";
+import PsychologyAltIcon from "@mui/icons-material/PsychologyAlt";
 import QuizIcon from "@mui/icons-material/Quiz";
-import { Avatar, Stack, Typography } from "@mui/material";
+import {
+	Avatar,
+	ListItemButton,
+	ListItemIcon,
+	ListItemText,
+	Stack,
+	Typography,
+} from "@mui/material";
 import { ReactNode } from "react";
 
 interface Props {
@@ -21,6 +30,7 @@ const Layout = (props: Props) => {
 	const { children, quiz } = props;
 
 	const urlPrefix = `/dashboard/quiz/${quiz.id}`;
+	const router = useNavigation();
 
 	const options: SidebarOption[] = [
 		{
@@ -63,9 +73,22 @@ const Layout = (props: Props) => {
 		</Stack>
 	);
 
+	const footerComponent = (
+		<ListItemButton
+			key="test-quiz"
+			onClick={() => router.push(`/do/${quiz.slug}`)}
+		>
+			<ListItemIcon>
+				<PsychologyAltIcon />
+			</ListItemIcon>
+			<ListItemText primary="Test Quiz" />
+		</ListItemButton>
+	);
+
 	return (
 		<DrawerLayout
 			headerComponent={headerComponent}
+			footerComponent={footerComponent}
 			options={options}
 			showBackButton
 		>

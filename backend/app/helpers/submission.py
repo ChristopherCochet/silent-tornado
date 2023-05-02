@@ -17,6 +17,8 @@ def compute_submission_score(db: Session, submission_id: int):
     score = 0
     for db_answer in db_answers:
         db_answer_option = db_answer.question_option_id
+        if db_answer_option is None:
+            continue
         score = (
             score
             + get_question_option_by_id(
