@@ -18,12 +18,11 @@ class Settings(BaseSettings):
     NO_REPLY_EMAIL: str
     SENDGRID_INVITE_TEMPLATE_ID: str
     # Database
-    POSTGRES_USER_NAME: str
-    POSTGRES_PASSWORD: str
-    POSTGRES_HOST: str
-    POSTGRES_PORT: int
-    POSTGRES_DB: str
-    # GOOGLE_APPLICATION_CREDENTIALS: str
+    DB_USER: str
+    DB_PASSWORD: str
+    INSTANCE_CONNECTION_NAME: str
+    DB_PORT: int
+    DB_NAME: str
 
     class Config:
         env_file = ".env"

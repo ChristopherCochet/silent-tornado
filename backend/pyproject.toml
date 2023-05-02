@@ -15,6 +15,9 @@ psycopg2-binary = "^2.9.5"
 sendgrid = "^6.10.0"
 python-jose = {extras = ["cryptography"], version = "^3.3.0"}
 pydantic = {extras = ["dotenv"], version = "^1.10.7"}
+pg8000 = "^1.29.4"
+cloud-sql-python-connector = "^1.2.2"
+python-dotenv = "^1.0.0"
 
 
 [build-system]
