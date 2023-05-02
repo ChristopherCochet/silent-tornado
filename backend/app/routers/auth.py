@@ -21,6 +21,7 @@ from ..utils.security import (
 )
 from ..db.crud.user import create_user, get_user_by_email
 from fastapi import APIRouter, HTTPException, Depends, Response
+from fastapi.responses import JSONResponse
 
 router = APIRouter()
 
@@ -31,8 +32,7 @@ router.prefix = "/auth"
 def request_login(email: str, db: Session = Depends(database.get_db)):
     user = get_user_by_email(db, email)
     if user is None:
-        raise HTTPException(status_code=404, detail="Email not found")
-
+        return {"status": 404, "message": "User not found"}
     token_info = {
         "id": user.id,
     }

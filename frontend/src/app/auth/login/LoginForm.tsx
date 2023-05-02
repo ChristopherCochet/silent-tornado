@@ -1,6 +1,6 @@
 "use client";
 
-import mutateFetch from "@/utils/mutateFetch";
+import { login } from "@/services/auth.client";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { LoadingButton } from "@mui/lab";
 import {
@@ -25,22 +25,20 @@ export default function LoginForm() {
 
 	const [isLoading, setIsLoading] = useState(false);
 	const [isSuccess, setIsSuccess] = useState(false);
+	const [error, setError] = useState<string | null>(null);
 
 	const onSubmit = async (data: LoginFormFields) => {
+		setError(null);
 		setIsLoading(true);
-
-		const response = await mutateFetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/passwordless/request-login?email=${data.email}`,
-			{
-				method: "POST",
-			}
-		);
-
-		if (response.ok) {
-			setIsSuccess(true);
-		}
-
-		setIsLoading(false);
+		await login(data.email)
+			.then((response: Response) => {
+				if (response.status === 404) {
+					setError("User not found");
+				} else {
+					setIsSuccess(true);
+				}
+			})
+			.finally(() => setIsLoading(false));
 	};
 
 	return (
@@ -85,7 +83,7 @@ export default function LoginForm() {
 					<Typography component="h1" variant="h5">
 						Sign in
 					</Typography>
-					{isSuccess ? (
+					{!error && isSuccess && (
 						<Alert
 							severity="success"
 							sx={{
@@ -96,11 +94,17 @@ export default function LoginForm() {
 						>
 							A magic link has been sent to your email!
 						</Alert>
-					) : (
+					)}
+					{!error && !isSuccess && (
 						<Alert severity="info" sx={{ mt: 4, width: "100%" }}>
 							Welcome to Leadspotr, to login, fill in your email
 							and click the signin button. We will send a magic
 							link to your email.
+						</Alert>
+					)}
+					{error && (
+						<Alert severity="error" sx={{ mt: 4, width: "100%" }}>
+							{error}
 						</Alert>
 					)}
 					<Box
