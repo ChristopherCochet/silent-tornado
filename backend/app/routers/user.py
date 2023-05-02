@@ -44,7 +44,7 @@ def update(
     return update_user(db, user_id, user=user_update_data)
 
 
-@router.get("/me", response_model=User)
+@router.get("/me", response_model=User | None)
 def get_me(
     current_user: User = Depends(get_current_user),
 ):
