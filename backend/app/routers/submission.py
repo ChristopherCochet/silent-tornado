@@ -22,7 +22,7 @@ router = APIRouter()
 router.prefix = "/submission"
 
 
-@router.post("/")
+@router.post("/", response_model=Submission)
 def create(
     create_submission_input: SubmissionCreate,
     db: Session = Depends(database.get_db),
@@ -44,7 +44,7 @@ def create(
     return db_submission
 
 
-@router.get("/all")
+@router.get("/all", response_model=list[Submission])
 def get_all_by_quiz_id(
     quiz_id: int,
     db: Session = Depends(database.get_db),
