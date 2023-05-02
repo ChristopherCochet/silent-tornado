@@ -1,7 +1,7 @@
-"use client";
-
+import { getMe } from "@/services/auth";
 import Layout from "./Layout.client";
 
 export default async function DashboardLayout({ children }) {
-	return <Layout>{children}</Layout>;
+	const me = await getMe();
+	return <Layout me={me}>{children}</Layout>;
 }

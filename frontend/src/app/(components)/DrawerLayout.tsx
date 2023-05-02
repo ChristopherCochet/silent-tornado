@@ -56,6 +56,7 @@ const DrawerLayout = (props: Props) => {
 					},
 				}}
 			>
+				{headerComponent && <Box sx={{ mt: 2 }}>{headerComponent}</Box>}
 				<Box sx={{ overflow: "auto" }}>
 					<List>
 						{showBackButton && (
@@ -84,6 +85,7 @@ const DrawerLayout = (props: Props) => {
 						))}
 					</List>
 				</Box>
+				{footerComponent && <Box>{footerComponent}</Box>}
 			</Drawer>
 			<Box
 				component="main"

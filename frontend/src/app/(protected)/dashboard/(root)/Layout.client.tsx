@@ -1,17 +1,22 @@
+"use client";
+
 import DrawerLayout, { SidebarOption } from "@/app/(components)/DrawerLayout";
+import { User } from "@/interfaces/User";
 import {
 	Business as CompanyIcon,
 	Home as HomeIcon,
 	Settings as SettingsIcon,
 } from "@mui/icons-material";
+import { Avatar, Divider, Stack, Typography } from "@mui/material";
 import { ReactNode } from "react";
 
 type Props = {
 	children: ReactNode;
+	me: User;
 };
 
 const Layout = (props: Props) => {
-	const { children } = props;
+	const { children, me } = props;
 	const urlPrefix = "/dashboard";
 
 	const options: SidebarOption[] = [
@@ -32,7 +37,26 @@ const Layout = (props: Props) => {
 		},
 	];
 
-	return <DrawerLayout options={options}>{children}</DrawerLayout>;
+	const headerComponent = (
+		<>
+			<Stack alignItems="center" spacing={1} sx={{ mb: 2 }}>
+				<Avatar sx={{ width: 64, height: 64 }} />
+				<Stack alignItems="center">
+					<Typography variant="h6">{me.name}</Typography>
+					<Typography variant="body2" color="text.secondary">
+						Admin
+					</Typography>
+				</Stack>
+			</Stack>
+			<Divider />
+		</>
+	);
+
+	return (
+		<DrawerLayout headerComponent={headerComponent} options={options}>
+			{children}
+		</DrawerLayout>
+	);
 };
 
 export default Layout;
