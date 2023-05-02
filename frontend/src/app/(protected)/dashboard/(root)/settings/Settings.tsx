@@ -5,15 +5,8 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import { useNavigation } from "@/hooks";
 import { User } from "@/interfaces/User";
 import mutateFetch from "@/utils/mutateFetch";
-import {
-	Card,
-	CardActions,
-	CardContent,
-	CardHeader,
-	Stack,
-} from "@mui/material";
+import { Card, CardContent, CardHeader, Stack } from "@mui/material";
 import { useTransition } from "react";
-import { LogoutButton } from "./LogoutButton";
 
 type Props = {
 	user: User;
@@ -70,13 +63,6 @@ const Settings = (props: Props) => {
 					/>
 				</Stack>
 			</CardContent>
-			<CardActions
-				sx={{
-					justifyContent: "flex-end",
-				}}
-			>
-				<LogoutButton />
-			</CardActions>
 		</Card>
 	);
 };

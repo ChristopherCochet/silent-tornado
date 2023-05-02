@@ -9,6 +9,7 @@ import {
 } from "@mui/icons-material";
 import { Avatar, Divider, Stack, Typography } from "@mui/material";
 import { ReactNode } from "react";
+import { LogoutButton } from "./settings/LogoutButton";
 
 type Props = {
 	children: ReactNode;
@@ -47,6 +48,7 @@ const Layout = (props: Props) => {
 						Admin
 					</Typography>
 				</Stack>
+				<LogoutButton size="small" />
 			</Stack>
 			<Divider />
 		</>
