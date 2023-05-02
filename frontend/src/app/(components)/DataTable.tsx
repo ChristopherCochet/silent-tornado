@@ -1,6 +1,5 @@
 "use client";
 
-import { useNavigation } from "@/hooks";
 import { Paper } from "@mui/material";
 import {
 	DataGrid,
@@ -18,13 +17,12 @@ interface DataTableProps<T> extends DataGridProps {
 
 function DataTable<T>(props: DataTableProps<T>) {
 	const { rows, columns, showToolbar = false, onRowClick, ...rest } = props;
-	const router = useNavigation();
 
 	return (
 		<Paper
 			sx={{
-				height: 500,
 				width: "100%",
+				minHeight: 200,
 			}}
 		>
 			<DataGrid

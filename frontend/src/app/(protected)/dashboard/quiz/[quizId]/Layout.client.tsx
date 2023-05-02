@@ -1,24 +1,26 @@
 "use client";
 
 import DrawerLayout, { SidebarOption } from "@/app/(components)/DrawerLayout";
-import { useNavigation } from "@/hooks";
+import { Quiz } from "@/interfaces/Quiz";
 import {
 	Quiz as QuestionsIcon,
 	Settings as SettingsIcon,
 	Assessment as SubmissionIcon,
 	FormatListNumbered as TierIcon,
 } from "@mui/icons-material";
+import QuizIcon from "@mui/icons-material/Quiz";
+import { Avatar, Stack, Typography } from "@mui/material";
 import { ReactNode } from "react";
 
 interface Props {
 	children: ReactNode;
+	quiz: Quiz;
 }
 
 const Layout = (props: Props) => {
-	const { children } = props;
-	const { params } = useNavigation();
+	const { children, quiz } = props;
 
-	const urlPrefix = `/dashboard/quiz/${params.quizId}`;
+	const urlPrefix = `/dashboard/quiz/${quiz.id}`;
 
 	const options: SidebarOption[] = [
 		{
@@ -43,8 +45,30 @@ const Layout = (props: Props) => {
 		},
 	];
 
+	const headerComponent = (
+		<Stack
+			spacing={1}
+			alignItems="center"
+			justifyContent="center"
+			minHeight={100}
+			my={2}
+		>
+			<Avatar sx={{ bgcolor: (theme) => theme.palette.secondary.light }}>
+				<QuizIcon />
+			</Avatar>
+			<Stack alignItems="center">
+				<Typography variant="h6">Quiz</Typography>
+				<Typography variant="body2">{quiz.title}</Typography>
+			</Stack>
+		</Stack>
+	);
+
 	return (
-		<DrawerLayout options={options} showBackButton>
+		<DrawerLayout
+			headerComponent={headerComponent}
+			options={options}
+			showBackButton
+		>
 			{children}
 		</DrawerLayout>
 	);

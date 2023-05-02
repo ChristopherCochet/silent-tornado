@@ -41,7 +41,13 @@ const Layout = (props: Props) => {
 	const headerComponent = (
 		<>
 			<Stack alignItems="center" spacing={1} sx={{ mb: 2 }}>
-				<Avatar sx={{ width: 64, height: 64 }} />
+				<Avatar
+					sx={{
+						width: 48,
+						height: 48,
+						bgcolor: (theme) => theme.palette.secondary.light,
+					}}
+				/>
 				<Stack alignItems="center">
 					<Typography variant="h6">{me.name}</Typography>
 					<Typography variant="body2" color="text.secondary">
