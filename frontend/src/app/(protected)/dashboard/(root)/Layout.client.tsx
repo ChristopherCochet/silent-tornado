@@ -45,6 +45,7 @@ const Layout = (props: Props) => {
 				<Stack alignItems="center">
 					<Typography variant="h6">{me.name}</Typography>
 					<Typography variant="body2" color="text.secondary">
+						{/* To be replaced with me.role */}
 						Admin
 					</Typography>
 				</Stack>

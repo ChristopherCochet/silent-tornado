@@ -10,7 +10,7 @@ interface Props {
 }
 
 export const DashboardHome = (props: Props) => {
-	const { quizzes } = props;
+	const { quizzes = [] } = props;
 
 	return quizzes.length ? (
 		<Stack spacing={2}>

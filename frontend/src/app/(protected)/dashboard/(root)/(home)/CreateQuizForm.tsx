@@ -4,7 +4,7 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import { useForm } from "react-hook-form";
 
 import { useNavigation } from "@/hooks";
-import mutateFetch from "@/utils/mutateFetch";
+import { CreateQuizInput, createQuiz } from "@/services/quiz.client";
 import { LoadingButton } from "@mui/lab";
 import {
 	Button,
@@ -29,24 +29,17 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 	const [isPending, startTransition] = useTransition();
 	const isMutating = isLoading || isPending;
 
-	const defaultValues = {
+	const defaultValues: CreateQuizInput = {
 		title: "",
 	};
 
-	const { control, handleSubmit, reset } = useForm<{
-		title: string;
-	}>({ defaultValues });
+	const { control, handleSubmit, reset } = useForm<CreateQuizInput>({
+		defaultValues,
+	});
 
-	const onSubmit = async (input: { title: string }) => {
+	const onSubmit = async (input: CreateQuizInput) => {
 		setIsLoading(true);
-		await mutateFetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz`,
-			{
-				data: input,
-				method: "POST",
-				credentials: "include",
-			}
-		);
+		await createQuiz(input);
 		setIsLoading(false);
 		startTransition(() => {
 			router.refresh();
@@ -78,6 +71,7 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 							label="Title"
 							variant="outlined"
 							control={control}
+							required
 						/>
 					</Stack>
 				</DialogContent>
