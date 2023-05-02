@@ -12,12 +12,11 @@ import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
 import { Placeholder } from "./LexicalRichTextInput";
 import theme from "./Theme";
 
-import { EditorState } from "lexical";
 import GenerateHtmlPlugin from "./(plugins)/GenerateHtmlPlugin";
 import "./styles.css";
 
 type Props = {
-	value?: EditorState;
+	value?: string;
 };
 
 const LexicalReadOnly = (props: Props) => {

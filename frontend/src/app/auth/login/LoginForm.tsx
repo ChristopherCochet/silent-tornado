@@ -134,7 +134,7 @@ export default function LoginForm() {
 					</Box>
 					<Box>
 						<Typography variant="body2" color="text.secondary">
-							Don't have an account?{" "}
+							Don&lsquo;t have an account?{" "}
 							<Link href="/auth/signup">Sign Up</Link>
 						</Typography>
 					</Box>

@@ -78,7 +78,10 @@ const QuestionCard = (props: Props) => {
 				{isEditing ? (
 					<EditQuestion question={question} />
 				) : (
-					<PreviewQuestion question={question} />
+					<PreviewQuestion
+						question={question}
+						selectedAnswer={question.options[0].id}
+					/>
 				)}
 			</CardContent>
 		</Card>
