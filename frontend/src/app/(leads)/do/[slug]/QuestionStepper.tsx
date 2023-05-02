@@ -4,7 +4,7 @@ import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
 import { Stack } from "@mui/material";
 import { useState } from "react";
-import QuestionCard from "./QuestionCard";
+import QuestionStepperCard from "./QuestionStepperCard";
 import SubmitQuizCard from "./SubmitQuizCard";
 
 type Props = {
@@ -26,7 +26,7 @@ const QuestionStepper = (props: Props) => {
 	return (
 		<Stack spacing={2}>
 			{activeStep < questions.length && (
-				<QuestionCard
+				<QuestionStepperCard
 					question={questions[activeStep]}
 					submission={submission}
 					index={activeStep}

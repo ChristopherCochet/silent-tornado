@@ -11,17 +11,18 @@ import QuestionCardHeaderAction from "./QuestionCardHeaderAction";
 
 type Props = {
 	question: Question;
+	index: number;
 	isEditable?: boolean;
 };
 
 const QuestionCard = (props: Props) => {
-	const { question, isEditable = false } = props;
+	const { question, index, isEditable = false } = props;
 
 	const { id, text, options } = question;
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
-	const [isEditing, setIsEditing] = useState(false);
+	const [isEditing, setIsEditing] = useState(true);
 	const [openDeleteWarningDialog, setOpenDeleteWarningDialog] =
 		useState(false);
 
@@ -51,7 +52,7 @@ const QuestionCard = (props: Props) => {
 	return (
 		<Card>
 			<CardHeader
-				title={`Question ${id}`}
+				title={`Question ${index + 1}`}
 				action={
 					isEditable && (
 						<>

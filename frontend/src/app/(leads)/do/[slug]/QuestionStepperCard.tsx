@@ -1,4 +1,5 @@
 "use client";
+import QuestionPreview from "@/app/(components)/(submission)/QuestionPreview";
 import { Question } from "@/interfaces/Question";
 import { Submission } from "@/interfaces/Submission";
 import { ChevronLeft, ChevronRight } from "@mui/icons-material";
@@ -11,7 +12,6 @@ import {
 	CardHeader,
 	LinearProgress,
 } from "@mui/material";
-import QuestionPreview from "./QuestionPreview";
 
 type Props = {
 	question: Question;
@@ -22,7 +22,7 @@ type Props = {
 	totalSteps: number;
 };
 
-const QuestionCard = (props: Props) => {
+const QuestionStepperCard = (props: Props) => {
 	const {
 		question,
 		index,
@@ -76,4 +76,4 @@ const QuestionCard = (props: Props) => {
 	);
 };
 
-export default QuestionCard;
+export default QuestionStepperCard;

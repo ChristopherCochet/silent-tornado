@@ -9,9 +9,9 @@ import {
 } from "@/services/submission.client";
 import { useEffect, useState } from "react";
 
+import SubmissionPreview from "@/app/(components)/(submission)/SubmissionPreview";
 import LoadingSpinner from "@/app/(components)/LoadingSpinner";
 import QuestionStepper from "./QuestionStepper";
-import SubmissionPreview from "./SubmissionPreview";
 
 type Props = {
 	quiz: Quiz;

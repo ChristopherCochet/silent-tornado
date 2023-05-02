@@ -12,7 +12,6 @@ import {
 	IconButton,
 	ListItemButton,
 	ListItemIcon,
-	ListItemSecondaryAction,
 	Radio,
 	Stack,
 } from "@mui/material";
@@ -70,11 +69,17 @@ const EditQuestionOptionListItem = (props: Props) => {
 		<ListItemButton
 			onMouseEnter={handleMouseEnter}
 			onMouseLeave={handleMouseLeave}
+			sx={{
+				// on hover don't show shadow
+				"&:hover": {
+					backgroundColor: "transparent",
+				},
+			}}
 		>
 			<ListItemIcon>
 				<Radio color="primary" checked={false} />
 			</ListItemIcon>
-			<Stack direction="row" spacing={1}>
+			<Stack direction="row" spacing={1} alignItems="center">
 				<TextFieldController
 					control={control}
 					name="text"
@@ -87,13 +92,9 @@ const EditQuestionOptionListItem = (props: Props) => {
 					label="Assigned score"
 					required
 				/>
-			</Stack>
-
-			<ListItemSecondaryAction>
 				<Box
 					sx={{
 						visibility: hovered ? "visible" : "hidden",
-						display: "flex",
 					}}
 				>
 					<IconButton onClick={() => setDeleteOptionDialogOpen(true)}>
@@ -105,7 +106,7 @@ const EditQuestionOptionListItem = (props: Props) => {
 					onClose={() => setDeleteOptionDialogOpen(false)}
 					option={option}
 				/>
-			</ListItemSecondaryAction>
+			</Stack>
 		</ListItemButton>
 	);
 };
