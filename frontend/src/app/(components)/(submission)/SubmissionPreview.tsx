@@ -1,6 +1,7 @@
 "use client";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
+import { findTier } from "@/utils/findTier";
 import { Card, CardContent, CardHeader, Stack } from "@mui/material";
 import QuestionPreview from "./QuestionPreview";
 import TierCard from "./TierCard";
@@ -12,6 +13,7 @@ type Props = {
 
 const SubmissionPreview = (props: Props) => {
 	const { quiz, submission } = props;
+	const tierExists = !!findTier(quiz, submission?.score || 0);
 
 	return (
 		<Stack spacing={2}>
@@ -32,7 +34,7 @@ const SubmissionPreview = (props: Props) => {
 					</CardContent>
 				</Card>
 			))}
-			<TierCard quiz={quiz} submission={submission} />
+			{tierExists && <TierCard quiz={quiz} submission={submission} />}
 		</Stack>
 	);
 };

@@ -1,4 +1,5 @@
-import { Slider, SliderProps } from "@mui/material";
+import { type Mark } from "@mui/base/useSlider";
+import { Slider, type SliderProps } from "@mui/material";
 import {
 	Control,
 	Controller,
@@ -19,6 +20,7 @@ export type SliderRangeControllerProps<
 	control: Control<TFieldValues>;
 	controllerProps?: Partial<ControllerProps<TFieldValues, TName>>;
 };
+const minDistance = 10;
 
 export function SliderRangeController(props: SliderRangeControllerProps) {
 	const { control, name, controllerProps, ...rest } = props;
@@ -30,22 +32,46 @@ export function SliderRangeController(props: SliderRangeControllerProps) {
 			{...controllerProps}
 			render={({ field: { value, onChange } }) => {
 				const [min, max] = value || [0, 0];
-				const marks = [
+				const marks: Mark[] = [
 					{ value: 0, label: "0" },
 					{ value: min / 2, label: "Low" },
-					{ value: (max + min) / 2, label: "Medium" },
+					{ value: min, label: min },
+					...(min !== max
+						? [
+								{
+									value: (max + min) / 2,
+									label: "Medium",
+								},
+						  ]
+						: []),
 					{ value: 100 - (100 - max) / 2, label: "High" },
+					{ value: max, label: max },
 					{ value: 100, label: "100" },
 				];
 				return (
 					<Slider
 						value={[min, max]}
-						onChange={(e, newValue) => {
-							onChange(newValue || [0, 0]);
+						onChange={(e, newValue, activeThumb) => {
+							if (!Array.isArray(newValue)) {
+								return;
+							}
+
+							if (activeThumb === 0) {
+								onChange([
+									Math.min(newValue[0], max - minDistance),
+									max,
+								]);
+							} else {
+								onChange([
+									min,
+									Math.max(newValue[1], min + minDistance),
+								]);
+							}
 						}}
 						valueLabelDisplay="on"
 						size="medium"
 						marks={marks}
+						disableSwap
 						{...rest}
 					/>
 				);

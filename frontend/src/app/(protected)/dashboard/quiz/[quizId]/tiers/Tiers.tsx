@@ -40,8 +40,8 @@ export const Tiers = (props: Props) => {
 				{
 					data: {
 						...defaultValues,
-						lowMediumCutoff: cutoffRange[0],
-						mediumHighCutoff: cutoffRange[1],
+						lowMediumCutoff,
+						mediumHighCutoff,
 						...rest,
 					},
 					headers: {
