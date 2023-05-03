@@ -4,12 +4,19 @@ import { useState } from "react";
 import { Controller } from "react-hook-form";
 import { TextFieldControllerProps } from "./TextFieldController";
 
-export function NumberFieldController(props: TextFieldControllerProps) {
+interface NumberFieldControllerProps extends TextFieldControllerProps {
+	min?: number;
+	max?: number;
+}
+
+export function NumberFieldController(props: NumberFieldControllerProps) {
 	const {
 		control,
 		name,
 		controllerProps,
 		helperText,
+		max = 100,
+		min = 0,
 		variant = "outlined",
 		...rest
 	} = props;
@@ -19,8 +26,18 @@ export function NumberFieldController(props: TextFieldControllerProps) {
 		{
 			rules: {
 				required: props.required ? "This field is required" : false,
-				validate: (value: number) =>
-					isNaN(value) ? "Invalid number" : true,
+				validate: {
+					isNumber: (value: number) =>
+						!isNaN(value) || "Invalid number",
+				},
+				min: {
+					value: min,
+					message: `Must be at least ${min}`,
+				},
+				max: {
+					value: max,
+					message: `Must be at most ${max}`,
+				},
 			},
 		},
 		controllerProps || {}
@@ -50,6 +67,7 @@ export function NumberFieldController(props: TextFieldControllerProps) {
 						error={Boolean(error)}
 						helperText={helperErrorText}
 						value={renderedStringValue}
+						type="number"
 						onChange={(evt) => {
 							setStringValue(evt.target.value || "");
 							const val =

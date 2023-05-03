@@ -7,14 +7,7 @@ import { useNavigation } from "@/hooks";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import mutateFetch from "@/utils/mutateFetch";
 import { Delete } from "@mui/icons-material";
-import {
-	Box,
-	IconButton,
-	ListItemButton,
-	ListItemIcon,
-	Radio,
-	Stack,
-} from "@mui/material";
+import { Box, IconButton, ListItem, Stack } from "@mui/material";
 import { useState, useTransition } from "react";
 import DeleteQuestionOptionWarningDialog from "./DeleteQuestionOptionWarningDialog";
 
@@ -66,19 +59,16 @@ const EditQuestionOptionListItem = (props: Props) => {
 	};
 
 	return (
-		<ListItemButton
+		<ListItem
 			onMouseEnter={handleMouseEnter}
 			onMouseLeave={handleMouseLeave}
 			sx={{
-				// on hover don't show shadow
-				"&:hover": {
-					backgroundColor: "transparent",
-				},
+				pl: 0,
 			}}
 		>
-			<ListItemIcon>
-				<Radio color="primary" checked={false} />
-			</ListItemIcon>
+			{/* <ListItemIcon>
+				<Radio color="primary" checked={false} disabled />
+			</ListItemIcon> */}
 			<Stack direction="row" spacing={1} alignItems="center">
 				<TextFieldController
 					control={control}
@@ -89,7 +79,7 @@ const EditQuestionOptionListItem = (props: Props) => {
 				<NumberFieldController
 					control={control}
 					name="score"
-					label="Assigned score"
+					label="Score"
 					required
 				/>
 				<Box
@@ -107,7 +97,7 @@ const EditQuestionOptionListItem = (props: Props) => {
 					option={option}
 				/>
 			</Stack>
-		</ListItemButton>
+		</ListItem>
 	);
 };
 
