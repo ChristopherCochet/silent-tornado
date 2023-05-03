@@ -1,6 +1,5 @@
 "use client";
 
-import Box from "@mui/material/Box";
 import Tab from "@mui/material/Tab";
 import MuiTabs from "@mui/material/Tabs";
 import { ReactNode, useState } from "react";
@@ -32,7 +31,7 @@ export default function Tabs(props: TabsProps) {
 	};
 
 	return (
-		<Box sx={{ width: "100%", justifySelf: "center" }}>
+		<>
 			<MuiTabs
 				value={value}
 				onChange={handleChange}
@@ -48,6 +47,6 @@ export default function Tabs(props: TabsProps) {
 					{tab?.children}
 				</TabPanel>
 			))}
-		</Box>
+		</>
 	);
 }

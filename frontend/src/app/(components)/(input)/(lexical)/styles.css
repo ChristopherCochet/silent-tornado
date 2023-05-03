@@ -17,7 +17,7 @@
 }
 
 .App {
-	font-family: sans-serif;
+	font-family: "Roboto", sans-serif;
 	text-align: center;
 }
 
@@ -62,6 +62,20 @@ h1 {
 	outline: 0;
 	padding: 15px 10px;
 	caret-color: #444;
+}
+
+.editor-contenteditable {
+	min-height: 100px;
+	outline: rgba(0, 0, 0, 0.1) solid 2px;
+	border-radius: 2px;
+	padding: 5px 5px;
+}
+
+.editor-contenteditable:hover,
+.editor-contenteditable:focus,
+.editor-contenteditable::selection {
+	outline: #1976d2 solid 2px;
+	border-radius: 2px;
 }
 
 .editor-placeholder {

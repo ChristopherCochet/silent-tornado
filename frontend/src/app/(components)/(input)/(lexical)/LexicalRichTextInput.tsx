@@ -71,9 +71,11 @@ export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
 		>
 			<Card>
 				<ToolbarPlugin />
-				<CardContent>
+				<CardContent sx={{ minHeight: 200 }}>
 					<RichTextPlugin
-						contentEditable={<ContentEditable />}
+						contentEditable={
+							<ContentEditable className="editor-contenteditable" />
+						}
 						placeholder={<Placeholder />}
 						ErrorBoundary={LexicalErrorBoundary}
 					/>
@@ -85,9 +87,9 @@ export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
 					<LinkPlugin />
 					<AutoLinkPlugin />
 					<MarkdownShortcutPlugin transformers={TRANSFORMERS} />
+					<OnChangePlugin onChange={onChange} />
 				</CardContent>
 			</Card>
-			<OnChangePlugin onChange={onChange} />
 		</LexicalComposer>
 	);
 }

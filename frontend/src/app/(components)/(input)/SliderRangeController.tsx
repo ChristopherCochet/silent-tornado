@@ -52,6 +52,7 @@ export function SliderRangeController(props: SliderRangeControllerProps) {
 					<Slider
 						value={[min, max]}
 						onChange={(e, newValue, activeThumb) => {
+							// Prevents the slider from being dragged past the other thumb
 							if (!Array.isArray(newValue)) {
 								return;
 							}

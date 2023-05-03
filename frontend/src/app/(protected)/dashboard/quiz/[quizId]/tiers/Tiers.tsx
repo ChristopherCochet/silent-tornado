@@ -6,13 +6,7 @@ import Tabs from "@/app/(components)/(tabs)/Tabs";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import mutateFetch from "@/utils/mutateFetch";
-import {
-	Card,
-	CardContent,
-	CardHeader,
-	Stack,
-	Typography,
-} from "@mui/material";
+import { Card, CardContent, CardHeader, Stack } from "@mui/material";
 import { useTransition } from "react";
 
 type Props = { quiz: Quiz };
@@ -80,27 +74,23 @@ export const Tiers = (props: Props) => {
 	];
 
 	return (
-		<Card>
-			<CardHeader title="Tiers" />
-			<CardContent>
-				<Stack spacing={10}>
-					<Stack spacing={1}>
-						<Typography variant="h6">Score cutoffs</Typography>
-						<SliderRangeController
-							control={control}
-							name="cutoffRange"
-							step={10}
-							min={0}
-							max={100}
-							valueLabelDisplay="auto"
-						/>
-					</Stack>
-					<Stack spacing={1}>
-						<Typography variant="h6">Score tier texts</Typography>
-						<Tabs tabs={tabs} />
-					</Stack>
-				</Stack>
-			</CardContent>
-		</Card>
+		<Stack spacing={2}>
+			<Card sx={{ minHeight: 250 }}>
+				<CardHeader title="Tiers" />
+				<CardContent>
+					<SliderRangeController
+						control={control}
+						name="cutoffRange"
+						step={10}
+						min={0}
+						max={100}
+						valueLabelDisplay="auto"
+					/>
+				</CardContent>
+			</Card>
+			<Stack spacing={1}>
+				<Tabs tabs={tabs} />
+			</Stack>
+		</Stack>
 	);
 };
