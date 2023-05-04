@@ -1,8 +1,6 @@
-from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, DateTime
+from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, DateTime, Index
 from sqlalchemy.orm import relationship, backref
-from sqlalchemy.ext.declarative import declarative_base
-
-Base = declarative_base()
+from .database import Base, engine
 
 
 class User(Base):
@@ -88,3 +86,31 @@ class Answer(Base):
     question_option_id = Column(Integer, ForeignKey("question_options.id"))
     question_id = Column(Integer, ForeignKey("questions.id"))
     submission_id = Column(Integer, ForeignKey("submissions.id"))
+
+
+# Index for User table on company_id column
+Index("users_company_id_idx", User.company_id)
+
+# Index for Quiz table on user_id column
+Index("quizzes_user_id_idx", Quiz.user_id)
+
+# Index for Submission table on quiz_id column
+Index("submissions_quiz_id_idx", Submission.quiz_id)
+
+# Index for Submission table on email column
+Index("submissions_email_idx", Submission.email)
+
+# Index for Answer table on submission_id column
+Index("answers_submission_id_idx", Answer.submission_id)
+
+# Index for Answer table on question_id column
+Index("answers_question_id_idx", Answer.question_id)
+
+# Index for QuestionOption table on question_id column
+Index("question_options_question_id_idx", QuestionOption.question_id)
+
+# Index for Question table on quiz_id column
+Index("questions_quiz_id_idx", Question.quiz_id)
+
+# Add the indexes to your Base.metadata object
+Base.metadata.create_all(bind=engine)

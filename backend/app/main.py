@@ -37,14 +37,6 @@ app.add_middleware(
 )
 
 
-def get_db():
-    db = database.SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-
-
 @app.get("/")
 async def health_check():
     return "Server is running at port 8000"

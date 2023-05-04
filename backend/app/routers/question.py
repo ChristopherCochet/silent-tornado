@@ -12,6 +12,7 @@ from ..db.schemas.question_option import QuestionOptionCreate
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
+import time
 
 router = APIRouter()
 
@@ -35,13 +36,21 @@ def create(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
+    start_time_create_question = time.time()
     db_question = create_question(db=db, question_create_input=question_create_input)
+    print(f"Time to create question: {time.time() - start_time_create_question}")
+
     for i in range(4):
+        start_time_create_question_option = time.time()
         default_question_option = QuestionOptionCreate(
             question_id=db_question.id, text=f"Option {i+1}", score=0
         )
 
         create_question_option(db=db, question_option=default_question_option)
+        print(
+            f"Time to create question option: {time.time() - start_time_create_question_option}"
+        )
+    print(f"Total Time to create question: {time.time() - start_time_create_question}")
 
     return db_question
 

@@ -2,8 +2,9 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
 from sqlalchemy.engine import Engine
 from google.cloud.sql.connector import Connector, IPTypes
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.pool import QueuePool
 from dotenv import load_dotenv
-from ..config import settings
 import os
 
 load_dotenv()
@@ -46,10 +47,9 @@ def connect_with_connector() -> Engine:
             db=db_name,
             ip_type=ip_type,
         ),
+        poolclass=QueuePool,
         pool_size=5,
-        max_overflow=0,
-        pool_timeout=30,
-        pool_recycle=1800,
+        max_overflow=10,
     )
 
     # Create a sessionmaker for the engine
@@ -67,3 +67,6 @@ def get_db() -> Session:
         yield db
     finally:
         db.close()
+
+
+Base = declarative_base()
