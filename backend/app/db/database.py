@@ -1,46 +1,67 @@
 from sqlalchemy import create_engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
-from ..config import settings
-
+from sqlalchemy.orm import sessionmaker, Session
+from sqlalchemy.engine import Engine
 from google.cloud.sql.connector import Connector, IPTypes
 from dotenv import load_dotenv
+from ..config import settings
 import os
 
 load_dotenv()
-
-# The following can be used to connect to a local postgres instance
-# SQLALCHEMY_DATABASE_URI = f"postgresql://{settings.DB_USER}:{settings.DB_PASSWORD}@{settings.INSTANCE_CONNECTION_NAME}:{settings.DB_PORT}/{settings.DB_NAME}"
-# engine = create_engine(SQLALCHEMY_DATABASE_URI)
 
 os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "../../service-account.json"
 )
 
-connector = Connector()
 
+def connect_with_connector() -> Engine:
+    """
+    Initializes a connection pool for a Cloud SQL instance of Postgres.
 
-# build connection for db using Python Connector
-def getconn():
-    conn = connector.connect(
-        os.environ["INSTANCE_CONNECTION_NAME"],
-        "pg8000",
-        user=os.environ["DB_USER"],
-        password=os.environ["DB_PASSWORD"],
-        db=os.environ["DB_NAME"],
+    Uses the Cloud SQL Python Connector package.
+    """
+    # Note: Saving credentials in environment variables is convenient, but not
+    # secure - consider a more secure solution such as
+    # Cloud Secret Manager (https://cloud.google.com/secret-manager) to help
+    # keep secrets safe.
+
+    instance_connection_name = os.environ[
+        "INSTANCE_CONNECTION_NAME"
+    ]  # e.g. 'project:region:instance'
+    db_user = os.environ["DB_USER"]  # e.g. 'my-db-user'
+    db_pass = os.environ["DB_PASSWORD"]  # e.g. 'my-db-password'
+    db_name = os.environ["DB_NAME"]  # e.g. 'my-database'
+
+    ip_type = IPTypes.PRIVATE if os.environ.get("PRIVATE_IP") else IPTypes.PUBLIC
+
+    # initialize Cloud SQL Python Connector object
+    connector = Connector()
+
+    connection_pool = create_engine(
+        "postgresql+pg8000://",
+        creator=lambda: connector.connect(
+            instance_connection_name,
+            "pg8000",
+            user=db_user,
+            password=db_pass,
+            db=db_name,
+            ip_type=ip_type,
+        ),
+        pool_size=5,
+        max_overflow=0,
+        pool_timeout=30,
+        pool_recycle=1800,
     )
-    return conn
+
+    # Create a sessionmaker for the engine
+    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=connection_pool)
+
+    return connection_pool, SessionLocal
 
 
-SQLALCHEMY_DATABASE_URL = "postgresql+pg8000://"
-
-engine = create_engine(SQLALCHEMY_DATABASE_URL, creator=getconn)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
-Base = declarative_base()
+engine, SessionLocal = connect_with_connector()
 
 
-def get_db():
+def get_db() -> Session:
     db = SessionLocal()
     try:
         yield db
