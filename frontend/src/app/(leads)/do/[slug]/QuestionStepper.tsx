@@ -13,7 +13,8 @@ import {
 	Stack,
 	Typography,
 } from "@mui/material";
-import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import SubmitQuizForm from "./SubmitQuizForm";
 
 type Props = {
@@ -26,6 +27,22 @@ const QuestionStepper = (props: Props) => {
 	const { questions = [] } = quiz;
 
 	const [activeStep, setActiveStep] = useState(0);
+	const router = useRouter();
+	const searchParams = useSearchParams();
+	const pathname = usePathname();
+
+	const handleStepChange = (step: number) => {
+		setActiveStep(step);
+		router.replace(pathname + "?step=" + step, {
+			forceOptimisticNavigation: true,
+		});
+	};
+
+	useEffect(() => {
+		const step = parseInt(searchParams.get("step") || "0");
+		setActiveStep(step);
+	}, [searchParams]);
+
 	const totalSteps = questions.length + 1;
 
 	return (
@@ -39,9 +56,9 @@ const QuestionStepper = (props: Props) => {
 							<Box>
 								<Button
 									size="large"
-									onClick={() =>
-										setActiveStep(activeStep + 1)
-									}
+									onClick={() => {
+										handleStepChange(activeStep + 1);
+									}}
 									variant="contained"
 								>
 									Take Quiz!
@@ -56,7 +73,7 @@ const QuestionStepper = (props: Props) => {
 				<StepperCard
 					title={`Question ${activeStep}`}
 					activeStep={activeStep}
-					setActiveStep={setActiveStep}
+					setActiveStep={handleStepChange}
 					totalSteps={totalSteps}
 				>
 					<QuestionPreview
@@ -70,7 +87,7 @@ const QuestionStepper = (props: Props) => {
 				<StepperCard
 					title={"Submit Quiz"}
 					activeStep={activeStep}
-					setActiveStep={setActiveStep}
+					setActiveStep={handleStepChange}
 					totalSteps={totalSteps}
 					showProgressBar={false}
 					rightAction={null}
