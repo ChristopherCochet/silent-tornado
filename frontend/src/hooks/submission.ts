@@ -8,8 +8,10 @@ import {
 } from "@/services/submission.client";
 import { useEffect, useState } from "react";
 import { useLocalStorage } from "./localStorage";
+import { useNavigation } from "./navigation";
 
 function useSubmission(quiz: Quiz): Submission | undefined {
+	const router = useNavigation();
 	const [submissionId, setSubmissionId] = useLocalStorage(
 		`submissionId-${quiz.slug}`,
 		""
@@ -25,17 +27,17 @@ function useSubmission(quiz: Quiz): Submission | undefined {
 				setSubmissionId(newSubmission?.id?.toString());
 				setSubmission(newSubmission);
 			} else {
-				const existingSubmission = await getSubmissionById(
-					submissionId
-				);
-
-				// In the case that the submissionId in localStorage is invalid
-				if (!existingSubmission) {
+				try {
+					const existingSubmission = await getSubmissionById(
+						submissionId
+					);
+					setSubmission(existingSubmission);
+				} catch (error) {
+					console.log(error);
 					setSubmissionId("");
+					router.hardReload();
 					return;
 				}
-
-				setSubmission(existingSubmission);
 			}
 		}
 
