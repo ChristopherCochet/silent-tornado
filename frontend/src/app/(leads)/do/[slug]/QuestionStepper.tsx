@@ -33,7 +33,9 @@ const QuestionStepper = (props: Props) => {
 
 	const handleStepChange = (step: number) => {
 		setActiveStep(step);
-		router.replace(pathname + "?step=" + step);
+		let url = pathname;
+		if (step !== 0) url += "?step=" + step;
+		router.replace(url);
 	};
 
 	useEffect(() => {

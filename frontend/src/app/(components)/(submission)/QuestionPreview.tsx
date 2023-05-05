@@ -1,6 +1,7 @@
 "use client";
 
 import { useNavigation } from "@/hooks";
+import useDerivedStateValue from "@/hooks/derivedState";
 import { Question } from "@/interfaces/Question";
 import { Submission } from "@/interfaces/Submission";
 import { updateAnswer } from "@/services/answer.client";
@@ -12,7 +13,7 @@ import {
 	Stack,
 	Typography,
 } from "@mui/material";
-import { ChangeEvent, useState, useTransition } from "react";
+import { ChangeEvent, useTransition } from "react";
 
 type Props = {
 	question: Question;
@@ -26,10 +27,11 @@ const QuestionPreview = (props: Props) => {
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
-	const [value, setValue] = useState(
+	const [value, setValue] = useDerivedStateValue(
 		(submission?.answers || [])
 			.find((answer) => answer?.questionId === question?.id)
-			?.questionOptionId?.toString() || ""
+			?.questionOptionId?.toString() || "",
+		[question, submission]
 	);
 
 	const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
