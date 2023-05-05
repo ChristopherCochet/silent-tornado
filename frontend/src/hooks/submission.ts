@@ -28,6 +28,13 @@ function useSubmission(quiz: Quiz): Submission | undefined {
 				const existingSubmission = await getSubmissionById(
 					submissionId
 				);
+
+				// In the case that the submissionId in localStorage is invalid
+				if (!existingSubmission) {
+					setSubmissionId("");
+					return;
+				}
+
 				setSubmission(existingSubmission);
 			}
 		}
