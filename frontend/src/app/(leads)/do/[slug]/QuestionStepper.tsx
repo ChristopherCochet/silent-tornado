@@ -33,9 +33,7 @@ const QuestionStepper = (props: Props) => {
 
 	const handleStepChange = (step: number) => {
 		setActiveStep(step);
-		router.replace(pathname + "?step=" + step, {
-			forceOptimisticNavigation: true,
-		});
+		router.replace(pathname + "?step=" + step);
 	};
 
 	useEffect(() => {

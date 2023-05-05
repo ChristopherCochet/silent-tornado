@@ -10,7 +10,6 @@ import {
 
 export const useNavigation = () => {
 	const router = useRouter();
-	const searchParams = useSearchParams();
 
 	return {
 		push: (path: string) => {
@@ -18,7 +17,7 @@ export const useNavigation = () => {
 		},
 		pathName: usePathname(),
 		params: useParams(),
-		searchParams,
+		searchParams: useSearchParams(),
 		back: () => router.back(),
 		refresh: () => router.refresh(),
 		hardReload: () => {
