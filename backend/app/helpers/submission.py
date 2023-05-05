@@ -6,6 +6,11 @@ from fastapi import HTTPException
 from ..db.crud.submission import get_submission_by_id
 from ..db.crud.answer import get_answers_by_submission_id
 from uuid import UUID
+import math
+
+
+def normalize_score(total_score: int, number_of_questions: int, max_answer_score: int):
+    return math.floor((total_score / (number_of_questions * max_answer_score)) * 100)
 
 
 def compute_submission_score(db: Session, submission_id: UUID):
@@ -26,6 +31,12 @@ def compute_submission_score(db: Session, submission_id: UUID):
                 db=db, question_option_id=db_answer_option
             ).score
         )
+
+    score = normalize_score(
+        total_score=score,
+        number_of_questions=len(db_answers),
+        max_answer_score=5,
+    )
 
     print(f"The score for submission {submission_id} is {score}")
 

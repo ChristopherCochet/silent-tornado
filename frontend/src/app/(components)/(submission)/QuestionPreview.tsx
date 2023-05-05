@@ -43,9 +43,7 @@ const QuestionPreview = (props: Props) => {
 			)?.id,
 			submissionId: submission.id,
 			questionId: question.id,
-			questionOptionId: parseInt(
-				(event.target as HTMLInputElement).value
-			),
+			questionOptionId: (event.target as HTMLInputElement).value,
 		}).then(() => startTransition(() => router.refresh()));
 	};
 

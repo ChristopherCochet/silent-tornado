@@ -19,6 +19,10 @@ const DoQuiz = (props: Props) => {
 		return <LoadingSpinner />;
 	}
 
+	if (submission?.submittedDate) {
+		return <div>Quiz already submitted</div>;
+	}
+
 	return <QuestionStepper quiz={quiz} submission={submission} />;
 };
 
