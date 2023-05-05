@@ -18,7 +18,7 @@ class QuizBase(BaseModel):
 
 
 class QuizCreate(QuizBase):
-    user_id: UUID
+    pass
 
 
 class QuizUpdate(QuizBase):

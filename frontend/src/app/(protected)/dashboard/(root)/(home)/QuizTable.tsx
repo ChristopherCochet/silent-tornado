@@ -13,7 +13,6 @@ const QuizTable = (props: Props) => {
 	const router = useNavigation();
 
 	const columns: GridColDef[] = [
-		{ field: "id", headerName: "ID", width: 70 },
 		{ field: "title", headerName: "Title", flex: 1 },
 		{
 			field: "questionsLen",

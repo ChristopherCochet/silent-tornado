@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from .. import models
 from ..schemas.quiz import QuizCreate, QuizUpdate
@@ -34,6 +34,8 @@ def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100):
 
 def create_quiz(db: Session, quiz: QuizCreate, user_id: UUID):
     db_quiz = models.Quiz(title=quiz.title, user_id=user_id)
+    # Convert quiz title to snake case and append a random string to it
+    db_quiz.slug = f"{quiz.title.lower().replace(' ', '_')}_{uuid4().hex[:6]}"
     db.add(db_quiz)
     db.commit()
     db.refresh(db_quiz)

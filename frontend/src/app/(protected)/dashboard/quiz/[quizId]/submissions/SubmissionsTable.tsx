@@ -16,7 +16,6 @@ const SubmissionsTable = (props: Props) => {
 	const quizId = router.params.quizId;
 
 	const columns: GridColDef<Submission>[] = [
-		{ field: "id", headerName: "ID", width: 70 },
 		{ field: "email", headerName: "Email", flex: 1 },
 		{ field: "score", headerName: "Total score", flex: 1 },
 	];
