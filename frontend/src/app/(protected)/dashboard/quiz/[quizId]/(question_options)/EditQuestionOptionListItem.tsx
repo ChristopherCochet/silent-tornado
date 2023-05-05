@@ -1,13 +1,13 @@
 "use client";
 
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
-import { NumberFieldController } from "@/app/(components)/(input)/NumberFieldController";
+import { SelectController } from "@/app/(components)/(input)/SelectController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import mutateFetch from "@/utils/mutateFetch";
 import { Delete } from "@mui/icons-material";
-import { Box, IconButton, ListItem, Stack } from "@mui/material";
+import { Box, IconButton, ListItem, MenuItem, Stack } from "@mui/material";
 import { useState, useTransition } from "react";
 import DeleteQuestionOptionWarningDialog from "./DeleteQuestionOptionWarningDialog";
 
@@ -66,9 +66,6 @@ const EditQuestionOptionListItem = (props: Props) => {
 				pl: 0,
 			}}
 		>
-			{/* <ListItemIcon>
-				<Radio color="primary" checked={false} disabled />
-			</ListItemIcon> */}
 			<Stack direction="row" spacing={1} alignItems="center">
 				<TextFieldController
 					control={control}
@@ -76,12 +73,25 @@ const EditQuestionOptionListItem = (props: Props) => {
 					label="Option text"
 					required
 				/>
-				<NumberFieldController
+				{/* <NumberFieldController
 					control={control}
 					name="score"
 					label="Score"
 					required
-				/>
+				/> */}
+				<SelectController
+					control={control}
+					name="score"
+					label="Score"
+					required
+					type="number"
+				>
+					{Array.from({ length: 6 }, (_, i) => (
+						<MenuItem key={i} value={i}>
+							{i}
+						</MenuItem>
+					))}
+				</SelectController>
 				<Box
 					sx={{
 						visibility: hovered ? "visible" : "hidden",
