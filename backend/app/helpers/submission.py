@@ -5,9 +5,10 @@ from ..db.crud.question_option import (
 from fastapi import HTTPException
 from ..db.crud.submission import get_submission_by_id
 from ..db.crud.answer import get_answers_by_submission_id
+from uuid import UUID
 
 
-def compute_submission_score(db: Session, submission_id: int):
+def compute_submission_score(db: Session, submission_id: UUID):
     db_submission = get_submission_by_id(db, submission_id=submission_id)
     if db_submission is None:
         raise HTTPException(status_code=404, detail="Submission not found")

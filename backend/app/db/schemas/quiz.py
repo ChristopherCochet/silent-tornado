@@ -1,3 +1,4 @@
+from uuid import UUID
 from pydantic import BaseModel
 from .question import Question
 
@@ -17,7 +18,7 @@ class QuizBase(BaseModel):
 
 
 class QuizCreate(QuizBase):
-    pass
+    user_id: UUID
 
 
 class QuizUpdate(QuizBase):
@@ -25,7 +26,7 @@ class QuizUpdate(QuizBase):
 
 
 class Quiz(QuizBase):
-    id: int
+    id: UUID
     questions: list[Question] = []
 
     class Config:

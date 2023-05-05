@@ -1,3 +1,4 @@
+from uuid import UUID
 from pydantic import BaseModel
 
 
@@ -19,7 +20,7 @@ class CompanyUpdate(CompanyBase):
 
 
 class Company(CompanyBase):
-    id: int
+    id: UUID
 
     class Config:
         orm_mode = True

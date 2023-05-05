@@ -1,6 +1,6 @@
 export interface Answer {
-	id: number;
-	questionOptionId: number;
-	questionId: number;
-	submissionId: number;
+	id: string;
+	questionOptionId: string;
+	questionId: string;
+	submissionId: string;
 }

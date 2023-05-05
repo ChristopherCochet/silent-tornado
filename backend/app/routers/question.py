@@ -13,6 +13,8 @@ from ..db.schemas.user import User
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
 import time
+from uuid import UUID
+
 
 router = APIRouter()
 
@@ -21,7 +23,7 @@ router.prefix = "/question"
 
 @router.get("/{question_id}", response_model=Question)
 def get(
-    question_id: int,
+    question_id: UUID,
     db: Session = Depends(database.get_db),
 ):
     db_question = get_question_by_id(db, question_id=question_id)
@@ -36,28 +38,21 @@ def create(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    start_time_create_question = time.time()
     db_question = create_question(db=db, question_create_input=question_create_input)
-    print(f"Time to create question: {time.time() - start_time_create_question}")
 
     for i in range(4):
-        start_time_create_question_option = time.time()
         default_question_option = QuestionOptionCreate(
             question_id=db_question.id, text=f"Option {i+1}", score=0
         )
 
         create_question_option(db=db, question_option=default_question_option)
-        print(
-            f"Time to create question option: {time.time() - start_time_create_question_option}"
-        )
-    print(f"Total Time to create question: {time.time() - start_time_create_question}")
 
     return db_question
 
 
 @router.put("/{question_id}", response_model=Question)
 def update(
-    question_id: int,
+    question_id: UUID,
     question_update_input: QuestionUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
@@ -73,7 +68,7 @@ def update(
 
 @router.delete("/{question_id}")
 def delete(
-    question_id: int,
+    question_id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):

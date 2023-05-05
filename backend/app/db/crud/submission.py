@@ -1,10 +1,11 @@
 from sqlalchemy.orm import Session
+import uuid
 
 from .. import models
 from ..schemas.submission import SubmissionCreate, SubmissionUpdate
 
 
-def get_submission_by_id(db: Session, submission_id: int):
+def get_submission_by_id(db: Session, submission_id: uuid.UUID):
     return (
         db.query(models.Submission)
         .filter(models.Submission.id == submission_id)
@@ -12,7 +13,7 @@ def get_submission_by_id(db: Session, submission_id: int):
     )
 
 
-def get_submissions_by_quiz_id(db: Session, quiz_id: int):
+def get_submissions_by_quiz_id(db: Session, quiz_id: uuid.UUID):
     return (
         db.query(models.Submission)
         .filter(models.Submission.quiz_id == quiz_id)
@@ -31,7 +32,7 @@ def create_submission(db: Session, create_submission_input: SubmissionCreate):
 
 
 def update_submission(
-    db: Session, submission_id: int, update_submission_input: SubmissionUpdate
+    db: Session, submission_id: uuid.UUID, update_submission_input: SubmissionUpdate
 ):
     db_submission = get_submission_by_id(db, submission_id=submission_id)
     for key, value in update_submission_input.dict().items():
@@ -42,7 +43,7 @@ def update_submission(
     return db_submission
 
 
-def delete_submission(db: Session, submission_id: int):
+def delete_submission(db: Session, submission_id: uuid.UUID):
     db_submission = get_submission_by_id(db, submission_id=submission_id)
     if db_submission:
         db.delete(db_submission)

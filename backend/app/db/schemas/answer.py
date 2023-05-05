@@ -1,3 +1,4 @@
+from uuid import UUID
 from pydantic import BaseModel
 
 
@@ -6,19 +7,19 @@ class AnswerBase(BaseModel):
 
 
 class AnswerCreate(AnswerBase):
-    submission_id: int
-    question_id: int
+    submission_id: UUID
+    question_id: UUID
 
 
 class AnswerUpdate(AnswerBase):
-    question_option_id: int = None
+    question_option_id: UUID = None
 
 
 class Answer(AnswerBase):
-    id: int
-    submission_id: int
-    question_id: int
-    question_option_id: int = None
+    id: UUID
+    submission_id: UUID
+    question_id: UUID
+    question_option_id: UUID = None
 
     class Config:
         orm_mode = True

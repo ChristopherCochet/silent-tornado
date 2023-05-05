@@ -8,7 +8,7 @@ from ..db.crud.company import (
     get_company_by_id,
     update_company,
 )
-
+from uuid import UUID
 
 router = APIRouter()
 
@@ -28,7 +28,7 @@ def get_company_by_user(
 
 @router.get("/{company_id}", response_model=Company)
 def get(
-    company_id: int,
+    company_id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -43,7 +43,7 @@ def get(
 
 @router.put("/{company_id}", response_model=Company)
 def update(
-    company_id: int,
+    company_id: UUID,
     company: CompanyUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),

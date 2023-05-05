@@ -1,10 +1,11 @@
 from sqlalchemy.orm import Session
+import uuid
 
 from .. import models
 from ..schemas.question_option import QuestionOptionCreate, QuestionOptionUpdate
 
 
-def get_question_option_by_id(db: Session, question_option_id: int):
+def get_question_option_by_id(db: Session, question_option_id: uuid.UUID):
     return (
         db.query(models.QuestionOption)
         .filter(models.QuestionOption.id == question_option_id)
@@ -12,7 +13,7 @@ def get_question_option_by_id(db: Session, question_option_id: int):
     )
 
 
-def get_question_option_by_question_id(db: Session, question_id: int):
+def get_question_option_by_question_id(db: Session, question_id: uuid.UUID):
     return (
         db.query(models.QuestionOption)
         .filter(models.QuestionOption.question_id == question_id)
@@ -22,7 +23,9 @@ def get_question_option_by_question_id(db: Session, question_id: int):
 
 
 def create_question_option(db: Session, question_option: QuestionOptionCreate):
-    db_question_option = models.QuestionOption(**question_option.dict())
+    db_question_option = models.QuestionOption(
+        id=uuid.uuid4(), **question_option.dict()
+    )
     db.add(db_question_option)
     db.commit()
     db.refresh(db_question_option)
@@ -32,7 +35,7 @@ def create_question_option(db: Session, question_option: QuestionOptionCreate):
 
 def update_question_option(
     db: Session,
-    question_option_id: int,
+    question_option_id: uuid.UUID,
     question_option: QuestionOptionUpdate,
 ):
     db_question_option = get_question_option_by_id(
@@ -46,7 +49,7 @@ def update_question_option(
     return db_question_option
 
 
-def delete_question_option(db: Session, question_option_id: int):
+def delete_question_option(db: Session, question_option_id: uuid.UUID):
     db_question_option = get_question_option_by_id(
         db, question_option_id=question_option_id
     )

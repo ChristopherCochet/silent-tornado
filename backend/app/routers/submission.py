@@ -16,6 +16,8 @@ from ..db.schemas.user import User
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
 from datetime import datetime
+from uuid import UUID
+
 
 router = APIRouter()
 
@@ -46,7 +48,7 @@ def create(
 
 @router.get("/all", response_model=list[Submission])
 def get_all_by_quiz_id(
-    quiz_id: int,
+    quiz_id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -59,7 +61,7 @@ def get_all_by_quiz_id(
 
 @router.get("/id/{submission_id}", response_model=Submission)
 def get(
-    submission_id: int,
+    submission_id: UUID,
     db: Session = Depends(database.get_db),
 ):
     db_submission = get_submission_by_id(db, submission_id=submission_id)
@@ -70,7 +72,7 @@ def get(
 
 @router.put("/{submission_id}", response_model=Submission)
 def submit_quiz(
-    submission_id: int,
+    submission_id: UUID,
     update_submission_input: SubmissionUpdate,
     db: Session = Depends(database.get_db),
 ):
@@ -92,7 +94,7 @@ def submit_quiz(
 
 @router.delete("/{submission_id}")
 def delete(
-    submission_id: int,
+    submission_id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):

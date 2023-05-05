@@ -1,8 +1,8 @@
 import { Answer } from "./Answer";
 
 export interface Submission {
-	id: number;
-	quizId: number;
+	id: string;
+	quizId: string;
 	email?: string;
 	score?: number;
 	answers: Answer[];

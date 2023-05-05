@@ -1,3 +1,4 @@
+from uuid import UUID
 from pydantic import BaseModel
 
 
@@ -7,7 +8,7 @@ class QuestionOptionBase(BaseModel):
 
 
 class QuestionOptionCreate(QuestionOptionBase):
-    question_id: int
+    question_id: UUID
 
 
 class QuestionOptionUpdate(QuestionOptionBase):
@@ -15,8 +16,8 @@ class QuestionOptionUpdate(QuestionOptionBase):
 
 
 class QuestionOption(QuestionOptionBase):
-    id: int
-    question_id: int
+    id: UUID
+    question_id: UUID
 
     class Config:
         orm_mode = True

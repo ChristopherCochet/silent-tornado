@@ -2,6 +2,7 @@ from datetime import timedelta, datetime
 from typing import Optional
 from app.config import settings
 from jose import jwt
+import uuid
 
 
 def generate_jwt(
@@ -10,6 +11,10 @@ def generate_jwt(
     secret_key: str = settings.ACCESS_TOKEN_SECRET_KEY,
     expires_delta: timedelta = timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS),
 ):
+    for key, value in data.items():
+        if isinstance(value, uuid.UUID):
+            data[key] = str(value)
+
     to_encode = data.copy()
     expire = datetime.utcnow() + expires_delta
 

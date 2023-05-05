@@ -8,6 +8,7 @@ from ..db.crud.user import (
     get_user_by_id,
     update_user,
 )
+from uuid import UUID
 
 
 router = APIRouter()
@@ -15,7 +16,7 @@ router = APIRouter()
 
 @router.get("/user/{user_id}", response_model=User)
 def get(
-    user_id: int,
+    user_id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -29,7 +30,7 @@ def get(
 
 @router.put("/user/{user_id}", response_model=User)
 def update(
-    user_id: int,
+    user_id: UUID,
     user_update_data: UserUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),

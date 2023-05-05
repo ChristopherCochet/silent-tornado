@@ -1,15 +1,17 @@
-from sqlalchemy import Column, Integer, String, Boolean, ForeignKey, DateTime, Index
+import uuid
+from sqlalchemy import Column, String, Boolean, ForeignKey, DateTime, Index, Integer
 from sqlalchemy.orm import relationship, backref
 from .database import Base, engine
+from sqlalchemy.dialects.postgresql import UUID
 
 
 class User(Base):
     __tablename__ = "users"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     name = Column(String)
     email = Column(String, unique=True, index=True)
-    company_id = Column(Integer, ForeignKey("companies.id"))
+    company_id = Column(UUID(as_uuid=True), ForeignKey("companies.id"))
 
     company = relationship("Company", backref=backref("users"))
     quizzes = relationship("Quiz", backref=backref("user"))
@@ -18,7 +20,7 @@ class User(Base):
 class Company(Base):
     __tablename__ = "companies"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     name = Column(String)
     website = Column(String, nullable=True)
     logo_url = Column(String, nullable=True)
@@ -30,10 +32,10 @@ class Company(Base):
 class Quiz(Base):
     __tablename__ = "quizzes"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     title = Column(String)
     slug = Column(String, unique=True, index=True)
-    user_id = Column(Integer, ForeignKey("users.id"))
+    user_id = Column(UUID(as_uuid=True), ForeignKey("users.id"))
     introduction = Column(String, nullable=True)
     show_company_logo = Column(Boolean, default=False)
     background_image_url = Column(String, nullable=True)
@@ -51,9 +53,9 @@ class Quiz(Base):
 class Question(Base):
     __tablename__ = "questions"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     text = Column(String)
-    quiz_id = Column(Integer, ForeignKey("quizzes.id"))
+    quiz_id = Column(UUID(as_uuid=True), ForeignKey("quizzes.id"))
 
     options = relationship("QuestionOption", backref=backref("question"))
 
@@ -61,18 +63,18 @@ class Question(Base):
 class QuestionOption(Base):
     __tablename__ = "question_options"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     text = Column(String)
     score = Column(Integer)
-    question_id = Column(Integer, ForeignKey("questions.id"))
+    question_id = Column(UUID(as_uuid=True), ForeignKey("questions.id"))
 
 
 class Submission(Base):
     __tablename__ = "submissions"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     email = Column(String)
-    quiz_id = Column(Integer, ForeignKey("quizzes.id"))
+    quiz_id = Column(UUID(as_uuid=True), ForeignKey("quizzes.id"))
     score = Column(Integer)
     submitted_date = Column(DateTime, nullable=True)
 
@@ -82,10 +84,10 @@ class Submission(Base):
 class Answer(Base):
     __tablename__ = "answers"
 
-    id = Column(Integer, primary_key=True, index=True)
-    question_option_id = Column(Integer, ForeignKey("question_options.id"))
-    question_id = Column(Integer, ForeignKey("questions.id"))
-    submission_id = Column(Integer, ForeignKey("submissions.id"))
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    question_option_id = Column(UUID(as_uuid=True), ForeignKey("question_options.id"))
+    question_id = Column(UUID(as_uuid=True), ForeignKey("questions.id"))
+    submission_id = Column(UUID(as_uuid=True), ForeignKey("submissions.id"))
 
 
 # Index for User table on company_id column

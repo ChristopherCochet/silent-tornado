@@ -1,10 +1,11 @@
 from sqlalchemy.orm import Session
+from uuid import UUID
 
 from .. import models
 from ..schemas.quiz import QuizCreate, QuizUpdate
 
 
-def get_quiz_by_id(db: Session, quiz_id: int):
+def get_quiz_by_id(db: Session, quiz_id: UUID):
     return db.query(models.Quiz).filter(models.Quiz.id == quiz_id).first()
 
 
@@ -12,7 +13,9 @@ def get_quiz_by_slug(db: Session, slug: str):
     return db.query(models.Quiz).filter(models.Quiz.slug == slug).first()
 
 
-def get_all_quizzes_by_user(db: Session, user_id: int, skip: int = 0, limit: int = 100):
+def get_all_quizzes_by_user(
+    db: Session, user_id: UUID, skip: int = 0, limit: int = 100
+):
     return (
         db.query(models.Quiz)
         .filter(models.Quiz.user_id == user_id)
@@ -29,7 +32,7 @@ def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100):
     )
 
 
-def create_quiz(db: Session, quiz: QuizCreate, user_id: int):
+def create_quiz(db: Session, quiz: QuizCreate, user_id: UUID):
     db_quiz = models.Quiz(title=quiz.title, user_id=user_id)
     db.add(db_quiz)
     db.commit()
@@ -38,7 +41,7 @@ def create_quiz(db: Session, quiz: QuizCreate, user_id: int):
     return db_quiz
 
 
-def update_quiz(db: Session, quiz_id: int, quiz: QuizUpdate):
+def update_quiz(db: Session, quiz_id: UUID, quiz: QuizUpdate):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
     for attr, value in quiz.dict().items():
         setattr(db_quiz, attr, value)
@@ -48,7 +51,7 @@ def update_quiz(db: Session, quiz_id: int, quiz: QuizUpdate):
     return db_quiz
 
 
-def delete_quiz(db: Session, quiz_id: int):
+def delete_quiz(db: Session, quiz_id: UUID):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
     db.delete(db_quiz)
     db.commit()

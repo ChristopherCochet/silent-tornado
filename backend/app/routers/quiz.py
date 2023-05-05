@@ -12,6 +12,8 @@ from ..db.schemas.quiz import QuizUpdate, QuizCreate, Quiz
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
+from uuid import UUID
+
 
 router = APIRouter()
 
@@ -33,7 +35,7 @@ async def get_all_by_user(
 
 @router.get("/id/{quiz_id}", response_model=Quiz)
 async def get(
-    quiz_id: int,
+    quiz_id: UUID,
     db: Session = Depends(database.get_db),
 ):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
@@ -61,7 +63,7 @@ async def create(
 
 @router.put("/{quiz_id}", response_model=Quiz)
 async def update(
-    quiz_id: int,
+    quiz_id: UUID,
     quiz: QuizCreate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
@@ -75,7 +77,7 @@ async def update(
 
 @router.delete("/{quiz_id}")
 async def delete(
-    quiz_id: int,
+    quiz_id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):

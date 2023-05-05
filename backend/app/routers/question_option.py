@@ -14,6 +14,8 @@ from ..db.schemas.question_option import (
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException
+from uuid import UUID
+
 
 router = APIRouter()
 
@@ -22,7 +24,7 @@ router.prefix = "/question_option"
 
 @router.get("/{question_option_id}", response_model=QuestionOption)
 def get(
-    question_option_id: int,
+    question_option_id: UUID,
     db: Session = Depends(database.get_db),
 ):
     db_question_option = get_question_option_by_id(
@@ -45,7 +47,7 @@ def create(
 
 @router.put("/{question_option_id}", response_model=QuestionOption)
 def update(
-    question_option_id: int,
+    question_option_id: UUID,
     question_option: QuestionOptionUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
@@ -65,7 +67,7 @@ def update(
 
 @router.delete("/{question_option_id}")
 def delete(
-    question_option_id: int,
+    question_option_id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):

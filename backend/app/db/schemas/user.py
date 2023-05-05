@@ -1,6 +1,7 @@
 from .company import Company
 from .quiz import Quiz
 from pydantic import BaseModel
+from uuid import UUID
 
 
 class UserBase(BaseModel):
@@ -9,7 +10,7 @@ class UserBase(BaseModel):
 
 
 class UserCreate(UserBase):
-    company_id: int
+    company_id: UUID
 
 
 class UserUpdate(UserBase):
@@ -21,7 +22,7 @@ class UserRegister(UserBase):
 
 
 class User(UserBase):
-    id: int
+    id: UUID
     company: Company
 
     class Config:

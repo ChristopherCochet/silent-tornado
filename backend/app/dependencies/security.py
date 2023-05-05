@@ -2,7 +2,7 @@ from ..db.crud.user import get_user_by_id
 from ..utils.security import decode_access_token
 from ..config import settings
 
-from fastapi import Request, Depends, HTTPException
+from fastapi import Request, Depends
 
 from ..db import database
 

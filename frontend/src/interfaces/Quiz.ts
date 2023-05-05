@@ -1,7 +1,7 @@
 import { Question } from "./Question";
 
 export interface Quiz {
-	id: number;
+	id: string;
 	title: string;
 	slug: string;
 	introduction?: string;

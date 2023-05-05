@@ -1,5 +1,5 @@
 export interface QuestionOption {
-	id: number;
+	id: string;
 	text: string;
 	score: number;
 }

@@ -6,7 +6,7 @@ import { LoadingButton } from "@mui/lab";
 import { useState, useTransition } from "react";
 
 type Props = {
-	quizId: number;
+	quizId: string;
 };
 
 const AddQuestionButton = (props: Props) => {

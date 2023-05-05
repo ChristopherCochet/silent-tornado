@@ -4,7 +4,7 @@ import customFetch from "@/utils/customFetch";
 import mutateFetch from "@/utils/mutateFetch";
 
 export const createSubmissionForQuiz = async (
-	quizId: number
+	quizId: string
 ): Promise<Submission> => {
 	return mutateFetch(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission`,
