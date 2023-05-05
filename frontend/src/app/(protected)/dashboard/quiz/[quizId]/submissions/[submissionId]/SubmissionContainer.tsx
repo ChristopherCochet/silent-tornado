@@ -11,6 +11,7 @@ type Props = {
 
 const SubmissionContainer = (props: Props) => {
 	const { submission, quiz } = props;
+
 	return <SubmissionPreview submission={submission} quiz={quiz} />;
 };
 
