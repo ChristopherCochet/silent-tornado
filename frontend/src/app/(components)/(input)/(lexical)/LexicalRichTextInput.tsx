@@ -38,40 +38,40 @@ export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
 	const { value, onChange } = props;
 
 	return (
-		<LexicalComposer
-			initialConfig={{
-				namespace: "RichTextEditor",
-				...(value && {
-					editorState:
-						typeof value !== "string"
-							? JSON.stringify(value)
-							: value,
-				}),
-				// The editor theme
-				theme,
-				// Handling of errors during update
-				onError(error) {
-					throw error;
-				},
-				// Any custom nodes go here
-				nodes: [
-					HeadingNode,
-					ListNode,
-					ListItemNode,
-					QuoteNode,
-					CodeNode,
-					CodeHighlightNode,
-					TableNode,
-					TableCellNode,
-					TableRowNode,
-					AutoLinkNode,
-					LinkNode,
-				],
-			}}
-		>
-			<Card>
-				<ToolbarPlugin />
-				<CardContent sx={{ minHeight: 200 }}>
+		<Card>
+			<CardContent sx={{ minHeight: 200 }}>
+				<LexicalComposer
+					initialConfig={{
+						namespace: "RichTextEditor",
+						...(value && {
+							editorState:
+								typeof value !== "string"
+									? JSON.stringify(value)
+									: value,
+						}),
+						// The editor theme
+						theme,
+						// Handling of errors during update
+						onError(error) {
+							throw error;
+						},
+						// Any custom nodes go here
+						nodes: [
+							HeadingNode,
+							ListNode,
+							ListItemNode,
+							QuoteNode,
+							CodeNode,
+							CodeHighlightNode,
+							TableNode,
+							TableCellNode,
+							TableRowNode,
+							AutoLinkNode,
+							LinkNode,
+						],
+					}}
+				>
+					<ToolbarPlugin />
 					<RichTextPlugin
 						contentEditable={
 							<ContentEditable className="editor-contenteditable" />
@@ -88,8 +88,8 @@ export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
 					<AutoLinkPlugin />
 					<MarkdownShortcutPlugin transformers={TRANSFORMERS} />
 					<OnChangePlugin onChange={onChange} />
-				</CardContent>
-			</Card>
-		</LexicalComposer>
+				</LexicalComposer>
+			</CardContent>
+		</Card>
 	);
 }

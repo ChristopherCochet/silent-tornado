@@ -1,6 +1,5 @@
 "use client";
 import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
 
 interface TabPanelProps {
 	children?: React.ReactNode;
@@ -19,11 +18,7 @@ function TabPanel(props: TabPanelProps) {
 			aria-labelledby={`tab-${index}`}
 			{...other}
 		>
-			{value === index && (
-				<Box sx={{ py: 1 }}>
-					<Typography>{children}</Typography>
-				</Box>
-			)}
+			{value === index && <Box sx={{ py: 1 }}>{children}</Box>}
 		</Box>
 	);
 }

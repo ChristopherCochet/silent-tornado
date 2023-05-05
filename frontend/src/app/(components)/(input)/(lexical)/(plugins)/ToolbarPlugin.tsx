@@ -767,7 +767,7 @@ export default function ToolbarPlugin() {
 						aria-label="Justify Align"
 					>
 						<i className="format justify-align" />
-					</button>{" "}
+					</button>
 				</>
 			)}
 		</div>
