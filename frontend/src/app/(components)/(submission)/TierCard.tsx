@@ -3,7 +3,9 @@ import LexicalReadOnly from "@/app/(components)/(input)/(lexical)/LexicalReadOnl
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
 import { findTier } from "@/utils/findTier";
-import { Card, CardContent, CardHeader } from "@mui/material";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import CardHeader from "@mui/material/CardHeader";
 
 type Props = {
 	quiz: Quiz;

@@ -3,7 +3,7 @@
 import { $generateHtmlFromNodes } from "@lexical/html";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import Send from "@mui/icons-material/Send";
-import { Button } from "@mui/material";
+import Button from "@mui/material/Button";
 import { useEffect, useState } from "react";
 
 export default function GenerateHtmlPlugin() {

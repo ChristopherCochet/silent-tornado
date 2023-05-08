@@ -1,5 +1,6 @@
 "use client";
-import { Box, SvgIcon, SvgIconProps } from "@mui/material";
+import Box from "@mui/material/Box";
+import SvgIcon, { type SvgIconProps } from "@mui/material/SvgIcon";
 
 export interface CircledNumberIconProps extends SvgIconProps {
 	index: number;

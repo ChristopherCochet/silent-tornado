@@ -6,7 +6,8 @@ import { Submission } from "@/interfaces/Submission";
 import mutateFetch from "@/utils/mutateFetch";
 import Send from "@mui/icons-material/Send";
 import { LoadingButton } from "@mui/lab";
-import { Box, Stack } from "@mui/material";
+import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 

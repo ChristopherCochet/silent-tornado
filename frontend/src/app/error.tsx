@@ -1,6 +1,8 @@
 "use client"; // Error components must be Client components
 
-import { Box, Button, Typography } from "@mui/material";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
 import { useEffect } from "react";
 
 export default function Error({

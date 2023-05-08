@@ -2,7 +2,7 @@
 
 import { CreateQuizFormDialog } from "@/app/(protected)/dashboard/(root)/(home)/CreateQuizForm";
 import Add from "@mui/icons-material/Add";
-import { Button, ButtonProps } from "@mui/material";
+import Button, { type ButtonProps } from "@mui/material/Button";
 import { useState } from "react";
 
 type Props = ButtonProps & {};

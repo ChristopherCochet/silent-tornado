@@ -1,7 +1,7 @@
 "use client";
 
 import { Quiz } from "@/interfaces/Quiz";
-import { Container } from "@mui/material";
+import Container from "@mui/material/Container";
 import { ReactNode } from "react";
 
 type Props = {

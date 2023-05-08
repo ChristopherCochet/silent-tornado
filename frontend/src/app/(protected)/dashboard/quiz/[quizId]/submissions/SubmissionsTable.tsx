@@ -1,9 +1,14 @@
 "use client";
-
-import DataTable from "@/app/(components)/DataTable";
+import { DataTableProps } from "@/app/(components)/DataTable";
 import { useNavigation } from "@/hooks";
 import { Submission } from "@/interfaces/Submission";
-import { GridColDef } from "@mui/x-data-grid";
+import { GridColDef, GridRowParams } from "@mui/x-data-grid";
+
+import dynamic from "next/dynamic";
+
+const DataTable = dynamic(() =>
+	import("@/app/(components)/DataTable").then((mod) => mod.default)
+) as React.FC<DataTableProps<Submission>>;
 
 type Props = {
 	submissions: Submission[];
@@ -25,7 +30,7 @@ const SubmissionsTable = (props: Props) => {
 			rows={submissions}
 			columns={columns}
 			showToolbar
-			onRowClick={(params, event) =>
+			onRowClick={(params: GridRowParams<Submission>) =>
 				router.push(
 					`/dashboard/quiz/${quizId}/submissions/${params.row.id}`
 				)

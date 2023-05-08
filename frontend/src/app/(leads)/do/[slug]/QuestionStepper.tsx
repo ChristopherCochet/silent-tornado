@@ -4,15 +4,13 @@ import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import QuestionPreview from "@/app/(components)/(submission)/QuestionPreview";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
-import {
-	Box,
-	Button,
-	Card,
-	CardContent,
-	CardHeader,
-	Stack,
-	Typography,
-} from "@mui/material";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import CardHeader from "@mui/material/CardHeader";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import SubmitQuizForm from "./SubmitQuizForm";

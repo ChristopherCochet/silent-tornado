@@ -1,5 +1,5 @@
 import { type Mark } from "@mui/base/useSlider";
-import { Slider, type SliderProps } from "@mui/material";
+import Slider, { type SliderProps } from "@mui/material/Slider";
 import {
 	Control,
 	Controller,

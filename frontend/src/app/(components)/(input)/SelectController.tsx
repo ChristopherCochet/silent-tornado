@@ -1,5 +1,8 @@
 "use client";
-import { FormControl, InputLabel, OutlinedInput } from "@mui/material";
+
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import OutlinedInput from "@mui/material/OutlinedInput";
 import Select, { SelectProps } from "@mui/material/Select";
 import {
 	Control,

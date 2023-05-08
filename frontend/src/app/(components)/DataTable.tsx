@@ -1,6 +1,6 @@
 "use client";
 
-import { Paper } from "@mui/material";
+import Paper from "@mui/material/Paper";
 import {
 	DataGrid,
 	DataGridProps,
@@ -9,7 +9,7 @@ import {
 } from "@mui/x-data-grid";
 import { NoRowsOverlay } from "./NoRowsOverlay";
 
-interface DataTableProps<T> extends DataGridProps {
+export interface DataTableProps<T> extends DataGridProps {
 	rows: T[];
 	columns: GridColDef[];
 	showToolbar?: boolean;
@@ -26,6 +26,7 @@ function DataTable<T>(props: DataTableProps<T>) {
 			}}
 		>
 			<DataGrid
+				{...rest}
 				rows={rows}
 				columns={columns}
 				onRowClick={onRowClick}

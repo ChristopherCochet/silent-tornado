@@ -15,7 +15,9 @@ import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
 import { HeadingNode, QuoteNode } from "@lexical/rich-text";
 import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
 
-import { Card, CardContent } from "@mui/material";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+
 import { EditorState } from "lexical";
 import AutoLinkPlugin from "./(plugins)/AutoLinkPlugin";
 import CodeHighlightPlugin from "./(plugins)/CodeHighlightPlugin";

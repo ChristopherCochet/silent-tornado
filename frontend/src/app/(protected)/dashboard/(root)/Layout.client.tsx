@@ -5,7 +5,10 @@ import { User } from "@/interfaces/User";
 import CompanyIcon from "@mui/icons-material/Business";
 import HomeIcon from "@mui/icons-material/Home";
 import SettingsIcon from "@mui/icons-material/Settings";
-import { Avatar, Divider, Stack, Typography } from "@mui/material";
+import Avatar from "@mui/material/Avatar";
+import Divider from "@mui/material/Divider";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { ReactNode } from "react";
 import { LogoutButton } from "./settings/LogoutButton";
 

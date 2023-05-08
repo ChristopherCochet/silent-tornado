@@ -6,7 +6,10 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import mutateFetch from "@/utils/mutateFetch";
-import { Card, CardContent, CardHeader, Stack } from "@mui/material";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import CardHeader from "@mui/material/CardHeader";
+import Stack from "@mui/material/Stack";
 import { useTransition } from "react";
 
 type Props = {

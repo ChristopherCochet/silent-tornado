@@ -1,8 +1,14 @@
 "use client";
-import DataTable from "@/app/(components)/DataTable";
+import { DataTableProps } from "@/app/(components)/DataTable";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
-import { GridColDef } from "@mui/x-data-grid";
+import { GridColDef, GridRowParams } from "@mui/x-data-grid";
+
+import dynamic from "next/dynamic";
+
+const DataTable = dynamic(() =>
+	import("@/app/(components)/DataTable").then((mod) => mod.default)
+) as React.FC<DataTableProps<Quiz>>;
 
 type Props = {
 	quizzes: Quiz[];
@@ -12,7 +18,7 @@ const QuizTable = (props: Props) => {
 	const { quizzes } = props;
 	const router = useNavigation();
 
-	const columns: GridColDef[] = [
+	const columns: GridColDef<Quiz>[] = [
 		{ field: "title", headerName: "Title", flex: 1 },
 		{
 			field: "questionsLen",
@@ -27,7 +33,7 @@ const QuizTable = (props: Props) => {
 			rows={quizzes}
 			columns={columns}
 			showToolbar
-			onRowClick={(params, event) =>
+			onRowClick={(params: GridRowParams<Quiz>) =>
 				router.push(`/dashboard/quiz/${params.row.id}`)
 			}
 		/>

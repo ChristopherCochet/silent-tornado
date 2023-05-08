@@ -2,7 +2,11 @@
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
 import { findTier } from "@/utils/findTier";
-import { Card, CardContent, CardHeader, Stack } from "@mui/material";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import CardHeader from "@mui/material/CardHeader";
+import Stack from "@mui/material/Stack";
+
 import QuestionPreview from "./QuestionPreview";
 import TierCard from "./TierCard";
 

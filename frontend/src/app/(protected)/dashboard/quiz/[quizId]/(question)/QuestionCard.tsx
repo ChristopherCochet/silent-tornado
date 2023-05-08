@@ -2,7 +2,9 @@
 
 import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
-import { Card, CardContent, CardHeader } from "@mui/material";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import CardHeader from "@mui/material/CardHeader";
 import { useState, useTransition } from "react";
 import DeleteQuestionWarningDialog from "./DeleteQuestionWarningDialog";
 import EditQuestion from "./EditQuestion";
