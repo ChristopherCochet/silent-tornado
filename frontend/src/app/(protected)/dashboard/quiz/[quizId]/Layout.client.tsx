@@ -3,14 +3,15 @@
 import DrawerLayout, { SidebarOption } from "@/app/(components)/DrawerLayout";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
-import {
-	Quiz as QuestionsIcon,
-	Settings as SettingsIcon,
-	Assessment as SubmissionIcon,
-	FormatListNumbered as TierIcon,
-} from "@mui/icons-material";
+
+import SubmissionIcon from "@mui/icons-material/Assessment";
+import TierIcon from "@mui/icons-material/FormatListNumbered";
 import PsychologyAltIcon from "@mui/icons-material/PsychologyAlt";
-import QuizIcon from "@mui/icons-material/Quiz";
+import {
+	default as QuestionsIcon,
+	default as QuizIcon,
+} from "@mui/icons-material/Quiz";
+import SettingsIcon from "@mui/icons-material/Settings";
 import {
 	Avatar,
 	ListItemButton,

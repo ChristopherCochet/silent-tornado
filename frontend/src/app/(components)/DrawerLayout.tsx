@@ -1,7 +1,7 @@
 "use client";
 
 import { useNavigation } from "@/hooks";
-import { ChevronLeft } from "@mui/icons-material";
+import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import { ReactNode } from "react";
 
 import {

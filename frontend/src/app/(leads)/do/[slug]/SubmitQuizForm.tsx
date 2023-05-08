@@ -4,7 +4,7 @@ import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressC
 import { useNavigation } from "@/hooks";
 import { Submission } from "@/interfaces/Submission";
 import mutateFetch from "@/utils/mutateFetch";
-import SendIcon from "@mui/icons-material/Send";
+import Send from "@mui/icons-material/Send";
 import { LoadingButton } from "@mui/lab";
 import { Box, Stack } from "@mui/material";
 import { useState, useTransition } from "react";
@@ -75,7 +75,7 @@ const SubmitQuizForm = (props: Props) => {
 						}
 						type="submit"
 						variant="contained"
-						startIcon={<SendIcon />}
+						startIcon={<Send />}
 					>
 						Submit
 					</LoadingButton>

@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+
+const withBundleAnalyzer = require("@next/bundle-analyzer")({
+	enabled: process.env.ANALYZE === "true",
+});
+
+const nextConfig = withBundleAnalyzer({
 	reactStrictMode: false,
 	async redirects() {
 		return [
@@ -10,6 +15,6 @@ const nextConfig = {
 			},
 		];
 	},
-};
+});
 
 module.exports = nextConfig;

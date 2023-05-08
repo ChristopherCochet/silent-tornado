@@ -1,6 +1,8 @@
 "use client";
 
-import { Delete, Edit, Visibility } from "@mui/icons-material";
+import Delete from "@mui/icons-material/Delete";
+import Edit from "@mui/icons-material/Edit";
+import Visibility from "@mui/icons-material/Visibility";
 import { IconButton, Stack } from "@mui/material";
 
 type Props = {

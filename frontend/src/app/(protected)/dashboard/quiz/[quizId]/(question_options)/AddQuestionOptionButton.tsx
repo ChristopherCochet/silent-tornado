@@ -2,7 +2,7 @@
 
 import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
-import { Add } from "@mui/icons-material";
+import Add from "@mui/icons-material/Add";
 import { LoadingButton } from "@mui/lab";
 import { useState, useTransition } from "react";
 

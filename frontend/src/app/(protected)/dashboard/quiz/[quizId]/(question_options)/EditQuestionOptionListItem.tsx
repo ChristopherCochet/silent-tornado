@@ -6,7 +6,7 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import { useNavigation } from "@/hooks";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import mutateFetch from "@/utils/mutateFetch";
-import { Delete } from "@mui/icons-material";
+import Delete from "@mui/icons-material/Delete";
 import { Box, IconButton, ListItem, MenuItem, Stack } from "@mui/material";
 import { useState, useTransition } from "react";
 import DeleteQuestionOptionWarningDialog from "./DeleteQuestionOptionWarningDialog";

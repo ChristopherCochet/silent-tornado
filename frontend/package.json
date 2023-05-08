@@ -19,6 +19,7 @@
 		"@mui/lab": "^5.0.0-alpha.129",
 		"@mui/material": "^5.12.3",
 		"@mui/x-data-grid": "^6.2.0",
+		"@next/bundle-analyzer": "^13.4.1",
 		"@types/lodash": "^4.14.194",
 		"@types/node": "^18.15.12",
 		"@types/react": "^18.2.5",

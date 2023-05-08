@@ -2,11 +2,9 @@
 
 import DrawerLayout, { SidebarOption } from "@/app/(components)/DrawerLayout";
 import { User } from "@/interfaces/User";
-import {
-	Business as CompanyIcon,
-	Home as HomeIcon,
-	Settings as SettingsIcon,
-} from "@mui/icons-material";
+import CompanyIcon from "@mui/icons-material/Business";
+import HomeIcon from "@mui/icons-material/Home";
+import SettingsIcon from "@mui/icons-material/Settings";
 import { Avatar, Divider, Stack, Typography } from "@mui/material";
 import { ReactNode } from "react";
 import { LogoutButton } from "./settings/LogoutButton";

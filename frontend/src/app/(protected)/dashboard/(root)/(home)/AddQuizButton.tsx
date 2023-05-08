@@ -1,7 +1,7 @@
 "use client";
 
 import { CreateQuizFormDialog } from "@/app/(protected)/dashboard/(root)/(home)/CreateQuizForm";
-import { Add } from "@mui/icons-material";
+import Add from "@mui/icons-material/Add";
 import { Button, ButtonProps } from "@mui/material";
 import { useState } from "react";
 
