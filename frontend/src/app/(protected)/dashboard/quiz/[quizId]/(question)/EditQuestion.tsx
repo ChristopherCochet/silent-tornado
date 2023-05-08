@@ -5,7 +5,8 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
 import mutateFetch from "@/utils/mutateFetch";
-import { List, Stack } from "@mui/material";
+import List from "@mui/material/List";
+import Stack from "@mui/material/Stack";
 import { useTransition } from "react";
 import AddQuestionOptionButton from "../(question_options)/AddQuestionOptionButton";
 import EditQuestionOptionListItem from "../(question_options)/EditQuestionOptionListItem";

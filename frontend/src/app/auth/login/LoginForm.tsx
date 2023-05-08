@@ -2,16 +2,14 @@
 
 import { login } from "@/services/auth.client";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
-import { LoadingButton } from "@mui/lab";
-import {
-	Alert,
-	Avatar,
-	Box,
-	Grid,
-	Paper,
-	TextField,
-	Typography,
-} from "@mui/material";
+import LoadingButton from "@mui/lab/LoadingButton";
+import Alert from "@mui/material/Alert";
+import Avatar from "@mui/material/Avatar";
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";

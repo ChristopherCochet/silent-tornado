@@ -1,8 +1,9 @@
 "use client";
 
 import { useNavigation } from "@/hooks";
-import { CircularProgress, Container, Typography } from "@mui/material";
-
+import CircularProgress from "@mui/material/CircularProgress";
+import Container from "@mui/material/Container";
+import Typography from "@mui/material/Typography";
 import { useEffect, useState } from "react";
 
 type Props = {

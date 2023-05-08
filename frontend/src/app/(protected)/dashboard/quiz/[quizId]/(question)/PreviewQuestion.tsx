@@ -1,14 +1,12 @@
 "use client";
 
 import { Question } from "@/interfaces/Question";
-import {
-	FormControl,
-	FormControlLabel,
-	Radio,
-	RadioGroup,
-	Stack,
-	Typography,
-} from "@mui/material";
+import FormControl from "@mui/material/FormControl";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { ChangeEvent, useState } from "react";
 
 type Props = {

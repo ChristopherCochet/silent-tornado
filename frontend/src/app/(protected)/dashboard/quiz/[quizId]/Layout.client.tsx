@@ -12,14 +12,12 @@ import {
 	default as QuizIcon,
 } from "@mui/icons-material/Quiz";
 import SettingsIcon from "@mui/icons-material/Settings";
-import {
-	Avatar,
-	ListItemButton,
-	ListItemIcon,
-	ListItemText,
-	Stack,
-	Typography,
-} from "@mui/material";
+import Avatar from "@mui/material/Avatar";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { ReactNode } from "react";
 
 interface Props {

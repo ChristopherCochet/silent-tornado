@@ -7,7 +7,11 @@ import { useNavigation } from "@/hooks";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import mutateFetch from "@/utils/mutateFetch";
 import Delete from "@mui/icons-material/Delete";
-import { Box, IconButton, ListItem, MenuItem, Stack } from "@mui/material";
+import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+import ListItem from "@mui/material/ListItem";
+import MenuItem from "@mui/material/MenuItem";
+import Stack from "@mui/material/Stack";
 import { useState, useTransition } from "react";
 import DeleteQuestionOptionWarningDialog from "./DeleteQuestionOptionWarningDialog";
 

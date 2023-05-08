@@ -3,15 +3,12 @@
 import { useNavigation } from "@/hooks";
 import { logout } from "@/services/auth.client";
 import LogoutIcon from "@mui/icons-material/Logout";
-import {
-	Button,
-	ButtonProps,
-	Dialog,
-	DialogActions,
-	DialogContent,
-	DialogTitle,
-	IconButton,
-} from "@mui/material";
+import Button, { type ButtonProps } from "@mui/material/Button";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
+import IconButton from "@mui/material/IconButton";
 import { useState } from "react";
 
 interface Props extends ButtonProps {

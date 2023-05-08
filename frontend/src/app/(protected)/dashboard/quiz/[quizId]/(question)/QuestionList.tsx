@@ -1,7 +1,7 @@
 "use client";
 
 import { Question } from "@/interfaces/Question";
-import { Stack } from "@mui/material";
+import Stack from "@mui/material/Stack";
 import QuestionCard from "./QuestionCard";
 
 type Props = {

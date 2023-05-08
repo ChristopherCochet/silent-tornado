@@ -1,7 +1,8 @@
 "use client";
 
 import { Quiz } from "@/interfaces/Quiz";
-import { Box, Stack } from "@mui/material";
+import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
 import AddQuizButton from "./AddQuizButton";
 import QuizTable from "./QuizTable";
 
