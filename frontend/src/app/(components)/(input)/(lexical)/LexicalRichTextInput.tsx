@@ -82,7 +82,6 @@ export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
 						ErrorBoundary={LexicalErrorBoundary}
 					/>
 					<HistoryPlugin />
-
 					<AutoFocusPlugin />
 					<CodeHighlightPlugin />
 					<ListPlugin />

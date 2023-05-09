@@ -12,7 +12,6 @@ import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
 import { Placeholder } from "./LexicalRichTextInput";
 import theme from "./Theme";
 
-import GenerateHtmlPlugin from "./(plugins)/GenerateHtmlPlugin";
 import "./styles.css";
 
 type Props = {
@@ -57,7 +56,6 @@ const LexicalReadOnly = (props: Props) => {
 				placeholder={<Placeholder />}
 				ErrorBoundary={LexicalErrorBoundary}
 			/>
-			<GenerateHtmlPlugin />
 		</LexicalComposer>
 	);
 };

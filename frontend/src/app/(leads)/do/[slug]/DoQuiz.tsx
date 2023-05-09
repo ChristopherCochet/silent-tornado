@@ -5,6 +5,7 @@ import { Quiz } from "@/interfaces/Quiz";
 import LoadingSpinner from "@/app/(components)/LoadingSpinner";
 import useSubmission from "@/hooks/submission";
 import QuestionStepper from "./QuestionStepper";
+import QuizCompletedCard from "./QuizCompletedCard";
 
 type Props = {
 	quiz: Quiz;
@@ -20,7 +21,7 @@ const DoQuiz = (props: Props) => {
 	}
 
 	if (submission?.submittedDate) {
-		return <div>Quiz already submitted</div>;
+		return <QuizCompletedCard quiz={quiz} submission={submission} />;
 	}
 
 	return <QuestionStepper quiz={quiz} submission={submission} />;
