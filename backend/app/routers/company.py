@@ -1,5 +1,5 @@
 from ..dependencies.security import get_current_user
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, File, UploadFile
 from sqlalchemy.orm import Session
 from ..db import database
 from ..db.schemas.company import Company, CompanyUpdate
@@ -9,6 +9,7 @@ from ..db.crud.company import (
     update_company,
 )
 from uuid import UUID
+from ..helpers.file_upload import upload_file
 
 router = APIRouter()
 
@@ -56,3 +57,22 @@ def update(
         raise HTTPException(status_code=404, detail="Company not found")
 
     return update_company(db, company_id, company=company)
+
+
+@router.post("/logo")
+def upload_logo(
+    file: UploadFile = File(...),
+    db: Session = Depends(database.get_db),
+    current_user: User = Depends(get_current_user),
+):
+    db_company = get_company_by_id(db, company_id=current_user.company_id)
+    if db_company is None:
+        raise HTTPException(status_code=404, detail="Company not found")
+
+    url = upload_file(
+        file_stream=file.file.read(),
+        filename=file.filename,
+        content_type=file.content_type,
+    )
+
+    return {"logo": url}

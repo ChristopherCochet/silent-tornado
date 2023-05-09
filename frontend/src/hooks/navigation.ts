@@ -15,6 +15,9 @@ export const useNavigation = () => {
 		push: (path: string) => {
 			router.push(path);
 		},
+		replace: (path: string) => {
+			router.replace(path);
+		},
 		pathName: usePathname(),
 		params: useParams(),
 		searchParams: useSearchParams(),

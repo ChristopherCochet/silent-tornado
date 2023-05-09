@@ -2,6 +2,7 @@
 
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import QuestionPreview from "@/app/(components)/(submission)/QuestionPreview";
+import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
 import Box from "@mui/material/Box";
@@ -11,7 +12,6 @@ import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import SubmitQuizForm from "./SubmitQuizForm";
 
@@ -25,13 +25,12 @@ const QuestionStepper = (props: Props) => {
 	const { questions = [] } = quiz;
 
 	const [activeStep, setActiveStep] = useState(0);
-	const router = useRouter();
-	const searchParams = useSearchParams();
-	const pathname = usePathname();
+	const router = useNavigation();
+	const searchParams = router.searchParams;
 
 	const handleStepChange = (step: number) => {
 		setActiveStep(step);
-		let url = pathname;
+		let url = router.pathName;
 		if (step !== 0) url += "?step=" + step;
 		router.replace(url);
 	};

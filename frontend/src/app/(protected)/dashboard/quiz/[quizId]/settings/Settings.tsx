@@ -3,6 +3,7 @@
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { SwitchController } from "@/app/(components)/(input)/SwitchController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import CopyToClipboardButton from "@/app/(components)/CopyToClipboardButton";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import mutateFetch from "@/utils/mutateFetch";
@@ -61,6 +62,12 @@ export const Settings = (props: Props) => {
 						control={control}
 						name="slug"
 						label="Slug"
+						disabled
+						InputProps={{
+							endAdornment: (
+								<CopyToClipboardButton text={quiz.slug} />
+							),
+						}}
 					/>
 					<TextFieldController
 						control={control}

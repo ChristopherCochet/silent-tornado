@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     INSTANCE_CONNECTION_NAME: str
     DB_PORT: int
     DB_NAME: str
+    # Google Cloud Storage
+    GOOGLE_STORAGE_BUCKET: str
+    GOOGLE_CLOUD_PROJECT: str
 
     class Config:
         env_file = ".env"
