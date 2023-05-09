@@ -9,6 +9,7 @@ import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
 import { useTransition } from "react";
+import UploadCompanyImage from "./UploadCompanyImage";
 
 type Props = {
 	company: Company;
@@ -60,6 +61,7 @@ const CompanySettings = (props: Props) => {
 						name="website"
 						label="Company website"
 					/>
+					<UploadCompanyImage company={company} />
 				</Stack>
 			</CardContent>
 		</Card>
