@@ -8,14 +8,19 @@ import mutateFetch from "@/utils/mutateFetch";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
+import Skeleton from "@mui/material/Skeleton";
 import Stack from "@mui/material/Stack";
 import dynamic from "next/dynamic";
 import { useTransition } from "react";
 
-const LexicalController = dynamic(() =>
-	import("@/app/(components)/(input)/LexicalController").then(
-		(mod) => mod.LexicalController
-	)
+const LexicalController = dynamic(
+	() =>
+		import("@/app/(components)/(input)/LexicalController").then(
+			(mod) => mod.LexicalController
+		),
+	{
+		loading: () => <Skeleton variant="rounded" height={200} />,
+	}
 ) as React.FC<any>;
 
 type Props = { quiz: Quiz };

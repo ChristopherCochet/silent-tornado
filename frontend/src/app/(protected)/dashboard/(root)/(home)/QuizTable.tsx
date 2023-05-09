@@ -2,12 +2,16 @@
 import { DataTableProps } from "@/app/(components)/DataTable";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
+import Skeleton from "@mui/material/Skeleton";
 import { GridColDef, GridRowParams } from "@mui/x-data-grid";
 
 import dynamic from "next/dynamic";
 
-const DataTable = dynamic(() =>
-	import("@/app/(components)/DataTable").then((mod) => mod.default)
+const DataTable = dynamic(
+	() => import("@/app/(components)/DataTable").then((mod) => mod.default),
+	{
+		loading: () => <Skeleton variant="rounded" height={500} />,
+	}
 ) as React.FC<DataTableProps<Quiz>>;
 
 type Props = {
