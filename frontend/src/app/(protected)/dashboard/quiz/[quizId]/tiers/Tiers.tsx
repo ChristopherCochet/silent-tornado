@@ -1,6 +1,5 @@
 "use client";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
-import { LexicalController } from "@/app/(components)/(input)/LexicalController";
 import { SliderRangeController } from "@/app/(components)/(input)/SliderRangeController";
 import Tabs from "@/app/(components)/(tabs)/Tabs";
 import { useNavigation } from "@/hooks";
@@ -10,7 +9,14 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
+import dynamic from "next/dynamic";
 import { useTransition } from "react";
+
+const LexicalController = dynamic(() =>
+	import("@/app/(components)/(input)/LexicalController").then(
+		(mod) => mod.LexicalController
+	)
+) as React.FC<any>;
 
 type Props = { quiz: Quiz };
 

@@ -43,8 +43,8 @@ class Quiz(Base):
     low_score_text = Column(String, nullable=True)
     medium_score_text = Column(String, nullable=True)
     high_score_text = Column(String, nullable=True)
-    low_medium_cutoff = Column(Integer, nullable=True)
-    medium_high_cutoff = Column(Integer, nullable=True)
+    low_medium_cutoff = Column(Integer, nullable=True, default=20)
+    medium_high_cutoff = Column(Integer, nullable=True, default=80)
 
     questions = relationship("Question", backref=backref("quiz"))
     submissions = relationship("Submission", backref=backref("quiz"))
