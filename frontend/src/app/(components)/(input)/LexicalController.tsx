@@ -8,15 +8,16 @@ export function LexicalController({ control, name }) {
 		<Controller
 			control={control}
 			name={name}
-			render={({ field: { onChange, value } }) => (
-				<LexicalRichTextInput
-					placeholder="Please fill in the content..."
-					onChange={(value) => {
-						onChange(JSON.stringify(value));
-					}}
-					value={value}
-				/>
-			)}
+			render={({ field: { value, onChange } }) => {
+				return (
+					<LexicalRichTextInput
+						onChange={(value) => {
+							onChange(value);
+						}}
+						value={value}
+					/>
+				);
+			}}
 		/>
 	);
 }

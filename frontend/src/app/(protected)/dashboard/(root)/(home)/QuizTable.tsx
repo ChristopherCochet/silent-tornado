@@ -2,6 +2,8 @@
 import { DataTableProps } from "@/app/(components)/DataTable";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
+import DeleteIcon from "@mui/icons-material/Delete";
+import IconButton from "@mui/material/IconButton";
 import Skeleton from "@mui/material/Skeleton";
 import { GridColDef, GridRowParams } from "@mui/x-data-grid";
 
@@ -29,6 +31,23 @@ const QuizTable = (props: Props) => {
 			headerName: "No of questions",
 			flex: 1,
 			valueGetter: (params) => (params.row.questions || []).length,
+		},
+		{
+			field: "actions",
+			headerName: "Actions",
+			flex: 1,
+			align: "right",
+			headerAlign: "right",
+			renderCell: () => {
+				return (
+					<>
+						<IconButton size="small">
+							<DeleteIcon />
+						</IconButton>
+						{/* TODO create delete dialog */}
+					</>
+				);
+			},
 		},
 	];
 

@@ -17,10 +17,9 @@ import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
 
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
-
-import { EditorState } from "lexical";
 import AutoLinkPlugin from "./(plugins)/AutoLinkPlugin";
 import CodeHighlightPlugin from "./(plugins)/CodeHighlightPlugin";
+import InitialValuePlugin from "./(plugins)/InitialValuePlugin";
 import OnChangePlugin from "./(plugins)/OnChangePlugin";
 import ToolbarPlugin from "./(plugins)/ToolbarPlugin";
 import theme from "./Theme";
@@ -32,8 +31,8 @@ export function Placeholder() {
 
 interface LexicalRichTextInputProps {
 	placeholder?: string;
-	onChange: (value: EditorState) => void;
-	value: any;
+	onChange: (value: string) => void;
+	value: string;
 }
 
 export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
@@ -45,12 +44,6 @@ export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
 				<LexicalComposer
 					initialConfig={{
 						namespace: "RichTextEditor",
-						...(value && {
-							editorState:
-								typeof value !== "string"
-									? JSON.stringify(value)
-									: value,
-						}),
 						// The editor theme
 						theme,
 						// Handling of errors during update
@@ -74,6 +67,7 @@ export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
 					}}
 				>
 					<ToolbarPlugin />
+					<InitialValuePlugin initialHtml={value} />
 					<RichTextPlugin
 						contentEditable={
 							<ContentEditable className="editor-contenteditable" />

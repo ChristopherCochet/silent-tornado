@@ -1,4 +1,5 @@
 "use client";
+import { $generateHtmlFromNodes } from "@lexical/html";
 import { OnChangePlugin as LexicalOnchangePlugin } from "@lexical/react/LexicalOnChangePlugin";
 import { EditorState, LexicalEditor } from "lexical";
 
@@ -13,7 +14,8 @@ export default function OnChangePlugin({
 		<LexicalOnchangePlugin
 			onChange={(editorState: EditorState, editor: LexicalEditor) => {
 				editorState.read(() => {
-					onChange(editorState);
+					const htmlString = $generateHtmlFromNodes(editor, null);
+					onChange(htmlString);
 				});
 			}}
 		/>

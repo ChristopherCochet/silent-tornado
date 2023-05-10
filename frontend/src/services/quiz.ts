@@ -7,7 +7,7 @@ export const getQuizById = async (quizId: string): Promise<Quiz> => {
 		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/id/${quizId}`,
 		{
 			next: {
-				revalidate: 60,
+				revalidate: 5,
 			},
 		}
 	);
@@ -18,12 +18,16 @@ export const getQuizBySlug = async (slug: string): Promise<Quiz> => {
 		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/slug/${slug}`,
 		{
 			next: {
-				revalidate: 60,
+				revalidate: 5,
 			},
 		}
 	);
 };
 
 export const getAllQuizzes = async (): Promise<Quiz[]> => {
-	return protectedFetch(`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/all`);
+	return protectedFetch(`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/all`, {
+		next: {
+			revalidate: 5,
+		},
+	});
 };
