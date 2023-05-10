@@ -1,6 +1,6 @@
 from ..helpers.generate_pdf import generate_pdf
 from ..db.schemas.answer import AnswerCreate
-from ..helpers.submission import compute_submission_score
+from ..helpers.submission import compute_submission_score, generate_tier_pdf
 from ..db.crud.answer import create_answer
 from ..db.crud.quiz import get_quiz_by_id
 from ..dependencies.security import get_current_user
@@ -89,7 +89,10 @@ def submit_quiz(
     )
 
     # Update score
-    compute_submission_score(db, submission_id=submission_id)
+    compute_submission_score(db, submission=db_submission)
+
+    # Generate PDF
+    generate_tier_pdf(db, submission=db_submission)
     return db_submission
 
 
@@ -104,8 +107,3 @@ def delete(
         raise HTTPException(status_code=404, detail="Submission not found")
     delete_submission(db, submission_id=submission_id)
     return db_submission
-
-
-@router.post("/generate/pdf")
-def generate_pdf_from_html(html_string: str, output: str):
-    return generate_pdf(html_string, output)

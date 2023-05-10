@@ -1,11 +1,11 @@
 from sqlalchemy.orm import Session
+from ..helpers.generate_pdf import generate_pdf
+from ..db.crud.quiz import get_quiz_by_id
+from ..db.models import Submission
 from ..db.crud.question_option import (
     get_question_option_by_id,
 )
-from fastapi import HTTPException
-from ..db.crud.submission import get_submission_by_id
 from ..db.crud.answer import get_answers_by_submission_id
-from uuid import UUID
 import math
 
 
@@ -13,12 +13,8 @@ def normalize_score(total_score: int, number_of_questions: int, max_answer_score
     return math.floor((total_score / (number_of_questions * max_answer_score)) * 100)
 
 
-def compute_submission_score(db: Session, submission_id: UUID):
-    db_submission = get_submission_by_id(db, submission_id=submission_id)
-    if db_submission is None:
-        raise HTTPException(status_code=404, detail="Submission not found")
-
-    db_answers = get_answers_by_submission_id(db, submission_id=submission_id)
+def compute_submission_score(db: Session, submission: Submission):
+    db_answers = get_answers_by_submission_id(db, submission_id=submission.id)
 
     score = 0
     for db_answer in db_answers:
@@ -38,10 +34,30 @@ def compute_submission_score(db: Session, submission_id: UUID):
         max_answer_score=5,
     )
 
-    print(f"The score for submission {submission_id} is {score}")
+    print(f"The score for submission {submission.id} is {score}")
 
-    db_submission.score = score
+    submission.score = score
     db.commit()
-    db.refresh(db_submission)
+    db.refresh(submission)
 
-    return db_submission
+    return submission
+
+
+def generate_tier_pdf(db: Session, submission: Submission):
+    db_quiz = get_quiz_by_id(db, quiz_id=submission.quiz_id)
+    low_medium_cutoff, medium_high_cutoff = (
+        db_quiz.low_medium_cutoff,
+        db_quiz.medium_high_cutoff,
+    )
+
+    def get_tier(score: int):
+        if score < low_medium_cutoff:
+            return db_quiz.low_score_text
+        elif score < medium_high_cutoff:
+            return db_quiz.medium_score_text
+        else:
+            return db_quiz.high_score_text
+
+    tier = get_tier(submission.score)
+    generate_pdf(html_string=tier, output=f"tier_{submission.id}.pdf")
+    return tier
