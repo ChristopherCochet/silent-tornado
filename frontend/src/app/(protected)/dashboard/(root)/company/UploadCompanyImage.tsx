@@ -16,6 +16,7 @@ import Typography from "@mui/material/Typography";
 import { grey } from "@mui/material/colors";
 import Image from "next/image";
 import { useRef, useState, useTransition } from "react";
+import DeleteFileDialog from "./DeleteFileDialog";
 
 type Props = {
 	company: Company;
@@ -24,6 +25,7 @@ type Props = {
 const UploadCompanyImage = (props: Props) => {
 	const { company } = props;
 	const fileInputRef = useRef<HTMLInputElement>(null);
+	const [deleteFileDialogOpen, setDeleteFileDialogOpen] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
 	const isMutating = isLoading || isPending;
@@ -52,6 +54,7 @@ const UploadCompanyImage = (props: Props) => {
 		startTransition(() => {
 			router.refresh();
 		});
+		setDeleteFileDialogOpen(false);
 	};
 
 	return (
@@ -82,6 +85,7 @@ const UploadCompanyImage = (props: Props) => {
 							src={company?.logoUrl}
 							alt="Company Logo"
 							fill
+							quality={20}
 							style={{ objectFit: "cover" }}
 						/>
 						<Stack
@@ -105,10 +109,15 @@ const UploadCompanyImage = (props: Props) => {
 							<Typography>Company Logo</Typography>
 							<IconButton
 								color="inherit"
-								onClick={handleImageDelete}
+								onClick={() => setDeleteFileDialogOpen(true)}
 							>
 								<Delete />
 							</IconButton>
+							<DeleteFileDialog
+								open={deleteFileDialogOpen}
+								onClose={() => setDeleteFileDialogOpen(false)}
+								handleDelete={handleImageDelete}
+							/>
 						</Stack>
 					</>
 				) : (
