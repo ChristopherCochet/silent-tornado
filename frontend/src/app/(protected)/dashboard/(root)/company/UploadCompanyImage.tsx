@@ -64,80 +64,79 @@ const UploadCompanyImage = (props: Props) => {
 				{...register("logo")}
 				type="file"
 				disabled={isMutating}
-				style={{ ...(company?.logoUrl && { display: "none" }) }}
+				style={{ display: "none" }}
 				ref={fileInputRef}
 			/>
-			{!!company?.logoUrl && (
-				<Box
-					sx={{
-						cursor: company?.logoUrl ? "default" : "pointer",
-						position: "relative",
-						width: 200,
-						height: 200,
-						borderRadius: 2,
-						overflow: "hidden",
-						border: (theme) => `1.5px dashed ${grey[500]}`,
-					}}
-					onClick={handleImageClick}
-				>
-					{company?.logoUrl ? (
-						<>
-							<Image
-								src={company?.logoUrl}
-								alt="Company Logo"
-								fill
-								style={{ objectFit: "cover" }}
-							/>
-							<Stack
-								sx={{
-									position: "absolute",
-									bottom: 0,
-									left: 0,
-									width: "100%",
-									height: "30%",
-									background: "rgba(0, 0, 0, 0.6)",
-									color: "white",
-									display: "flex",
-									justifyContent: "center",
-									alignItems: "center",
-									fontWeight: "bold",
-									textAlign: "center",
-									padding: "10px 0",
-									zIndex: (theme) => theme.zIndex.appBar,
-								}}
-							>
-								<Typography>Company Logo</Typography>
-								<IconButton
-									color="inherit"
-									onClick={handleImageDelete}
-								>
-									<Delete />
-								</IconButton>
-							</Stack>
-						</>
-					) : (
+
+			<Box
+				sx={{
+					cursor: company?.logoUrl ? "default" : "pointer",
+					position: "relative",
+					width: 200,
+					height: 200,
+					borderRadius: 2,
+					overflow: "hidden",
+					border: (theme) => `1.5px dashed ${grey[500]}`,
+				}}
+				onClick={handleImageClick}
+			>
+				{company?.logoUrl ? (
+					<>
+						<Image
+							src={company?.logoUrl}
+							alt="Company Logo"
+							fill
+							style={{ objectFit: "cover" }}
+						/>
 						<Stack
 							sx={{
 								position: "absolute",
 								bottom: 0,
 								left: 0,
 								width: "100%",
-								height: "100%",
+								height: "30%",
+								background: "rgba(0, 0, 0, 0.6)",
+								color: "white",
 								display: "flex",
 								justifyContent: "center",
 								alignItems: "center",
 								fontWeight: "bold",
 								textAlign: "center",
 								padding: "10px 0",
+								zIndex: (theme) => theme.zIndex.appBar,
 							}}
-							spacing={1}
 						>
-							<CloudUploadIcon sx={{ fontSize: 48 }} />
-							<Typography variant="h6">Upload Logo</Typography>
+							<Typography>Company Logo</Typography>
+							<IconButton
+								color="inherit"
+								onClick={handleImageDelete}
+							>
+								<Delete />
+							</IconButton>
 						</Stack>
-					)}
-				</Box>
-			)}
+					</>
+				) : (
+					<Stack
+						sx={{
+							position: "absolute",
+							bottom: 0,
+							left: 0,
+							width: "100%",
+							height: "100%",
+							display: "flex",
+							justifyContent: "center",
+							alignItems: "center",
+							fontWeight: "bold",
+							textAlign: "center",
+							padding: "10px 0",
+						}}
+						spacing={1}
+					>
+						<CloudUploadIcon sx={{ fontSize: 48 }} />
+						<Typography variant="h6">Upload Logo</Typography>
+					</Stack>
+				)}
+			</Box>
 		</form>
 	);
 };
