@@ -1,20 +1,32 @@
+import math
+from fastapi import File, UploadFile
 from google.cloud import storage
 from ..config import settings
+from uuid import uuid4
 
 
-def upload_file(file_stream, filename: str, content_type: str):
+def upload_file(file: UploadFile, content_type: str):
     """
     Uploads a file to a given Cloud Storage bucket and returns the public url
     to the new object.
     """
+    if file.size > settings.MAX_FILE_SIZE:
+        max_file_size_in_mb = (
+            math.ceil((settings.MAX_FILE_SIZE / 1024 / 1024) * 10) / 10
+        )
+        raise ValueError(f"File size exceeds {max_file_size_in_mb} mb limit. ")
+
+    file_id = str(uuid4())
+    file_extension = file.filename.split(".")[-1]
+    filename = f"{file_id}.{file_extension}"
+
     bucketname = settings.GOOGLE_STORAGE_BUCKET
 
     client = storage.Client()
     bucket = client.bucket(bucketname)
     blob = bucket.blob(filename)
 
-    print(f"Uploading {filename} to {bucketname} bucket")
-    blob.upload_from_string(data=file_stream, content_type=content_type)
+    blob.upload_from_string(data=file.file.read(), content_type=content_type)
     print(f"Uploaded {filename} to {bucketname} bucket")
 
     url = blob.public_url

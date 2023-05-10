@@ -34,11 +34,7 @@ const UploadCompanyImage = (props: Props) => {
 			const formData = new FormData();
 			formData.append("logo", data.logo[0]);
 			setIsLoading(true);
-			const updatedCompany = await uploadCompanyLogo(
-				company.id,
-				formData
-			);
-
+			await uploadCompanyLogo(company.id, formData);
 			setIsLoading(false);
 			startTransition(() => {
 				router.refresh();

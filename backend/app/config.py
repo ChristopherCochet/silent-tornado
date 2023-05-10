@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     # Google Cloud Storage
     GOOGLE_STORAGE_BUCKET: str
     GOOGLE_CLOUD_PROJECT: str
+    MAX_FILE_SIZE: int
 
     class Config:
         env_file = ".env"

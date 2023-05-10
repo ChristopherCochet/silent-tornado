@@ -72,9 +72,11 @@ def upload_logo(
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
 
+    if db_company.logo_url is not None:
+        delete_uploaded_file(db_company.logo_url)
+
     url = upload_file(
-        file_stream=logo.file.read(),
-        filename=logo.filename,
+        file=logo,
         content_type=logo.content_type,
     )
 
