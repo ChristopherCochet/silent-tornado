@@ -45,7 +45,7 @@ def create_quiz(db: Session, quiz: QuizCreate, user_id: UUID):
 
 def update_quiz(db: Session, quiz_id: UUID, quiz: QuizUpdate):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
-    for attr, value in quiz.dict().items():
+    for attr, value in quiz.dict(exclude_unset=True).items():
         setattr(db_quiz, attr, value)
     db.commit()
     db.refresh(db_quiz)

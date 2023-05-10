@@ -1,3 +1,4 @@
+from ..helpers.generate_pdf import generate_pdf
 from ..db.schemas.answer import AnswerCreate
 from ..helpers.submission import compute_submission_score
 from ..db.crud.answer import create_answer
@@ -103,3 +104,8 @@ def delete(
         raise HTTPException(status_code=404, detail="Submission not found")
     delete_submission(db, submission_id=submission_id)
     return db_submission
+
+
+@router.post("/generate/pdf")
+def generate_pdf_from_html(html_string: str, output: str):
+    return generate_pdf(html_string, output)

@@ -30,7 +30,7 @@ def create_user(db: Session, user: UserCreate):
 
 def update_user(db: Session, user_id: uuid.UUID, user: UserUpdate):
     db_user = get_user_by_id(db, user_id=user_id)
-    for attr, value in user.dict().items():
+    for attr, value in user.dict(exclude_unset=True).items():
         setattr(db_user, attr, value)
     db.commit()
     db.refresh(db_user)

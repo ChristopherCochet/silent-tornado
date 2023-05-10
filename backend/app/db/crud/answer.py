@@ -28,7 +28,7 @@ def create_answer(db: Session, answer_create_input: AnswerCreate):
 
 def update_answer(db: Session, answer_id: UUID, answer: AnswerUpdate):
     db_answer = get_answer_by_id(db, answer_id=answer_id)
-    for key, value in answer.dict().items():
+    for key, value in answer.dict(exclude_unset=True).items():
         setattr(db_answer, key, value)
     db.commit()
     db.refresh(db_answer)

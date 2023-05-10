@@ -20,7 +20,7 @@ def create_company(db: Session, company: CompanyCreate):
 
 def update_company(db: Session, company_id: UUID, company: CompanyUpdate):
     db_company = get_company_by_id(db, company_id=company_id)
-    for key, value in company.dict().items():
+    for key, value in company.dict(exclude_unset=True).items():
         setattr(db_company, key, value)
     db.commit()
     db.refresh(db_company)

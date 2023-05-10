@@ -9,7 +9,7 @@ from ..db.crud.company import (
     update_company,
 )
 from uuid import UUID
-from ..helpers.file_upload import upload_file
+from ..helpers.file_upload import delete_uploaded_file, upload_file
 
 router = APIRouter()
 
@@ -72,19 +72,39 @@ def upload_logo(
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
 
-    # url = upload_file(
-    #     file_stream=logo.file.read(),
-    #     filename=logo.filename,
-    #     content_type=logo.content_type,
-    # )
-    # company.logoUrl = url
-    # db_company = update_company(db, company_id, company=company)
-    # return db_company
-
-    print(
-        {
-            "file_name": logo.filename,
-            "content_type": logo.content_type,
-            "size": logo.size,
-        }
+    url = upload_file(
+        file_stream=logo.file.read(),
+        filename=logo.filename,
+        content_type=logo.content_type,
     )
+
+    update_data = {"logo_url": url}
+    db_company = update_company(
+        db, company_id=current_user.company_id, company=CompanyUpdate(**update_data)
+    )
+
+    return db_company
+
+
+@router.delete("/{company_id}/logo")
+def delete_logo(
+    company_id: UUID,
+    db: Session = Depends(database.get_db),
+    current_user: User = Depends(get_current_user),
+):
+    if current_user.company_id != company_id:
+        raise HTTPException(status_code=403, detail="Not allowed")
+    db_company = get_company_by_id(db, company_id=current_user.company_id)
+    if db_company is None:
+        raise HTTPException(status_code=404, detail="Company not found")
+
+    url = db_company.logo_url
+    delete_uploaded_file(url)
+
+    # Update the logo_url of the company to None using the update_company helper
+    update_data = {"logo_url": None}
+    db_company = update_company(
+        db, company_id=current_user.company_id, company=CompanyUpdate(**update_data)
+    )
+
+    return db_company

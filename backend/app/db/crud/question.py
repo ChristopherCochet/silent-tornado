@@ -24,7 +24,7 @@ def update_question(
     question_update_input: QuestionUpdate,
 ):
     db_question = get_question_by_id(db, question_id=question_id)
-    for attr, value in question_update_input.dict().items():
+    for attr, value in question_update_input.dict(exclude_unset=True).items():
         setattr(db_question, attr, value)
     db.commit()
     db.refresh(db_question)

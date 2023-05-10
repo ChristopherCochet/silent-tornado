@@ -35,7 +35,7 @@ def update_submission(
     db: Session, submission_id: uuid.UUID, update_submission_input: SubmissionUpdate
 ):
     db_submission = get_submission_by_id(db, submission_id=submission_id)
-    for key, value in update_submission_input.dict().items():
+    for key, value in update_submission_input.dict(exclude_unset=True).items():
         setattr(db_submission, key, value)
     db.commit()
     db.refresh(db_submission)

@@ -11,12 +11,17 @@ class CompanyBase(BaseModel):
     api_secret: str = None
 
 
-class CompanyCreate(CompanyBase):
-    pass
+class CompanyCreate(BaseModel):
+    name: str
 
 
-class CompanyUpdate(CompanyBase):
-    pass
+class CompanyUpdate(BaseModel):
+    name: str = None
+    website: str = None
+    logo_url: str = None
+    stripe_customer_id: str = None
+    api_key: str = None
+    api_secret: str = None
 
 
 class Company(CompanyBase):

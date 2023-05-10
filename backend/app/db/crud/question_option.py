@@ -41,7 +41,7 @@ def update_question_option(
     db_question_option = get_question_option_by_id(
         db, question_option_id=question_option_id
     )
-    for key, value in question_option.dict().items():
+    for key, value in question_option.dict(exclude_unset=True).items():
         setattr(db_question_option, key, value)
     db.commit()
     db.refresh(db_question_option)
