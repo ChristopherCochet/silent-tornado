@@ -32,10 +32,12 @@ def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100):
     )
 
 
-def create_quiz(db: Session, quiz: QuizCreate, user_id: UUID):
-    db_quiz = models.Quiz(title=quiz.title, user_id=user_id)
-    # Convert quiz title to snake case and append a random string to it
-    db_quiz.slug = f"{quiz.title.lower().replace(' ', '_')}_{uuid4().hex[:6]}"
+def create_quiz(db: Session, quiz_create_input: QuizCreate, user_id: UUID):
+    db_quiz = models.Quiz(title=quiz_create_input.title, user_id=user_id)
+    # Generate a slug for the quiz
+    db_quiz.slug = (
+        f"{quiz_create_input.title.lower().replace(' ', '_')}_{uuid4().hex[:6]}"
+    )
     db.add(db_quiz)
     db.commit()
     db.refresh(db_quiz)
@@ -43,9 +45,9 @@ def create_quiz(db: Session, quiz: QuizCreate, user_id: UUID):
     return db_quiz
 
 
-def update_quiz(db: Session, quiz_id: UUID, quiz: QuizUpdate):
+def update_quiz(db: Session, quiz_id: UUID, quiz_update_input: QuizUpdate):
     db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
-    for attr, value in quiz.dict(exclude_unset=True).items():
+    for attr, value in quiz_update_input.dict(exclude_unset=True).items():
         setattr(db_quiz, attr, value)
     db.commit()
     db.refresh(db_quiz)

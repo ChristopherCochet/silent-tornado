@@ -17,12 +17,22 @@ class QuizBase(BaseModel):
     medium_high_cutoff: int = None
 
 
-class QuizCreate(QuizBase):
-    pass
+class QuizCreate(BaseModel):
+    title: str = None
 
 
-class QuizUpdate(QuizBase):
-    pass
+class QuizUpdate(BaseModel):
+    title: str = None
+    slug: str = None
+    introduction: str = None
+    show_company_logo: bool = False
+    background_image_url: str = None
+    main_color: str = None
+    low_score_text: str = None
+    medium_score_text: str = None
+    high_score_text: str = None
+    low_medium_cutoff: int = None
+    medium_high_cutoff: int = None
 
 
 class Quiz(QuizBase):

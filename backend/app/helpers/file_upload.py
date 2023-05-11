@@ -5,7 +5,7 @@ from ..config import settings
 from uuid import uuid4
 
 
-def upload_file(file: UploadFile, content_type: str):
+def upload_file(file: UploadFile, content_type: str, folder_name: str):
     """
     Uploads a file to a given Cloud Storage bucket and returns the public url
     to the new object.
@@ -18,7 +18,7 @@ def upload_file(file: UploadFile, content_type: str):
 
     file_id = str(uuid4())
     file_extension = file.filename.split(".")[-1]
-    filename = f"{file_id}.{file_extension}"
+    filename = f"{folder_name}/{file_id}.{file_extension}"
 
     bucketname = settings.GOOGLE_STORAGE_BUCKET
 

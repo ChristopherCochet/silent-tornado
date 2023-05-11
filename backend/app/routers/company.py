@@ -78,6 +78,7 @@ def upload_logo(
     url = upload_file(
         file=logo,
         content_type=logo.content_type,
+        folder_name="company-logos",
     )
 
     update_data = {"logo_url": url}
