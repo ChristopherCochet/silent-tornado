@@ -91,7 +91,7 @@ async def delete(
     return {"message": f"Quiz {quiz_id} deleted successfully"}
 
 
-@router.post("/{company_id}/background-image")
+@router.post("/{quiz_id}/background-image")
 def upload_background_image(
     quiz_id: UUID,
     background_image: UploadFile = File(...),
@@ -121,7 +121,7 @@ def upload_background_image(
     return db_quiz
 
 
-@router.delete("/{company_id}/logo")
+@router.delete("/{quiz_id}/logo")
 def delete_background_image(
     quiz_id: UUID,
     db: Session = Depends(database.get_db),
