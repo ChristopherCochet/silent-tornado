@@ -1,3 +1,4 @@
+from datetime import timedelta
 import math
 from fastapi import File, UploadFile
 from google.cloud import storage
@@ -29,6 +30,12 @@ def upload_file(file: UploadFile, content_type: str, folder_name: str):
     blob.upload_from_string(data=file.file.read(), content_type=content_type)
     print(f"Uploaded {filename} to {bucketname} bucket")
 
+    # Generate signed url requires expiration time so we set it to 100 years
+    # url = blob.generate_signed_url(
+    #     version="v2",
+    #     expiration=timedelta(days=365 * 100),
+    #     method="GET",
+    # )
     url = blob.public_url
 
     return url
@@ -43,11 +50,13 @@ def delete_uploaded_file(file_url: str):
     client = storage.Client()
     bucket = client.bucket(bucketname)
 
-    filename = file_url.split("/")[-1]
+    file_name_parts = file_url.split("/")
+    filename = file_name_parts[-2] + "/" + file_name_parts[-1]
     blob = bucket.blob(filename)
+    generation_match_precondition = None
 
-    if blob.exists():
-        print(f"Deleting {filename} from {bucketname} bucket")
-        blob.delete()
-    else:
-        print(f"{filename} does not exist in {bucketname} bucket")
+    blob.reload()  # Fetch blob metadata to use in generation_match_precondition.
+    generation_match_precondition = blob.generation
+
+    blob.delete(if_generation_match=generation_match_precondition)
+    print(f"Deleted {filename} from {bucketname} bucket")
