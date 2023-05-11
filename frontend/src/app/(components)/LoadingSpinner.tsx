@@ -10,13 +10,11 @@ const LoadingSpinner = () => {
 		<Box
 			display="flex"
 			justifyContent="center"
+			alignItems="center"
 			sx={{
-				py: 4,
-				bgcolor: "white",
-				width: 400,
+				py: 8,
+				bgcolor: "rgba(255, 255, 255, 0.8)", // Add this line to add a semi-transparent background
 				borderRadius: 2,
-				justifySelf: "center",
-				alignSelf: "center",
 			}}
 		>
 			<Stack spacing={2} alignItems="center">

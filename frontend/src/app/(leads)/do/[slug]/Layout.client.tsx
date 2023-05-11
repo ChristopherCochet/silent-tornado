@@ -30,12 +30,7 @@ const Layout = (props: Props) => {
 					quality={70}
 				/>
 			)}
-			<Container
-				sx={{ my: 4, display: "flex", justifyContent: "center" }}
-			>
-				{children}
-			</Container>
-			;
+			<Container sx={{ my: 4 }}>{children}</Container>;
 		</>
 	);
 };
