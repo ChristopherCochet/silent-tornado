@@ -16,7 +16,7 @@ import Typography from "@mui/material/Typography";
 import { grey } from "@mui/material/colors";
 import Image from "next/image";
 import { useRef, useState, useTransition } from "react";
-import DeleteFileDialog from "./DeleteFileDialog";
+import DeleteFileDialog from "../../../../(components)/DeleteFileDialog";
 
 type Props = {
 	company: Company;

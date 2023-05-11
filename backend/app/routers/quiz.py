@@ -121,7 +121,7 @@ def upload_background_image(
     return db_quiz
 
 
-@router.delete("/{quiz_id}/logo")
+@router.delete("/{quiz_id}/background-image")
 def delete_background_image(
     quiz_id: UUID,
     db: Session = Depends(database.get_db),

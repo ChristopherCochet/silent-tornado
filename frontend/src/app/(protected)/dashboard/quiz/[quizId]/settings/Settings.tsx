@@ -12,6 +12,7 @@ import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
 import { useTransition } from "react";
+import UploadBgImage from "./UploadBgImage";
 
 type Props = {
 	quiz: Quiz;
@@ -81,6 +82,7 @@ export const Settings = (props: Props) => {
 						name="showCompanyLogo"
 						label="Show company logo"
 					/>
+					<UploadBgImage quiz={quiz} />
 				</Stack>
 			</CardContent>
 		</Card>
