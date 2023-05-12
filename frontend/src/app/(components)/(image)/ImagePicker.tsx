@@ -414,7 +414,6 @@ export function ImagePicker(props: ImagePickerProps) {
 				onClose={handlePickImage}
 				onCancel={handleCancelChangeImage}
 				image={image}
-				aspect={aspectRatio}
 				circular={circular}
 			/>
 			{/* Delete image confirmation dialog */}

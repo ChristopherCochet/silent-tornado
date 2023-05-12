@@ -19,8 +19,8 @@ export const createQuiz = async (input: CreateQuizInput): Promise<Quiz> => {
 
 export const uploadQuizBackground = async (
 	quizId: string,
-	formData: FormData
-): Promise<Quiz> => {
+	formData: any
+): Promise<any> => {
 	return mutateFetch(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quizId}/background-image`,
 		{

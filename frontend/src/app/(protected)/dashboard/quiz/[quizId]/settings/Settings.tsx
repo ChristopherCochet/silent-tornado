@@ -1,26 +1,46 @@
 "use client";
 
+import { ImagePicker } from "@/app/(components)/(image)/ImagePicker";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { SwitchController } from "@/app/(components)/(input)/SwitchController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import CopyToClipboardButton from "@/app/(components)/CopyToClipboardButton";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
+import {
+	deleteQuizBackground,
+	uploadQuizBackground,
+} from "@/services/quiz.client";
 import mutateFetch from "@/utils/mutateFetch";
+import styled from "@emotion/styled";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
-import { useTransition } from "react";
-import UploadBgImage from "./UploadBgImage";
+import { useState, useTransition } from "react";
 
 type Props = {
 	quiz: Quiz;
 };
 
+const PREFIX = "OrganizationGeneralPage";
+
+const classes = {
+	placeholder: `${PREFIX}-placeholder`,
+	placeholderMobile: `${PREFIX}-placeholderMobile`,
+};
+
+const StyledDesktopImagePicker = styled(ImagePicker)(() => ({
+	[`& .${classes.placeholder}`]: {
+		width: 320,
+		height: 80,
+	},
+}));
+
 export const Settings = (props: Props) => {
 	const { quiz } = props;
 
+	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
@@ -82,7 +102,40 @@ export const Settings = (props: Props) => {
 						name="showCompanyLogo"
 						label="Show company logo"
 					/>
-					<UploadBgImage quiz={quiz} />
+					<StyledDesktopImagePicker
+						imageUrl={quiz?.backgroundImageUrl}
+						placeholderText={"Upload background image"}
+						uploading={isLoading}
+						onPickImage={async (image, crop) => {
+							const formData = new FormData();
+							formData.append("crop_data", JSON.stringify(crop));
+							formData.append(
+								"background_image",
+								image,
+								"image.png"
+							);
+							setIsLoading(true);
+							await uploadQuizBackground(quiz.id, formData);
+							setIsLoading(false);
+							startTransition(() => {
+								router.refresh();
+							});
+						}}
+						onDelete={async () => {
+							await deleteQuizBackground(quiz.id);
+							startTransition(() => {
+								router.refresh();
+							});
+						}}
+						classes={{
+							placeholder: classes.placeholder,
+						}}
+						aspectRatio={1}
+						style={{
+							height: 400,
+							width: 400,
+						}}
+					/>
 				</Stack>
 			</CardContent>
 		</Card>
