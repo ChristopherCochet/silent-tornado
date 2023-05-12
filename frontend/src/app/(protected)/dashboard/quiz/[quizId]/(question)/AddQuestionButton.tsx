@@ -1,7 +1,7 @@
 "use client";
 
 import { useNavigation } from "@/hooks";
-import performMutation from "@/utils/performMutation";
+import { addQuestion } from "@/services/question.client";
 import Add from "@mui/icons-material/Add";
 import { LoadingButton } from "@mui/lab";
 import { useState, useTransition } from "react";
@@ -22,10 +22,7 @@ const AddQuestionButton = (props: Props) => {
 
 	const handleClick = async () => {
 		setIsLoading(true);
-		await performMutation(`http://localhost:3000/api/question`, {
-			method: "POST",
-			data: { quizId, text: "New Question" },
-		});
+		await addQuestion({ quizId, text: "New Question" });
 		setIsLoading(false);
 		startTransition(() => {
 			router.refresh();
