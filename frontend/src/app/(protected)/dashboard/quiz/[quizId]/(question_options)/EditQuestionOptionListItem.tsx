@@ -76,19 +76,15 @@ const EditQuestionOptionListItem = (props: Props) => {
 					name="text"
 					label="Option text"
 					required
+					size="small"
 				/>
-				{/* <NumberFieldController
-					control={control}
-					name="score"
-					label="Score"
-					required
-				/> */}
 				<SelectController
 					control={control}
 					name="score"
 					label="Score"
 					required
 					type="number"
+					size="small"
 				>
 					{Array.from({ length: 6 }, (_, i) => (
 						<MenuItem key={i} value={i}>
