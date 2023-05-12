@@ -93,7 +93,7 @@ const StepperCard = (props: StepperCardProps) => {
 					alignItems="center"
 					display="flex"
 				>
-					{leftAction}
+					<Box>{leftAction}</Box>
 					{showProgressBar && (
 						<Box sx={{ width: "60%" }}>
 							<LinearProgress
@@ -102,7 +102,7 @@ const StepperCard = (props: StepperCardProps) => {
 							/>
 						</Box>
 					)}
-					{rightAction}
+					<Box>{rightAction}</Box>
 				</Box>
 			</CardActions>
 		</Card>
