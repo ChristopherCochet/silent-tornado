@@ -32,9 +32,6 @@ const Settings = (props: Props) => {
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/user/${user.id}`,
 				{
 					data: { ...defaultValues, ...data },
-					headers: {
-						"Content-Type": "application/json",
-					},
 					method: "PUT",
 					credentials: "include",
 				}

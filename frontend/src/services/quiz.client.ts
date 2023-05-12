@@ -27,6 +27,7 @@ export const uploadQuizBackground = async (
 			method: "POST",
 			body: formData,
 			credentials: "include",
+			isFileUpload: true,
 		}
 	);
 };

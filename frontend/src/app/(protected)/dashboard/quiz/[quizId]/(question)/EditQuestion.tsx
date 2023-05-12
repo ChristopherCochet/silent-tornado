@@ -34,9 +34,6 @@ const EditQuestion = (props: Props) => {
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question/${question.id}`,
 				{
 					data,
-					headers: {
-						"Content-Type": "application/json",
-					},
 					method: "PUT",
 					credentials: "include",
 				}

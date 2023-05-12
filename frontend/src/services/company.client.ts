@@ -7,12 +7,13 @@ export const uploadCompanyLogo = async (
 	companyId: string,
 	formData: FormData
 ): Promise<any> => {
-	return fetch(
+	return mutateFetch(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
 		{
 			method: "POST",
 			body: formData,
 			credentials: "include",
+			isFileUpload: true,
 		}
 	);
 };
