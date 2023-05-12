@@ -1,3 +1,5 @@
+from ..helpers.image import crop_image
+from ..db.schemas.image import CropData
 from ..helpers.file import delete_uploaded_file, upload_file
 from ..dependencies.security import get_current_user
 from ..db.crud.quiz import (
@@ -94,6 +96,7 @@ async def delete(
 @router.post("/{quiz_id}/background-image")
 def upload_background_image(
     quiz_id: UUID,
+    crop_data: CropData = Depends(),
     background_image: UploadFile = File(...),
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
@@ -105,8 +108,10 @@ def upload_background_image(
     if db_quiz.background_image_url is not None:
         delete_uploaded_file(db_quiz.background_image_url)
 
+    file_data = crop_image(image=background_image, crop_data=crop_data)
+
     background_image_url = upload_file(
-        file=background_image,
+        file_data=file_data,
         content_type=background_image.content_type,
         folder_name="quiz-backgrounds",
     )

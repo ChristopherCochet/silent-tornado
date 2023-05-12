@@ -1,7 +1,7 @@
 "use client";
 
-import ImageEmptyView from "@/app/(components)/(fileUpload)/ImageEmptyView";
-import ImagePreview from "@/app/(components)/(fileUpload)/ImagePreview";
+import ImageEmptyView from "@/app/(components)/(image)/ImageEmptyView";
+import ImagePreview from "@/app/(components)/(image)/ImagePreview";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { useNavigation } from "@/hooks";
 import { Company } from "@/interfaces/Company";

@@ -1,3 +1,5 @@
+from ..db.schemas.image import CropData
+from ..helpers.image import crop_image
 from ..dependencies.security import get_current_user
 from fastapi import APIRouter, Depends, HTTPException, File, UploadFile
 from sqlalchemy.orm import Session
@@ -62,6 +64,7 @@ def update(
 @router.post("/{company_id}/logo")
 def upload_logo(
     company_id: UUID,
+    crop_data: CropData = Depends(),
     logo: UploadFile = File(...),
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
@@ -74,9 +77,12 @@ def upload_logo(
 
     if db_company.logo_url is not None:
         delete_uploaded_file(db_company.logo_url)
+        db_company.logo_url = None
+
+    file_data = crop_image(image=logo, crop_data=crop_data)
 
     url = upload_file(
-        file=logo,
+        file_data=file_data,
         content_type=logo.content_type,
         folder_name="company-logos",
     )
