@@ -38,7 +38,7 @@ const EditQuestionOptionListItem = (props: Props) => {
 			await performMutation(
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question_option/${option.id}`,
 				{
-					data: { ...defaultValues, ...data },
+					data,
 					headers: {
 						"Content-Type": "application/json",
 					},
