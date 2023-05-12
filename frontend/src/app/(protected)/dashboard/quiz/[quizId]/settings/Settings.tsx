@@ -2,7 +2,6 @@
 
 import { ImagePicker } from "@/app/(components)/(image)/ImagePicker";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
-import { SwitchController } from "@/app/(components)/(input)/SwitchController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import CopyToClipboardButton from "@/app/(components)/CopyToClipboardButton";
 import { useNavigation } from "@/hooks";
@@ -90,18 +89,7 @@ export const Settings = (props: Props) => {
 							),
 						}}
 					/>
-					<TextFieldController
-						control={control}
-						name="introduction"
-						label="Introduction"
-						multiline
-						minRows={4}
-					/>
-					<SwitchController
-						control={control}
-						name="showCompanyLogo"
-						label="Show company logo"
-					/>
+
 					<StyledDesktopImagePicker
 						imageUrl={quiz?.backgroundImageUrl}
 						placeholderText={"Upload background image"}
