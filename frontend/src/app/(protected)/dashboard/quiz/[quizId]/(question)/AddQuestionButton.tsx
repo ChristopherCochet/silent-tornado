@@ -1,6 +1,7 @@
 "use client";
 
 import { useNavigation } from "@/hooks";
+import { addQuestion } from "@/services/question.client";
 import Add from "@mui/icons-material/Add";
 import { LoadingButton } from "@mui/lab";
 import { useState, useTransition } from "react";
@@ -21,22 +22,7 @@ const AddQuestionButton = (props: Props) => {
 
 	const handleClick = async () => {
 		setIsLoading(true);
-		await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question`,
-			{
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({
-					quiz_id: quizId,
-					text: "New Question",
-				}),
-				credentials: "include",
-			}
-		);
-		// The timeout is to add a nice loading effect
-		await new Promise((resolve) => setTimeout(resolve, 500));
+		await addQuestion({ quizId, text: "New Question" });
 		setIsLoading(false);
 		startTransition(() => {
 			router.refresh();
