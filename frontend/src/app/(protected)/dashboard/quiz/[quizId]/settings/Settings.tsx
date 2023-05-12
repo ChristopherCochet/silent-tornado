@@ -23,7 +23,7 @@ type Props = {
 	quiz: Quiz;
 };
 
-const PREFIX = "OrganizationGeneralPage";
+const PREFIX = "QuizSettings";
 
 const classes = {
 	placeholder: `${PREFIX}-placeholder`,

@@ -6,8 +6,8 @@ import mutateFetch from "@/utils/mutateFetch";
 export const uploadCompanyLogo = async (
 	companyId: string,
 	formData: FormData
-): Promise<Company> => {
-	return mutateFetch(
+): Promise<any> => {
+	return fetch(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
 		{
 			method: "POST",
