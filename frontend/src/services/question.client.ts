@@ -1,5 +1,5 @@
 import { Question } from "@/interfaces/Question";
-import mutateFetch from "@/utils/mutateFetch";
+import performMutation from "@/utils/performMutation";
 
 interface addQuestionOptions {
 	quizId: string;
@@ -9,7 +9,7 @@ interface addQuestionOptions {
 export const addQuestion = async (
 	data: addQuestionOptions
 ): Promise<Question> => {
-	return mutateFetch(
+	return performMutation(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question`,
 		{
 			method: "POST",

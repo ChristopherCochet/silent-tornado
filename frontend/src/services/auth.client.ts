@@ -1,9 +1,9 @@
 "use client";
 
-import mutateFetch from "@/utils/mutateFetch";
+import performMutation from "@/utils/performMutation";
 
 export const login = async (email: string) => {
-	return mutateFetch(
+	return performMutation(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/passwordless/request-login?email=${email}`,
 		{
 			method: "POST",

@@ -1,7 +1,7 @@
 "use client";
 
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
-import mutateFetch from "@/utils/mutateFetch";
+import performMutation from "@/utils/performMutation";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import LoadingButton from "@mui/lab/LoadingButton";
 import Alert from "@mui/material/Alert";
@@ -31,7 +31,7 @@ export default function SignupForm() {
 	const onSubmit = async (data: LoginFormFields) => {
 		setIsLoading(true);
 
-		await mutateFetch(
+		await performMutation(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/register`,
 			{
 				method: "POST",

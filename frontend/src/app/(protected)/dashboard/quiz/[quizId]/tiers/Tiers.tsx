@@ -4,7 +4,7 @@ import { SliderRangeController } from "@/app/(components)/(input)/SliderRangeCon
 import Tabs from "@/app/(components)/(tabs)/Tabs";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
-import mutateFetch from "@/utils/mutateFetch";
+import performMutation from "@/utils/performMutation";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
@@ -43,7 +43,7 @@ export const Tiers = (props: Props) => {
 
 			const [lowMediumCutoff, mediumHighCutoff] = cutoffRange;
 
-			await mutateFetch(
+			await performMutation(
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quiz.id}`,
 				{
 					data: {

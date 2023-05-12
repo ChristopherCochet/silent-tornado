@@ -1,13 +1,13 @@
 "use client";
 
 import { Company } from "@/interfaces/Company";
-import mutateFetch from "@/utils/mutateFetch";
+import performMutation from "@/utils/performMutation";
 
 export const uploadCompanyLogo = async (
 	companyId: string,
 	formData: FormData
 ): Promise<any> => {
-	return mutateFetch(
+	return performMutation(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
 		{
 			method: "POST",
@@ -21,7 +21,7 @@ export const uploadCompanyLogo = async (
 export const deleteCompanyLogo = async (
 	companyId: string
 ): Promise<Company> => {
-	return mutateFetch(
+	return performMutation(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
 		{
 			method: "DELETE",

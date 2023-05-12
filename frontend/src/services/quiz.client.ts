@@ -1,13 +1,13 @@
 "use client";
 import { Quiz } from "@/interfaces/Quiz";
-import mutateFetch from "@/utils/mutateFetch";
+import performMutation from "@/utils/performMutation";
 
 export interface CreateQuizInput {
 	title: string;
 }
 
 export const createQuiz = async (input: CreateQuizInput): Promise<Quiz> => {
-	return mutateFetch(
+	return performMutation(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz`,
 		{
 			data: input,
@@ -21,7 +21,7 @@ export const uploadQuizBackground = async (
 	quizId: string,
 	formData: any
 ): Promise<any> => {
-	return mutateFetch(
+	return performMutation(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quizId}/background-image`,
 		{
 			method: "POST",
@@ -33,7 +33,7 @@ export const uploadQuizBackground = async (
 };
 
 export const deleteQuizBackground = async (quizId: string): Promise<Quiz> => {
-	return mutateFetch(
+	return performMutation(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quizId}/background-image`,
 		{
 			method: "DELETE",

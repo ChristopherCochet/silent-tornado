@@ -3,7 +3,7 @@
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
 import { useNavigation } from "@/hooks";
 import { Submission } from "@/interfaces/Submission";
-import mutateFetch from "@/utils/mutateFetch";
+import performMutation from "@/utils/performMutation";
 import Send from "@mui/icons-material/Send";
 import { LoadingButton } from "@mui/lab";
 import Box from "@mui/material/Box";
@@ -39,7 +39,7 @@ const SubmitQuizForm = (props: Props) => {
 		};
 
 		setIsLoading(true);
-		await mutateFetch(
+		await performMutation(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission/${submission.id}`,
 			{ data: newSubmission, method: "PUT", credentials: "include" }
 		);

@@ -1,12 +1,15 @@
 import convertKeysToSnakeCase from "./camelToSnakeCase";
 import customFetch from "./customFetch";
 
-interface MutateFetchOptions extends RequestInit {
+interface PerformMutationOptions extends RequestInit {
 	data?: any;
 	isFileUpload?: boolean;
 }
 
-const mutateFetch = async (url: string, options?: MutateFetchOptions) => {
+const performMutation = async (
+	url: string,
+	options?: PerformMutationOptions
+) => {
 	if (options?.data) {
 		const body = JSON.stringify(convertKeysToSnakeCase(options.data));
 		// If we have data in the options, we need to remove the body from the options
@@ -26,4 +29,4 @@ const mutateFetch = async (url: string, options?: MutateFetchOptions) => {
 	return customFetch(url, options);
 };
 
-export default mutateFetch;
+export default performMutation;

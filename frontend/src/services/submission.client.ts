@@ -1,12 +1,12 @@
 "use client";
 import { Submission } from "@/interfaces/Submission";
 import customFetch from "@/utils/customFetch";
-import mutateFetch from "@/utils/mutateFetch";
+import performMutation from "@/utils/performMutation";
 
 export const createSubmissionForQuiz = async (
 	quizId: string
 ): Promise<Submission> => {
-	return mutateFetch(
+	return performMutation(
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission`,
 		{
 			method: "POST",

@@ -11,7 +11,7 @@ import {
 	deleteQuizBackground,
 	uploadQuizBackground,
 } from "@/services/quiz.client";
-import mutateFetch from "@/utils/mutateFetch";
+import performMutation from "@/utils/performMutation";
 import styled from "@emotion/styled";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -51,7 +51,7 @@ export const Settings = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			await mutateFetch(
+			await performMutation(
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quiz.id}`,
 				{
 					data: { ...defaultValues, ...data },

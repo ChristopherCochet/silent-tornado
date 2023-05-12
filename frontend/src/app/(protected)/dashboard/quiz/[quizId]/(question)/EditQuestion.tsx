@@ -4,7 +4,7 @@ import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
-import mutateFetch from "@/utils/mutateFetch";
+import performMutation from "@/utils/performMutation";
 import List from "@mui/material/List";
 import Stack from "@mui/material/Stack";
 import { useTransition } from "react";
@@ -30,7 +30,7 @@ const EditQuestion = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			await mutateFetch(
+			await performMutation(
 				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question/${question.id}`,
 				{
 					data,
