@@ -1,8 +1,6 @@
 from datetime import timedelta, datetime
 from sqlalchemy.orm import Session
 
-from ..helpers.auth import check_existing_email
-
 from ..db.crud.company import create_company
 
 from ..dependencies.security import get_current_user
@@ -90,7 +88,9 @@ def logout(
 def register_user(
     registration_data: UserRegister, db: Session = Depends(database.get_db)
 ):
-    check_existing_email(db=db, email=registration_data.email)
+    db_user = get_user_by_email(db, email=registration_data.email)
+    if db_user is not None:
+        return {"status": 400, "message": "User already exists"}
 
     db_company = create_company(
         db=db,
@@ -103,4 +103,25 @@ def register_user(
         company_id=db_company.id,
     )
 
-    return create_user(db=db, user=user_registration_data)
+    db_user = create_user(db=db, user=user_registration_data)
+    token_info = {
+        "id": db_user.id,
+    }
+
+    token = create_invite_token(token_info)
+
+    data = {
+        "verificationUrl": f"{settings.FRONTEND_URL}/auth/verify-login/{token}",
+    }
+    try:
+        send_mail(
+            data,
+            subject="hello world!",
+            template_id=settings.SENDGRID_INVITE_TEMPLATE_ID,
+            recipients="tevci93@gmail.com",
+        )
+    except Exception as e:
+        print(e)
+        return {"status": 500, "message": "Something went wrong"}
+
+    return "User succesfully registered and email sent to user"

@@ -12,6 +12,17 @@ const mutateFetch = async (url: string, options?: MutateFetchOptions) => {
 		options = { ...options, body };
 	}
 
+	// Add the content type header if it doesn't exist
+	if (!options?.headers?.["Content-Type"]) {
+		options = {
+			...options,
+			headers: {
+				...options?.headers,
+				"Content-Type": "application/json",
+			},
+		};
+	}
+
 	return customFetch(url, options);
 };
 

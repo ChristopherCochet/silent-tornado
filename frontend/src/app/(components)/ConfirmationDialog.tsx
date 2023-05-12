@@ -48,7 +48,6 @@ export function ConfirmationDialog(props: ConfirmationDialogProps) {
 					)}
 
 					<LoadingButton
-						data-cy="confirmationDialogSubmit"
 						color="primary"
 						onClick={onContinue}
 						disabled={waiting}
@@ -63,7 +62,6 @@ export function ConfirmationDialog(props: ConfirmationDialogProps) {
 					<LoadingButton
 						onClick={onContinue}
 						color="error"
-						data-cy="confirmationDialogSubmit"
 						disabled={waiting}
 						loading={waiting}
 					>

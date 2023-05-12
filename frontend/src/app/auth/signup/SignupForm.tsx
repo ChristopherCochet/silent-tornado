@@ -26,23 +26,31 @@ export default function SignupForm() {
 
 	const [isLoading, setIsLoading] = useState(false);
 	const [isSuccess, setIsSuccess] = useState(false);
+	const [error, setError] = useState<string | null>(null);
 
 	const onSubmit = async (data: LoginFormFields) => {
 		setIsLoading(true);
 
-		const response = await mutateFetch(
+		await mutateFetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/register`,
 			{
 				method: "POST",
 				data,
+				headers: {
+					"Content-Type": "application/json",
+				},
 			}
-		);
-
-		if (response.ok) {
-			setIsSuccess(true);
-		}
-
-		setIsLoading(false);
+		)
+			.then((response: Response) => {
+				if (response.status === 404) {
+					setError("User not found");
+				} else if (response.status === 500) {
+					setError("Something went wrong");
+				} else {
+					setIsSuccess(true);
+				}
+			})
+			.finally(() => setIsLoading(false));
 	};
 
 	return (
@@ -87,7 +95,7 @@ export default function SignupForm() {
 					<Typography component="h1" variant="h5">
 						Sign up
 					</Typography>
-					{isSuccess ? (
+					{!error && isSuccess && (
 						<Alert
 							severity="success"
 							sx={{
@@ -96,13 +104,20 @@ export default function SignupForm() {
 								textAlign: "center",
 							}}
 						>
-							A magic link has been sent to your email!
+							You have been succesfully registered and a magic
+							link has been sent to your email!
 						</Alert>
-					) : (
+					)}
+					{!error && !isSuccess && (
 						<Alert severity="info" sx={{ mt: 4, width: "100%" }}>
-							Welcome to Leadspotr, to login, fill in your email
-							and click the signin button. We will send a magic
-							link to your email.
+							Welcome to Leadspotr, to signup, fill in your
+							details and click the signin button. We will send a
+							magic link to your email to login.
+						</Alert>
+					)}
+					{error && (
+						<Alert severity="error" sx={{ mt: 4, width: "100%" }}>
+							{error}
 						</Alert>
 					)}
 					<Box
