@@ -9,7 +9,7 @@ from ..db.crud.company import (
     update_company,
 )
 from uuid import UUID
-from ..helpers.file_upload import delete_uploaded_file, upload_file
+from ..helpers.file import delete_uploaded_file, upload_file
 
 router = APIRouter()
 

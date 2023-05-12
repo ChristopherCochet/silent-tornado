@@ -1,4 +1,4 @@
-from ..helpers.file_upload import delete_uploaded_file, upload_file
+from ..helpers.file import delete_uploaded_file, upload_file
 from ..dependencies.security import get_current_user
 from ..db.crud.quiz import (
     create_quiz,

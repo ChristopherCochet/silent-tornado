@@ -1,6 +1,6 @@
 from datetime import timedelta
 import math
-from fastapi import File, UploadFile
+from fastapi import UploadFile
 from google.cloud import storage
 from ..config import settings
 from uuid import uuid4
