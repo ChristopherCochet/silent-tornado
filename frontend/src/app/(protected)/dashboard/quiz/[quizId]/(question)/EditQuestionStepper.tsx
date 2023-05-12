@@ -7,6 +7,7 @@ import Stack from "@mui/material/Stack";
 import { useEffect, useState } from "react";
 import AddQuestionButton from "./AddQuestionButton";
 import EditIntroductionCard from "./EditIntroductionCard";
+import EditQuestionCard from "./EditQuestionCard";
 
 type Props = {
 	quiz: Quiz;
@@ -44,6 +45,14 @@ const EditQuestionStepper = (props: Props) => {
 					setActiveStep={handleStepChange}
 					totalSteps={totalSteps}
 					companyLogo={me?.company?.logoUrl}
+				/>
+			)}
+			{activeStep > 0 && (
+				<EditQuestionCard
+					question={questions[activeStep - 1]}
+					activeStep={activeStep}
+					setActiveStep={handleStepChange}
+					totalSteps={totalSteps}
 				/>
 			)}
 			<AddQuestionButton quizId={quiz.id} />
