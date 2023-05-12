@@ -1,3 +1,4 @@
+from humps import camelize
 from .answer import Answer
 from pydantic import BaseModel
 from datetime import datetime
@@ -11,11 +12,15 @@ class SubmissionBase(BaseModel):
 
 
 class SubmissionCreate(SubmissionBase):
-    pass
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
 
 
 class SubmissionUpdate(SubmissionBase):
-    pass
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
 
 
 class Submission(SubmissionBase):
@@ -25,3 +30,5 @@ class Submission(SubmissionBase):
 
     class Config:
         orm_mode = True
+        alias_generator = camelize
+        allow_population_by_field_name = True

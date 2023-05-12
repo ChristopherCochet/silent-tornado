@@ -15,8 +15,8 @@ def get_all_users(db: Session, skip: int = 0, limit: int = 100):
     )
 
 
-def get_user_by_id(db: Session, user_id: uuid.UUID):
-    return db.query(models.User).filter(models.User.id == user_id).first()
+def get_user_by_id(db: Session, id: uuid.UUID):
+    return db.query(models.User).filter(models.User.id == id).first()
 
 
 def create_user(db: Session, user: UserCreate):
@@ -28,8 +28,8 @@ def create_user(db: Session, user: UserCreate):
     return db_user
 
 
-def update_user(db: Session, user_id: uuid.UUID, user: UserUpdate):
-    db_user = get_user_by_id(db, user_id=user_id)
+def update_user(db: Session, id: uuid.UUID, user: UserUpdate):
+    db_user = get_user_by_id(db, id=id)
     for attr, value in user.dict(exclude_unset=True).items():
         setattr(db_user, attr, value)
     db.commit()

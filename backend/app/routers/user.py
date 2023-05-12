@@ -14,35 +14,35 @@ from uuid import UUID
 router = APIRouter()
 
 
-@router.get("/user/{user_id}", response_model=User)
+@router.get("/user/{id}", response_model=User)
 def get(
-    user_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    if current_user.id != user_id:
+    if current_user.id != id:
         raise HTTPException(status_code=403, detail="Forbidden")
-    db_user = get_user_by_id(db, user_id=user_id)
+    db_user = get_user_by_id(db, id=id)
     if db_user is None:
         raise HTTPException(status_code=404, detail="User not found")
     return db_user
 
 
-@router.put("/user/{user_id}", response_model=User)
+@router.put("/user/{id}", response_model=User)
 def update(
-    user_id: UUID,
+    id: UUID,
     user_update_data: UserUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    if current_user.id != user_id:
+    if current_user.id != id:
         raise HTTPException(status_code=403, detail="Forbidden")
 
-    db_user = get_user_by_id(db, user_id=user_id)
+    db_user = get_user_by_id(db, id=id)
     if db_user is None:
         raise HTTPException(status_code=404, detail="User not found")
 
-    return update_user(db, user_id, user=user_update_data)
+    return update_user(db, id, user=user_update_data)
 
 
 @router.get("/me", response_model=User | None)

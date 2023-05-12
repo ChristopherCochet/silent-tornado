@@ -5,7 +5,7 @@ from ..db.crud.answer import (
     get_answer_by_id,
     update_answer,
 )
-from ..db.schemas.answer import AnswerCreate, AnswerUpdate, Answer
+from ..db.schemas.answer import AnswerUpdate, Answer
 from ..db.schemas.user import User
 from ..db import database
 from sqlalchemy.orm import Session
@@ -18,43 +18,43 @@ router = APIRouter()
 router.prefix = "/answer"
 
 
-@router.get("/{answer_id}", response_model=Answer)
+@router.get("/{id}", response_model=Answer)
 def get(
-    answer_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
 ):
-    db_answer = get_answer_by_id(db, answer_id=answer_id)
+    db_answer = get_answer_by_id(db, id=id)
     if db_answer is None:
         raise HTTPException(status_code=404, detail="Answer not found")
     return db_answer
 
 
-@router.put("/{answer_id}", response_model=Answer)
+@router.put("/{id}", response_model=Answer)
 def update(
-    answer_id: UUID,
+    id: UUID,
     answer: AnswerUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_answer = get_answer_by_id(db, answer_id=answer_id)
+    db_answer = get_answer_by_id(db, id=id)
     if db_answer is None:
         raise HTTPException(status_code=404, detail="Answer not found")
     update_answer(
         db,
-        answer_id=answer_id,
+        id=id,
         answer=answer,
     )
     return db_answer
 
 
-@router.delete("/{answer_id}")
+@router.delete("/{id}")
 def delete(
-    answer_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_answer = get_answer_by_id(db, answer_id=answer_id)
+    db_answer = get_answer_by_id(db, id=id)
     if db_answer is None:
         raise HTTPException(status_code=404, detail="Answer not found")
-    delete_answer(db, answer_id=answer_id)
+    delete_answer(db, id=id)
     return db_answer

@@ -5,11 +5,9 @@ from .. import models
 from ..schemas.question_option import QuestionOptionCreate, QuestionOptionUpdate
 
 
-def get_question_option_by_id(db: Session, question_option_id: uuid.UUID):
+def get_question_option_by_id(db: Session, id: uuid.UUID):
     return (
-        db.query(models.QuestionOption)
-        .filter(models.QuestionOption.id == question_option_id)
-        .first()
+        db.query(models.QuestionOption).filter(models.QuestionOption.id == id).first()
     )
 
 
@@ -35,12 +33,10 @@ def create_question_option(db: Session, question_option: QuestionOptionCreate):
 
 def update_question_option(
     db: Session,
-    question_option_id: uuid.UUID,
+    id: uuid.UUID,
     question_option: QuestionOptionUpdate,
 ):
-    db_question_option = get_question_option_by_id(
-        db, question_option_id=question_option_id
-    )
+    db_question_option = get_question_option_by_id(db, id=id)
     for key, value in question_option.dict(exclude_unset=True).items():
         setattr(db_question_option, key, value)
     db.commit()
@@ -49,10 +45,8 @@ def update_question_option(
     return db_question_option
 
 
-def delete_question_option(db: Session, question_option_id: uuid.UUID):
-    db_question_option = get_question_option_by_id(
-        db, question_option_id=question_option_id
-    )
+def delete_question_option(db: Session, id: uuid.UUID):
+    db_question_option = get_question_option_by_id(db, id=id)
     db.delete(db_question_option)
     db.commit()
     print(f"QuestionOption {db_question_option.id} deleted successfully")

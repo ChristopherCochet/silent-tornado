@@ -1,3 +1,4 @@
+from humps import camelize
 from .company import Company
 from .quiz import Quiz
 from pydantic import BaseModel
@@ -12,13 +13,23 @@ class UserBase(BaseModel):
 class UserCreate(UserBase):
     company_id: UUID
 
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
+
 
 class UserUpdate(UserBase):
-    pass
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
 
 
 class UserRegister(UserBase):
     company_name: str
+
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
 
 
 class User(UserBase):
@@ -27,3 +38,5 @@ class User(UserBase):
 
     class Config:
         orm_mode = True
+        alias_generator = camelize
+        allow_population_by_field_name = True

@@ -5,8 +5,8 @@ from .. import models
 from ..schemas.answer import AnswerCreate, AnswerUpdate
 
 
-def get_answer_by_id(db: Session, answer_id: UUID):
-    return db.query(models.Answer).filter(models.Answer.id == answer_id).first()
+def get_answer_by_id(db: Session, id: UUID):
+    return db.query(models.Answer).filter(models.Answer.id == id).first()
 
 
 def get_answers_by_submission_id(db: Session, submission_id: UUID):
@@ -26,8 +26,8 @@ def create_answer(db: Session, answer_create_input: AnswerCreate):
     return db_answer
 
 
-def update_answer(db: Session, answer_id: UUID, answer: AnswerUpdate):
-    db_answer = get_answer_by_id(db, answer_id=answer_id)
+def update_answer(db: Session, id: UUID, answer: AnswerUpdate):
+    db_answer = get_answer_by_id(db, id=id)
     for key, value in answer.dict(exclude_unset=True).items():
         setattr(db_answer, key, value)
     db.commit()
@@ -36,8 +36,8 @@ def update_answer(db: Session, answer_id: UUID, answer: AnswerUpdate):
     return db_answer
 
 
-def delete_answer(db: Session, answer_id: UUID):
-    db_answer = get_answer_by_id(db, answer_id=answer_id)
+def delete_answer(db: Session, id: UUID):
+    db_answer = get_answer_by_id(db, id=id)
     db.delete(db_answer)
     db.commit()
     print(f"Answer {db_answer.id} deleted successfully")

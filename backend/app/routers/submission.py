@@ -38,9 +38,7 @@ def create(
     # Create answers for submission
     for question in db_questions:
         # Create answer create input dict with question id and submission id
-        answer_create_input = AnswerCreate(
-            question_id=question.id, submission_id=db_submission.id
-        )
+        answer_create_input = AnswerCreate(question_id=question.id, id=db_submission.id)
 
         create_answer(db=db, answer_create_input=answer_create_input)
 
@@ -49,42 +47,42 @@ def create(
 
 @router.get("/all", response_model=list[Submission])
 def get_all_by_quiz_id(
-    quiz_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
+    db_quiz = get_quiz_by_id(db, id=id)
     if db_quiz.user_id != current_user.id:
         raise HTTPException(status_code=403, detail="Forbidden")
 
-    return get_submissions_by_quiz_id(db, quiz_id=quiz_id)
+    return get_submissions_by_quiz_id(db, id=id)
 
 
-@router.get("/id/{submission_id}", response_model=Submission)
+@router.get("/id/{id}", response_model=Submission)
 def get(
-    submission_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
 ):
-    db_submission = get_submission_by_id(db, submission_id=submission_id)
+    db_submission = get_submission_by_id(db, id=id)
     if db_submission is None:
         raise HTTPException(status_code=404, detail="Submission not found")
     return db_submission
 
 
-@router.put("/{submission_id}", response_model=Submission)
+@router.put("/{id}", response_model=Submission)
 def submit_quiz(
-    submission_id: UUID,
+    id: UUID,
     update_submission_input: SubmissionUpdate,
     db: Session = Depends(database.get_db),
 ):
-    db_submission = get_submission_by_id(db, submission_id=submission_id)
+    db_submission = get_submission_by_id(db, id=id)
     if db_submission is None:
         raise HTTPException(status_code=404, detail="Submission not found")
 
     update_submission_input.submitted_date = datetime.now()
     db_submission = update_submission(
         db,
-        submission_id=submission_id,
+        id=id,
         update_submission_input=update_submission_input,
     )
 
@@ -96,14 +94,14 @@ def submit_quiz(
     return db_submission
 
 
-@router.delete("/{submission_id}")
+@router.delete("/{id}")
 def delete(
-    submission_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_submission = get_submission_by_id(db, submission_id=submission_id)
+    db_submission = get_submission_by_id(db, id=id)
     if db_submission is None:
         raise HTTPException(status_code=404, detail="Submission not found")
-    delete_submission(db, submission_id=submission_id)
+    delete_submission(db, id=id)
     return db_submission

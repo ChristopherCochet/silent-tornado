@@ -18,8 +18,8 @@ async def get_current_user(request: Request, auth_token: str = Depends(get_auth_
     if not auth_token:
         return None
     payload = decode_access_token(auth_token)
-    user_id = payload.get("id")
-    user = get_user_by_id(db=database.SessionLocal(), user_id=user_id)
+    id = payload.get("id")
+    user = get_user_by_id(db=database.SessionLocal(), id=id)
     if not user:
         return None
     return user

@@ -5,8 +5,8 @@ from .. import models
 from ..schemas.company import CompanyCreate, CompanyUpdate
 
 
-def get_company_by_id(db: Session, company_id: UUID):
-    return db.query(models.Company).filter(models.Company.id == company_id).first()
+def get_company_by_id(db: Session, id: UUID):
+    return db.query(models.Company).filter(models.Company.id == id).first()
 
 
 def create_company(db: Session, company: CompanyCreate):
@@ -18,8 +18,8 @@ def create_company(db: Session, company: CompanyCreate):
     return db_company
 
 
-def update_company(db: Session, company_id: UUID, company: CompanyUpdate):
-    db_company = get_company_by_id(db, company_id=company_id)
+def update_company(db: Session, id: UUID, company: CompanyUpdate):
+    db_company = get_company_by_id(db, id=id)
     for key, value in company.dict(exclude_unset=True).items():
         setattr(db_company, key, value)
     db.commit()
@@ -28,8 +28,8 @@ def update_company(db: Session, company_id: UUID, company: CompanyUpdate):
     return db_company
 
 
-def delete_company(db: Session, company_id: UUID):
-    db_company = get_company_by_id(db, company_id=company_id)
+def delete_company(db: Session, id: UUID):
+    db_company = get_company_by_id(db, id=id)
     db.delete(db_company)
     db.commit()
     print(f"Company {db_company.id} deleted successfully")

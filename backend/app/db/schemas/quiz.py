@@ -1,6 +1,7 @@
 from uuid import UUID
 from pydantic import BaseModel
 from .question import Question
+from humps import camelize
 
 
 class QuizBase(BaseModel):
@@ -20,6 +21,10 @@ class QuizBase(BaseModel):
 class QuizCreate(BaseModel):
     title: str = None
 
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
+
 
 class QuizUpdate(BaseModel):
     title: str = None
@@ -34,6 +39,10 @@ class QuizUpdate(BaseModel):
     low_medium_cutoff: int = None
     medium_high_cutoff: int = None
 
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
+
 
 class Quiz(QuizBase):
     id: UUID
@@ -41,3 +50,5 @@ class Quiz(QuizBase):
 
     class Config:
         orm_mode = True
+        alias_generator = camelize
+        allow_population_by_field_name = True

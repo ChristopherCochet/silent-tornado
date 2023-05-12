@@ -1,4 +1,5 @@
 from uuid import UUID
+from humps import camelize
 from pydantic import BaseModel
 
 
@@ -14,6 +15,10 @@ class CompanyBase(BaseModel):
 class CompanyCreate(BaseModel):
     name: str
 
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
+
 
 class CompanyUpdate(BaseModel):
     name: str = None
@@ -23,9 +28,15 @@ class CompanyUpdate(BaseModel):
     api_key: str = None
     api_secret: str = None
 
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
+
 
 class Company(CompanyBase):
     id: UUID
 
     class Config:
         orm_mode = True
+        alias_generator = camelize
+        allow_population_by_field_name = True

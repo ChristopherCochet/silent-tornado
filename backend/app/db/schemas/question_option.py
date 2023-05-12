@@ -1,4 +1,5 @@
 from uuid import UUID
+from humps import camelize
 from pydantic import BaseModel, validator
 
 min = 0
@@ -19,9 +20,15 @@ class QuestionOptionBase(BaseModel):
 class QuestionOptionCreate(QuestionOptionBase):
     question_id: UUID
 
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
+
 
 class QuestionOptionUpdate(QuestionOptionBase):
-    pass
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
 
 
 class QuestionOption(QuestionOptionBase):
@@ -30,3 +37,5 @@ class QuestionOption(QuestionOptionBase):
 
     class Config:
         orm_mode = True
+        alias_generator = camelize
+        allow_population_by_field_name = True

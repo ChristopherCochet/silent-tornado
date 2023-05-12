@@ -5,8 +5,8 @@ from .. import models
 from ..schemas.quiz import QuizCreate, QuizUpdate
 
 
-def get_quiz_by_id(db: Session, quiz_id: UUID):
-    return db.query(models.Quiz).filter(models.Quiz.id == quiz_id).first()
+def get_quiz_by_id(db: Session, id: UUID):
+    return db.query(models.Quiz).filter(models.Quiz.id == id).first()
 
 
 def get_quiz_by_slug(db: Session, slug: str):
@@ -45,8 +45,8 @@ def create_quiz(db: Session, quiz_create_input: QuizCreate, user_id: UUID):
     return db_quiz
 
 
-def update_quiz(db: Session, quiz_id: UUID, quiz_update_input: QuizUpdate):
-    db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
+def update_quiz(db: Session, id: UUID, quiz_update_input: QuizUpdate):
+    db_quiz = get_quiz_by_id(db, id=id)
     for attr, value in quiz_update_input.dict(exclude_unset=True).items():
         setattr(db_quiz, attr, value)
     db.commit()
@@ -55,8 +55,8 @@ def update_quiz(db: Session, quiz_id: UUID, quiz_update_input: QuizUpdate):
     return db_quiz
 
 
-def delete_quiz(db: Session, quiz_id: UUID):
-    db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
+def delete_quiz(db: Session, id: UUID):
+    db_quiz = get_quiz_by_id(db, id=id)
     db.delete(db_quiz)
     db.commit()
     print(f"Quiz {db_quiz.id} deleted successfully")
