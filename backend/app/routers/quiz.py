@@ -36,12 +36,12 @@ async def get_all_by_user(
     return db_quizzes
 
 
-@router.get("/id/{quiz_id}", response_model=Quiz)
+@router.get("/id/{id}", response_model=Quiz)
 async def get(
-    quiz_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
 ):
-    db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
+    db_quiz = get_quiz_by_id(db, id=id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
     return db_quiz
@@ -66,42 +66,42 @@ async def create(
     )
 
 
-@router.put("/{quiz_id}", response_model=Quiz)
+@router.put("/{id}", response_model=Quiz)
 async def update(
-    quiz_id: UUID,
+    id: UUID,
     quiz_update_input: QuizUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
+    db_quiz = get_quiz_by_id(db, id=id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
-    update_quiz(db, quiz_id=quiz_id, quiz_update_input=quiz_update_input)
+    update_quiz(db, id=id, quiz_update_input=quiz_update_input)
     return db_quiz
 
 
-@router.delete("/{quiz_id}")
+@router.delete("/{id}")
 async def delete(
-    quiz_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
+    db_quiz = get_quiz_by_id(db, id=id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
-    delete_quiz(db, quiz_id)
-    return {"message": f"Quiz {quiz_id} deleted successfully"}
+    delete_quiz(db, id)
+    return {"message": f"Quiz {id} deleted successfully"}
 
 
-@router.post("/{quiz_id}/background-image")
+@router.post("/{id}/background-image")
 def upload_background_image(
-    quiz_id: UUID,
+    id: UUID,
     crop_data: CropData = Depends(),
     background_image: UploadFile = File(...),
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
+    db_quiz = get_quiz_by_id(db, id=id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
 
@@ -119,20 +119,20 @@ def upload_background_image(
     update_data = {"background_image_url": background_image_url}
     db_quiz = update_quiz(
         db,
-        quiz_id=quiz_id,
+        id=id,
         quiz_update_input=QuizUpdate(**update_data),
     )
 
     return db_quiz
 
 
-@router.delete("/{quiz_id}/background-image")
+@router.delete("/{id}/background-image")
 def delete_background_image(
-    quiz_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, quiz_id=quiz_id)
+    db_quiz = get_quiz_by_id(db, id=id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
 
@@ -141,8 +141,6 @@ def delete_background_image(
 
     # Update the background_image_url of the quiz to None
     update_data = {"background_image_url": None}
-    db_quiz = update_quiz(
-        db, quiz_id=quiz_id, quiz_update_input=QuizUpdate(**update_data)
-    )
+    db_quiz = update_quiz(db, id=id, quiz_update_input=QuizUpdate(**update_data))
 
     return db_quiz
