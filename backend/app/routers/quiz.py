@@ -14,7 +14,7 @@ from ..db import database
 from ..db.schemas.quiz import QuizUpdate, QuizCreate, Quiz
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, Path
 from uuid import UUID
 
 
@@ -23,7 +23,7 @@ router = APIRouter()
 router.prefix = "/quiz"
 
 
-@router.get("/all", response_model=list[Quiz])
+@router.get("/", response_model=list[Quiz])
 async def get_all_by_user(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
@@ -36,7 +36,7 @@ async def get_all_by_user(
     return db_quizzes
 
 
-@router.get("/id/{id}", response_model=Quiz)
+@router.get("/{id}", response_model=Quiz)
 async def get(
     id: UUID,
     db: Session = Depends(database.get_db),
@@ -48,7 +48,10 @@ async def get(
 
 
 @router.get("/slug/{slug}", response_model=Quiz)
-async def get_by_slug(slug: str, db: Session = Depends(database.get_db)):
+async def get_by_slug(
+    slug: str,
+    db: Session = Depends(database.get_db),
+):
     db_quiz = get_quiz_by_slug(db, slug=slug)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")

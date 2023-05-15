@@ -30,7 +30,7 @@ def create(
     create_submission_input: SubmissionCreate,
     db: Session = Depends(database.get_db),
 ):
-    db_questions = get_quiz_by_id(db, quiz_id=create_submission_input.quiz_id).questions
+    db_questions = get_quiz_by_id(db, id=create_submission_input.quiz_id).questions
 
     db_submission = create_submission(
         db=db, create_submission_input=create_submission_input
@@ -38,14 +38,16 @@ def create(
     # Create answers for submission
     for question in db_questions:
         # Create answer create input dict with question id and submission id
-        answer_create_input = AnswerCreate(question_id=question.id, id=db_submission.id)
+        answer_create_input = AnswerCreate(
+            question_id=question.id, submission_id=db_submission.id
+        )
 
         create_answer(db=db, answer_create_input=answer_create_input)
 
     return db_submission
 
 
-@router.get("/all", response_model=list[Submission])
+@router.get("/", response_model=list[Submission])
 def get_all_by_quiz_id(
     id: UUID,
     db: Session = Depends(database.get_db),
@@ -55,10 +57,10 @@ def get_all_by_quiz_id(
     if db_quiz.user_id != current_user.id:
         raise HTTPException(status_code=403, detail="Forbidden")
 
-    return get_submissions_by_quiz_id(db, id=id)
+    return get_submissions_by_quiz_id(db, quiz_id=id)
 
 
-@router.get("/id/{id}", response_model=Submission)
+@router.get("/{id}", response_model=Submission)
 def get(
     id: UUID,
     db: Session = Depends(database.get_db),

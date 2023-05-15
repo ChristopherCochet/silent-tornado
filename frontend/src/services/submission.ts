@@ -5,7 +5,7 @@ export const getSubmissionsByQuizId = async (
 	quizId: string
 ): Promise<Submission[]> => {
 	return protectedFetch(
-		`${process.env.BACKEND_URL_SERVER_SIDE}/submission/all?quiz_id=${quizId}`,
+		`${process.env.BACKEND_URL_SERVER_SIDE}/submission?quizId=${quizId}`,
 		{ next: { revalidate: 10 } }
 	);
 };

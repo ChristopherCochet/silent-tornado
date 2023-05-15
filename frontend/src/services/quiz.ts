@@ -17,7 +17,7 @@ export const getQuizBySlug = async (slug: string): Promise<Quiz> => {
 };
 
 export const getAllQuizzes = async (): Promise<Quiz[]> => {
-	return protectedFetch(`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/all`, {
+	return protectedFetch(`${process.env.BACKEND_URL_SERVER_SIDE}/quiz`, {
 		next: { revalidate: 10 },
 	});
 };

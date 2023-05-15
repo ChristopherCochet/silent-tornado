@@ -26,7 +26,6 @@ class AnswerUpdate(AnswerBase):
 
 class Answer(AnswerBase):
     id: UUID
-    submission_id: UUID
     question_id: UUID
     question_option_id: UUID = None
 
