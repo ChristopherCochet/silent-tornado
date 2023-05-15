@@ -70,3 +70,10 @@ def get_db() -> Session:
 
 
 Base = declarative_base()
+
+# class Base(declarative_base()):
+#     __abstract__ = True
+#     created_at = Column(DateTime(timezone=True), default=func.now())
+#     updated_at = Column(
+#         DateTime(timezone=True), default=func.now(), onupdate=func.now()
+#     )

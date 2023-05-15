@@ -23,55 +23,55 @@ def get_company_by_user(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_company = get_company_by_id(db, company_id=current_user.company_id)
+    db_company = get_company_by_id(db, id=current_user.company_id)
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
     return db_company
 
 
-@router.get("/{company_id}", response_model=Company)
+@router.get("/{id}", response_model=Company)
 def get(
-    company_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    if current_user.company_id != company_id:
+    if id != current_user.company_id:
         raise HTTPException(status_code=403, detail="Not allowed")
 
-    db_company = get_company_by_id(db, company_id=company_id)
+    db_company = get_company_by_id(db, id=id)
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
     return db_company
 
 
-@router.put("/{company_id}", response_model=Company)
+@router.put("/{id}", response_model=Company)
 def update(
-    company_id: UUID,
+    id: UUID,
     company: CompanyUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    if current_user.company_id != company_id:
+    if id != current_user.company_id:
         raise HTTPException(status_code=403, detail="Not allowed")
 
-    db_company = get_company_by_id(db, company_id=company_id)
+    db_company = get_company_by_id(db, id=id)
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
 
-    return update_company(db, company_id, company=company)
+    return update_company(db=db, id=id, company=company)
 
 
-@router.post("/{company_id}/logo")
+@router.post("/{id}/logo")
 def upload_logo(
-    company_id: UUID,
+    id: UUID,
     crop_data: CropData = Depends(),
     logo: UploadFile = File(...),
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    if current_user.company_id != company_id:
+    if id != current_user.company_id:
         raise HTTPException(status_code=403, detail="Not allowed")
-    db_company = get_company_by_id(db, company_id=current_user.company_id)
+    db_company = get_company_by_id(db, id=current_user.company_id)
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
 
@@ -89,21 +89,21 @@ def upload_logo(
 
     update_data = {"logo_url": url}
     db_company = update_company(
-        db, company_id=current_user.company_id, company=CompanyUpdate(**update_data)
+        db, id=current_user.company_id, company=CompanyUpdate(**update_data)
     )
 
     return db_company
 
 
-@router.delete("/{company_id}/logo")
+@router.delete("/{id}/logo")
 def delete_logo(
-    company_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    if current_user.company_id != company_id:
+    if id != current_user.company_id:
         raise HTTPException(status_code=403, detail="Not allowed")
-    db_company = get_company_by_id(db, company_id=current_user.company_id)
+    db_company = get_company_by_id(db, id=current_user.company_id)
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
 
@@ -113,7 +113,7 @@ def delete_logo(
     # Update the logo_url of the company to None using the update_company helper
     update_data = {"logo_url": None}
     db_company = update_company(
-        db, company_id=current_user.company_id, company=CompanyUpdate(**update_data)
+        db, id=current_user.company_id, company=CompanyUpdate(**update_data)
     )
 
     return db_company
