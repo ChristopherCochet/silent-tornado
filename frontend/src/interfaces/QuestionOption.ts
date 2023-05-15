@@ -1,5 +1,6 @@
-export interface QuestionOption {
-	id: string;
+import { Base } from "./Base";
+
+export interface QuestionOption extends Base {
 	text: string;
 	score: number;
 }

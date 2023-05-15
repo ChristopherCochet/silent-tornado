@@ -1,7 +1,7 @@
 import { Answer } from "./Answer";
+import { Base } from "./Base";
 
-export interface Submission {
-	id: string;
+export interface Submission extends Base {
 	quizId: string;
 	email?: string;
 	score?: number;

@@ -1,7 +1,7 @@
+import { Base } from "./Base";
 import { Question } from "./Question";
 
-export interface Quiz {
-	id: string;
+export interface Quiz extends Base {
 	title: string;
 	slug: string;
 	introduction?: string;

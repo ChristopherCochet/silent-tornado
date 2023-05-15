@@ -1,5 +1,6 @@
-export interface Answer {
-	id: string;
+import { Base } from "./Base";
+
+export interface Answer extends Base {
 	questionOptionId: string;
 	questionId: string;
 	submissionId: string;

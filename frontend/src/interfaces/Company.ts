@@ -1,5 +1,6 @@
-export interface Company {
-	id: string;
+import { Base } from "./Base";
+
+export interface Company extends Base {
 	name: string;
 	website: string;
 	logoUrl: string;
