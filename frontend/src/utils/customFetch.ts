@@ -1,11 +1,8 @@
-import convertKeysToCamelCase from "./snakeToCamelCase";
-
 const customFetch = async (url: string, options?: Partial<RequestInit>) => {
 	return fetch(url, options)
 		.then(async (response) => {
 			if (response.ok) {
-				const obj = await response.json();
-				return convertKeysToCamelCase(obj);
+				return await response.json();
 			} else {
 				throw new Error(`HTTP error! status: ${response.status}`);
 			}
