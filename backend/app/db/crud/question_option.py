@@ -20,9 +20,11 @@ def get_question_option_by_question_id(db: Session, question_id: uuid.UUID):
     )
 
 
-def create_question_option(db: Session, question_option: QuestionOptionCreate):
+def create_question_option(
+    db: Session, question_option_create_input: QuestionOptionCreate
+):
     db_question_option = models.QuestionOption(
-        id=uuid.uuid4(), **question_option.dict()
+        id=uuid.uuid4(), **question_option_create_input.dict()
     )
     db.add(db_question_option)
     db.commit()
@@ -34,10 +36,10 @@ def create_question_option(db: Session, question_option: QuestionOptionCreate):
 def update_question_option(
     db: Session,
     id: uuid.UUID,
-    question_option: QuestionOptionUpdate,
+    question_option_update_input: QuestionOptionUpdate,
 ):
     db_question_option = get_question_option_by_id(db, id=id)
-    for key, value in question_option.dict(exclude_unset=True).items():
+    for key, value in question_option_update_input.dict(exclude_unset=True).items():
         setattr(db_question_option, key, value)
     db.commit()
     db.refresh(db_question_option)

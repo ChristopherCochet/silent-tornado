@@ -104,4 +104,4 @@ def delete(
     if db_submission is None:
         raise HTTPException(status_code=404, detail="Submission not found")
     delete_submission(db, id=id)
-    return db_submission
+    return {"status": 200, "message": "Submission deleted"}

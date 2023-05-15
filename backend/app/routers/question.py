@@ -74,4 +74,4 @@ def delete(
     if db_question is None:
         raise HTTPException(status_code=404, detail="Question not found")
     delete_question(db, id=id)
-    return db_question
+    return {"status": 200, "message": "Question deleted"}

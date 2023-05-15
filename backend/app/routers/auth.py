@@ -52,7 +52,7 @@ def request_login(email: str, db: Session = Depends(database.get_db)):
         print(e)
         return {"status": 500, "message": "Something went wrong"}
 
-    return "Email sent to user"
+    return {"status": 200, "message": "Email successfully sent"}
 
 
 @router.get("/passwordless/verify-login")
@@ -72,7 +72,7 @@ def verify_token(token: str, response: Response):
         max_age=timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS).total_seconds(),
     )
 
-    return f"User {token_info['id']} successfully logged in"
+    return {"status": 200, "message": f"User {token_info['id']} successfully logged in"}
 
 
 @router.get("/logout")
@@ -81,7 +81,7 @@ def logout(
     current_user: User = Depends(get_current_user),
 ):
     response.delete_cookie(key="auth_token")
-    return "Successfully logged out"
+    return {"status": 200, "message": "User logged out"}
 
 
 @router.post("/register")
@@ -124,4 +124,4 @@ def register_user(
         print(e)
         return {"status": 500, "message": "Something went wrong"}
 
-    return "User succesfully registered and email sent to user"
+    return {"status": 200, "message": "User created"}

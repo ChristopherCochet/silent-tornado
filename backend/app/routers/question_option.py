@@ -22,14 +22,12 @@ router = APIRouter()
 router.prefix = "/question_option"
 
 
-@router.get("/{question_option_id}", response_model=QuestionOption)
+@router.get("/{id}", response_model=QuestionOption)
 def get(
-    question_option_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
 ):
-    db_question_option = get_question_option_by_id(
-        db, question_option_id=question_option_id
-    )
+    db_question_option = get_question_option_by_id(db, id=id)
     if db_question_option is None:
         raise HTTPException(status_code=404, detail="Question option not found")
     return db_question_option
@@ -37,44 +35,42 @@ def get(
 
 @router.post("/", response_model=QuestionOption)
 def create(
-    question_option: QuestionOptionCreate,
+    question_option_create_input: QuestionOptionCreate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_question_option = create_question_option(db=db, question_option=question_option)
+    db_question_option = create_question_option(
+        db=db, question_option_create_input=question_option_create_input
+    )
     return db_question_option
 
 
-@router.put("/{question_option_id}", response_model=QuestionOption)
+@router.put("/{id}", response_model=QuestionOption)
 def update(
-    question_option_id: UUID,
-    question_option: QuestionOptionUpdate,
+    id: UUID,
+    question_option_update_input: QuestionOptionUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_question_option = get_question_option_by_id(
-        db, question_option_id=question_option_id
-    )
+    db_question_option = get_question_option_by_id(db, id=id)
     if db_question_option is None:
         raise HTTPException(status_code=404, detail="Question option not found")
     update_question_option(
         db,
-        question_option_id=question_option_id,
-        question_option=question_option,
+        id=id,
+        question_option_update_input=question_option_update_input,
     )
     return db_question_option
 
 
-@router.delete("/{question_option_id}")
+@router.delete("/{id}")
 def delete(
-    question_option_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_question_option = get_question_option_by_id(
-        db, question_option_id=question_option_id
-    )
+    db_question_option = get_question_option_by_id(db, id=id)
     if db_question_option is None:
         raise HTTPException(status_code=404, detail="Question option not found")
-    delete_question_option(db, question_option_id=question_option_id)
-    return db_question_option
+    delete_question_option(db, id=id)
+    return {"status": 200, "message": "Question option deleted"}

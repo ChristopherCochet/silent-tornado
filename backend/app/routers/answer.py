@@ -57,4 +57,4 @@ def delete(
     if db_answer is None:
         raise HTTPException(status_code=404, detail="Answer not found")
     delete_answer(db, id=id)
-    return db_answer
+    return {"message": "Answer deleted"}

@@ -42,7 +42,8 @@ def update(
     if db_user is None:
         raise HTTPException(status_code=404, detail="User not found")
 
-    return update_user(db, id, user=user_update_data)
+    update_user(db, id, user=user_update_data)
+    return db_user
 
 
 @router.get("/me", response_model=User | None)

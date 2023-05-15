@@ -90,7 +90,7 @@ async def delete(
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
     delete_quiz(db, id)
-    return {"message": f"Quiz {id} deleted successfully"}
+    return {"status": 200, "message": f"Quiz {id} deleted successfully"}
 
 
 @router.post("/{id}/background-image")

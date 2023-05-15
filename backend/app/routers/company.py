@@ -58,7 +58,9 @@ def update(
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
 
-    return update_company(db=db, id=id, company=company)
+    update_company(db=db, id=id, company=company)
+
+    return db_company
 
 
 @router.post("/{id}/logo")
