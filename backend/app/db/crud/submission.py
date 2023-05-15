@@ -1,3 +1,4 @@
+from sqlalchemy import and_
 from sqlalchemy.orm import Session
 import uuid
 
@@ -12,7 +13,12 @@ def get_submission_by_id(db: Session, id: uuid.UUID):
 def get_submissions_by_quiz_id(db: Session, quiz_id: uuid.UUID):
     return (
         db.query(models.Submission)
-        .filter(models.Submission.quiz_id == quiz_id)
+        .filter(
+            and_(
+                models.Submission.quiz_id == quiz_id,
+                models.Submission.submitted_date != None,
+            )
+        )
         .order_by(models.Submission.id)
         .all()
     )

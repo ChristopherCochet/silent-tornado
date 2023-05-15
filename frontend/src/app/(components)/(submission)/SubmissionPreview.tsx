@@ -38,7 +38,9 @@ const SubmissionPreview = (props: Props) => {
 					</CardContent>
 				</Card>
 			))}
-			{tierExists && <TierCard quiz={quiz} submission={submission} />}
+			{submission?.submittedDate && tierExists && (
+				<TierCard quiz={quiz} submission={submission} />
+			)}
 		</Stack>
 	);
 };

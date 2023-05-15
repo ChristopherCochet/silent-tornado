@@ -12,6 +12,7 @@ import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
 import { Placeholder } from "./LexicalRichTextInput";
 import theme from "./Theme";
 
+import InitialValuePlugin from "./(plugins)/InitialValuePlugin";
 import "./styles.css";
 
 type Props = {
@@ -25,12 +26,6 @@ const LexicalReadOnly = (props: Props) => {
 		<LexicalComposer
 			initialConfig={{
 				namespace: "RichTextEditor",
-				...(value && {
-					editorState:
-						typeof value !== "string"
-							? JSON.stringify(value)
-							: value,
-				}),
 				onError(error) {
 					throw error;
 				},
@@ -51,6 +46,8 @@ const LexicalReadOnly = (props: Props) => {
 				],
 			}}
 		>
+			<InitialValuePlugin initialHtml={value} />
+
 			<RichTextPlugin
 				contentEditable={<ContentEditable />}
 				placeholder={<Placeholder />}
