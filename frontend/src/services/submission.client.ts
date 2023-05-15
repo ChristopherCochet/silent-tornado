@@ -21,6 +21,6 @@ export const getSubmissionById = async (
 	submissionId: string
 ): Promise<Submission> => {
 	return customFetch(
-		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission/id/${submissionId}`
+		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission/${submissionId}`
 	);
 };

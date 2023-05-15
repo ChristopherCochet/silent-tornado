@@ -4,7 +4,7 @@ import protectedFetch from "@/utils/protectedFetch";
 
 export const getQuizById = async (quizId: string): Promise<Quiz> => {
 	return protectedFetch(
-		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/id/${quizId}`,
+		`${process.env.BACKEND_URL_SERVER_SIDE}/quiz/${quizId}`,
 		{ next: { revalidate: 10 } }
 	);
 };
