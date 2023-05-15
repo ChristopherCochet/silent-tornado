@@ -21,12 +21,12 @@ router = APIRouter()
 router.prefix = "/question"
 
 
-@router.get("/{question_id}", response_model=Question)
+@router.get("/{id}", response_model=Question)
 def get(
-    question_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
 ):
-    db_question = get_question_by_id(db, question_id=question_id)
+    db_question = get_question_by_id(db, id=id)
     if db_question is None:
         raise HTTPException(status_code=404, detail="Question not found")
     return db_question
@@ -50,30 +50,28 @@ def create(
     return db_question
 
 
-@router.put("/{question_id}", response_model=Question)
+@router.put("/{id}", response_model=Question)
 def update(
-    question_id: UUID,
+    id: UUID,
     question_update_input: QuestionUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_question = get_question_by_id(db, question_id=question_id)
+    db_question = get_question_by_id(db, id=id)
     if db_question is None:
         raise HTTPException(status_code=404, detail="Question not found")
-    update_question(
-        db, question_id=question_id, question_update_input=question_update_input
-    )
+    update_question(db, id=id, question_update_input=question_update_input)
     return db_question
 
 
-@router.delete("/{question_id}")
+@router.delete("/{id}")
 def delete(
-    question_id: UUID,
+    id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_question = get_question_by_id(db, question_id=question_id)
+    db_question = get_question_by_id(db, id=id)
     if db_question is None:
         raise HTTPException(status_code=404, detail="Question not found")
-    delete_question(db, question_id=question_id)
+    delete_question(db, id=id)
     return db_question
