@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine
+from sqlalchemy import Column, DateTime, create_engine, func
 from sqlalchemy.orm import sessionmaker, Session
 from sqlalchemy.engine import Engine
 from google.cloud.sql.connector import Connector, IPTypes
@@ -69,11 +69,9 @@ def get_db() -> Session:
         db.close()
 
 
-Base = declarative_base()
-
-# class Base(declarative_base()):
-#     __abstract__ = True
-#     created_at = Column(DateTime(timezone=True), default=func.now())
-#     updated_at = Column(
-#         DateTime(timezone=True), default=func.now(), onupdate=func.now()
-#     )
+class Base(declarative_base()):
+    __abstract__ = True
+    created_at = Column(DateTime(timezone=True), default=func.now())
+    updated_at = Column(
+        DateTime(timezone=True), default=func.now(), onupdate=func.now()
+    )

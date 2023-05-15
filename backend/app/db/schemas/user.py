@@ -1,3 +1,4 @@
+from datetime import datetime
 from humps import camelize
 from .company import Company
 from .quiz import Quiz
@@ -35,6 +36,8 @@ class UserRegister(UserBase):
 class User(UserBase):
     id: UUID
     company: Company
+    created_at: datetime
+    updated_at: datetime
 
     class Config:
         orm_mode = True

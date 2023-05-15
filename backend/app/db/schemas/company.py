@@ -1,3 +1,4 @@
+from datetime import datetime
 from uuid import UUID
 from humps import camelize
 from pydantic import BaseModel
@@ -35,6 +36,8 @@ class CompanyUpdate(BaseModel):
 
 class Company(CompanyBase):
     id: UUID
+    created_at: datetime
+    updated_at: datetime
 
     class Config:
         orm_mode = True

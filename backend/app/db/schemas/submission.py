@@ -27,6 +27,8 @@ class Submission(SubmissionBase):
     id: UUID
     score: int = None
     answers: list[Answer] = []
+    created_at: datetime
+    updated_at: datetime
 
     class Config:
         orm_mode = True

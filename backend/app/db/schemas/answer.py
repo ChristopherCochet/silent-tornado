@@ -1,3 +1,4 @@
+from datetime import datetime
 from uuid import UUID
 from pydantic import BaseModel
 from humps import camelize
@@ -28,6 +29,8 @@ class Answer(AnswerBase):
     id: UUID
     question_id: UUID
     question_option_id: UUID = None
+    created_at: datetime
+    updated_at: datetime
 
     class Config:
         orm_mode = True

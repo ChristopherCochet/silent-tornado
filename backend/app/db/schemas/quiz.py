@@ -1,3 +1,4 @@
+from datetime import datetime
 from uuid import UUID
 from pydantic import BaseModel
 from .question import Question
@@ -47,6 +48,8 @@ class QuizUpdate(BaseModel):
 class Quiz(QuizBase):
     id: UUID
     questions: list[Question] = []
+    created_at: datetime
+    updated_at: datetime
 
     class Config:
         orm_mode = True

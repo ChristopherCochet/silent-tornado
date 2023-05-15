@@ -146,7 +146,6 @@ export default function SignupForm() {
 								fullWidth
 								id="name"
 								label="Full name"
-								autoFocus
 								disabled={isSuccess}
 							/>
 							<TextFieldController
@@ -156,7 +155,6 @@ export default function SignupForm() {
 								fullWidth
 								id="companyName"
 								label="Company Name"
-								autoFocus
 								disabled={isSuccess}
 							/>
 						</Stack>

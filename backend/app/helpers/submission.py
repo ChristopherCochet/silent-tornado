@@ -21,12 +21,7 @@ def compute_submission_score(db: Session, submission: Submission):
         db_answer_option = db_answer.question_option_id
         if db_answer_option is None:
             continue
-        score = (
-            score
-            + get_question_option_by_id(
-                db=db, question_option_id=db_answer_option
-            ).score
-        )
+        score = score + get_question_option_by_id(db=db, id=db_answer_option).score
 
     score = normalize_score(
         total_score=score,
@@ -44,7 +39,7 @@ def compute_submission_score(db: Session, submission: Submission):
 
 
 def generate_tier_pdf(db: Session, submission: Submission):
-    db_quiz = get_quiz_by_id(db, quiz_id=submission.quiz_id)
+    db_quiz = get_quiz_by_id(db, id=submission.quiz_id)
     low_medium_cutoff, medium_high_cutoff = (
         db_quiz.low_medium_cutoff,
         db_quiz.medium_high_cutoff,
