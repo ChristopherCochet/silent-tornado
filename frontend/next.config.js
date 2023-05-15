@@ -7,6 +7,7 @@ const withBundleAnalyzer = require("@next/bundle-analyzer")({
 const nextConfig = withBundleAnalyzer({
 	reactStrictMode: false,
 	async redirects() {
+		// Automatically redirect to /dashboard
 		return [
 			{
 				source: "/",
@@ -25,6 +26,7 @@ const nextConfig = withBundleAnalyzer({
 			},
 		],
 	},
+	output: "standalone",
 });
 
 module.exports = nextConfig;
