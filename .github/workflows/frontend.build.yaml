@@ -2,10 +2,10 @@ name: Frontend Docker Build
 
 on:
     push:
-        paths:
-            - "frontend/**"
         branches:
             - main
+        paths:
+            - frontend/**
 
 env:
     DOCKER_BUILDKIT: 1

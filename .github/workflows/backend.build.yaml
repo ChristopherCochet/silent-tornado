@@ -2,10 +2,10 @@ name: Backend Docker Build
 
 on:
     push:
-        paths:
-            - "backend/**"
         branches:
             - main
+        paths:
+            - backend/**
 
 env:
     DOCKER_BUILDKIT: 1
