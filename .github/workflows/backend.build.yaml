@@ -44,7 +44,7 @@ jobs:
             # Build the artifact
             - name: Build
               run: |
-                  docker build -f backend/Dockerfile . -t $IMAGE_NAME_DEPLOY -t $IMAGE_NAME:latest
+                  docker build -f backend/Dockerfile . -t $IMAGE_NAME_DEPLOY -t $IMAGE_NAME:latest backend
 
             # Publish the artifact
             - name: Publish
