@@ -1,0 +1,30 @@
+name: Frontend Docker Build
+
+on:
+    push:
+        paths:
+            - "frontend/**"
+        branches:
+            - main
+
+env:
+    DOCKER_BUILDKIT: 1
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v3
+
+            - name: Set up Docker Buildx
+              uses: docker/setup-buildx-action@v1
+
+            - name: Build and push Docker image
+              env:
+                  ENV_FILE_CONTENTS: ${{ secrets.FRONTEND_ENV_FILE_CONTENTS }}
+                  run: |
+                      echo "$ENV_FILE_CONTENTS" | base64 --decode > frontend/.env
+                      docker build --file frontend/Dockerfile --tag gcr.io/${{ secrets.PROJECT_ID }}/${{ secrets.SERVICE_NAME }}:${{ github.sha }} frontend
+                      docker push gcr.io/${{ secrets.PROJECT_ID }}/${{ secrets.SERVICE_NAME }}:${{ github.sha }}
