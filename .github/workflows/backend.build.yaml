@@ -37,17 +37,14 @@ jobs:
               run: |
                   echo "${{env.BACKEND_ENV_FILE_CONTENTS}}" | base64 --decode > backend/.env
                   export IMAGE_NAME=${{env.GCP_ZONE}}-docker.pkg.dev/${{ env.GCP_PROJECT_ID }}/${{ env.GCP_SERVICE_NAME }}
-                  export IMAGE_NAME_DEPLOY=$IMAGE_NAME.${{ github.sha }}.$(date +%s)
                   echo "IMAGE_NAME=$IMAGE_NAME" >> $GITHUB_ENV
-                  echo "IMAGE_NAME_DEPLOY=$IMAGE_NAME_DEPLOY" >> $GITHUB_ENV
 
             # Build the artifact
             - name: Build
               run: |
-                  docker build -f backend/Dockerfile -t $IMAGE_NAME_DEPLOY -t $IMAGE_NAME:latest ./backend
+                  docker build -f backend/Dockerfile -t $IMAGE_NAME:latest ./backend
 
             # Publish the artifact
             - name: Publish
               run: |
-                  docker push $IMAGE_NAME_DEPLOY
                   docker push $IMAGE_NAME:latest
