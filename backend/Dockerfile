@@ -1,9 +1,11 @@
 # Use an official Python runtime as a parent image
 FROM python:3.11.2-slim-buster
 
-# Set environment variables for Python
 ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
+ENV HOST=127.0.0.1
+ENV PORT=8000
+ENV WORKERS=4
 
 # Set the working directory to /app
 WORKDIR /app
@@ -26,8 +28,8 @@ RUN pip install --no-cache-dir poetry \
 # Copy the rest of the application code into the container
 COPY . .
 
-# Expose port 8000 for FastAPI
-EXPOSE 8000
+# Expose the specified port for FastAPI
+EXPOSE $PORT
 
-# Start the application with Uvicorn in production mode
-CMD ["poetry", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4", "--log-level", "info"]
+# Start the application with Uvicorn in production mode, using environment variable references
+CMD ["poetry", "run", "uvicorn", "main:app", "--host", "$HOST", "--port", "$PORT", "--workers", "$WORKERS", "--log-level", "info"]

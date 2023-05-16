@@ -1,15 +1,11 @@
-from datetime import timedelta, datetime
+from datetime import timedelta
 from sqlalchemy.orm import Session
-
 from ..db.crud.company import create_company
-
+from ..db.crud.user import create_user, get_user_by_email
 from ..dependencies.security import get_current_user
-
 from ..db.schemas.user import UserCreate, UserRegister, User
 from ..db.schemas.company import CompanyCreate
-
 from ..utils.email import send_mail
-
 from ..config import settings
 from ..db import database
 from ..utils.security import (
@@ -17,9 +13,7 @@ from ..utils.security import (
     create_invite_token,
     decode_invite_token,
 )
-from ..db.crud.user import create_user, get_user_by_email
 from fastapi import APIRouter, HTTPException, Depends, Response
-from fastapi.responses import JSONResponse
 
 router = APIRouter()
 
@@ -46,7 +40,7 @@ def request_login(email: str, db: Session = Depends(database.get_db)):
             data,
             subject="hello world!",
             template_id=settings.SENDGRID_INVITE_TEMPLATE_ID,
-            recipients="tevci93@gmail.com",
+            recipients=email,
         )
     except Exception as e:
         print(e)
@@ -118,7 +112,7 @@ def register_user(
             data,
             subject="hello world!",
             template_id=settings.SENDGRID_INVITE_TEMPLATE_ID,
-            recipients="tevci93@gmail.com",
+            recipients=registration_data.email,
         )
     except Exception as e:
         print(e)
