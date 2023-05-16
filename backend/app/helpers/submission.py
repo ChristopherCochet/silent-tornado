@@ -54,5 +54,5 @@ def generate_tier_pdf(db: Session, submission: Submission):
             return db_quiz.high_score_text
 
     tier = get_tier(submission.score)
-    generate_pdf(html_string=tier, output=f"tier_{submission.id}.pdf")
-    return tier
+    output = generate_pdf(html_string=tier, output=f"tier_{submission.id}.pdf")
+    return output

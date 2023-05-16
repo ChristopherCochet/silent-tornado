@@ -1,4 +1,5 @@
-from ..helpers.generate_pdf import generate_pdf
+import os
+from ..utils.email import send_mail, Attachment
 from ..db.schemas.answer import AnswerCreate
 from ..helpers.submission import compute_submission_score, generate_tier_pdf
 from ..db.crud.answer import create_answer
@@ -92,7 +93,25 @@ def submit_quiz(
     compute_submission_score(db, submission=db_submission)
 
     # Generate PDF
-    generate_tier_pdf(db, submission=db_submission)
+    file_path = generate_tier_pdf(db, submission=db_submission)
+    attachment = Attachment(
+        filename=file_path,
+        type="application/pdf",
+        disposition="attachment",
+    )
+
+    # Send email with PDF
+    send_mail(
+        data="<strong>This is your PDF</strong>",
+        recipients=[db_submission.email],
+        attachment=attachment,
+    )
+
+    # Delete PDF after sending
+    pdf_path = os.path.join("path_to_pdf_directory", pdf_path)
+    if os.path.exists(pdf_path):
+        os.remove(pdf_path)
+
     return db_submission
 
 

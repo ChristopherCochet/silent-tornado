@@ -21,8 +21,8 @@ python-dotenv = "^1.0.0"
 google-cloud-storage = "^2.9.0"
 python-multipart = "^0.0.6"
 weasyprint = "^58.1"
-humps = "^0.2.2"
 pyhumps = "^3.8.0"
+humps = "^0.2.2"
 
 
 [build-system]
