@@ -1,9 +1,19 @@
-from datetime import timedelta
-import math
-from fastapi import File, UploadFile
+import base64
 from google.cloud import storage
 from ..config import settings
 from uuid import uuid4
+
+
+def encode_file_to_base64(file_path: str):
+    """
+    Encodes a file to base64 string.
+    """
+    with open(file_path, "rb") as f:
+        file = f.read()
+        f.close()
+    encoded_file = base64.b64encode(file).decode()
+
+    return encoded_file
 
 
 def upload_file(file_data: bytes, content_type: str, folder_name: str):

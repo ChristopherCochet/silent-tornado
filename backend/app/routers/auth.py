@@ -38,9 +38,9 @@ def request_login(email: str, db: Session = Depends(database.get_db)):
     try:
         send_mail(
             data,
-            subject="hello world!",
+            subject="Login to your account",
             template_id=settings.SENDGRID_INVITE_TEMPLATE_ID,
-            recipients=email,
+            recipients=[email],
         )
     except Exception as e:
         print(e)
@@ -110,9 +110,9 @@ def register_user(
     try:
         send_mail(
             data,
-            subject="hello world!",
+            subject="Login to your account",
             template_id=settings.SENDGRID_INVITE_TEMPLATE_ID,
-            recipients=registration_data.email,
+            recipients=[registration_data.email],
         )
     except Exception as e:
         print(e)

@@ -45,7 +45,9 @@ def create(
             question_id=db_question.id, text=f"Option {i+1}", score=0
         )
 
-        create_question_option(db=db, question_option=default_question_option)
+        create_question_option(
+            db=db, question_option_create_input=default_question_option
+        )
 
     return db_question
 

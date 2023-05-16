@@ -1,4 +1,5 @@
 import os
+from ..helpers.file import encode_file_to_base64
 from ..utils.email import send_mail, Attachment
 from ..db.schemas.answer import AnswerCreate
 from ..helpers.submission import compute_submission_score, generate_tier_pdf
@@ -94,17 +95,20 @@ def submit_quiz(
 
     # Generate PDF
     file_path = generate_tier_pdf(db, submission=db_submission)
-    attachment = Attachment(
-        filename=file_path,
-        type="application/pdf",
-        disposition="attachment",
-    )
 
     # Send email with PDF
     send_mail(
-        data="<strong>This is your PDF</strong>",
+        data="<strong>Attached is your quiz results.</strong>",
+        subject="Your quiz results",
         recipients=[db_submission.email],
-        attachment=attachment,
+        attachments=[
+            Attachment(
+                file_content=encode_file_to_base64(file_path),
+                file_name=file_path,
+                file_type="application/pdf",
+                disposition="attachment",
+            )
+        ],
     )
 
     # Delete PDF after sending
