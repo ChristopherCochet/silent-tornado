@@ -1094,18 +1094,6 @@ genshi = ["genshi"]
 lxml = ["lxml"]
 
 [[package]]
-name = "humps"
-version = "0.2.2"
-description = "camelCase converter"
-category = "main"
-optional = false
-python-versions = "*"
-files = [
-    {file = "humps-0.2.2-py2.py3-none-any.whl", hash = "sha256:401de60fd73673b697086ba7c865966751c57b11cce57a37c9eabb3e75938417"},
-    {file = "humps-0.2.2.tar.gz", hash = "sha256:777f7a17f6b20aa9cc078d63b56ebd66532c6b2c88b370f1d596d5205410f67c"},
-]
-
-[[package]]
 name = "idna"
 version = "3.4"
 description = "Internationalized Domain Names in Applications (IDNA)"
@@ -2088,4 +2076,4 @@ test = ["pytest"]
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.11"
-content-hash = "801af71695aea4e8352e04fb55b308ccc8d4c332d1c6d7dbf05fc78480ec5b55"
+content-hash = "96e5b15ac4aa4f0e472f5230fb4c85d47c6f75903402e35dc6d547d4d8a46810"
