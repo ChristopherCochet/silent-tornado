@@ -24,7 +24,7 @@ jobs:
             - name: Build and push Docker image
               env:
                   ENV_FILE_CONTENTS: ${{ secrets.FRONTEND_ENV_FILE_CONTENTS }}
-                  run: |
-                      echo "$ENV_FILE_CONTENTS" | base64 --decode > frontend/.env
-                      docker build --file frontend/Dockerfile --tag gcr.io/${{ secrets.PROJECT_ID }}/${{ secrets.SERVICE_NAME }}:${{ github.sha }} frontend
-                      docker push gcr.io/${{ secrets.PROJECT_ID }}/${{ secrets.SERVICE_NAME }}:${{ github.sha }}
+              run: |
+                  echo "$ENV_FILE_CONTENTS" | base64 --decode > frontend/.env
+                  docker build --file frontend/Dockerfile --tag gcr.io/${{ secrets.PROJECT_ID }}/${{ secrets.SERVICE_NAME }}:${{ github.sha }} frontend
+                  docker push gcr.io/${{ secrets.PROJECT_ID }}/${{ secrets.SERVICE_NAME }}:${{ github.sha }}
