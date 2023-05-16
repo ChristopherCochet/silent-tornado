@@ -9,6 +9,9 @@ on:
 
 env:
     DOCKER_BUILDKIT: 1
+    PROJECT_ID: leadspotr
+    SERVICE_NAME: backend
+    BACKEND_ENV_FILE_CONTENTS: ${{ secrets.BACKEND_ENV_FILE_CONTENTS }}
 
 jobs:
     build:
@@ -22,9 +25,7 @@ jobs:
               uses: docker/setup-buildx-action@v1
 
             - name: Build and push Docker image
-              env:
-                  ENV_FILE_CONTENTS: ${{ secrets.BACKEND_ENV_FILE_CONTENTS }}
               run: |
-                  echo "$ENV_FILE_CONTENTS" | base64 --decode > backend/.env
-                  docker build --file backend/Dockerfile --tag gcr.io/${{ secrets.PROJECT_ID }}/${{ secrets.SERVICE_NAME }}:${{ github.sha }} backend
-                  docker push gcr.io/${{ secrets.PROJECT_ID }}/${{ secrets.SERVICE_NAME }}:${{ github.sha }}
+                  echo "${{env.BACKEND_ENV_FILE_CONTENTS}}" | base64 --decode > backend/.env
+                  docker build --file backend/Dockerfile --tag gcr.io/${{env.PROJECT_ID}}/${{ env.SERVICE_NAME }}:${{ github.sha }} backend
+                  docker push gcr.io/${{ env.PROJECT_ID }}/${{ env.SERVICE_NAME }}:${{ github.sha }}

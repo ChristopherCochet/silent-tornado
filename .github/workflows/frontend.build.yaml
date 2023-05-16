@@ -3,7 +3,7 @@ name: Frontend Docker Build
 on:
     push:
         branches:
-            - main
+            - blabla
         paths:
             - frontend/**
 
