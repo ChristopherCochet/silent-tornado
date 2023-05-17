@@ -1,5 +1,5 @@
 import { Roboto } from "next/font/google";
-import { MuiSetup } from "./(utils)/(styles)/MuiSetup";
+import Providers from "./(utils)/Providers";
 
 const roboto = Roboto({
 	weight: ["300", "400", "500", "700"],
@@ -12,7 +12,7 @@ export default function RootLayout({ children }) {
 	return (
 		<html lang="en" className={roboto.className}>
 			<body>
-				<MuiSetup>{children}</MuiSetup>
+				<Providers>{children}</Providers>
 			</body>
 		</html>
 	);
