@@ -3,9 +3,6 @@ FROM python:3.11.2-slim-buster
 
 ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
-ENV HOST=127.0.0.1
-ENV PORT=8000
-ENV WORKERS=4
 
 # Set the working directory to /app
 WORKDIR /app
@@ -32,4 +29,4 @@ COPY . .
 EXPOSE $PORT
 
 # Start the application with Uvicorn in production mode, using environment variable references
-CMD ["poetry", "run", "uvicorn", "main:app", "--host", "$HOST", "--port", "$PORT", "--workers", "$WORKERS", "--log-level", "info"]
+CMD ["poetry", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080", "--log-level", "info"]
