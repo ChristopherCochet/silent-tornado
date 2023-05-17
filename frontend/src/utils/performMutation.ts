@@ -1,4 +1,3 @@
-import convertKeysToSnakeCase from "./camelToSnakeCase";
 import customFetch from "./customFetch";
 
 interface PerformMutationOptions extends RequestInit {
@@ -11,7 +10,7 @@ const performMutation = async (
 	options?: PerformMutationOptions
 ) => {
 	if (options?.data) {
-		const body = JSON.stringify(convertKeysToSnakeCase(options.data));
+		const body = options.data;
 		// If we have data in the options, we need to remove the body from the options
 		options = { ...options, body };
 	}

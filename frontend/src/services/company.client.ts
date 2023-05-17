@@ -1,31 +1,66 @@
 "use client";
 
 import { Company } from "@/interfaces/Company";
-import performMutation from "@/utils/performMutation";
+
+export const updateCompany = async (
+	companyId: string,
+	data: Partial<Company>
+): Promise<Company | null> => {
+	try {
+		const response = await fetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}`,
+			{
+				body: JSON.stringify({
+					...data,
+				}),
+				method: "PUT",
+				credentials: "include",
+				headers: {
+					"Content-Type": "application/json",
+				},
+			}
+		);
+		return (await response.json()) as Company;
+	} catch (error) {
+		console.error(error);
+		return null;
+	}
+};
 
 export const uploadCompanyLogo = async (
 	companyId: string,
 	formData: FormData
-): Promise<any> => {
-	return performMutation(
-		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
-		{
-			method: "POST",
-			body: formData,
-			credentials: "include",
-			isFileUpload: true,
-		}
-	);
+): Promise<Company | null> => {
+	try {
+		const response = await fetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
+			{
+				body: formData,
+				method: "POST",
+				credentials: "include",
+			}
+		);
+		return (await response.json()) as Company;
+	} catch (error) {
+		console.error(error);
+		return null;
+	}
 };
 
 export const deleteCompanyLogo = async (
 	companyId: string
-): Promise<Company> => {
-	return performMutation(
-		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
-		{
-			method: "DELETE",
-			credentials: "include",
-		}
-	);
+): Promise<Company | null> => {
+	try {
+		const response = await fetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
+			{
+				method: "DELETE",
+				credentials: "include",
+			}
+		);
+		return (await response.json()) as Company;
+	} catch (error) {
+		console.error(error);
+		return null;
+	}
 };

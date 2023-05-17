@@ -6,9 +6,9 @@ import { useNavigation } from "@/hooks";
 import { Company } from "@/interfaces/Company";
 import {
 	deleteCompanyLogo,
+	updateCompany,
 	uploadCompanyLogo,
 } from "@/services/company.client";
-import performMutation from "@/utils/performMutation";
 import styled from "@emotion/styled";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -48,14 +48,7 @@ const CompanySettings = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			await performMutation(
-				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${company.id}`,
-				{
-					data: { ...defaultValues, ...data },
-					method: "PUT",
-					credentials: "include",
-				}
-			);
+			await updateCompany(company.id, data);
 			startTransition(() => {
 				router.refresh();
 			});
