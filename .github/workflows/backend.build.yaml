@@ -6,6 +6,7 @@ on:
             - main
         paths:
             - "backend/**"
+            - ".github/workflows/backend.buid.yaml"
 
 env:
     GCP_PROJECT_ID: leadspotr
@@ -31,6 +32,10 @@ jobs:
             # helper for authentication
             - run: |-
                   gcloud --quiet auth configure-docker
+
+            - name: Validate Repository Existence
+              run: |
+                  gcloud artifacts repositories describe ${{ env.GCP_SERVICE_NAME }} --location=${{ env.GCP_ZONE }} --project=${{ env.GCP_PROJECT_ID }} || gcloud artifacts repositories create ${{ env.GCP_SERVICE_NAME }} --location=${{ env.GCP_ZONE }} --project=${{ env.GCP_PROJECT_ID }}
 
             # Prepare the environment
             - name: Prepare
