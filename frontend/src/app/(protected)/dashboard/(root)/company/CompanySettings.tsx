@@ -3,6 +3,7 @@ import { ImagePicker } from "@/app/(components)/(image)/ImagePicker";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
+import { useSnackbar } from "@/hooks/snackbar";
 import { Company } from "@/interfaces/Company";
 import {
 	deleteCompanyLogo,
@@ -37,6 +38,8 @@ type Props = {
 const CompanySettings = (props: Props) => {
 	const { company } = props;
 
+	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+
 	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
@@ -48,10 +51,16 @@ const CompanySettings = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			await updateCompany(company.id, data);
-			startTransition(() => {
-				router.refresh();
-			});
+			try {
+				await updateCompany(company.id, data);
+				showSuccessSnackbar("Company settings updated");
+				startTransition(() => {
+					router.refresh();
+				});
+			} catch (e) {
+				console.log(e);
+				showErrorSnackbar("Failed to update company settings");
+			}
 		},
 		mode: "onChange",
 	});
