@@ -5,12 +5,12 @@ on:
         branches:
             - main
         paths:
-            - backend/**
+            - "backend/**"
 
 env:
-    DOCKER_BUILDKIT: 1
-    PROJECT_ID: leadspotr
-    SERVICE_NAME: backend
+    GCP_PROJECT_ID: leadspotr
+    GCP_SERVICE_NAME: backend
+    GCP_ZONE: europe-west1
     BACKEND_ENV_FILE_CONTENTS: ${{ secrets.BACKEND_ENV_FILE_CONTENTS }}
 
 jobs:
@@ -21,11 +21,30 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v3
 
-            - name: Set up Docker Buildx
-              uses: docker/setup-buildx-action@v1
+            # Authenticate with Google Cloud
+            - name: Authenticate with Google Cloud
+              uses: google-github-actions/auth@v1
+              with:
+                  credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-            - name: Build and push Docker image
+            # Configure Docker to use the gcloud command-line tool as a credential
+            # helper for authentication
+            - run: |-
+                  gcloud --quiet auth configure-docker
+
+            # Prepare the environment
+            - name: Prepare
               run: |
                   echo "${{env.BACKEND_ENV_FILE_CONTENTS}}" | base64 --decode > backend/.env
-                  docker build --file backend/Dockerfile --tag gcr.io/${{env.PROJECT_ID}}/${{ env.SERVICE_NAME }}:${{ github.sha }} backend
-                  docker push gcr.io/${{ env.PROJECT_ID }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
+                  export IMAGE_NAME=${{env.GCP_ZONE}}-docker.pkg.dev/${{ env.GCP_PROJECT_ID }}/${{ env.GCP_SERVICE_NAME }}
+                  echo "IMAGE_NAME=$IMAGE_NAME" >> $GITHUB_ENV
+
+            # Build the artifact
+            - name: Build
+              run: |
+                  docker build -f backend/Dockerfile -t $IMAGE_NAME:latest ./backend
+
+            # Publish the artifact
+            - name: Publish
+              run: |
+                  docker push $IMAGE_NAME:latest
