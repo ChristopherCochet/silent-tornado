@@ -1,7 +1,6 @@
 "use client";
 
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
-import performMutation from "@/utils/performMutation";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import LoadingButton from "@mui/lab/LoadingButton";
 import Alert from "@mui/material/Alert";
@@ -31,11 +30,11 @@ export default function SignupForm() {
 	const onSubmit = async (data: LoginFormFields) => {
 		setIsLoading(true);
 
-		await performMutation(
+		await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/register`,
 			{
 				method: "POST",
-				data,
+				body: JSON.stringify(data),
 				headers: {
 					"Content-Type": "application/json",
 				},

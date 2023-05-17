@@ -19,10 +19,7 @@ from .db import models, database
 # Ideally we would want to use environment variables to store
 # the origins, but for the sake of simplicity, we will hardcode
 # them here for now.
-origins = [
-    "http://127.0.0.1:3000",
-    "http://localhost:3000",
-]
+origins = [settings.FRONTEND_URL]
 
 models.Base.metadata.create_all(bind=database.engine)
 

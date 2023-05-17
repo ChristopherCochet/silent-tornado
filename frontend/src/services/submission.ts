@@ -5,7 +5,7 @@ export const getSubmissionsByQuizId = async (
 	quizId: string
 ): Promise<Submission[]> => {
 	return protectedFetch(
-		`${process.env.BACKEND_URL_SERVER_SIDE}/submission?quizId=${quizId}`,
+		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission?quizId=${quizId}`,
 		{ next: { revalidate: 10 } }
 	);
 };
@@ -14,7 +14,7 @@ export const getSubmissionById = async (
 	submissionId: string
 ): Promise<Submission> => {
 	return protectedFetch(
-		`${process.env.BACKEND_URL_SERVER_SIDE}/submission/${submissionId}`,
+		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission/${submissionId}`,
 		{ next: { revalidate: 10 } }
 	);
 };

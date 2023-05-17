@@ -15,7 +15,7 @@ def send_mail(
     attachments: list[Attachment] = None,
 ):
     """Send an email to a list of recipients using Sendgrid. Update the config.py file with your sender email and Sendgrid API key."""
-    if len(recipients) == 0 or data is None:
+    if recipients is None or data is None:
         raise Exception("Recipients and data cannot be empty")
 
     mail = Mail(
@@ -30,7 +30,7 @@ def send_mail(
     else:
         mail.content = Content("text/html", data)
 
-    if len(attachments) != 0:
+    if attachments is not None and len(attachments) != 0:
         for attachment in attachments:
             print(f"Adding attachment: {attachment.file_name.get()}")
             mail.attachment = attachment

@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     REDOC_URL: str
     # Auth
     AUTH_TOKEN_COOKIE_NAME: str
+    COOKIE_DOMAIN: str
     ALGORITHM: str
     ACCESS_TOKEN_SECRET_KEY: str
     ACCESS_TOKEN_EXPIRE_DAYS: int

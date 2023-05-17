@@ -63,6 +63,7 @@ def verify_token(token: str, response: Response):
         value=token,
         httponly=True,
         samesite="none",
+        domain=settings.COOKIE_DOMAIN,
         max_age=timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS).total_seconds(),
     )
 
