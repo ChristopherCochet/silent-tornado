@@ -1,7 +1,7 @@
 from ..db.crud.user import get_user_by_id
 from ..utils.security import decode_access_token
 from ..config import settings
-
+from sqlalchemy.orm import Session
 from fastapi import Request, Depends
 
 from ..db import database
@@ -13,13 +13,17 @@ async def get_auth_token(request: Request):
     return auth_token
 
 
-async def get_current_user(request: Request, auth_token: str = Depends(get_auth_token)):
+async def get_current_user(
+    request: Request,
+    auth_token: str = Depends(get_auth_token),
+    db: Session = Depends(database.get_db),
+):
     """This is a dependency to check the current user and make the route protected"""
     if not auth_token:
         return None
     payload = decode_access_token(auth_token)
     id = payload.get("id")
-    user = get_user_by_id(db=database.SessionLocal(), id=id)
+    user = get_user_by_id(db=db, id=id)
     if not user:
         return None
     return user
