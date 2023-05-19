@@ -1,11 +1,39 @@
 from pydantic import BaseSettings
+from enum import Enum
+import os
+
+
+class Environment(Enum):
+    DEVELOPMENT = "development"
+    PRODUCTION = "production"
+
+
+environment = os.environ.get("APP_ENV", Environment.DEVELOPMENT.value)
+
+env_configs = {
+    "development": {
+        "domain": "leadspotr.local",
+        "backend_url": "http://api.leadspotr.local:8000",
+        "frontend_url": "http://app.leadspotr.local:3000",
+    },
+    "production": {
+        "domain": "leadspotr.com",
+        "backend_url": "https://api.leadspotr.com",
+        "frontend_url": "https://app.leadspotr.com",
+    },
+}
+
+domain, backend_url, frontend_url = env_configs[environment]
 
 
 class Settings(BaseSettings):
-    # Server
-    FRONTEND_URL: str
-    DOCS_URL: str
-    REDOC_URL: str
+    # General
+    ENVIRONMENT: str = environment
+    DOMAIN: str = domain
+    BACKEND_URL: str = backend_url
+    FRONTEND_URL: str = frontend_url
+    DOCS_URL: str = environment == Environment.DEVELOPMENT.value and "/docs" or None
+    REDOC_URL: str = environment == Environment.DEVELOPMENT.value and "/redoc" or None
     # Auth
     AUTH_TOKEN_COOKIE_NAME: str
     ALGORITHM: str

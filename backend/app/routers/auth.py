@@ -6,7 +6,7 @@ from ..dependencies.security import get_current_user
 from ..db.schemas.user import UserCreate, UserRegister, User
 from ..db.schemas.company import CompanyCreate
 from ..utils.email import send_mail
-from ..config import settings
+from ..config import Environment, settings
 from ..db import database
 from ..utils.security import (
     create_access_token,
@@ -62,6 +62,8 @@ def verify_token(token: str, response: Response):
         key=settings.AUTH_TOKEN_COOKIE_NAME,
         value=token,
         httponly=True,
+        domain=settings.DOMAIN,
+        secure=settings.ENVIRONMENT == Environment.PRODUCTION.value and True or False,
         samesite="none",
         max_age=timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS).total_seconds(),
     )
