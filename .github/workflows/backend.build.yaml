@@ -6,7 +6,7 @@ on:
             - main
         paths:
             - "backend/**"
-            - ".github/workflows/backend.buid.yaml"
+            - ".github/workflows/backend.build.yaml"
 
 env:
     GCP_PROJECT_ID: leadspotr
@@ -32,7 +32,6 @@ jobs:
             # helper for authentication
             - run: |-
                   gcloud --quiet auth configure-docker
-                  gcloud --quiet auth configure-docker ${{ env.GCP_ZONE}}-docker.pkg.dev --project=${{ env.GCP_PROJECT_ID }}
 
             - name: Validate Repository Existence
               run: |
