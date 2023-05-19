@@ -57,3 +57,11 @@ jobs:
               run: |
                   docker push $IMAGE_NAME_DEPLOY
                   docker push $IMAGE_NAME:latest
+
+            - name: Deploy to Cloud Run
+              run: |
+                  gcloud run deploy backend \
+                      --image=$IMAGE_NAME:latest \
+                      --platform=managed \
+                      --region=${{ env.GCP_ZONE }} \
+                      --project=${{ env.GCP_PROJECT_ID }}
