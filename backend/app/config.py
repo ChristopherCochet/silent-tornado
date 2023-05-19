@@ -23,7 +23,9 @@ env_configs = {
     },
 }
 
-domain, backend_url, frontend_url = env_configs[environment]
+domain = env_configs[environment]["domain"]
+backend_url = env_configs[environment]["backend_url"]
+frontend_url = env_configs[environment]["frontend_url"]
 
 
 class Settings(BaseSettings):

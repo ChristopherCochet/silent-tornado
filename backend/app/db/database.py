@@ -6,12 +6,15 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.pool import QueuePool
 from dotenv import load_dotenv
 import os
+from ..config import Environment, settings
 
 load_dotenv()
 
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "../../service-account.json"
-)
+# When using local development, use the service account credentials
+if settings.ENVIRONMENT == Environment.DEVELOPMENT.value:
+    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "../../service-account.json"
+    )
 
 
 def connect_with_connector() -> Engine:
@@ -32,7 +35,7 @@ def connect_with_connector() -> Engine:
     db_pass = os.environ["DB_PASSWORD"]  # e.g. 'my-db-password'
     db_name = os.environ["DB_NAME"]  # e.g. 'my-database'
 
-    ip_type = IPTypes.PRIVATE if os.environ.get("PRIVATE_IP") else IPTypes.PUBLIC
+    ip_type = IPTypes.PRIVATE if os.environ.get("DB_PRIVATE_IP") else IPTypes.PUBLIC
 
     # initialize Cloud SQL Python Connector object
     connector = Connector()
