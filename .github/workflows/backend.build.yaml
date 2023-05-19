@@ -47,16 +47,6 @@ jobs:
                   echo "IMAGE_NAME=$IMAGE_NAME" >> $GITHUB_ENV
                   echo "IMAGE_NAME_DEPLOY=$IMAGE_NAME_DEPLOY" >> $GITHUB_ENV
 
-            # Verify .env file existence
-            - name: Verify .env File
-              run: |
-                  if [ -f backend/.env ]; then
-                  echo ".env file exists"
-                  else
-                  echo "Error: .env file not found"
-                  exit 1
-                  fi
-
             # Build the artifact
             - name: Build
               run: |
@@ -76,4 +66,3 @@ jobs:
                       --platform=managed \
                       --region=${{ env.GCP_ZONE }} \
                       --project=${{ env.GCP_PROJECT_ID }}
-                      --update-secrets=ENV_VARS=backend/.env:latest

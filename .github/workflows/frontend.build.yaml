@@ -1,14 +1,19 @@
-name: Frontend Docker Build
+name: Backend Docker Build
 
 on:
     push:
         branches:
-            - blabla
+            - main
         paths:
-            - frontend/**
+            - "frontend/**"
+            - ".github/workflows/frontend.build.yaml"
 
 env:
-    DOCKER_BUILDKIT: 1
+    GCP_PROJECT_ID: leadspotr
+    GCP_SERVICE_NAME: frontend
+    GCP_ZONE: europe-west1
+    FRONTEND_ENV_FILE_CONTENTS: ${{ secrets.FRONTEND_ENV_FILE_CONTENTS }}
+    APP_ENV: production
 
 jobs:
     build:
@@ -18,13 +23,46 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v3
 
-            - name: Set up Docker Buildx
-              uses: docker/setup-buildx-action@v1
+            # Authenticate with Google Cloud
+            - name: Authenticate with Google Cloud
+              uses: google-github-actions/auth@v1
+              with:
+                  credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-            - name: Build and push Docker image
-              env:
-                  ENV_FILE_CONTENTS: ${{ secrets.FRONTEND_ENV_FILE_CONTENTS }}
+            # Configure Docker to use the gcloud command-line tool as a credential
+            # helper for authentication
+            - run: |-
+                  gcloud --quiet auth configure-docker ${{ env.GCP_ZONE}}-docker.pkg.dev --project=${{ env.GCP_PROJECT_ID }}
+
+            - name: Validate Repository Existence
               run: |
-                  echo "$ENV_FILE_CONTENTS" | base64 --decode > frontend/.env
-                  docker build --file frontend/Dockerfile --tag gcr.io/${{ secrets.PROJECT_ID }}/${{ secrets.SERVICE_NAME }}:${{ github.sha }} frontend
-                  docker push gcr.io/${{ secrets.PROJECT_ID }}/${{ secrets.SERVICE_NAME }}:${{ github.sha }}
+                  gcloud artifacts repositories describe ${{ env.GCP_SERVICE_NAME }} --location=${{ env.GCP_ZONE }} --project=${{ env.GCP_PROJECT_ID }} || gcloud artifacts repositories create ${{ env.GCP_SERVICE_NAME }} --location=${{ env.GCP_ZONE }} --project=${{ env.GCP_PROJECT_ID }}
+
+            # Prepare the environment
+            - name: Prepare
+              run: |
+                  echo "${{env.FRONTEND_ENV_FILE_CONTENTS}}" | base64 --decode > frontend/.env
+                  export IMAGE_NAME=${{env.GCP_ZONE}}-docker.pkg.dev/${{ env.GCP_PROJECT_ID }}/${{ env.GCP_SERVICE_NAME }}/${{ env.APP_ENV }}
+                  export IMAGE_NAME_DEPLOY=$IMAGE_NAME.$GITHUB_SHA.$(date +%s)
+                  echo "IMAGE_NAME=$IMAGE_NAME" >> $GITHUB_ENV
+                  echo "IMAGE_NAME_DEPLOY=$IMAGE_NAME_DEPLOY" >> $GITHUB_ENV
+
+            # Build the artifact
+            - name: Build
+              run: |
+                  cd frontend
+                  docker build -f Dockerfile -t $IMAGE_NAME:latest -t $IMAGE_NAME_DEPLOY .
+
+            # Publish the artifact
+            - name: Publish
+              run: |
+                  docker push $IMAGE_NAME_DEPLOY
+                  docker push $IMAGE_NAME:latest
+
+            - name: Deploy to Cloud Run
+              run: |
+                  gcloud run deploy frontend \
+                      --image=$IMAGE_NAME:latest \
+                      --platform=managed \
+                      --region=${{ env.GCP_ZONE }} \
+                      --project=${{ env.GCP_PROJECT_ID }}
