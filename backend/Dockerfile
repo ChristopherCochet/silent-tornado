@@ -20,7 +20,9 @@ COPY pyproject.toml poetry.lock ./
 # Install Poetry and project dependencies
 RUN pip install --no-cache-dir poetry \
     && poetry config virtualenvs.create false \
-    && poetry install --no-interaction --no-ansi --no-dev
+    && poetry install --no-interaction --no-ansi --no-dev \
+    # Install the dotenv plugin for Poetry for loading environment variables
+    && poetry self add poetry-dotenv-plugin
 
 # Copy the rest of the application code into the container
 COPY . .
