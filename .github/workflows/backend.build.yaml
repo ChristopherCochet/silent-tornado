@@ -76,3 +76,4 @@ jobs:
                       --platform=managed \
                       --region=${{ env.GCP_ZONE }} \
                       --project=${{ env.GCP_PROJECT_ID }}
+                      --update-secrets=ENV_VARS=backend/.env:latest
