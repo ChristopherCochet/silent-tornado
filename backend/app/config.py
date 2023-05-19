@@ -2,6 +2,11 @@ from pydantic import BaseSettings
 from enum import Enum
 import os
 
+if os.path.isfile(".env"):
+    print(".env file exists")
+else:
+    print(".env file does not exist")
+
 
 class Environment(Enum):
     DEVELOPMENT = "development"
