@@ -60,8 +60,10 @@ jobs:
 
             - name: Deploy to Cloud Run
               run: |
+                  echo "${{env.BACKEND_ENV_FILE_CONTENTS}}" | base64 --decode > backend/.env 
                   gcloud run deploy backend \
                       --image=$IMAGE_NAME:latest \
                       --platform=managed \
                       --region=${{ env.GCP_ZONE }} \
                       --project=${{ env.GCP_PROJECT_ID }}
+                      --update-secrets=ENV_VARS=backend/.env:latest
