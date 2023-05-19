@@ -65,7 +65,6 @@ def verify_token(token: str, response: Response):
         domain=settings.DOMAIN,
         secure=settings.ENVIRONMENT == Environment.PRODUCTION.value and True or False,
         samesite="none",
-        domain=settings.COOKIE_DOMAIN,
         max_age=timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS).total_seconds(),
     )
 
