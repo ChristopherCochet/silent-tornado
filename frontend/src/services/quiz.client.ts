@@ -7,9 +7,7 @@ export interface CreateQuizInput {
 
 export interface UpdateQuizInput extends Partial<CreateQuizInput> {}
 
-export const createQuiz = async (
-	input: CreateQuizInput
-): Promise<Quiz | null> => {
+export const createQuiz = async (input: CreateQuizInput): Promise<Quiz> => {
 	try {
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz`,
@@ -26,14 +24,14 @@ export const createQuiz = async (
 		return (await response.json()) as Quiz;
 	} catch (error) {
 		console.error(error);
-		return null;
+		throw new Error("Error creating quiz");
 	}
 };
 
 export const updateQuiz = async (
 	quizId: string,
 	data: UpdateQuizInput
-): Promise<Quiz | null> => {
+): Promise<Quiz> => {
 	try {
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quizId}`,
@@ -50,13 +48,13 @@ export const updateQuiz = async (
 		return (await response.json()) as Quiz;
 	} catch (error) {
 		console.error(error);
-		return null;
+		throw new Error("Error updating quiz");
 	}
 };
 
-export const deleteQuiz = async (quizId: string): Promise<null> => {
+export const deleteQuiz = async (quizId: string): Promise<void> => {
 	try {
-		const response = await fetch(
+		await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quizId}`,
 			{
 				method: "DELETE",
@@ -66,13 +64,12 @@ export const deleteQuiz = async (quizId: string): Promise<null> => {
 	} catch (error) {
 		console.error(error);
 	}
-	return null;
 };
 
 export const uploadQuizBackground = async (
 	quizId: string,
 	formData: any
-): Promise<Quiz | null> => {
+): Promise<Quiz> => {
 	try {
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quizId}/background-image`,
@@ -85,13 +82,11 @@ export const uploadQuizBackground = async (
 		return (await response.json()) as Quiz;
 	} catch (error) {
 		console.error(error);
-		return null;
+		throw new Error("Error uploading quiz background");
 	}
 };
 
-export const deleteQuizBackground = async (
-	quizId: string
-): Promise<Quiz | null> => {
+export const deleteQuizBackground = async (quizId: string): Promise<Quiz> => {
 	try {
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quizId}/background-image`,
@@ -103,6 +98,6 @@ export const deleteQuizBackground = async (
 		return (await response.json()) as Quiz;
 	} catch (error) {
 		console.error(error);
-		return null;
+		throw new Error("Error deleting quiz background");
 	}
 };

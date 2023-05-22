@@ -3,7 +3,7 @@ import { Submission } from "@/interfaces/Submission";
 
 export const createSubmissionForQuiz = async (
 	quizId: string
-): Promise<Submission | null> => {
+): Promise<Submission> => {
 	try {
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission`,
@@ -27,7 +27,7 @@ export const createSubmissionForQuiz = async (
 
 export const getSubmissionById = async (
 	submissionId: string
-): Promise<Submission | null> => {
+): Promise<Submission> => {
 	try {
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission/${submissionId}`,
@@ -44,7 +44,7 @@ export const getSubmissionById = async (
 export const submitQuiz = async (
 	submissionId: string,
 	data: Partial<Submission>
-): Promise<Submission | null> => {
+): Promise<Submission> => {
 	try {
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission/${submissionId}`,

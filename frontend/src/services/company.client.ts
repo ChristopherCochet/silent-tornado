@@ -5,7 +5,7 @@ import { Company } from "@/interfaces/Company";
 export const updateCompany = async (
 	companyId: string,
 	data: Partial<Company>
-): Promise<Company | null> => {
+): Promise<Company> => {
 	try {
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}`,
@@ -23,14 +23,14 @@ export const updateCompany = async (
 		return (await response.json()) as Company;
 	} catch (error) {
 		console.error(error);
-		return null;
+		throw new Error("Error updating company");
 	}
 };
 
 export const uploadCompanyLogo = async (
 	companyId: string,
 	formData: FormData
-): Promise<Company | null> => {
+): Promise<Company> => {
 	try {
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
@@ -43,13 +43,13 @@ export const uploadCompanyLogo = async (
 		return (await response.json()) as Company;
 	} catch (error) {
 		console.error(error);
-		return null;
+		throw new Error("Error uploading company logo");
 	}
 };
 
 export const deleteCompanyLogo = async (
 	companyId: string
-): Promise<Company | null> => {
+): Promise<Company> => {
 	try {
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
@@ -61,6 +61,6 @@ export const deleteCompanyLogo = async (
 		return (await response.json()) as Company;
 	} catch (error) {
 		console.error(error);
-		return null;
+		throw new Error("Error deleting company logo");
 	}
 };

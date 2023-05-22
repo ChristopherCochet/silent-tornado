@@ -8,7 +8,7 @@ export const getQuizById = async (quizId: string): Promise<Quiz> => {
 	);
 };
 
-export const getQuizBySlug = async (slug: string): Promise<Quiz | null> => {
+export const getQuizBySlug = async (slug: string): Promise<Quiz> => {
 	try {
 		const response = await fetch(
 			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/slug/${slug}`,
@@ -18,7 +18,7 @@ export const getQuizBySlug = async (slug: string): Promise<Quiz | null> => {
 		return quiz;
 	} catch (error) {
 		console.error(error);
-		return null;
+		throw new Error("Error fetching quiz");
 	}
 };
 
