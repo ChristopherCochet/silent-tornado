@@ -19,7 +19,7 @@ from uuid import UUID
 
 router = APIRouter()
 
-router.prefix = "/question_option"
+router.prefix = "/questionOption"
 
 
 @router.get("/{id}", response_model=QuestionOption)

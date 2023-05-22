@@ -5,10 +5,10 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
-import performMutation from "@/utils/performMutation";
+import { updateQuiz } from "@/services/quiz.client";
 import { Box, Stack } from "@mui/material";
 import Image from "next/image";
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 
 type Props = {
 	quiz: Quiz;
@@ -20,7 +20,6 @@ type Props = {
 
 const EditIntroductionCard = (props: Props) => {
 	const { quiz, activeStep, setActiveStep, totalSteps, companyLogo } = props;
-	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
@@ -31,17 +30,7 @@ const EditIntroductionCard = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			await performMutation(
-				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quiz.id}`,
-				{
-					data: { ...defaultValues, ...data },
-					headers: {
-						"Content-Type": "application/json",
-					},
-					method: "PUT",
-					credentials: "include",
-				}
-			);
+			await updateQuiz(quiz.id, data);
 			startTransition(() => {
 				router.refresh();
 			});

@@ -2,6 +2,7 @@
 
 import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
+import { addQuestionOption } from "@/services/questionOptions.client";
 import Add from "@mui/icons-material/Add";
 import { LoadingButton } from "@mui/lab";
 import { useState, useTransition } from "react";
@@ -22,23 +23,7 @@ const AddQuestionOptionButton = (props: Props) => {
 
 	const handleClick = async () => {
 		setIsLoading(true);
-		await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question_option`,
-			{
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({
-					question_id: question.id,
-					text: `Option ${question.options.length + 1}`,
-					score: 0,
-				}),
-				credentials: "include",
-			}
-		);
-		// The timeout is to add a nice loading effect
-		await new Promise((resolve) => setTimeout(resolve, 500));
+		await addQuestionOption(question.id);
 		setIsLoading(false);
 		startTransition(() => {
 			router.refresh();

@@ -6,7 +6,7 @@ export const getMe = async (): Promise<User> => {
 		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/me`,
 		{
 			next: {
-				revalidate: 10,
+				revalidate: 5,
 			},
 		}
 	);

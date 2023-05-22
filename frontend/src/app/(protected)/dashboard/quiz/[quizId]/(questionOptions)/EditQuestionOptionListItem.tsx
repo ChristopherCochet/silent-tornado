@@ -5,7 +5,7 @@ import { SelectController } from "@/app/(components)/(input)/SelectController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
 import { QuestionOption } from "@/interfaces/QuestionOption";
-import performMutation from "@/utils/performMutation";
+import { updateQuestionOption } from "@/services/questionOptions.client";
 import Delete from "@mui/icons-material/Delete";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
@@ -35,17 +35,7 @@ const EditQuestionOptionListItem = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			await performMutation(
-				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question_option/${option.id}`,
-				{
-					data,
-					headers: {
-						"Content-Type": "application/json",
-					},
-					method: "PUT",
-					credentials: "include",
-				}
-			);
+			await updateQuestionOption(option.id, data);
 
 			startTransition(() => {
 				router.refresh();

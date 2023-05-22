@@ -19,7 +19,10 @@ class UserCreate(UserBase):
         allow_population_by_field_name = True
 
 
-class UserUpdate(UserBase):
+class UserUpdate(BaseModel):
+    name: str
+    email: str = None
+
     class Config:
         alias_generator = camelize
         allow_population_by_field_name = True

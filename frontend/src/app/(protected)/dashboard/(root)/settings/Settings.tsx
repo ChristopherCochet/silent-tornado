@@ -4,7 +4,7 @@ import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
 import { User } from "@/interfaces/User";
-import performMutation from "@/utils/performMutation";
+import { updateMe } from "@/services/user.client";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
@@ -28,14 +28,7 @@ const Settings = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			await performMutation(
-				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/user/${user.id}`,
-				{
-					data: { ...defaultValues, ...data },
-					method: "PUT",
-					credentials: "include",
-				}
-			);
+			await updateMe(user.id, data);
 			startTransition(() => {
 				router.refresh();
 			});

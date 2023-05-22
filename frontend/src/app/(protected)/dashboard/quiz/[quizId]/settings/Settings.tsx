@@ -8,9 +8,9 @@ import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import {
 	deleteQuizBackground,
+	updateQuiz,
 	uploadQuizBackground,
 } from "@/services/quiz.client";
-import performMutation from "@/utils/performMutation";
 import styled from "@emotion/styled";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -50,17 +50,7 @@ export const Settings = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			await performMutation(
-				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quiz.id}`,
-				{
-					data: { ...defaultValues, ...data },
-					headers: {
-						"Content-Type": "application/json",
-					},
-					method: "PUT",
-					credentials: "include",
-				}
-			);
+			await updateQuiz(quiz.id, data);
 			startTransition(() => {
 				router.refresh();
 			});

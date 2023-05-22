@@ -2,6 +2,7 @@
 
 import { useNavigation } from "@/hooks";
 import { QuestionOption } from "@/interfaces/QuestionOption";
+import { deleteQuestionOption } from "@/services/questionOptions.client";
 import LoadingButton from "@mui/lab/LoadingButton";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
@@ -28,14 +29,7 @@ const DeleteQuestionOptionWarningDialog = (props: Props) => {
 
 	const handleClickDelete = async () => {
 		setIsLoading(true);
-		await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question_option/${option.id}`,
-			{
-				method: "DELETE",
-				credentials: "include",
-			}
-		);
-		await new Promise((resolve) => setTimeout(resolve, 500));
+		await deleteQuestionOption(option.id);
 		setIsLoading(false);
 		startTransition(() => {
 			router.refresh();

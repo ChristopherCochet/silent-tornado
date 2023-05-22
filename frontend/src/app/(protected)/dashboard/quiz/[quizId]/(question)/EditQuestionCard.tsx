@@ -5,12 +5,12 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
-import performMutation from "@/utils/performMutation";
+import { updateQuestion } from "@/services/question.client";
 import { List } from "@mui/material";
 import Stack from "@mui/material/Stack";
 import { useTransition } from "react";
-import AddQuestionOptionButton from "../(question_options)/AddQuestionOptionButton";
-import EditQuestionOptionListItem from "../(question_options)/EditQuestionOptionListItem";
+import AddQuestionOptionButton from "../(questionOptions)/AddQuestionOptionButton";
+import EditQuestionOptionListItem from "../(questionOptions)/EditQuestionOptionListItem";
 
 type Props = {
 	question: Question;
@@ -36,14 +36,7 @@ const EditQuestionCard = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			await performMutation(
-				`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question/${question.id}`,
-				{
-					data,
-					method: "PUT",
-					credentials: "include",
-				}
-			);
+			await updateQuestion(question.id, data);
 			startTransition(() => {
 				router.refresh();
 			});
