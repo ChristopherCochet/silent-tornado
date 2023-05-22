@@ -1,6 +1,7 @@
 "use client";
 
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import { signUp } from "@/services/auth.client";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import LoadingButton from "@mui/lab/LoadingButton";
 import Alert from "@mui/material/Alert";
@@ -30,16 +31,7 @@ export default function SignupForm() {
 	const onSubmit = async (data: LoginFormFields) => {
 		setIsLoading(true);
 
-		await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/register`,
-			{
-				method: "POST",
-				body: JSON.stringify(data),
-				headers: {
-					"Content-Type": "application/json",
-				},
-			}
-		)
+		await signUp(data)
 			.then((response: Response) => {
 				if (response.status === 404) {
 					setError("User not found");

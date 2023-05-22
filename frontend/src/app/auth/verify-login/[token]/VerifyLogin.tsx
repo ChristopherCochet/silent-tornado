@@ -1,6 +1,7 @@
 "use client";
 
 import { useNavigation } from "@/hooks";
+import { verifyLogin } from "@/services/auth.client";
 import CircularProgress from "@mui/material/CircularProgress";
 import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
@@ -8,18 +9,6 @@ import { useEffect, useState } from "react";
 
 type Props = {
 	token: string;
-};
-
-const verifyLogin = async (token: string) => {
-	const response = await fetch(
-		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/passwordless/verify-login?token=${token}`,
-		{
-			credentials: "include",
-			cache: "no-cache",
-		}
-	);
-
-	return response;
 };
 
 const VerifyLogin = (props: Props) => {
