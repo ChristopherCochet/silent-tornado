@@ -1,13 +1,16 @@
 "use client";
+import { ConfirmationDialog } from "@/app/(components)/ConfirmationDialog";
 import { DataTableProps } from "@/app/(components)/DataTable";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
+import { deleteQuiz } from "@/services/quiz.client";
 import DeleteIcon from "@mui/icons-material/Delete";
 import IconButton from "@mui/material/IconButton";
 import Skeleton from "@mui/material/Skeleton";
 import { GridColDef, GridRowParams } from "@mui/x-data-grid";
 
 import dynamic from "next/dynamic";
+import { useState, useTransition } from "react";
 
 const DataTable = dynamic(
 	() => import("@/app/(components)/DataTable").then((mod) => mod.default),
@@ -24,6 +27,22 @@ const QuizTable = (props: Props) => {
 	const { quizzes } = props;
 	const router = useNavigation();
 
+	const [deleteQuizDialogOpen, setDeleteQuizDialogOpen] = useState(false);
+	const [isDeleting, setIsDeleting] = useState(false);
+	const [isPending, startTransition] = useTransition();
+
+	const isMutating = isDeleting || isPending;
+
+	const handleDelete = async (quizId: string) => {
+		setIsDeleting(true);
+		await deleteQuiz(quizId);
+		setIsDeleting(false);
+		startTransition(() => {
+			router.refresh();
+		});
+		setDeleteQuizDialogOpen(false);
+	};
+
 	const columns: GridColDef<Quiz>[] = [
 		{ field: "title", headerName: "Title", flex: 1 },
 		{
@@ -38,13 +57,28 @@ const QuizTable = (props: Props) => {
 			flex: 1,
 			align: "right",
 			headerAlign: "right",
-			renderCell: () => {
+			renderCell: (params) => {
 				return (
 					<>
-						<IconButton size="small">
+						<IconButton
+							size="small"
+							aria-label="delete"
+							onClick={(event) => {
+								event.stopPropagation();
+								setDeleteQuizDialogOpen(true);
+							}}
+						>
 							<DeleteIcon />
 						</IconButton>
-						{/* TODO create delete dialog */}
+						<ConfirmationDialog
+							title="Delete Quiz"
+							message="Are you sure you want to delete this quiz?"
+							open={deleteQuizDialogOpen}
+							onCancel={() => setDeleteQuizDialogOpen(false)}
+							onContinue={() => handleDelete(params.row.id)}
+							careful
+							waiting={isMutating}
+						/>
 					</>
 				);
 			},

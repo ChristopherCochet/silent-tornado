@@ -1,14 +1,13 @@
-import { Roboto } from "next/font/google";
+import { ReactNode } from "react";
+import { roboto } from "./(utils)/(styles)/fonts";
 import Providers from "./(utils)/Providers";
 
-const roboto = Roboto({
-	weight: ["300", "400", "500", "700"],
-	subsets: ["latin"],
-	display: "swap",
-	fallback: ["Helvetica", "Arial", "sans-serif"],
-});
+export interface RootLayoutProps {
+	children: ReactNode;
+}
 
-export default function RootLayout({ children }) {
+export default function RootLayout(props: RootLayoutProps) {
+	const { children } = props;
 	return (
 		<html lang="en" className={roboto.className}>
 			<body>

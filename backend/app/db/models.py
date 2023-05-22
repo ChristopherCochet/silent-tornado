@@ -40,9 +40,11 @@ class Quiz(Base):
     show_company_logo = Column(Boolean, default=False)
     background_image_url = Column(String, nullable=True)
     main_color = Column(String, nullable=True)
-    low_score_text = Column(String, nullable=True)
-    medium_score_text = Column(String, nullable=True)
-    high_score_text = Column(String, nullable=True)
+    low_score_text = Column(String, nullable=True, default="<h1>Low score text</h1>")
+    medium_score_text = Column(
+        String, nullable=True, default="<h1>Medium score text</h1>"
+    )
+    high_score_text = Column(String, nullable=True, default="<h1>High score text</h1>")
     low_medium_cutoff = Column(Integer, nullable=True, default=20)
     medium_high_cutoff = Column(Integer, nullable=True, default=80)
 

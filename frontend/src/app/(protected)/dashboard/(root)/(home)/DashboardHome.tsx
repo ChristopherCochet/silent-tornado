@@ -13,20 +13,26 @@ interface Props {
 export const DashboardHome = (props: Props) => {
 	const { quizzes } = props;
 
-	return (quizzes || []).length ? (
+	const hasQuizzes = (quizzes || []).length > 0;
+
+	if (!hasQuizzes) {
+		return (
+			<Box
+				display="flex"
+				alignItems="center"
+				justifyContent="center"
+				width="100%"
+				height="100%"
+			>
+				<AddQuizButton size="large" />
+			</Box>
+		);
+	}
+
+	return (
 		<Stack spacing={2}>
 			<QuizTable quizzes={quizzes} />
 			<AddQuizButton />
 		</Stack>
-	) : (
-		<Box
-			display="flex"
-			alignItems="center"
-			justifyContent="center"
-			width="100%"
-			height="100%"
-		>
-			<AddQuizButton size="large" />
-		</Box>
 	);
 };

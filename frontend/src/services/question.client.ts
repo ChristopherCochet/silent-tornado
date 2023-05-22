@@ -1,5 +1,4 @@
 import { Question } from "@/interfaces/Question";
-import performMutation from "@/utils/performMutation";
 
 interface addQuestionOptions {
 	quizId: string;
@@ -9,15 +8,22 @@ interface addQuestionOptions {
 export const addQuestion = async (
 	data: addQuestionOptions
 ): Promise<Question> => {
-	return performMutation(
-		`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question`,
-		{
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-			},
-			data,
-			credentials: "include",
-		}
-	);
+	try {
+		const response = await fetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question`,
+			{
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify(data),
+				credentials: "include",
+			}
+		);
+		const question = (await response.json()) as Question;
+		return question;
+	} catch (error) {
+		console.log(error);
+		throw new Error("Error creating question");
+	}
 };
