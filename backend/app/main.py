@@ -1,4 +1,5 @@
 from .config import settings
+import re
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .routers import (
@@ -13,21 +14,17 @@ from .routers import (
 )
 from .db import models, database
 
-# We need to whitelist the origins that we want to allow
-# to make requests to our API. In this case, we are allowing
-# requests from localhost:3000 and localhost:8080.
-# Ideally we would want to use environment variables to store
-# the origins, but for the sake of simplicity, we will hardcode
-# them here for now.
-origins = [settings.FRONTEND_URL]
-
+subdomain_regex = r"([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)"
+origin_regex = (
+    rf"^(http|https):\/\/{subdomain_regex}\.{re.escape(settings.DOMAIN)}(:\d+)?$"
+)
 models.Base.metadata.create_all(bind=database.engine)
 
 app = FastAPI(docs_url=settings.DOCS_URL, redoc_url=settings.REDOC_URL)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origin_regex=origin_regex,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
