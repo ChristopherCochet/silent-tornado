@@ -2,11 +2,6 @@ from pydantic import BaseSettings
 from enum import Enum
 import os
 
-if os.path.isfile(".env"):
-    print(".env file exists")
-else:
-    print(".env file does not exist")
-
 
 class Environment(Enum):
     DEVELOPMENT = "development"
@@ -39,8 +34,8 @@ class Settings(BaseSettings):
     DOMAIN: str = domain
     BACKEND_URL: str = backend_url
     FRONTEND_URL: str = frontend_url
-    DOCS_URL: str = environment == Environment.DEVELOPMENT.value and "/docs" or None
-    REDOC_URL: str = environment == Environment.DEVELOPMENT.value and "/redoc" or None
+    DOCS_URL: str = "/docs"
+    REDOC_URL: str = "/redoc"
     # Auth
     AUTH_TOKEN_COOKIE_NAME: str
     ALGORITHM: str
