@@ -32,14 +32,15 @@ def request_login(email: str, db: Session = Depends(database.get_db)):
     token = create_invite_token(token_info)
 
     data = {
+        "name": user.name,
         "verificationUrl": f"{settings.FRONTEND_URL}/auth/verify-login/{token}",
     }
 
     try:
         send_mail(
             data,
-            subject="Login to your account",
-            template_id=settings.SENDGRID_INVITE_TEMPLATE_ID,
+            subject=f"Thanks for logging in, {user.name}!",
+            template_id=settings.SENDGRID_LOGIN_TEMPLATE_ID,
             recipients=[email],
         )
     except Exception as e:
@@ -107,13 +108,14 @@ def register_user(
     token = create_invite_token(token_info)
 
     data = {
+        "name": db_user.name,
         "verificationUrl": f"{settings.FRONTEND_URL}/auth/verify-login/{token}",
     }
     try:
         send_mail(
             data,
-            subject="Login to your account",
-            template_id=settings.SENDGRID_INVITE_TEMPLATE_ID,
+            subject=f"Thanks for logging in, {db_user.name}!",
+            template_id=settings.SENDGRID_SIGNUP_TEMPLATE_ID,
             recipients=[registration_data.email],
         )
     except Exception as e:

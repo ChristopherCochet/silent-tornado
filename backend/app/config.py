@@ -46,7 +46,9 @@ class Settings(BaseSettings):
     # Sendgrid
     SENDGRID_API_KEY: str
     NO_REPLY_EMAIL: str
-    SENDGRID_INVITE_TEMPLATE_ID: str
+    SENDGRID_SIGNUP_TEMPLATE_ID: str
+    SENDGRID_LOGIN_TEMPLATE_ID: str
+    SENDGRID_TIER_PDF_TEMPLATE_ID: str
     # Database
     DB_USER: str
     DB_PASSWORD: str

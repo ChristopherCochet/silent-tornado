@@ -1,7 +1,7 @@
 "use client"; // Error components must be Client components
 
-import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
 import { useEffect } from "react";
 
@@ -18,11 +18,14 @@ export default function Error({
 	}, [error]);
 
 	return (
-		<Box
-			alignItems="center"
-			justifyContent="center"
-			height="100vh"
-			width="100%"
+		<Container
+			sx={{
+				display: "flex",
+				flexDirection: "column",
+				alignItems: "center",
+				justifyContent: "center",
+				height: "100vh",
+			}}
 		>
 			<Typography>Something went wrong!</Typography>
 			<Button
@@ -33,6 +36,6 @@ export default function Error({
 			>
 				Try again
 			</Button>
-		</Box>
+		</Container>
 	);
 }

@@ -23,8 +23,6 @@ const EditQuestionCard = (props: Props) => {
 	const { question, activeStep, setActiveStep, totalSteps } = props;
 	const { text, options } = question;
 
-	console.log(activeStep, totalSteps);
-
 	const [isPending, startTransition] = useTransition();
 
 	const router = useNavigation();

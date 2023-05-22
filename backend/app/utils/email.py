@@ -2,7 +2,6 @@ from sendgrid import SendGridAPIClient
 from sendgrid.helpers.mail import (
     Mail,
     Attachment,
-    Content,
 )
 from ..config import settings
 
@@ -24,11 +23,8 @@ def send_mail(
         subject=subject,
     )
 
-    if template_id is not None:
-        mail.template_id = template_id
-        mail.dynamic_template_data = data
-    else:
-        mail.content = Content("text/html", data)
+    mail.template_id = template_id
+    mail.dynamic_template_data = data
 
     if attachments is not None and len(attachments) != 0:
         for attachment in attachments:

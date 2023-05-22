@@ -57,8 +57,8 @@ const CompanySettings = (props: Props) => {
 				startTransition(() => {
 					router.refresh();
 				});
-			} catch (e) {
-				console.log(e);
+			} catch (error) {
+				console.log(error);
 				showErrorSnackbar("Failed to update company settings");
 			}
 		},

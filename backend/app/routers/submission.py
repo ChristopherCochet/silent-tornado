@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session
 from fastapi import APIRouter, Depends, HTTPException, Query
 from datetime import datetime
 from uuid import UUID
+from ..config import settings
 
 
 router = APIRouter()
@@ -96,25 +97,28 @@ def submit_quiz(
     # Generate PDF
     file_path = generate_tier_pdf(db, submission=db_submission)
 
+    encoded_attachment = encode_file_to_base64(file_path)
+    attachment = Attachment(
+        file_content=encoded_attachment,
+        file_name=file_path,
+        file_type="application/pdf",
+        disposition="attachment",
+    )
+
+    data = {"attachment_link": f"data:application/pdf;base64,{encoded_attachment}"}
+
     # Send email with PDF
     send_mail(
-        data="<strong>Attached is your quiz results.</strong>",
-        subject="Your quiz results",
+        data=data,
+        subject="Your quiz results!",
+        template_id=settings.SENDGRID_TIER_PDF_TEMPLATE_ID,
         recipients=[db_submission.email],
-        attachments=[
-            Attachment(
-                file_content=encode_file_to_base64(file_path),
-                file_name=file_path,
-                file_type="application/pdf",
-                disposition="attachment",
-            )
-        ],
+        attachments=[attachment],
     )
 
     # Delete PDF after sending
-    pdf_path = os.path.join("path_to_pdf_directory", pdf_path)
-    if os.path.exists(pdf_path):
-        os.remove(pdf_path)
+    if os.path.exists(file_path):
+        os.remove(file_path)
 
     return db_submission
 
