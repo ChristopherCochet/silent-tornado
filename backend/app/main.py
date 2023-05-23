@@ -24,7 +24,7 @@ app = FastAPI(docs_url=settings.DOCS_URL, redoc_url=settings.REDOC_URL)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_URL],
+    allow_origins=["*"],
     # allow_origin_regex=origin_regex,
     allow_credentials=True,
     allow_methods=["*"],
