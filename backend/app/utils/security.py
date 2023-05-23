@@ -1,6 +1,5 @@
 from datetime import timedelta, datetime
-from typing import Optional
-from app.config import settings
+from ..config import settings
 from jose import jwt
 import uuid
 

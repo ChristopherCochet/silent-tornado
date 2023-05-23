@@ -86,7 +86,8 @@ export const Settings = (props: Props) => {
 						uploading={isLoading}
 						onPickImage={async (image, crop) => {
 							const formData = new FormData();
-							formData.append("crop_data", JSON.stringify(crop));
+							const { unit, ...rest } = crop;
+							formData.append("crop_data", JSON.stringify(rest));
 							formData.append(
 								"background_image",
 								image,

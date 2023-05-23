@@ -1,5 +1,4 @@
 from .config import settings
-import re
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .routers import (
