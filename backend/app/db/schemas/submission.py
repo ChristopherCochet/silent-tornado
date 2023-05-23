@@ -17,7 +17,10 @@ class SubmissionCreate(SubmissionBase):
         allow_population_by_field_name = True
 
 
-class SubmissionUpdate(SubmissionBase):
+class SubmissionUpdate(BaseModel):
+    email: str = None
+    submitted_date: datetime = None
+
     class Config:
         alias_generator = camelize
         allow_population_by_field_name = True
