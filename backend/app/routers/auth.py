@@ -22,6 +22,9 @@ router.prefix = "/auth"
 
 @router.post("/passwordless/request-login")
 def request_login(email: str, db: Session = Depends(database.get_db)):
+    if get_current_user:
+        return {"status": 403, "message": "Already logged in"}
+
     user = get_user_by_email(db, email)
     if user is None:
         return {"status": 404, "message": "User not found"}

@@ -14,18 +14,15 @@ from .routers import (
 )
 from .db import models, database
 
-# subdomain_regex = r"([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)"
-# origin_regex = (
-#     rf"^(http|https):\/\/{subdomain_regex}\.{re.escape(settings.DOMAIN)}(:\d+)?$"
-# )
 models.Base.metadata.create_all(bind=database.engine)
 
 app = FastAPI(docs_url=settings.DOCS_URL, redoc_url=settings.REDOC_URL)
 
+origins = [settings.FRONTEND_URL]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    # allow_origin_regex=origin_regex,
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
