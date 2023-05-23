@@ -1,4 +1,5 @@
 from datetime import timedelta
+from typing import Annotated
 from sqlalchemy.orm import Session
 from ..db.crud.company import create_company
 from ..db.crud.user import create_user, get_user_by_email
@@ -21,8 +22,12 @@ router.prefix = "/auth"
 
 
 @router.post("/passwordless/request-login")
-def request_login(email: str, db: Session = Depends(database.get_db)):
-    if get_current_user:
+def request_login(
+    current_user: Annotated[User, Depends(get_current_user)],
+    email: str,
+    db: Session = Depends(database.get_db),
+):
+    if current_user is not None:
         return {"status": 403, "message": "Already logged in"}
 
     user = get_user_by_email(db, email)
@@ -80,7 +85,17 @@ def logout(
     response: Response,
     current_user: User = Depends(get_current_user),
 ):
-    response.delete_cookie(key="auth_token")
+    if current_user is None:
+        return {"status": 403, "message": "Not logged in"}
+
+    # Delete token
+    response.delete_cookie(
+        key=settings.AUTH_TOKEN_COOKIE_NAME,
+        domain=settings.DOMAIN,
+        secure=settings.ENVIRONMENT == Environment.PRODUCTION.value and True or False,
+        samesite="none",
+    )
+
     return {"status": 200, "message": "User logged out"}
 
 
