@@ -28,7 +28,7 @@ class SubmissionUpdate(BaseModel):
 
 class Submission(SubmissionBase):
     id: UUID
-    score: int = None
+    score: int = 0
     answers: list[Answer] = []
     created_at: datetime
     updated_at: datetime

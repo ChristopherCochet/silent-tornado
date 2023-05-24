@@ -9,7 +9,7 @@ max = 5
 
 class QuestionOptionBase(BaseModel):
     text: str = None
-    score: int = None
+    score: int = 0
 
     @validator("score")
     def score_range(cls, v):
