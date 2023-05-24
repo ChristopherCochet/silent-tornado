@@ -33,26 +33,26 @@ const withBundleAnalyzer = require("@next/bundle-analyzer")({
 
 const nextConfig = withBundleAnalyzer({
 	reactStrictMode: false,
-	async headers() {
-		return [
-			{
-				// Apply these headers to all routes in your application.
-				source: "/(.*)",
-				headers: securityHeaders,
-			},
-			{
-				// Apply these headers to all routes in your application.
-				source: "/",
-				headers: [
-					...securityHeaders,
-					{
-						key: "Content-Security-Policy",
-						value: "form-action 'self'; upgrade-insecure-requests",
-					},
-				],
-			},
-		];
-	},
+	// async headers() {
+	// 	return [
+	// 		{
+	// 			// Apply these headers to all routes in your application.
+	// 			source: "/(.*)",
+	// 			headers: securityHeaders,
+	// 		},
+	// 		{
+	// 			// Apply these headers to all routes in your application.
+	// 			source: "/",
+	// 			headers: [
+	// 				...securityHeaders,
+	// 				{
+	// 					key: "Content-Security-Policy",
+	// 					value: "form-action 'self'; upgrade-insecure-requests",
+	// 				},
+	// 			],
+	// 		},
+	// 	];
+	// },
 	async redirects() {
 		// Automatically redirect to /dashboard
 		return [
