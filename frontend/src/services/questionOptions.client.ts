@@ -11,6 +11,7 @@ export const addQuestionOption = async (
 				body: JSON.stringify({ questionId }),
 				headers: {
 					"Content-Type": "application/json",
+					Accept: "application/json",
 				},
 				credentials: "include",
 			}
