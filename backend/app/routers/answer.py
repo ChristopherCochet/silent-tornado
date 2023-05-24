@@ -1,6 +1,6 @@
+from ..utils.router import APIRouter
 from ..dependencies.security import get_current_user
 from ..db.crud.answer import (
-    create_answer,
     delete_answer,
     get_answer_by_id,
     update_answer,
@@ -9,7 +9,7 @@ from ..db.schemas.answer import AnswerUpdate, Answer
 from ..db.schemas.user import User
 from ..db import database
 from sqlalchemy.orm import Session
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import Depends, HTTPException
 from uuid import UUID
 
 

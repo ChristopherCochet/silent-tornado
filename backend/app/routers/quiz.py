@@ -14,8 +14,9 @@ from ..db import database
 from ..db.schemas.quiz import QuizUpdate, QuizCreate, Quiz
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, Path
+from fastapi import Depends, File, HTTPException, UploadFile, Path
 from uuid import UUID
+from ..utils.router import APIRouter
 
 
 router = APIRouter()

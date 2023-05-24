@@ -14,7 +14,9 @@ from ..utils.security import (
     create_invite_token,
     decode_invite_token,
 )
-from fastapi import APIRouter, HTTPException, Depends, Response
+from fastapi import HTTPException, Depends, Response
+from ..utils.router import APIRouter
+
 
 router = APIRouter()
 

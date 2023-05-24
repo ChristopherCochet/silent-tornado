@@ -17,10 +17,11 @@ from ..db import database
 from ..db.schemas.submission import SubmissionUpdate, SubmissionCreate, Submission
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import Depends, HTTPException, Query
 from datetime import datetime
 from uuid import UUID
 from ..config import settings
+from ..utils.router import APIRouter
 
 
 router = APIRouter()

@@ -1,7 +1,7 @@
 from ..db.schemas.image import CropData
 from ..helpers.image import crop_image
 from ..dependencies.security import get_current_user
-from fastapi import APIRouter, Depends, HTTPException, File, UploadFile
+from fastapi import Depends, HTTPException, File, UploadFile
 from sqlalchemy.orm import Session
 from ..db import database
 from ..db.schemas.company import Company, CompanyUpdate
@@ -12,6 +12,8 @@ from ..db.crud.company import (
 )
 from uuid import UUID
 from ..helpers.file import delete_uploaded_file, upload_file
+from ..utils.router import APIRouter
+
 
 router = APIRouter()
 

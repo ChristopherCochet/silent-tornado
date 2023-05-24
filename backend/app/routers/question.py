@@ -11,8 +11,8 @@ from ..db.schemas.question import QuestionCreate, QuestionUpdate, Question
 from ..db.schemas.question_option import QuestionOptionCreate
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
-from fastapi import APIRouter, Depends, HTTPException
-import time
+from fastapi import Depends, HTTPException
+from ..utils.router import APIRouter
 from uuid import UUID
 
 

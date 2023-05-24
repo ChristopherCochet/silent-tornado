@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from ..dependencies.security import get_current_user
@@ -9,6 +9,7 @@ from ..db.crud.user import (
     update_user,
 )
 from uuid import UUID
+from ..utils.router import APIRouter
 
 
 router = APIRouter()

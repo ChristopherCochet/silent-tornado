@@ -31,4 +31,4 @@ COPY . .
 EXPOSE $PORT
 
 # Start the application with Uvicorn in production mode, using environment variable references
-CMD ["poetry", "run", "uvicorn", "main:app", "--log-level", "info", "--host", "0.0.0.0", "--port", "80", "--forwarded-allow-ips", "*"]
+CMD ["poetry", "run", "uvicorn", "main:app", "--log-level", "info", "--host", "0.0.0.0", "--port", "80"]

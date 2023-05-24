@@ -13,8 +13,9 @@ from ..db.schemas.question_option import (
 )
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import Depends, HTTPException
 from uuid import UUID
+from ..utils.router import APIRouter
 
 
 router = APIRouter()
