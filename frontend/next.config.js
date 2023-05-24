@@ -43,7 +43,13 @@ const nextConfig = withBundleAnalyzer({
 			{
 				// Apply these headers to all routes in your application.
 				source: "/",
-				headers: securityHeaders,
+				headers: [
+					...securityHeaders,
+					{
+						key: "Content-Security-Policy",
+						value: "form-action 'self'; upgrade-insecure-requests",
+					},
+				],
 			},
 		];
 	},
@@ -64,6 +70,12 @@ const nextConfig = withBundleAnalyzer({
 				hostname: "storage.googleapis.com",
 				port: "",
 				pathname: "/leadspotr-develop/**",
+			},
+			{
+				protocol: "https",
+				hostname: "storage.googleapis.com",
+				port: "",
+				pathname: "/leadspotr-production/**",
 			},
 		],
 	},
