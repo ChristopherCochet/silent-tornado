@@ -25,10 +25,6 @@ const securityHeaders = [
 		key: "Permissions-Policy",
 		value: "geolocation=(), camera=(), microphone=(), fullscreen=()",
 	},
-	{
-		key: "Content-Security-Policy",
-		value: "upgrade-insecure-requests",
-	},
 ];
 
 const withBundleAnalyzer = require("@next/bundle-analyzer")({

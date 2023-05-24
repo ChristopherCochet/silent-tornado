@@ -18,10 +18,7 @@ models.Base.metadata.create_all(bind=database.engine)
 app = FastAPI(docs_url=settings.DOCS_URL, redoc_url=settings.REDOC_URL)
 
 origins = [
-    "https://app.leadspotr.com",
-    "http://app.leadspotr.com",
-    "http://app.leadspotr.local",
-    "http://app.leadspotr.local:3000",
+    settings.FRONTEND_URL,
 ]
 
 app.add_middleware(
