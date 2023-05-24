@@ -14,7 +14,6 @@ env:
     GCP_ZONE: europe-west1
     BACKEND_ENV_FILE_CONTENTS: ${{ secrets.BACKEND_ENV_FILE_CONTENTS }}
     APP_ENV: production
-    PORT: 8000
 
 jobs:
     build:
@@ -66,5 +65,4 @@ jobs:
                       --image=$IMAGE_NAME:latest \
                       --platform=managed \
                       --region=${{ env.GCP_ZONE }} \
-                      --project=${{ env.GCP_PROJECT_ID }} \
-                      --port=${{ env.PORT }} \
+                      --project=${{ env.GCP_PROJECT_ID }}
