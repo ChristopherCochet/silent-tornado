@@ -9,7 +9,7 @@ export interface SignUpInput {
 export const login = async (email: string) => {
 	try {
 		const response = await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/passwordless/login`,
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/auth/passwordless/request-login`,
 			{
 				method: "POST",
 				body: JSON.stringify({ email }),
