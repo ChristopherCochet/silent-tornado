@@ -1,7 +1,7 @@
 "use client";
 
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
-import { signUp } from "@/services/auth.client";
+import { SignUpInput, signUp } from "@/services/auth.client";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import LoadingButton from "@mui/lab/LoadingButton";
 import Alert from "@mui/material/Alert";
@@ -15,30 +15,22 @@ import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
-interface LoginFormFields {
-	email: string;
-	name: string;
-	companyName: string;
-}
-
 export default function SignupForm() {
-	const { control, handleSubmit } = useForm<LoginFormFields>();
+	const { control, handleSubmit } = useForm<SignUpInput>();
 
 	const [isLoading, setIsLoading] = useState(false);
 	const [isSuccess, setIsSuccess] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
-	const onSubmit = async (data: LoginFormFields) => {
+	const onSubmit = async (data: SignUpInput) => {
 		setIsLoading(true);
 
 		await signUp(data)
 			.then((response: Response) => {
-				if (response.status === 404) {
-					setError("User not found");
-				} else if (response.status === 500) {
-					setError("Something went wrong");
-				} else {
+				if (response.status === 200) {
 					setIsSuccess(true);
+				} else {
+					setError("Something went wrong, please try again later");
 				}
 			})
 			.finally(() => setIsLoading(false));

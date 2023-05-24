@@ -29,12 +29,14 @@ def request_login(
     email: str,
     db: Session = Depends(database.get_db),
 ):
+    print(email)
     if current_user is not None:
-        return {"status": 403, "message": "Already logged in"}
+        raise HTTPException(status_code=400, detail="Already logged in")
 
     user = get_user_by_email(db, email)
     if user is None:
-        return {"status": 404, "message": "User not found"}
+        raise HTTPException(status_code=404, detail="User not found")
+
     token_info = {
         "id": user.id,
     }
@@ -55,9 +57,9 @@ def request_login(
         )
     except Exception as e:
         print(e)
-        return {"status": 500, "message": "Something went wrong"}
+        raise HTTPException(status_code=500, detail="Something went wrong")
 
-    return {"status": 200, "message": "Email successfully sent"}
+    return {"message": "Email successfully sent"}
 
 
 @router.get("/passwordless/verify-login")
@@ -88,8 +90,7 @@ def logout(
     current_user: User = Depends(get_current_user),
 ):
     if current_user is None:
-        return {"status": 403, "message": "Not logged in"}
-
+        raise HTTPException(status_code=400, detail="Not logged in")
     # Delete token
     response.delete_cookie(
         key=settings.AUTH_TOKEN_COOKIE_NAME,
@@ -107,8 +108,7 @@ def register_user(
 ):
     db_user = get_user_by_email(db, email=registration_data.email)
     if db_user is not None:
-        return {"status": 400, "message": "User already exists"}
-
+        raise HTTPException(status_code=400, detail="Email already registered")
     db_company = create_company(
         db=db,
         company=CompanyCreate(name=registration_data.company_name),
@@ -140,6 +140,6 @@ def register_user(
         )
     except Exception as e:
         print(e)
-        return {"status": 500, "message": "Something went wrong"}
+        raise HTTPException(status_code=500, detail="Something went wrong")
 
     return {"status": 200, "message": "User created"}
