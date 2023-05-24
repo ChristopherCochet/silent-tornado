@@ -35,7 +35,7 @@ app.add_middleware(
 
 @app.get("/")
 async def health_check():
-    return "Server is running at port 8000"
+    return "Server is running"
 
 
 app.include_router(auth.router)
