@@ -1,17 +1,16 @@
 "use client";
 import { useNavigation } from "@/hooks";
 import { User } from "@/interfaces/User";
-import HomeIcon from "@mui/icons-material/Home";
 import MenuIcon from "@mui/icons-material/Menu";
 import { Typography } from "@mui/material";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Toolbar from "@mui/material/Toolbar";
-import Tooltip from "@mui/material/Tooltip";
 import styled from "@mui/material/styles/styled";
 import Link from "next/link";
 import { ColoredAppBar } from "./ColoredAppBar";
+import { HeaderMenu } from "./HeaderMenu";
 
 export interface HeaderProps {
 	onDrawerOpen?: () => void;
@@ -21,7 +20,7 @@ export interface HeaderProps {
 const Offset = styled("div")(({ theme }) => theme.mixins.toolbar);
 
 export function Header(props: HeaderProps) {
-	const { onDrawerOpen } = props;
+	const { me, onDrawerOpen } = props;
 
 	const router = useNavigation();
 
@@ -80,19 +79,11 @@ export function Header(props: HeaderProps) {
 							</Box>
 						</Grid>
 						<Box flexGrow={1} />
-						<Box sx={{ display: { xl: "none", xs: "block" } }}>
+						{me && (
 							<Grid item>
-								<Tooltip title={"Home"}>
-									<IconButton
-										color="inherit"
-										size="large"
-										onClick={() => router.push("/")}
-									>
-										<HomeIcon />
-									</IconButton>
-								</Tooltip>
+								<HeaderMenu me={me} />
 							</Grid>
-						</Box>
+						)}
 					</Grid>
 				</Toolbar>
 			</ColoredAppBar>

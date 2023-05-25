@@ -10,7 +10,7 @@ import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { ReactNode } from "react";
-import { LogoutButton } from "./settings/LogoutButton";
+import { LogoutButton } from "./user/LogoutButton";
 
 type Props = {
 	children: ReactNode;

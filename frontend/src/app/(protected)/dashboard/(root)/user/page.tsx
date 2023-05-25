@@ -1,6 +1,6 @@
 import { getMe } from "@/services/auth";
 import { Metadata } from "next";
-import Settings from "./Settings";
+import UserSettings from "./UserSettings";
 
 export const metadata: Metadata = {
 	title: "User settings",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 
 export default async function UserSettingsPage() {
 	const me = await getMe();
-	return <Settings user={me} />;
+	return <UserSettings user={me} />;
 }

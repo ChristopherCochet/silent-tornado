@@ -3,6 +3,7 @@
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks";
+import { useSnackbar } from "@/hooks/snackbar";
 import { User } from "@/interfaces/User";
 import { updateMe } from "@/services/user.client";
 import Card from "@mui/material/Card";
@@ -15,11 +16,12 @@ type Props = {
 	user: User;
 };
 
-const Settings = (props: Props) => {
+const UserSettings = (props: Props) => {
 	const { user } = props;
 
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
+	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
 	const defaultValues = {
 		...user,
@@ -28,10 +30,16 @@ const Settings = (props: Props) => {
 	const { control } = useAutosaveForm({
 		defaultValues,
 		onSave: async (data) => {
-			await updateMe(user.id, data);
-			startTransition(() => {
-				router.refresh();
-			});
+			try {
+				await updateMe(user.id, data);
+				showSuccessSnackbar("User updated");
+				startTransition(() => {
+					router.refresh();
+				});
+			} catch (err) {
+				console.log(err);
+				showErrorSnackbar("Error updating user");
+			}
 		},
 		mode: "onChange",
 	});
@@ -60,4 +68,4 @@ const Settings = (props: Props) => {
 	);
 };
 
-export default Settings;
+export default UserSettings;

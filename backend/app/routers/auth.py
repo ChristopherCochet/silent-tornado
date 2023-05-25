@@ -29,7 +29,6 @@ def request_login(
     email: str,
     db: Session = Depends(database.get_db),
 ):
-    print(email)
     if current_user is not None:
         raise HTTPException(status_code=400, detail="Already logged in")
 

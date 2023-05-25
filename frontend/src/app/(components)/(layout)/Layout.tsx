@@ -21,7 +21,7 @@ export function Layout(props: LayoutProps) {
 			<Box
 				sx={{
 					minWidth: 0,
-					...(!noMainPadding && { padding: 1 }),
+					...(!noMainPadding && { padding: 2 }),
 				}}
 			>
 				{children}
