@@ -31,7 +31,9 @@ export default function LoginForm() {
 				if (response.status === 200) {
 					setIsSuccess(true);
 				} else if (response.status === 404) {
-					setError("User not found, please signup first");
+					setError(
+						"No account found with this email. Please sign up first!"
+					);
 				} else {
 					setError("Something went wrong, please try again later");
 				}
@@ -47,7 +49,7 @@ export default function LoginForm() {
 				sm={4}
 				md={7}
 				sx={{
-					backgroundImage: "url(https://source.unsplash.com/random)",
+					backgroundImage: "url(/images/backgrounds/login.webp)",
 					backgroundRepeat: "no-repeat",
 					backgroundColor: (t) =>
 						t.palette.mode === "light"
@@ -95,14 +97,16 @@ export default function LoginForm() {
 					)}
 					{!error && !isSuccess && (
 						<Alert severity="info" sx={{ mt: 4, width: "100%" }}>
-							Welcome to Leadspotr, to login, fill in your email
-							and click the signin button. We will send a magic
-							link to your email.
+							<Typography fontSize={"15px"}>
+								Welcome to Leadspotr! Fill in your email, click{" "}
+								<b>SIGN IN</b> and we&lsquo;ll send a magic link
+								to your email for login.
+							</Typography>
 						</Alert>
 					)}
 					{error && (
 						<Alert severity="error" sx={{ mt: 4, width: "100%" }}>
-							{error}
+							<Typography fontSize={"15px"}>{error}</Typography>
 						</Alert>
 					)}
 					<Box

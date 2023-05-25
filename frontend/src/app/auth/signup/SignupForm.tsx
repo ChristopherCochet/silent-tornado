@@ -44,14 +44,13 @@ export default function SignupForm() {
 				sm={4}
 				md={7}
 				sx={{
-					backgroundImage: "url(https://source.unsplash.com/random)",
+					backgroundImage: "url(/images/backgrounds/register.webp)",
 					backgroundRepeat: "no-repeat",
 					backgroundColor: (t) =>
 						t.palette.mode === "light"
 							? t.palette.grey[50]
 							: t.palette.grey[900],
 					backgroundSize: "cover",
-					backgroundPosition: "center",
 				}}
 			/>
 			<Grid
@@ -87,20 +86,22 @@ export default function SignupForm() {
 								textAlign: "center",
 							}}
 						>
-							You have been succesfully registered and a magic
-							link has been sent to your email!
+							Registration successful! Check your email for a
+							magic link!
 						</Alert>
 					)}
 					{!error && !isSuccess && (
 						<Alert severity="info" sx={{ mt: 4, width: "100%" }}>
-							Welcome to Leadspotr, to signup, fill in your
-							details and click the signin button. We will send a
-							magic link to your email to login.
+							<Typography fontSize={"15px"}>
+								Welcome to Leadspotr! Fill in your details,
+								click <b>SIGN UP</b>, and we&lsquo;ll send a
+								magic link to your email for login.
+							</Typography>
 						</Alert>
 					)}
 					{error && (
 						<Alert severity="error" sx={{ mt: 4, width: "100%" }}>
-							{error}
+							<Typography fontSize={"15px"}>{error}</Typography>
 						</Alert>
 					)}
 					<Box

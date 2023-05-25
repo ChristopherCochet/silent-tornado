@@ -31,6 +31,8 @@ async def get_all_by_user(
     skip: int = 0,
     limit: int = 100,
 ):
+    if current_user is None:
+        return []
     db_quizzes = get_all_quizzes_by_user(
         db, user_id=current_user.id, skip=skip, limit=limit
     )
