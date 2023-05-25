@@ -1,6 +1,7 @@
 "use client";
 
 import { Quiz } from "@/interfaces/Quiz";
+import { Typography } from "@mui/material";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import AddQuizButton from "./AddQuizButton";
@@ -24,7 +25,13 @@ export const DashboardHome = (props: Props) => {
 				width="100%"
 				height="100%"
 			>
-				<AddQuizButton size="large" />
+				<Stack spacing={3} alignItems="center" textAlign="center">
+					<Typography variant="h5" color="text.secondary">
+						Welcome to Leadspotr! Create your first quiz to get
+						started.
+					</Typography>
+					<AddQuizButton size="large" />
+				</Stack>
 			</Box>
 		);
 	}

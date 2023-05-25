@@ -8,8 +8,8 @@ import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
-import Stack from "@mui/material/Stack";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 
@@ -30,17 +30,24 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 		title: "",
 	};
 
-	const { control, handleSubmit, reset } = useForm<CreateQuizInput>({
+	const {
+		control,
+		handleSubmit,
+		reset,
+		formState: { isValid },
+	} = useForm<CreateQuizInput>({
 		defaultValues,
+		mode: "onChange",
 	});
 
 	const onSubmit = async (input: CreateQuizInput) => {
 		setIsLoading(true);
-		await createQuiz(input);
+		const quiz = await createQuiz(input);
 		setIsLoading(false);
 		startTransition(() => {
 			router.refresh();
 		});
+		router.push(`/dashboard/quiz/${quiz.id}`);
 	};
 
 	const onEnter = () => {
@@ -62,15 +69,19 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 			<form onSubmit={handleSubmit(onSubmit)}>
 				<DialogTitle>Create Quiz</DialogTitle>
 				<DialogContent>
-					<Stack spacing={2} sx={{ pt: 1 }}>
-						<TextFieldController
-							name="title"
-							label="Title"
-							variant="outlined"
-							control={control}
-							required
-						/>
-					</Stack>
+					<DialogContentText>
+						Enter the title of the quiz you want to create and click
+						submit.
+					</DialogContentText>
+					<TextFieldController
+						name="title"
+						label="Title"
+						variant="outlined"
+						control={control}
+						required
+						fullWidth
+						sx={{ mt: 2 }}
+					/>
 				</DialogContent>
 				<DialogActions>
 					<Button onClick={onClose} color="inherit">
@@ -79,8 +90,7 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 					<LoadingButton
 						onClick={onClose}
 						type="submit"
-						variant="outlined"
-						disabled={isMutating}
+						disabled={isMutating || !isValid}
 						loading={isMutating}
 					>
 						Submit

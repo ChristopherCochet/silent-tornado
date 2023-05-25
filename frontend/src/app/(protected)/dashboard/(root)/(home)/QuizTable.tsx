@@ -30,12 +30,13 @@ const QuizTable = (props: Props) => {
 	const [deleteQuizDialogOpen, setDeleteQuizDialogOpen] = useState(false);
 	const [isDeleting, setIsDeleting] = useState(false);
 	const [isPending, startTransition] = useTransition();
+	const [selectedRowID, setSelectedRowId] = useState<string | null>(null);
 
 	const isMutating = isDeleting || isPending;
 
-	const handleDelete = async (quizId: string) => {
+	const handleDelete = async () => {
 		setIsDeleting(true);
-		await deleteQuiz(quizId);
+		await deleteQuiz(selectedRowID!);
 		setIsDeleting(false);
 		startTransition(() => {
 			router.refresh();
@@ -65,6 +66,7 @@ const QuizTable = (props: Props) => {
 							aria-label="delete"
 							onClick={(event) => {
 								event.stopPropagation();
+								setSelectedRowId(params.row.id);
 								setDeleteQuizDialogOpen(true);
 							}}
 						>
@@ -75,7 +77,7 @@ const QuizTable = (props: Props) => {
 							message="Are you sure you want to delete this quiz?"
 							open={deleteQuizDialogOpen}
 							onCancel={() => setDeleteQuizDialogOpen(false)}
-							onContinue={() => handleDelete(params.row.id)}
+							onContinue={() => handleDelete()}
 							careful
 							waiting={isMutating}
 						/>
