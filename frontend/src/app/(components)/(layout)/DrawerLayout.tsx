@@ -1,6 +1,9 @@
 "use client";
 import { useWindowSize } from "@/hooks/window";
-import { Box, CssBaseline, Drawer, Toolbar } from "@mui/material";
+import Box from "@mui/material/Box";
+import CssBaseline from "@mui/material/CssBaseline";
+import Drawer from "@mui/material/Drawer";
+import Toolbar from "@mui/material/Toolbar";
 import { styled } from "@mui/material/styles";
 import clsx from "clsx";
 import { ReactNode, useState } from "react";
@@ -115,7 +118,7 @@ export function DrawerLayout<MenuItemType>(
 		>
 			<CssBaseline enableColorScheme />
 			<Header onDrawerOpen={() => setDrawerOpen(true)} />
-			<Box sx={{ display: { xl: "none", xs: "block" } }}>
+			<Box sx={{ display: { sm: "block", xs: "none" } }}>
 				{DrawerMenu && (
 					<Drawer
 						className={classes.drawer}
@@ -139,7 +142,7 @@ export function DrawerLayout<MenuItemType>(
 					{children}
 				</Box>
 			</Box>
-			<Box sx={{ display: { xl: "none", xs: "block" } }}>
+			<Box sx={{ display: { sm: "none", xs: "block" } }}>
 				{DrawerMenu && (
 					<Drawer
 						className={classes.drawer}

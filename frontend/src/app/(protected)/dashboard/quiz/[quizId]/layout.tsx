@@ -1,7 +1,8 @@
 import { getQuizById } from "@/services/quiz";
-import Layout from "./Layout.client";
+import QuizLayout from "./QuizLayout";
 
 export default async function DashboardLayout({ children, params }) {
 	const quiz = await getQuizById(params.quizId);
-	return <Layout quiz={quiz}>{children}</Layout>;
+
+	return <QuizLayout quiz={quiz}>{children}</QuizLayout>;
 }

@@ -1,12 +1,11 @@
 "use client";
-import { useNavigation } from "@/hooks";
 import { User } from "@/interfaces/User";
 import MenuIcon from "@mui/icons-material/Menu";
-import { Typography } from "@mui/material";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Toolbar from "@mui/material/Toolbar";
+import Typography from "@mui/material/Typography";
 import styled from "@mui/material/styles/styled";
 import Link from "next/link";
 import { ColoredAppBar } from "./ColoredAppBar";
@@ -21,8 +20,6 @@ const Offset = styled("div")(({ theme }) => theme.mixins.toolbar);
 
 export function Header(props: HeaderProps) {
 	const { me, onDrawerOpen } = props;
-
-	const router = useNavigation();
 
 	return (
 		<>
@@ -43,19 +40,23 @@ export function Header(props: HeaderProps) {
 						spacing={1}
 					>
 						{onDrawerOpen && (
-							<Box sx={{ display: { xl: "none", xs: "block" } }}>
-								<Grid item>
+							<Grid item>
+								<Box
+									sx={{
+										display: { sm: "none", xs: "block" },
+									}}
+								>
 									<IconButton
 										color="inherit"
 										aria-label="open drawer"
 										edge="start"
-										size="large"
+										size="medium"
 										onClick={onDrawerOpen}
 									>
 										<MenuIcon />
 									</IconButton>
-								</Grid>
-							</Box>
+								</Box>
+							</Grid>
 						)}
 						<Grid item>
 							<Box
