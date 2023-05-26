@@ -2,6 +2,7 @@
 
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
+import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useEffect } from "react";
 
@@ -27,15 +28,17 @@ export default function Error({
 				height: "100vh",
 			}}
 		>
-			<Typography>Something went wrong!</Typography>
-			<Button
-				onClick={
-					// Attempt to recover by trying to re-render the segment
-					() => reset()
-				}
-			>
-				Try again
-			</Button>
+			<Stack spacing={2} alignItems="center">
+				<Typography variant="h4">Something went wrong!</Typography>
+				<Button
+					onClick={
+						// Attempt to recover by trying to re-render the segment
+						() => reset()
+					}
+				>
+					Try again
+				</Button>
+			</Stack>
 		</Container>
 	);
 }
