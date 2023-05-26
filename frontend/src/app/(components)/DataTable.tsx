@@ -44,9 +44,10 @@ function DataTable<T>(props: DataTableProps<T>) {
 						cursor: "pointer",
 					},
 					// Remove the default outline from cells on select
-					"& .MuiDataGrid-cell:focus": {
-						outline: "none",
-					},
+					"& .MuiDataGrid-cell:focus, .MuiDataGrid-cell:focus-within, .MuiDataGrid-cell:focus-visible":
+						{
+							outline: "none",
+						},
 				}}
 			/>
 		</Paper>

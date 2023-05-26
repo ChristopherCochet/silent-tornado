@@ -15,17 +15,17 @@ export function Layout(props: LayoutProps) {
 	const { noMainPadding, children, me } = props;
 
 	return (
-		<div id="layout">
+		<Box id="layout">
 			<CssBaseline enableColorScheme />
 			<Header me={me} />
 			<Box
 				sx={{
 					minWidth: 0,
-					...(!noMainPadding && { padding: 2 }),
+					...(!noMainPadding && { padding: 1 }),
 				}}
 			>
 				{children}
 			</Box>
-		</div>
+		</Box>
 	);
 }
