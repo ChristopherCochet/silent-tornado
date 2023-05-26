@@ -44,7 +44,7 @@ const SubmitQuizForm = (props: Props) => {
 	};
 
 	return (
-		<form onSubmit={handleSubmit(onSubmit)}>
+		<form id={"submit-quiz-form"} onSubmit={handleSubmit(onSubmit)}>
 			<Stack spacing={1}>
 				<EmailAddressController
 					control={control}
@@ -70,6 +70,7 @@ const SubmitQuizForm = (props: Props) => {
 						type="submit"
 						variant="contained"
 						startIcon={<Send />}
+						form={"submit-quiz-form"}
 					>
 						Submit
 					</LoadingButton>

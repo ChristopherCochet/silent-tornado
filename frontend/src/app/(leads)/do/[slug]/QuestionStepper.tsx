@@ -13,7 +13,7 @@ import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useEffect, useState } from "react";
-import SubmitQuizForm from "./SubmitQuizForm";
+import SubmitQuizCard from "./SubmitQuizCard";
 
 type Props = {
 	quiz: Quiz;
@@ -81,16 +81,13 @@ const QuestionStepper = (props: Props) => {
 			)}
 
 			{activeStep === totalSteps && (
-				<StepperCard
-					title={"Submit Quiz"}
+				<SubmitQuizCard
+					submission={submission}
 					activeStep={activeStep}
 					setActiveStep={handleStepChange}
 					totalSteps={totalSteps}
-					hideProgressBar
-					rightAction={null}
-				>
-					<SubmitQuizForm submission={submission} />
-				</StepperCard>
+					handleStepChange={handleStepChange}
+				/>
 			)}
 		</Stack>
 	);

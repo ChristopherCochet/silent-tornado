@@ -1,6 +1,7 @@
 "use client";
 
 import { Quiz } from "@/interfaces/Quiz";
+import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import Image from "next/image";
@@ -15,12 +16,19 @@ const Layout = (props: Props) => {
 	const { children, quiz } = props;
 
 	const match = useMediaQuery("(min-width: 600px)");
-
+	const showBackgroundImage = Boolean(match && quiz?.backgroundImageUrl);
 	return (
-		<>
-			{match && quiz?.backgroundImageUrl && (
+		<Box
+			sx={{
+				height: "100vh",
+				backgroundColor: showBackgroundImage
+					? "transparent"
+					: "background.default",
+			}}
+		>
+			{showBackgroundImage && (
 				<Image
-					src={quiz?.backgroundImageUrl}
+					src={quiz?.backgroundImageUrl!}
 					fill
 					style={{
 						objectFit: "cover",
@@ -30,8 +38,15 @@ const Layout = (props: Props) => {
 					quality={70}
 				/>
 			)}
-			<Container sx={{ my: 4 }}>{children}</Container>;
-		</>
+			<Container
+				sx={{
+					py: 4,
+				}}
+			>
+				{children}
+			</Container>
+			;
+		</Box>
 	);
 };
 

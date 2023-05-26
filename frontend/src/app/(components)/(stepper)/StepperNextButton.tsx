@@ -6,17 +6,17 @@ import { ActiveStepProps } from "./types";
 type StepperNextButtonProps = ButtonProps & ActiveStepProps;
 
 const StepperNextButton = (props: StepperNextButtonProps) => {
-	const { activeStep, setActiveStep, totalSteps, disabled, ...rest } = props;
+	const { activeStep, setActiveStep, totalSteps, ...rest } = props;
 
 	const handleClickNext = () => setActiveStep(activeStep + 1);
 
 	return (
 		<Button
-			{...rest}
 			size="small"
 			onClick={handleClickNext}
 			endIcon={<ChevronRight />}
-			disabled={activeStep === totalSteps || disabled}
+			disabled={activeStep === totalSteps}
+			{...rest}
 		>
 			Next
 		</Button>
