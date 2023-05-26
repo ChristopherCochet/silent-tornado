@@ -44,7 +44,7 @@ const EditQuestionCard = (props: Props) => {
 
 	return (
 		<StepperCard
-			title="Question"
+			title={`Question ${activeStep}`}
 			activeStep={activeStep}
 			setActiveStep={setActiveStep}
 			totalSteps={totalSteps}

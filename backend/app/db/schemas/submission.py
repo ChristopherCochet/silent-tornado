@@ -9,6 +9,7 @@ class SubmissionBase(BaseModel):
     quiz_id: UUID
     email: str = None
     submitted_date: datetime = None
+    score: int = None
 
 
 class SubmissionCreate(SubmissionBase):
@@ -20,6 +21,7 @@ class SubmissionCreate(SubmissionBase):
 class SubmissionUpdate(BaseModel):
     email: str = None
     submitted_date: datetime = None
+    score: int = None
 
     class Config:
         alias_generator = camelize
@@ -28,7 +30,7 @@ class SubmissionUpdate(BaseModel):
 
 class Submission(SubmissionBase):
     id: UUID
-    score: int = 0
+    score: int = None
     answers: list[Answer] = []
     created_at: datetime
     updated_at: datetime
