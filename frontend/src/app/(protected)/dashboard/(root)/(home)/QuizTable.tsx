@@ -1,6 +1,6 @@
 "use client";
+import { DataTableProps } from "@/app/(components)/(data-table)/DataTable";
 import { ConfirmationDialog } from "@/app/(components)/ConfirmationDialog";
-import { DataTableProps } from "@/app/(components)/DataTable";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import { deleteQuiz } from "@/services/quiz.client";
@@ -13,7 +13,10 @@ import dynamic from "next/dynamic";
 import { useState, useTransition } from "react";
 
 const DataTable = dynamic(
-	() => import("@/app/(components)/DataTable").then((mod) => mod.default),
+	() =>
+		import("@/app/(components)/(data-table)/DataTable").then(
+			(mod) => mod.default
+		),
 	{
 		loading: () => <Skeleton variant="rounded" height={500} />,
 	}
