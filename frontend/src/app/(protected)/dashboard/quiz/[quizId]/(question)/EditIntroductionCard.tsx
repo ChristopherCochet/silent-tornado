@@ -3,6 +3,7 @@ import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { SwitchController } from "@/app/(components)/(input)/SwitchController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
+import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
@@ -10,6 +11,7 @@ import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Image from "next/image";
 import { useTransition } from "react";
+import AddQuestionButton from "./AddQuestionButton";
 
 type Props = {
 	quiz: Quiz;
@@ -44,6 +46,23 @@ const EditIntroductionCard = (props: Props) => {
 			activeStep={activeStep}
 			setActiveStep={setActiveStep}
 			totalSteps={totalSteps}
+			leftAction={null}
+			hideProgressBar
+			rightAction={
+				(quiz?.questions || []).length ? (
+					<StepperNextButton
+						activeStep={activeStep}
+						setActiveStep={setActiveStep}
+						totalSteps={totalSteps}
+					/>
+				) : (
+					<AddQuestionButton
+						quizId={quiz.id}
+						size="medium"
+						variant="text"
+					/>
+				)
+			}
 		>
 			<Stack spacing={1}>
 				{quiz.showCompanyLogo && companyLogo && (

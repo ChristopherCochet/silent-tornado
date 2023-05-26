@@ -3,16 +3,16 @@
 import { useNavigation } from "@/hooks";
 import { addQuestion } from "@/services/question.client";
 import Add from "@mui/icons-material/Add";
-import LoadingButton from "@mui/lab/LoadingButton";
+import LoadingButton, { LoadingButtonProps } from "@mui/lab/LoadingButton";
 
 import { useState, useTransition } from "react";
 
-type Props = {
+type Props = LoadingButtonProps & {
 	quizId: string;
 };
 
 const AddQuestionButton = (props: Props) => {
-	const { quizId } = props;
+	const { quizId, ...rest } = props;
 
 	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
@@ -38,6 +38,7 @@ const AddQuestionButton = (props: Props) => {
 				onClick={handleClick}
 				disabled={isMutating}
 				loading={isMutating}
+				{...rest}
 			>
 				Add Question
 			</LoadingButton>

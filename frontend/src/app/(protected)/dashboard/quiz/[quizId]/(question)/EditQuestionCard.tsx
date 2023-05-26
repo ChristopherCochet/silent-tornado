@@ -3,6 +3,7 @@
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
+import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
 import { updateQuestion } from "@/services/question.client";
@@ -11,6 +12,7 @@ import Stack from "@mui/material/Stack";
 import { useTransition } from "react";
 import AddQuestionOptionButton from "../(questionOptions)/AddQuestionOptionButton";
 import EditQuestionOptionListItem from "../(questionOptions)/EditQuestionOptionListItem";
+import AddQuestionButton from "./AddQuestionButton";
 
 type Props = {
 	question: Question;
@@ -48,6 +50,17 @@ const EditQuestionCard = (props: Props) => {
 			activeStep={activeStep}
 			setActiveStep={setActiveStep}
 			totalSteps={totalSteps}
+			rightAction={
+				activeStep === totalSteps - 1 ? (
+					<AddQuestionButton quizId={question.quizId} size="medium" />
+				) : (
+					<StepperNextButton
+						activeStep={activeStep}
+						setActiveStep={setActiveStep}
+						totalSteps={totalSteps}
+					/>
+				)
+			}
 		>
 			<Stack spacing={1}>
 				<TextFieldController

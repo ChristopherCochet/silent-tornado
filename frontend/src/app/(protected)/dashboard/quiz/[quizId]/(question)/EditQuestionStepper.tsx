@@ -5,7 +5,6 @@ import { Quiz } from "@/interfaces/Quiz";
 import { User } from "@/interfaces/User";
 import Stack from "@mui/material/Stack";
 import { useEffect, useState } from "react";
-import AddQuestionButton from "./AddQuestionButton";
 import EditIntroductionCard from "./EditIntroductionCard";
 import EditQuestionCard from "./EditQuestionCard";
 
@@ -19,11 +18,15 @@ const EditQuestionStepper = (props: Props) => {
 	const { questions = [] } = quiz;
 
 	const [activeStep, setActiveStep] = useState(0);
+	const [activeQuestion, setActiveQuestion] = useState(
+		questions[activeStep - 1]
+	);
 	const router = useNavigation();
 	const searchParams = router.searchParams;
 
 	const handleStepChange = (step: number) => {
 		setActiveStep(step);
+		setActiveQuestion(questions[step - 1]);
 		let url = router.pathName;
 		if (step !== 0) url += "?step=" + step;
 		router.replace(url);
@@ -32,6 +35,7 @@ const EditQuestionStepper = (props: Props) => {
 	useEffect(() => {
 		const step = parseInt(searchParams.get("step") || "0");
 		setActiveStep(step);
+		setActiveQuestion(questions[step - 1]);
 	}, [searchParams]);
 
 	const totalSteps = questions.length + 1;
@@ -49,13 +53,12 @@ const EditQuestionStepper = (props: Props) => {
 			)}
 			{activeStep > 0 && (
 				<EditQuestionCard
-					question={questions[activeStep - 1]}
+					question={activeQuestion}
 					activeStep={activeStep}
 					setActiveStep={handleStepChange}
 					totalSteps={totalSteps}
 				/>
 			)}
-			<AddQuestionButton quizId={quiz.id} />
 		</Stack>
 	);
 };
