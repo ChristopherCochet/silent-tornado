@@ -6,7 +6,8 @@ import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
-import { Box, Stack } from "@mui/material";
+import Box from "@mui/material/Box";
+import Stack from "@mui/material/Stack";
 import Image from "next/image";
 import { useTransition } from "react";
 

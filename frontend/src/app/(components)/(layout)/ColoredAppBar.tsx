@@ -1,6 +1,7 @@
 "use client";
 import { User } from "@/interfaces/User";
-import { AppBar, AppBarProps, useTheme } from "@mui/material";
+import AppBar, { AppBarProps } from "@mui/material/AppBar";
+import useTheme from "@mui/material/styles/useTheme";
 
 export interface ColoredAppBarProps extends AppBarProps {
 	me?: User;

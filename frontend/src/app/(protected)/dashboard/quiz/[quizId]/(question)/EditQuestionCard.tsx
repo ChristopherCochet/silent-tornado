@@ -6,7 +6,7 @@ import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import { useNavigation } from "@/hooks";
 import { Question } from "@/interfaces/Question";
 import { updateQuestion } from "@/services/question.client";
-import { List } from "@mui/material";
+import List from "@mui/material/List";
 import Stack from "@mui/material/Stack";
 import { useTransition } from "react";
 import AddQuestionOptionButton from "../(questionOptions)/AddQuestionOptionButton";

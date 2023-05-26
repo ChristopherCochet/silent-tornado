@@ -1,7 +1,8 @@
 "use client";
 
 import { User } from "@/interfaces/User";
-import { Box, CssBaseline } from "@mui/material";
+import Box from "@mui/material/Box";
+import CssBaseline from "@mui/material/CssBaseline";
 import { ReactNode } from "react";
 import { Header } from "./Header";
 

@@ -1,21 +1,18 @@
 "use client";
 import { useNavigation } from "@/hooks";
 import { User } from "@/interfaces/User";
+import { logout } from "@/services/auth.client";
+import DomainIcon from "@mui/icons-material/Domain";
 import ExitToAppIcon from "@mui/icons-material/ExitToApp";
 import PersonIcon from "@mui/icons-material/Person";
-import {
-	Avatar,
-	Divider,
-	IconButton,
-	ListItem,
-	ListItemIcon,
-	ListItemText,
-	Menu,
-	MenuItem,
-} from "@mui/material";
-
-import { logout } from "@/services/auth.client";
-import { Domain } from "@mui/icons-material";
+import Avatar from "@mui/material/Avatar";
+import Divider from "@mui/material/Divider";
+import IconButton from "@mui/material/IconButton";
+import ListItem from "@mui/material/ListItem";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
 import { useState } from "react";
 import { ConfirmationDialog } from "../ConfirmationDialog";
 
@@ -126,7 +123,7 @@ export function HeaderMenu(props: HeaderMenuProps) {
 						}}
 					>
 						<ListItemIcon>
-							<Domain />
+							<DomainIcon />
 						</ListItemIcon>
 						<ListItemText primary={"Company settings"} />
 					</MenuItem>

@@ -1,8 +1,8 @@
 "use client";
 
 import { Quiz } from "@/interfaces/Quiz";
-import { useMediaQuery } from "@mui/material";
 import Container from "@mui/material/Container";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import Image from "next/image";
 import { ReactNode } from "react";
 
