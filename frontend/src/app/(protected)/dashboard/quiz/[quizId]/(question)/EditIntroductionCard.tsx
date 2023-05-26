@@ -44,8 +44,6 @@ const EditIntroductionCard = (props: Props) => {
 			activeStep={activeStep}
 			setActiveStep={setActiveStep}
 			totalSteps={totalSteps}
-			leftAction={null}
-			showProgressBar={false}
 		>
 			<Stack spacing={1}>
 				{quiz.showCompanyLogo && companyLogo && (

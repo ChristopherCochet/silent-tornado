@@ -86,7 +86,7 @@ const QuestionStepper = (props: Props) => {
 					activeStep={activeStep}
 					setActiveStep={handleStepChange}
 					totalSteps={totalSteps}
-					showProgressBar={false}
+					hideProgressBar
 					rightAction={null}
 				>
 					<SubmitQuizForm submission={submission} />

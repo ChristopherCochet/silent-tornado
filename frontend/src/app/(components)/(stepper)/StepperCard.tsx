@@ -1,62 +1,22 @@
 "use client";
 
-import ChevronLeft from "@mui/icons-material/ChevronLeft";
-import ChevronRight from "@mui/icons-material/ChevronRight";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import LinearProgress from "@mui/material/LinearProgress";
 import { ReactNode } from "react";
+import StepperNextButton from "./StepperNextButton";
+import StepperPreviousButton from "./StepperPreviousButton";
+import { ActiveStepProps } from "./types";
 
-type activeStepProps = {
-	activeStep: number;
-	setActiveStep: (step: number) => void;
-	totalSteps: number;
-};
-
-type StepperCardProps = activeStepProps & {
+type StepperCardProps = ActiveStepProps & {
 	title: string;
 	children: ReactNode;
 	leftAction?: ReactNode;
 	rightAction?: ReactNode;
-	showProgressBar?: boolean;
-};
-
-const DefaultLeftAction = (props: activeStepProps) => {
-	const { activeStep, setActiveStep } = props;
-
-	const handleClickPrevious = () => setActiveStep(activeStep - 1);
-
-	return (
-		<Button
-			size="small"
-			onClick={handleClickPrevious}
-			startIcon={<ChevronLeft />}
-			disabled={activeStep === 0}
-		>
-			Previous
-		</Button>
-	);
-};
-
-const DefaultRightAction = (props: activeStepProps) => {
-	const { activeStep, setActiveStep, totalSteps } = props;
-
-	const handleClickNext = () => setActiveStep(activeStep + 1);
-
-	return (
-		<Button
-			size="small"
-			onClick={handleClickNext}
-			endIcon={<ChevronRight />}
-			disabled={activeStep === totalSteps}
-		>
-			Next
-		</Button>
-	);
+	hideProgressBar?: boolean;
 };
 
 const StepperCard = (props: StepperCardProps) => {
@@ -67,20 +27,20 @@ const StepperCard = (props: StepperCardProps) => {
 		title,
 		children,
 		leftAction = (
-			<DefaultLeftAction
+			<StepperPreviousButton
 				activeStep={activeStep}
 				setActiveStep={setActiveStep}
 				totalSteps={totalSteps}
 			/>
 		),
 		rightAction = (
-			<DefaultRightAction
+			<StepperNextButton
 				activeStep={activeStep}
 				setActiveStep={setActiveStep}
 				totalSteps={totalSteps}
 			/>
 		),
-		showProgressBar = true,
+		hideProgressBar = false,
 	} = props;
 	return (
 		<Card>
@@ -94,7 +54,7 @@ const StepperCard = (props: StepperCardProps) => {
 					display="flex"
 				>
 					<Box>{leftAction}</Box>
-					{showProgressBar && (
+					{!hideProgressBar && (
 						<Box sx={{ width: "60%" }}>
 							<LinearProgress
 								variant="determinate"

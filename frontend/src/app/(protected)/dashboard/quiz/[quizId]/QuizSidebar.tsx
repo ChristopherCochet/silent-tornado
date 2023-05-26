@@ -109,8 +109,9 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 					<ListItemText primary="Settings" />
 				</ListItemButton>
 			</List>
-			<>
-				<Box sx={{ minHeight: 80, flexGrow: 1 }} />
+			<Box sx={{ minHeight: 80, flexGrow: 1 }} />
+			<List>
+				<Divider />
 				<ListItemButton
 					key="test-quiz"
 					onClick={() => router.newTab(`/do/${quiz.slug}`)}
@@ -120,7 +121,7 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 					</ListItemIcon>
 					<ListItemText primary="Test Quiz" />
 				</ListItemButton>
-			</>
+			</List>
 		</>
 	);
 };
