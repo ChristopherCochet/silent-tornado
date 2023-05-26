@@ -3,7 +3,8 @@
 import { useNavigation } from "@/hooks";
 import { addQuestion } from "@/services/question.client";
 import Add from "@mui/icons-material/Add";
-import { LoadingButton } from "@mui/lab";
+import LoadingButton from "@mui/lab/LoadingButton";
+
 import { useState, useTransition } from "react";
 
 type Props = {
