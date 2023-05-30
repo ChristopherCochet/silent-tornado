@@ -20,6 +20,18 @@ export interface HeaderMenuProps {
 	me?: User;
 }
 
+function stringAvatar(name: string) {
+	if (name.split(" ").length < 2) {
+		return {
+			children: `${name[0]}`,
+		};
+	}
+
+	return {
+		children: `${name?.split(" ")[0][0]}${name?.split(" ")[1][0]}`,
+	};
+}
+
 export function HeaderMenu(props: HeaderMenuProps) {
 	const { me } = props;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -61,9 +73,8 @@ export function HeaderMenu(props: HeaderMenuProps) {
 					sx={{
 						bgcolor: "secondary.main",
 					}}
-				>
-					{me?.name[0]}
-				</Avatar>
+					{...stringAvatar(me?.name)}
+				/>
 			</IconButton>
 			<Menu
 				anchorEl={anchorEl}
@@ -82,9 +93,8 @@ export function HeaderMenu(props: HeaderMenuProps) {
 							sx={{
 								bgcolor: "secondary.main",
 							}}
-						>
-							{me?.name[0]}
-						</Avatar>
+							{...stringAvatar(me?.name)}
+						/>
 					</ListItemIcon>
 					<ListItemText
 						primary={me?.name}
