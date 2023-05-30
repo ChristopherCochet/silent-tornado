@@ -1,17 +1,17 @@
 import { getQuizBySlug } from "@/services/quiz";
 import { Metadata } from "next";
-import DoQuiz from "./DoQuiz";
+import LeadsPage from "./LeadsPage";
 
 export const metadata: Metadata = {
 	title: "Do Quiz",
 };
 
-const LeadPage = async ({ params }) => {
+const Page = async ({ params }) => {
 	const { slug } = params;
 
 	const quiz = await getQuizBySlug(slug);
 
-	return <DoQuiz quiz={quiz} />;
+	return <LeadsPage quiz={quiz} />;
 };
 
-export default LeadPage;
+export default Page;

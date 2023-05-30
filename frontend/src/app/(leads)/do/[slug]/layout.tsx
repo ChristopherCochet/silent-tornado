@@ -7,7 +7,7 @@ interface LeadsPageLayoutProps {
 	params: any;
 }
 
-const LeadsPageLayout = async (props: LeadsPageLayoutProps) => {
+const Layout = async (props: LeadsPageLayoutProps) => {
 	const { children, params } = props;
 
 	const { slug } = params;
@@ -17,4 +17,4 @@ const LeadsPageLayout = async (props: LeadsPageLayoutProps) => {
 	return <LeadsLayout quiz={quiz}>{children}</LeadsLayout>;
 };
 
-export default LeadsPageLayout;
+export default Layout;

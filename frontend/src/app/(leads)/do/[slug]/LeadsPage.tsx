@@ -1,17 +1,16 @@
 "use client";
 
-import { Quiz } from "@/interfaces/Quiz";
-
 import LoadingSpinner from "@/app/(components)/LoadingSpinner";
-import useSubmission from "@/app/(leads)/do/[slug]/useSubmission";
-import QuestionStepper from "./QuestionStepper";
-import QuizCompletedCard from "./QuizCompletedCard";
+import { Quiz } from "@/interfaces/Quiz";
+import QuestionStepper from "./(stepper)/QuestionStepper";
+import QuizCompletedCard from "./(stepper)/QuizCompletedCard";
+import useSubmission from "./useSubmission";
 
-type Props = {
+interface LeadsPageProps {
 	quiz: Quiz;
-};
+}
 
-const DoQuiz = (props: Props) => {
+const LeadsPage = (props: LeadsPageProps) => {
 	const { quiz } = props;
 
 	const submission = useSubmission(quiz);
@@ -27,4 +26,4 @@ const DoQuiz = (props: Props) => {
 	return <QuestionStepper quiz={quiz} submission={submission} />;
 };
 
-export default DoQuiz;
+export default LeadsPage;
