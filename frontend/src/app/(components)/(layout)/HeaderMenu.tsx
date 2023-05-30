@@ -1,5 +1,6 @@
 "use client";
 import { useNavigation } from "@/hooks";
+import { useSnackbar } from "@/hooks/snackbar";
 import { User } from "@/interfaces/User";
 import { logout } from "@/services/auth.client";
 import DomainIcon from "@mui/icons-material/Domain";
@@ -13,7 +14,7 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { ConfirmationDialog } from "../ConfirmationDialog";
 
 export interface HeaderMenuProps {
@@ -36,6 +37,8 @@ export function HeaderMenu(props: HeaderMenuProps) {
 	const { me } = props;
 	const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
 	const isMenuOpen = Boolean(anchorEl);
+	const [isPending, startTransition] = useTransition();
+	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 	const [confirmLogoutDialogOpen, setConfirmLogoutDialogOpen] =
 		useState(false);
 	const router = useNavigation();
@@ -53,7 +56,15 @@ export function HeaderMenu(props: HeaderMenuProps) {
 	}
 
 	const handleLogout = async () => {
-		await logout().then(() => router.refresh());
+		try {
+			await logout();
+			showSuccessSnackbar("Logged out successfully");
+			startTransition(() => {
+				router.refresh();
+			});
+		} catch (error) {
+			showErrorSnackbar("Failed to logout");
+		}
 		setConfirmLogoutDialogOpen(false);
 	};
 

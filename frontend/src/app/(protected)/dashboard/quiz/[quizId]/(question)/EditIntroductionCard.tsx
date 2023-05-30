@@ -6,6 +6,7 @@ import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import { config } from "@/config";
 import { useNavigation } from "@/hooks";
+import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
 import Box from "@mui/material/Box";
@@ -26,19 +27,27 @@ const EditIntroductionCard = (props: Props) => {
 	const { quiz, activeStep, setActiveStep, totalSteps, companyLogo } = props;
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
+	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
 	const defaultValues = {
 		...quiz,
 	};
 
-	const { control } = useAutosaveForm({
-		defaultValues,
-		onSave: async (data) => {
+	const onSave = async (data: Partial<Quiz>) => {
+		try {
 			await updateQuiz(quiz.id, data);
+			showSuccessSnackbar("Quiz updated successfully");
 			startTransition(() => {
 				router.refresh();
 			});
-		},
+		} catch (error) {
+			showErrorSnackbar("Failed to update quiz");
+		}
+	};
+
+	const { control } = useAutosaveForm({
+		defaultValues,
+		onSave,
 		mode: "onChange",
 	});
 	return (

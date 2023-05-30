@@ -6,6 +6,7 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import CopyToClipboardButton from "@/app/(components)/CopyToClipboardButton";
 import { config } from "@/config";
 import { useNavigation } from "@/hooks";
+import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
 import {
 	deleteQuizBackground,
@@ -35,11 +36,13 @@ const StyledDesktopImagePicker = styled(ImagePicker)(() => ({
 	},
 }));
 
-export const Settings = (props: Props) => {
+export const QuizSettings = (props: Props) => {
 	const { quiz } = props;
 
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
+
+	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
 	const aspectRatio =
 		config.image.sizes.thumbnail.width /
@@ -49,14 +52,21 @@ export const Settings = (props: Props) => {
 		...quiz,
 	};
 
-	const { control } = useAutosaveForm({
-		defaultValues,
-		onSave: async (data) => {
+	const onSave = async (data: Partial<Quiz>) => {
+		try {
 			await updateQuiz(quiz.id, data);
+			showSuccessSnackbar("Quiz updated successfully");
 			startTransition(() => {
 				router.refresh();
 			});
-		},
+		} catch (error) {
+			showErrorSnackbar("Failed to update quiz");
+		}
+	};
+
+	const { control } = useAutosaveForm({
+		defaultValues,
+		onSave,
 		mode: "onChange",
 	});
 

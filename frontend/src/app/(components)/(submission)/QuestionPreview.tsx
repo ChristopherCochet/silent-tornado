@@ -2,6 +2,7 @@
 
 import { useNavigation } from "@/hooks";
 import useDerivedStateValue from "@/hooks/derivedState";
+import { useSnackbar } from "@/hooks/snackbar";
 import { Question } from "@/interfaces/Question";
 import { Submission } from "@/interfaces/Submission";
 import { updateAnswer } from "@/services/answer.client";
@@ -25,6 +26,8 @@ const QuestionPreview = (props: Props) => {
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
+	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+
 	const [value, setValue] = useDerivedStateValue(
 		(submission?.answers || [])
 			.find((answer) => answer?.questionId === question?.id)
@@ -34,15 +37,20 @@ const QuestionPreview = (props: Props) => {
 
 	const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
 		setValue((event.target as HTMLInputElement).value);
-
-		await updateAnswer({
-			id: (submission?.answers || []).find(
-				(answer) => answer.questionId === question.id
-			)?.id,
-			submissionId: submission.id,
-			questionId: question.id,
-			questionOptionId: (event.target as HTMLInputElement).value,
-		}).then(() => startTransition(() => router.refresh()));
+		try {
+			await updateAnswer({
+				id: (submission?.answers || []).find(
+					(answer) => answer.questionId === question.id
+				)?.id,
+				submissionId: submission.id,
+				questionId: question.id,
+				questionOptionId: (event.target as HTMLInputElement).value,
+			});
+			showSuccessSnackbar("Answer updated successfully");
+			startTransition(() => router.refresh());
+		} catch (error) {
+			showErrorSnackbar("Failed to update answer");
+		}
 	};
 
 	return (

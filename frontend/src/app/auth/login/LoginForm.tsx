@@ -26,19 +26,21 @@ export default function LoginForm() {
 		if (!data) return;
 
 		setIsLoading(true);
-		await login(data)
-			.then((response: Response) => {
-				if (response.status === 200) {
-					setIsSuccess(true);
-				} else if (response.status === 404) {
-					setError(
-						"No account found with this email. Please sign up first!"
-					);
-				} else {
-					setError("Something went wrong, please try again later");
-				}
-			})
-			.finally(() => setIsLoading(false));
+		try {
+			const response = await login(data);
+			if (response.status === 200) {
+				setIsSuccess(true);
+			} else if (response.status === 404) {
+				setError(
+					"No account found with this email. Please sign up first!"
+				);
+			} else {
+				setError("Something went wrong, please try again later");
+			}
+		} catch (error) {
+		} finally {
+			() => setIsLoading(false);
+		}
 	};
 
 	return (

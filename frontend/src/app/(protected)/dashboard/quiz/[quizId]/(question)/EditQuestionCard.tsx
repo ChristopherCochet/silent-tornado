@@ -5,6 +5,7 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import { useNavigation } from "@/hooks";
+import { useSnackbar } from "@/hooks/snackbar";
 import { Question } from "@/interfaces/Question";
 import { updateQuestion } from "@/services/question.client";
 import List from "@mui/material/List";
@@ -26,21 +27,29 @@ const EditQuestionCard = (props: Props) => {
 	const { text, options } = question;
 
 	const [isPending, startTransition] = useTransition();
+	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
 	const router = useNavigation();
 
 	const defaultValues = {
-		text,
+		...question,
+	};
+
+	const onSave = async (data: Partial<Question>) => {
+		try {
+			await updateQuestion(question.id, data);
+			showSuccessSnackbar("Question updated successfully");
+			startTransition(() => {
+				router.refresh();
+			});
+		} catch (error) {
+			showErrorSnackbar("Failed to update question");
+		}
 	};
 
 	const { control } = useAutosaveForm({
 		defaultValues,
-		onSave: async (data) => {
-			await updateQuestion(question.id, data);
-			startTransition(() => {
-				router.refresh();
-			});
-		},
+		onSave,
 		mode: "onChange",
 	});
 

@@ -50,20 +50,22 @@ const CompanySettings = (props: Props) => {
 		...company,
 	};
 
+	const onSave = async (data) => {
+		try {
+			await updateCompany(company.id, data);
+			showSuccessSnackbar("Company settings updated");
+			startTransition(() => {
+				router.refresh();
+			});
+		} catch (error) {
+			console.log(error);
+			showErrorSnackbar("Failed to update company settings");
+		}
+	};
+
 	const { control } = useAutosaveForm({
 		defaultValues,
-		onSave: async (data) => {
-			try {
-				await updateCompany(company.id, data);
-				showSuccessSnackbar("Company settings updated");
-				startTransition(() => {
-					router.refresh();
-				});
-			} catch (error) {
-				console.log(error);
-				showErrorSnackbar("Failed to update company settings");
-			}
-		},
+		onSave,
 		mode: "onChange",
 	});
 

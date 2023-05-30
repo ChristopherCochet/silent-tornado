@@ -24,16 +24,17 @@ export default function SignupForm() {
 
 	const onSubmit = async (data: SignUpInput) => {
 		setIsLoading(true);
-
-		await signUp(data)
-			.then((response: Response) => {
-				if (response.status === 200) {
-					setIsSuccess(true);
-				} else {
-					setError("Something went wrong, please try again later");
-				}
-			})
-			.finally(() => setIsLoading(false));
+		try {
+			const response = await signUp(data);
+			if (!response.ok) {
+				setError("Something went wrong, please try again later");
+			} else {
+				setIsSuccess(true);
+			}
+		} catch (error) {
+		} finally {
+			setIsLoading(false);
+		}
 	};
 
 	return (
