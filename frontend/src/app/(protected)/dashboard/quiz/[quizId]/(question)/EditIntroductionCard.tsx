@@ -4,6 +4,7 @@ import { SwitchController } from "@/app/(components)/(input)/SwitchController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
+import { config } from "@/config";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
@@ -68,8 +69,7 @@ const EditIntroductionCard = (props: Props) => {
 				{quiz.showCompanyLogo && companyLogo && (
 					<Box
 						sx={{
-							width: 100,
-							height: 100,
+							...config.image.sizes.logo,
 							position: "relative",
 							alignSelf: "center",
 						}}
@@ -80,7 +80,6 @@ const EditIntroductionCard = (props: Props) => {
 							fill
 							style={{
 								objectFit: "cover",
-								borderRadius: "50%",
 							}}
 						/>
 					</Box>

@@ -2,11 +2,12 @@ import AddAPhotoIcon from "@mui/icons-material/AddAPhoto";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
-import LinearProgress from "@mui/material/LinearProgress";
+import Skeleton from "@mui/material/Skeleton";
 import Typography from "@mui/material/Typography";
 import styled from "@mui/material/styles/styled";
 import useTheme from "@mui/material/styles/useTheme";
 import clsx from "clsx";
+import Image from "next/image";
 import React, { useRef, useState } from "react";
 import { Crop } from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
@@ -124,8 +125,11 @@ const Root = styled("div")(({ theme }) => {
 		[`& .${classes.loadingOverlay}`]: {
 			position: "absolute",
 			bottom: 0,
+			left: 0,
 			width: "100%",
+			height: "100%",
 		},
+
 		[`& .${classes.title}`]: {
 			paddingLeft: 1,
 		},
@@ -134,9 +138,9 @@ const Root = styled("div")(({ theme }) => {
 
 interface ImagePickerProps {
 	/** called when the image changes. Provides the loaded image as a Blob. */
-	onPickImage?: (image: Blob, crop: Crop) => void;
+	onPickImage?: (image: Blob, crop: Crop) => Promise<void>;
 	/** called when the user presses the delete icon (only on non-circular image picker) */
-	onDelete?: () => void;
+	onDelete?: () => Promise<void>;
 	/** onclick handler (only active when a placeholder is not shown) */
 	onClick?: () => void;
 	/** disables the image picker */
@@ -151,8 +155,6 @@ interface ImagePickerProps {
 	placeholderImageUrl?: string;
 	/** text to show when this component is empty (only if no image is provided) */
 	placeholderText?: string;
-	/** whether we are currently uploading */
-	uploading?: boolean;
 	/** Whether the placeholder is a circle */
 	circular?: boolean;
 	/** optional fixed aspect ratio */
@@ -178,6 +180,7 @@ export function ImagePicker(props: ImagePickerProps) {
 	const [imageCropDialogOpen, setImageCropDialogOpen] = useState(false);
 	const [confirmDeleteImageOpen, setConfirmDeleteImageOpen] = useState(false);
 	const [image, setImage] = useState<Blob | undefined>(undefined);
+	const [isLoading, setIsLoading] = useState(false);
 	// reference to the input
 	const inputRef = useRef<HTMLInputElement>(null);
 
@@ -187,7 +190,6 @@ export function ImagePicker(props: ImagePickerProps) {
 		onDelete,
 		onClick,
 		disabled = false,
-		uploading = false,
 		circular = false,
 		imageUrl,
 		placeholderImageUrl = "",
@@ -218,19 +220,23 @@ export function ImagePicker(props: ImagePickerProps) {
 		setConfirmDeleteImageOpen(true);
 	};
 
-	const handleDeleteImage = () => {
+	const handleDeleteImage = async () => {
 		setConfirmDeleteImageOpen(false);
 		setImage(undefined);
 		// call the delete handler
 		if (onDelete) {
-			onDelete();
+			setIsLoading(true);
+			await onDelete();
+			setIsLoading(false);
 		}
 	};
 
-	const handlePickImage = (crop: Crop) => {
+	const handlePickImage = async (crop: Crop) => {
 		setImageCropDialogOpen(false);
 		if (onPickImage && image) {
-			onPickImage(image, crop);
+			setIsLoading(true);
+			await onPickImage(image, crop);
+			setIsLoading(false);
 		}
 	};
 
@@ -262,8 +268,11 @@ export function ImagePicker(props: ImagePickerProps) {
 	const renderPlaceholder = () => {
 		if (placeholderImageUrl) {
 			return (
-				<img
+				<Image
 					src={placeholderImageUrl}
+					alt="Placeholder"
+					width={style?.width as number}
+					height={style?.height as number}
 					className={clsx(
 						circular
 							? classes.placeholderCircle
@@ -311,7 +320,13 @@ export function ImagePicker(props: ImagePickerProps) {
 		}
 	};
 
-	return (
+	return isLoading ? (
+		<Skeleton
+			variant="rounded"
+			width={style?.width}
+			height={style?.height}
+		/>
+	) : (
 		<Root className={clsx(classes.wrapper, className)} style={style}>
 			{/* Image input */}
 			<input
@@ -323,8 +338,9 @@ export function ImagePicker(props: ImagePickerProps) {
 			/>
 			{/* Either show image (selected or placeholder) or an upload icon */}
 			{imageUrl ? (
-				<img
+				<Image
 					onClick={onClick}
+					alt="Image"
 					src={imageUrl}
 					className={clsx(
 						{
@@ -333,12 +349,14 @@ export function ImagePicker(props: ImagePickerProps) {
 						},
 						propsClasses?.image
 					)}
+					width={style?.width as number}
+					height={style?.height as number}
 				/>
 			) : (
 				renderPlaceholder()
 			)}
 			{/* Image overlay with title delete button (non-circular) */}
-			{!uploading && !circular && imageUrl && (
+			{!circular && imageUrl && (
 				<Grid
 					container
 					direction="row"
@@ -371,7 +389,7 @@ export function ImagePicker(props: ImagePickerProps) {
 				</Grid>
 			)}
 			{/* Image overlay with title and delete button (circular) */}
-			{!uploading && circular && imageUrl && (
+			{circular && imageUrl && (
 				<Grid
 					container
 					direction="column"
@@ -402,12 +420,7 @@ export function ImagePicker(props: ImagePickerProps) {
 					</Grid>
 				</Grid>
 			)}
-			{/* Show linear progress while uploading */}
-			{uploading && (
-				<div className={classes.loadingOverlay}>
-					<LinearProgress color="secondary" />
-				</div>
-			)}
+
 			{/* image crop dialog */}
 			<ImageCropDialog
 				open={imageCropDialogOpen}

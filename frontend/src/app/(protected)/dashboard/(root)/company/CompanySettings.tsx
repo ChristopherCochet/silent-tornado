@@ -2,6 +2,7 @@
 import { ImagePicker } from "@/app/(components)/(image)/ImagePicker";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import { config } from "@/config";
 import { useNavigation } from "@/hooks";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Company } from "@/interfaces/Company";
@@ -25,8 +26,7 @@ const classes = {
 
 const StyledDesktopImagePicker = styled(ImagePicker)(() => ({
 	[`& .${classes.placeholder}`]: {
-		width: 200,
-		height: 150,
+		...config.image.sizes.logo,
 	},
 }));
 
@@ -42,6 +42,9 @@ const CompanySettings = (props: Props) => {
 	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
+
+	const aspectRatio =
+		config.image.sizes.logo.width / config.image.sizes.logo.height;
 
 	const defaultValues = {
 		...company,
@@ -83,16 +86,13 @@ const CompanySettings = (props: Props) => {
 					<StyledDesktopImagePicker
 						imageUrl={company?.logoUrl}
 						placeholderText={"Upload company logo"}
-						uploading={isLoading}
 						onPickImage={async (image, crop) => {
 							const { unit, ...rest } = crop;
 
 							const formData = new FormData();
 							formData.append("crop", JSON.stringify(rest));
 							formData.append("logo", image, "image.png");
-							setIsLoading(true);
 							await uploadCompanyLogo(company.id, formData);
-							setIsLoading(false);
 							startTransition(() => {
 								router.refresh();
 							});
@@ -106,10 +106,9 @@ const CompanySettings = (props: Props) => {
 						classes={{
 							placeholder: classes.placeholder,
 						}}
-						aspectRatio={1.33}
+						aspectRatio={aspectRatio}
 						style={{
-							width: 200,
-							height: 150,
+							...config.image.sizes.logo,
 						}}
 					/>
 				</Stack>

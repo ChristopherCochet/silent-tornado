@@ -4,6 +4,7 @@ import { ImagePicker } from "@/app/(components)/(image)/ImagePicker";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import CopyToClipboardButton from "@/app/(components)/CopyToClipboardButton";
+import { config } from "@/config";
 import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import {
@@ -16,7 +17,7 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 
 type Props = {
 	quiz: Quiz;
@@ -30,17 +31,19 @@ const classes = {
 
 const StyledDesktopImagePicker = styled(ImagePicker)(() => ({
 	[`& .${classes.placeholder}`]: {
-		width: 320,
-		height: 80,
+		...config.image.sizes.thumbnail,
 	},
 }));
 
 export const Settings = (props: Props) => {
 	const { quiz } = props;
 
-	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
+
+	const aspectRatio =
+		config.image.sizes.thumbnail.width /
+		config.image.sizes.thumbnail.height;
 
 	const defaultValues = {
 		...quiz,
@@ -82,7 +85,6 @@ export const Settings = (props: Props) => {
 					<StyledDesktopImagePicker
 						imageUrl={quiz?.backgroundImageUrl}
 						placeholderText={"Upload background image"}
-						uploading={isLoading}
 						onPickImage={async (image, crop) => {
 							const formData = new FormData();
 							const { unit, ...rest } = crop;
@@ -92,9 +94,7 @@ export const Settings = (props: Props) => {
 								image,
 								"image.png"
 							);
-							setIsLoading(true);
 							await uploadQuizBackground(quiz.id, formData);
-							setIsLoading(false);
 							startTransition(() => {
 								router.refresh();
 							});
@@ -108,10 +108,9 @@ export const Settings = (props: Props) => {
 						classes={{
 							placeholder: classes.placeholder,
 						}}
-						aspectRatio={1}
+						aspectRatio={aspectRatio}
 						style={{
-							height: 400,
-							width: 400,
+							...config.image.sizes.thumbnail,
 						}}
 					/>
 				</Stack>
