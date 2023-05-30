@@ -1,10 +1,10 @@
 import io
 from PIL import Image
 from fastapi import UploadFile
-from ..db.schemas.image import CropData
+from ..db.schemas.image import Crop
 
 
-def crop_image(image: UploadFile, crop_data: CropData):
+def crop_image(image: UploadFile, crop: Crop):
     """Crop image by crop box.
 
     Args:
@@ -22,7 +22,7 @@ def crop_image(image: UploadFile, crop_data: CropData):
     pil_image = Image.open(io.BytesIO(image_data))
 
     # Extract the crop coordinates
-    x, y, width, height = crop_data.x, crop_data.y, crop_data.width, crop_data.height
+    x, y, width, height = crop.x, crop.y, crop.width, crop.height
 
     # If width or height is 0, use the full image width or height
     if width == 0:

@@ -1,5 +1,5 @@
 from ..helpers.image import crop_image
-from ..db.schemas.image import CropData
+from ..db.schemas.image import Crop
 from ..helpers.file import delete_uploaded_file, upload_file
 from ..dependencies.security import get_current_user
 from ..db.crud.quiz import (
@@ -14,7 +14,7 @@ from ..db import database
 from ..db.schemas.quiz import QuizUpdate, QuizCreate, Quiz
 from ..db.schemas.user import User
 from sqlalchemy.orm import Session
-from fastapi import Depends, File, HTTPException, UploadFile, Path
+from fastapi import Body, Depends, File, HTTPException, UploadFile, Path
 from uuid import UUID
 from ..utils.router import APIRouter
 
@@ -102,7 +102,7 @@ async def delete(
 @router.post("/{id}/background-image")
 def upload_background_image(
     id: UUID,
-    crop_data: CropData = Depends(),
+    crop: Crop = Body(...),
     background_image: UploadFile = File(...),
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
@@ -114,7 +114,7 @@ def upload_background_image(
     if db_quiz.background_image_url is not None:
         delete_uploaded_file(db_quiz.background_image_url)
 
-    file_data = crop_image(image=background_image, crop_data=crop_data)
+    file_data = crop_image(image=background_image, crop=crop)
 
     background_image_url = upload_file(
         file_data=file_data,

@@ -1,7 +1,7 @@
-from ..db.schemas.image import CropData
+from ..db.schemas.image import Crop
 from ..helpers.image import crop_image
 from ..dependencies.security import get_current_user
-from fastapi import Depends, HTTPException, File, UploadFile
+from fastapi import Body, Depends, Form, HTTPException, File, UploadFile
 from sqlalchemy.orm import Session
 from ..db import database
 from ..db.schemas.company import Company, CompanyUpdate
@@ -65,10 +65,10 @@ def update(
     return db_company
 
 
-@router.post("/{id}/logo")
+@router.post("/{id}/logo", response_model=Company)
 def upload_logo(
     id: UUID,
-    crop_data: CropData = Depends(),
+    crop: Crop = Body(...),
     logo: UploadFile = File(...),
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
@@ -83,7 +83,7 @@ def upload_logo(
         delete_uploaded_file(db_company.logo_url)
         db_company.logo_url = None
 
-    file_data = crop_image(image=logo, crop_data=crop_data)
+    file_data = crop_image(image=logo, crop=crop)
 
     url = upload_file(
         file_data=file_data,

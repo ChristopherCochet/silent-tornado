@@ -21,13 +21,12 @@ const PREFIX = "CompanySettings";
 
 const classes = {
 	placeholder: `${PREFIX}-placeholder`,
-	placeholderMobile: `${PREFIX}-placeholderMobile`,
 };
 
 const StyledDesktopImagePicker = styled(ImagePicker)(() => ({
 	[`& .${classes.placeholder}`]: {
-		width: 320,
-		height: 80,
+		width: 200,
+		height: 150,
 	},
 }));
 
@@ -86,8 +85,10 @@ const CompanySettings = (props: Props) => {
 						placeholderText={"Upload company logo"}
 						uploading={isLoading}
 						onPickImage={async (image, crop) => {
+							const { unit, ...rest } = crop;
+
 							const formData = new FormData();
-							formData.append("crop_data", JSON.stringify(crop));
+							formData.append("crop", JSON.stringify(rest));
 							formData.append("logo", image, "image.png");
 							setIsLoading(true);
 							await uploadCompanyLogo(company.id, formData);
@@ -105,10 +106,10 @@ const CompanySettings = (props: Props) => {
 						classes={{
 							placeholder: classes.placeholder,
 						}}
-						aspectRatio={1}
+						aspectRatio={1.33}
 						style={{
-							height: 400,
-							width: 400,
+							width: 200,
+							height: 150,
 						}}
 					/>
 				</Stack>
