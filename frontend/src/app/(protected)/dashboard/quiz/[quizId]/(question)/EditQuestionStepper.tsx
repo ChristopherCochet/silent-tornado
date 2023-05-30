@@ -4,6 +4,7 @@ import { useNavigation } from "@/hooks";
 import { Quiz } from "@/interfaces/Quiz";
 import { User } from "@/interfaces/User";
 import Stack from "@mui/material/Stack";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import EditIntroductionCard from "./EditIntroductionCard";
 import EditQuestionCard from "./EditQuestionCard";
@@ -42,6 +43,18 @@ const EditQuestionStepper = (props: Props) => {
 
 	return (
 		<Stack spacing={2}>
+			{quiz?.backgroundImageUrl && (
+				<Image
+					src={quiz?.backgroundImageUrl!}
+					fill
+					style={{
+						objectFit: "cover",
+						zIndex: -1,
+					}}
+					alt="Background image"
+					quality={70}
+				/>
+			)}
 			{activeStep === 0 && (
 				<EditIntroductionCard
 					quiz={quiz}

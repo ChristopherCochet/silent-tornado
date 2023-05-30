@@ -8,6 +8,8 @@ class Crop(BaseModel):
     width: int = Field(0, ge=0)
     height: int = Field(0, ge=0)
 
+    # Since we are using formdata to send the data, we need to override the default
+    # pydantic behaviour of converting the data to json
     @classmethod
     def __get_validators__(cls):
         yield cls.validate_to_json
