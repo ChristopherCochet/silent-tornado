@@ -12,7 +12,7 @@ type Props = {
 	quiz: Quiz;
 };
 
-const Layout = (props: Props) => {
+const LeadsLayout = (props: Props) => {
 	const { children, quiz } = props;
 
 	const match = useMediaQuery("(min-width: 600px)");
@@ -50,4 +50,4 @@ const Layout = (props: Props) => {
 	);
 };
 
-export default Layout;
+export default LeadsLayout;

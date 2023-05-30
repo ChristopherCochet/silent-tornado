@@ -1,20 +1,20 @@
 import { getQuizBySlug } from "@/services/quiz";
 import { ReactNode } from "react";
-import Layout from "./Layout.client";
+import LeadsLayout from "./LeadsLayout";
 
-type Props = {
+interface LeadsPageLayoutProps {
 	children: ReactNode;
 	params: any;
-};
+}
 
-const LeadsLayout = async (props: Props) => {
+const LeadsPageLayout = async (props: LeadsPageLayoutProps) => {
 	const { children, params } = props;
 
 	const { slug } = params;
 
 	const quiz = await getQuizBySlug(slug);
 
-	return <Layout quiz={quiz}>{children}</Layout>;
+	return <LeadsLayout quiz={quiz}>{children}</LeadsLayout>;
 };
 
-export default LeadsLayout;
+export default LeadsPageLayout;
