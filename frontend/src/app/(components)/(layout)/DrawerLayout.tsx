@@ -1,5 +1,6 @@
 "use client";
 import { useWindowSize } from "@/hooks/window";
+import { User } from "@/interfaces/User";
 import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
 import Drawer from "@mui/material/Drawer";
@@ -94,6 +95,7 @@ export interface DrawerLayoutProps<MenuItemType> {
 	selected?: MenuItemType;
 	children?: ReactNode;
 	menuProps?: any;
+	me?: User;
 }
 
 export function DrawerLayout<MenuItemType>(
@@ -106,6 +108,7 @@ export function DrawerLayout<MenuItemType>(
 		noMainPadding,
 		selected,
 		menuProps,
+		me,
 	} = props;
 
 	const [drawerOpen, setDrawerOpen] = useState(false);
@@ -117,7 +120,7 @@ export function DrawerLayout<MenuItemType>(
 			sx={noScrolling ? windowSize : undefined}
 		>
 			<CssBaseline enableColorScheme />
-			<Header onDrawerOpen={() => setDrawerOpen(true)} />
+			<Header me={me} onDrawerOpen={() => setDrawerOpen(true)} />
 			<Box sx={{ display: { sm: "block", xs: "none" } }}>
 				{DrawerMenu && (
 					<Drawer

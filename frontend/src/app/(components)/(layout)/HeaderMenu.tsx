@@ -59,12 +59,7 @@ export function HeaderMenu(props: HeaderMenuProps) {
 			>
 				<Avatar
 					sx={{
-						color: (theme) =>
-							theme.palette.getContrastText(
-								theme.palette.secondary.main
-							),
-						backgroundColor: (theme) =>
-							theme.palette.secondary.main,
+						bgcolor: "secondary.main",
 					}}
 				>
 					{me?.name[0]}
@@ -85,12 +80,7 @@ export function HeaderMenu(props: HeaderMenuProps) {
 					<ListItemIcon>
 						<Avatar
 							sx={{
-								color: (theme) =>
-									theme.palette.getContrastText(
-										theme.palette.secondary.main
-									),
-								backgroundColor: (theme) =>
-									theme.palette.secondary.main,
+								bgcolor: "secondary.main",
 							}}
 						>
 							{me?.name[0]}
@@ -149,6 +139,7 @@ export function HeaderMenu(props: HeaderMenuProps) {
 				message={"Are you sure you want to logout?"}
 				onCancel={() => setConfirmLogoutDialogOpen(false)}
 				onContinue={handleLogout}
+				careful
 			/>
 		</>
 	);

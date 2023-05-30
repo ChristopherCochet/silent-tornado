@@ -423,6 +423,7 @@ export function ImagePicker(props: ImagePickerProps) {
 				message={"Are you sure you want to delete this file?"}
 				onCancel={() => setConfirmDeleteImageOpen(false)}
 				onContinue={handleDeleteImage}
+				careful
 			/>
 		</Root>
 	);
