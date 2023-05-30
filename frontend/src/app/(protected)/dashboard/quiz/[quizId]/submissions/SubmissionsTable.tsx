@@ -1,6 +1,6 @@
 "use client";
 import { DataTableProps } from "@/app/(components)/(data-table)/DataTable";
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { Submission } from "@/interfaces/Submission";
 import Skeleton from "@mui/material/Skeleton";
 import { GridColDef, GridRowParams } from "@mui/x-data-grid";

@@ -2,7 +2,7 @@
 
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import QuestionPreview from "@/app/(components)/(submission)/QuestionPreview";
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
 import Box from "@mui/material/Box";

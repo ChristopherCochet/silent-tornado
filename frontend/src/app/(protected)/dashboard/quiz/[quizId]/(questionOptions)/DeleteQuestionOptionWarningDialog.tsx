@@ -1,6 +1,6 @@
 "use client";
 
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { deleteQuestionOption } from "@/services/questionOptions.client";
 import LoadingButton from "@mui/lab/LoadingButton";

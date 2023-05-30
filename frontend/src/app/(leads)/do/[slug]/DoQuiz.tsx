@@ -3,7 +3,7 @@
 import { Quiz } from "@/interfaces/Quiz";
 
 import LoadingSpinner from "@/app/(components)/LoadingSpinner";
-import useSubmission from "@/hooks/submission";
+import useSubmission from "@/app/(leads)/do/[slug]/useSubmission";
 import QuestionStepper from "./QuestionStepper";
 import QuizCompletedCard from "./QuizCompletedCard";
 

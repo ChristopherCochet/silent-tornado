@@ -1,6 +1,6 @@
 "use client";
 
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { User } from "@/interfaces/User";
 import Stack from "@mui/material/Stack";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { Question } from "@/interfaces/Question";
 import { addQuestionOption } from "@/services/questionOptions.client";
 import Add from "@mui/icons-material/Add";

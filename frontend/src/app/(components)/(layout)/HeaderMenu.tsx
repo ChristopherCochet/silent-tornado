@@ -1,5 +1,5 @@
 "use client";
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { User } from "@/interfaces/User";
 import { logout } from "@/services/auth.client";

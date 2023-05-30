@@ -2,7 +2,7 @@
 
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { Submission } from "@/interfaces/Submission";
 import { submitQuiz } from "@/services/submission.client";
 import Send from "@mui/icons-material/Send";

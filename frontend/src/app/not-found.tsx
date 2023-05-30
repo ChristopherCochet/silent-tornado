@@ -1,6 +1,6 @@
 "use client"; // Error components must be Client components
 
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";

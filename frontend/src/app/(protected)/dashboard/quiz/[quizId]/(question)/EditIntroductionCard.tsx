@@ -5,7 +5,7 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import { config } from "@/config";
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";

@@ -1,7 +1,7 @@
 "use client";
 
-import { useNavigation } from "@/hooks";
 import useDerivedStateValue from "@/hooks/derivedState";
+import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Question } from "@/interfaces/Question";
 import { Submission } from "@/interfaces/Submission";

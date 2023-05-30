@@ -1,6 +1,6 @@
 "use client";
 
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import SubmissionIcon from "@mui/icons-material/Assessment";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";

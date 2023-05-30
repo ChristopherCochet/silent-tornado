@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocalStorage } from "@/hooks/localStorage";
+import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
 import {
@@ -7,8 +9,6 @@ import {
 	getSubmissionById,
 } from "@/services/submission.client";
 import { useEffect, useState } from "react";
-import { useLocalStorage } from "./localStorage";
-import { useNavigation } from "./navigation";
 
 function useSubmission(quiz: Quiz): Submission | undefined {
 	const router = useNavigation();
@@ -17,7 +17,9 @@ function useSubmission(quiz: Quiz): Submission | undefined {
 		""
 	);
 
-	const [submission, setSubmission] = useState<Submission>();
+	const [submission, setSubmission] = useState<Submission | undefined>(
+		undefined
+	);
 
 	useEffect(() => {
 		async function createAndRetrieveSubmission() {

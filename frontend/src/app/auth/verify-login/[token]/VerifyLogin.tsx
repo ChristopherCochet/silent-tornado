@@ -1,6 +1,6 @@
 "use client";
 
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { verifyLogin } from "@/services/auth.client";
 import CircularProgress from "@mui/material/CircularProgress";
 import Container from "@mui/material/Container";

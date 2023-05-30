@@ -2,7 +2,7 @@
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { SliderRangeController } from "@/app/(components)/(input)/SliderRangeController";
 import Tabs from "@/app/(components)/(tabs)/Tabs";
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
 import Card from "@mui/material/Card";

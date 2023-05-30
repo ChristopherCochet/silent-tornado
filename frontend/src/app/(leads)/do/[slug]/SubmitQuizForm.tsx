@@ -1,7 +1,7 @@
 "use client";
 
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { Submission } from "@/interfaces/Submission";
 import { submitQuiz } from "@/services/submission.client";
 import Send from "@mui/icons-material/Send";

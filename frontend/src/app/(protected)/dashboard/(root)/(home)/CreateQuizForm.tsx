@@ -1,7 +1,7 @@
 "use client";
 
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { CreateQuizInput, createQuiz } from "@/services/quiz.client";
 import LoadingButton from "@mui/lab/LoadingButton";
 import Button from "@mui/material/Button";

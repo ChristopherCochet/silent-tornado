@@ -1,7 +1,7 @@
 "use client";
 import { DataTableProps } from "@/app/(components)/(data-table)/DataTable";
 import { ConfirmationDialog } from "@/app/(components)/ConfirmationDialog";
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { deleteQuiz } from "@/services/quiz.client";
 import DeleteIcon from "@mui/icons-material/Delete";

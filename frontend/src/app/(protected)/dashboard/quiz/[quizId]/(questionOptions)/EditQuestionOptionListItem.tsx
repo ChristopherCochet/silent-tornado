@@ -3,7 +3,7 @@
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { SelectController } from "@/app/(components)/(input)/SelectController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
-import { useNavigation } from "@/hooks";
+import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { updateQuestionOption } from "@/services/questionOptions.client";
