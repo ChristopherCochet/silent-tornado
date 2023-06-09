@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { roboto } from "./(utils)/(styles)/fonts";
+import { mainFont } from "./(utils)/(styles)/fonts";
 import Providers from "./(utils)/Providers";
 
 export interface RootLayoutProps {
@@ -9,10 +9,10 @@ export interface RootLayoutProps {
 export default function RootLayout(props: RootLayoutProps) {
 	const { children } = props;
 	return (
-		<html lang="en" className={roboto.className}>
-			<body>
-				<Providers>{children}</Providers>
-			</body>
+		<html lang="en" className={mainFont.className}>
+			<Providers>
+				<body>{children}</body>
+			</Providers>
 		</html>
 	);
 }

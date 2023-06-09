@@ -1,11 +1,10 @@
 "use client";
 
+import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import { useSnackbar } from "@/hooks/snackbar";
 import { SignUpInput, signUp } from "@/services/auth.client";
-import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import LoadingButton from "@mui/lab/LoadingButton";
-import Alert from "@mui/material/Alert";
-import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
@@ -14,22 +13,37 @@ import Typography from "@mui/material/Typography";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import SignUpFormSuccess from "./SignupFormSuccess";
 
 export default function SignupForm() {
-	const { control, handleSubmit } = useForm<SignUpInput>();
+	const {
+		control,
+		handleSubmit,
+		formState: { isValid },
+	} = useForm<Partial<SignUpInput>>({
+		mode: "onChange",
+		defaultValues: {
+			email: "",
+			name: "",
+			companyName: "",
+		},
+	});
 
 	const [isLoading, setIsLoading] = useState(false);
 	const [isSuccess, setIsSuccess] = useState(false);
-	const [error, setError] = useState<string | null>(null);
+
+	const { showErrorSnackbar } = useSnackbar();
 
 	const onSubmit = async (data: SignUpInput) => {
 		setIsLoading(true);
 		try {
 			const response = await signUp(data);
-			if (!response.ok) {
-				setError("Something went wrong, please try again later");
-			} else {
+			if (response.status === 200) {
 				setIsSuccess(true);
+			} else if (response.status === 409) {
+				showErrorSnackbar("An account already exists with this email.");
+			} else {
+				showErrorSnackbar("Something went wrong. Please try again.");
 			}
 		} catch (error) {
 		} finally {
@@ -42,7 +56,6 @@ export default function SignupForm() {
 			<Grid
 				item
 				xs={false}
-				sm={4}
 				md={7}
 				sx={{
 					backgroundImage: "url(/images/backgrounds/register.webp)",
@@ -57,111 +70,111 @@ export default function SignupForm() {
 			<Grid
 				item
 				xs={12}
-				sm={8}
 				md={5}
 				component={Paper}
 				elevation={6}
 				square
+				sx={{
+					display: "flex",
+					flexDirection: "column",
+					alignItems: "center",
+					justifyContent: "center",
+				}}
 			>
-				<Box
-					sx={{
-						my: 8,
-						mx: 4,
-						display: "flex",
-						flexDirection: "column",
-						alignItems: "center",
-					}}
-				>
-					<Avatar sx={{ m: 1, bgcolor: "secondary.main" }}>
-						<LockOutlinedIcon />
-					</Avatar>
-					<Typography component="h1" variant="h5">
-						Sign up
-					</Typography>
-					{!error && isSuccess && (
-						<Alert
-							severity="success"
+				{isSuccess ? (
+					<SignUpFormSuccess />
+				) : (
+					<Box
+						sx={{
+							my: 8,
+							mx: 4,
+							display: "flex",
+							flexDirection: "column",
+							alignItems: "center",
+						}}
+					>
+						<Typography component="h1" variant="h5">
+							Sign up for an account
+						</Typography>
+						<Typography
+							variant="body2"
 							sx={{
-								mt: 4,
-								width: "100%",
 								textAlign: "center",
+								mt: 1,
+								width: "80%",
+								color: "text.secondary",
 							}}
 						>
-							Registration successful! Check your email for a
-							magic link!
-						</Alert>
-					)}
-					{!error && !isSuccess && (
-						<Alert severity="info" sx={{ mt: 4, width: "100%" }}>
-							<Typography fontSize={"15px"}>
-								Welcome to Leadspotr! Fill in your details,
-								click <b>SIGN UP</b>, and we&lsquo;ll send a
-								magic link to your email for login.
-							</Typography>
-						</Alert>
-					)}
-					{error && (
-						<Alert severity="error" sx={{ mt: 4, width: "100%" }}>
-							<Typography fontSize={"15px"}>{error}</Typography>
-						</Alert>
-					)}
-					<Box
-						component="form"
-						noValidate
-						onSubmit={handleSubmit(onSubmit)}
-						sx={{ mt: 2 }}
-						width="100%"
-					>
-						<Stack spacing={2}>
-							<TextFieldController
-								control={control}
-								name="email"
-								required
-								fullWidth
-								id="email"
-								label="Email Address"
-								autoComplete="email"
-								autoFocus
-								disabled={isSuccess}
-							/>
-							<TextFieldController
-								control={control}
-								name="name"
-								required
-								fullWidth
-								id="name"
-								label="Full name"
-								disabled={isSuccess}
-							/>
-							<TextFieldController
-								control={control}
-								name="companyName"
-								required
-								fullWidth
-								id="companyName"
-								label="Company Name"
-								disabled={isSuccess}
-							/>
-						</Stack>
-
-						<LoadingButton
-							type="submit"
-							fullWidth
-							variant="contained"
-							loading={isLoading}
-							sx={{ mt: 3, mb: 2 }}
-							disabled={isSuccess}
-						>
-							Sign Up
-						</LoadingButton>
-					</Box>
-					<Box>
-						<Typography variant="body2" color="text.secondary">
-							Already have an account?{" "}
-							<Link href="/auth/login">Sign in</Link>
+							Welcome to Leadspotr! Fill in your details and
+							signup! We&lsquo;ll send a magic link to your email
+							for login.
 						</Typography>
+
+						<Box
+							component="form"
+							noValidate
+							onSubmit={handleSubmit(onSubmit)}
+							sx={{ mt: 2 }}
+							width="100%"
+						>
+							<Stack spacing={1.5}>
+								<EmailAddressController
+									control={control}
+									name="email"
+									required
+									fullWidth
+									id="email"
+									label="Email Address"
+									placeholder="name@example.com"
+									autoComplete="email"
+									type="email"
+									autoFocus
+									disabled={isSuccess}
+									helperText="Please enter your email address"
+								/>
+								<TextFieldController
+									control={control}
+									name="name"
+									required
+									fullWidth
+									id="name"
+									label="Full name"
+									placeholder="John Doe"
+									disabled={isSuccess}
+									helperText="Please enter a your full name"
+								/>
+								<TextFieldController
+									control={control}
+									name="companyName"
+									required
+									fullWidth
+									id="companyName"
+									label="Company name"
+									placeholder="Acme Inc."
+									disabled={isSuccess}
+									helperText="Please enter your company name"
+								/>
+							</Stack>
+
+							<LoadingButton
+								type="submit"
+								fullWidth
+								variant="contained"
+								loading={isLoading}
+								sx={{ mt: 1, mb: 2 }}
+								disabled={isSuccess || !isValid}
+							>
+								Sign Up
+							</LoadingButton>
+						</Box>
+						<Box>
+							<Typography variant="body2" color="text.secondary">
+								Already have an account?{" "}
+								<Link href="/auth/login">Sign in</Link>
+							</Typography>
+						</Box>
 					</Box>
-				</Box>
+				)}
 			</Grid>
 		</Grid>
 	);

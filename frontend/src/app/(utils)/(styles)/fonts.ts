@@ -1,8 +1,8 @@
-import { Roboto } from "next/font/google";
+import { Inter } from "next/font/google";
 
-export const roboto = Roboto({
+export const mainFont = Inter({
 	weight: ["300", "400", "500", "700"],
 	subsets: ["latin"],
-	display: "auto",
+	display: "swap",
 	fallback: ["Helvetica", "Arial", "sans-serif"],
 });

@@ -107,7 +107,7 @@ def register_user(
 ):
     db_user = get_user_by_email(db, email=registration_data.email)
     if db_user is not None:
-        raise HTTPException(status_code=400, detail="Email already registered")
+        raise HTTPException(status_code=409, detail="Email already registered")
     db_company = create_company(
         db=db,
         company=CompanyCreate(name=registration_data.company_name),
