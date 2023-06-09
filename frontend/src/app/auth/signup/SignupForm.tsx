@@ -141,7 +141,7 @@ export default function SignupForm() {
 									label="Full name"
 									placeholder="John Doe"
 									disabled={isSuccess}
-									helperText="Please enter a your full name"
+									helperText="Please enter your full name"
 								/>
 								<TextFieldController
 									control={control}

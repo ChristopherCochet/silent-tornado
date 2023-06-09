@@ -76,7 +76,9 @@ def verify_token(token: str, response: Response):
         httponly=True,
         domain=settings.DOMAIN,
         secure=settings.ENVIRONMENT == Environment.PRODUCTION.value and True or False,
-        samesite="none",
+        samesite=settings.ENVIRONMENT == Environment.PRODUCTION.value
+        and "None"
+        or None,
         max_age=timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS).total_seconds(),
     )
 
@@ -94,8 +96,6 @@ def logout(
     response.delete_cookie(
         key=settings.AUTH_TOKEN_COOKIE_NAME,
         domain=settings.DOMAIN,
-        secure=settings.ENVIRONMENT == Environment.PRODUCTION.value and True or False,
-        samesite="none",
     )
 
     return {"status": 200, "message": "User logged out"}

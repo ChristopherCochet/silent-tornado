@@ -123,7 +123,7 @@ export default function LoginForm() {
 								fullWidth
 								id="email"
 								label="Email Address"
-								helperText="Please enter a your email address"
+								helperText="Please enter your email address"
 								autoComplete="email"
 								autoFocus
 								disabled={isSuccess}
