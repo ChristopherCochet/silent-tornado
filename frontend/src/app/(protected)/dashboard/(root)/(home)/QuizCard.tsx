@@ -1,6 +1,7 @@
 "use client";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
+import { ellipsis } from "@/utils/ellipsis";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import { Button, CardActions } from "@mui/material";
@@ -25,15 +26,22 @@ const QuizCard = (props: Props) => {
 				<CardMedia
 					component="img"
 					height="140"
-					image={quiz.backgroundImageUrl}
+					image={
+						quiz?.backgroundImageUrl ||
+						"/images/backgrounds/quiz.webp"
+					}
 					alt={"image" + quiz.title}
 				/>
-				<CardContent>
+				<CardContent
+					sx={{
+						height: 140,
+					}}
+				>
 					<Typography gutterBottom variant="h5" component="div">
 						{quiz.title}
 					</Typography>
 					<Typography variant="body2" color="text.secondary">
-						{quiz.introduction}
+						{ellipsis(quiz.introduction || "", 180)}
 					</Typography>
 				</CardContent>
 			</CardActionArea>

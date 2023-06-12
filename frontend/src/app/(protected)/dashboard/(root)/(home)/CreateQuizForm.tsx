@@ -4,6 +4,7 @@ import { TextFieldController } from "@/app/(components)/(input)/TextFieldControl
 import { useNavigation } from "@/hooks/navigation";
 import { CreateQuizInput, createQuiz } from "@/services/quiz.client";
 import LoadingButton from "@mui/lab/LoadingButton";
+import { Stack } from "@mui/material";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
@@ -28,6 +29,7 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 
 	const defaultValues: CreateQuizInput = {
 		title: "",
+		introduction: "",
 	};
 
 	const {
@@ -70,18 +72,32 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 				<DialogTitle>Create Quiz</DialogTitle>
 				<DialogContent>
 					<DialogContentText>
-						Enter the title of the quiz you want to create and click
-						submit.
+						Please enter the title and introduction of the quiz.
 					</DialogContentText>
-					<TextFieldController
-						name="title"
-						label="Title"
-						variant="outlined"
-						control={control}
-						required
-						fullWidth
-						sx={{ mt: 2 }}
-					/>
+					<Stack spacing={1} mt={2}>
+						<TextFieldController
+							name="title"
+							label="Title"
+							variant="outlined"
+							placeholder="My new quiz"
+							control={control}
+							required
+							fullWidth
+							helperText="The title of the quiz"
+						/>
+						<TextFieldController
+							name="introduction"
+							label="Introduction"
+							variant="outlined"
+							placeholder="An introduction text that will be shown to the user before starting the quiz"
+							multiline
+							minRows={2}
+							control={control}
+							required
+							fullWidth
+							helperText="The introduction of the quiz"
+						/>
+					</Stack>
 				</DialogContent>
 				<DialogActions>
 					<Button onClick={onClose} color="inherit">
@@ -93,7 +109,7 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 						disabled={isMutating || !isValid}
 						loading={isMutating}
 					>
-						Submit
+						Create
 					</LoadingButton>
 				</DialogActions>
 			</form>

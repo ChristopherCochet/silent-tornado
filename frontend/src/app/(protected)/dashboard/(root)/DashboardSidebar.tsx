@@ -4,7 +4,6 @@ import { useNavigation } from "@/hooks/navigation";
 import CompanyIcon from "@mui/icons-material/Business";
 import HomeIcon from "@mui/icons-material/Home";
 import PersonIcon from "@mui/icons-material/Person";
-import Box from "@mui/material/Box";
 import List from "@mui/material/List";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
@@ -18,7 +17,7 @@ const DashboardSidebar = (props: Props) => {
 
 	return (
 		<>
-			<List style={{ padding: 0 }}>
+			<List>
 				<ListItemButton
 					selected={router.pathName === urlPrefix}
 					onClick={() => router.push(urlPrefix)}
@@ -26,7 +25,7 @@ const DashboardSidebar = (props: Props) => {
 					<ListItemIcon>
 						<HomeIcon />
 					</ListItemIcon>
-					<ListItemText primary="Questions" />
+					<ListItemText primary="Home" />
 				</ListItemButton>
 				<ListItemButton
 					selected={router.pathName === `${urlPrefix}/user`}
@@ -47,17 +46,6 @@ const DashboardSidebar = (props: Props) => {
 					<ListItemText primary="Company settings" />
 				</ListItemButton>
 			</List>
-			<Box sx={{ minHeight: 80, flexGrow: 1 }} />
-			{/* <List
-				sx={{
-					display: "flex",
-					justifyContent: "center",
-					alignItems: "center",
-					width: "100%",
-				}}
-			>
-				<AddQuizButton variant="contained" />
-			</List> */}
 		</>
 	);
 };

@@ -33,7 +33,7 @@ def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100):
 
 
 def create_quiz(db: Session, quiz_create_input: QuizCreate, user_id: UUID):
-    db_quiz = models.Quiz(title=quiz_create_input.title, user_id=user_id)
+    db_quiz = models.Quiz(**quiz_create_input.dict(), user_id=user_id)
     # Generate a slug for the quiz
     db_quiz.slug = (
         f"{quiz_create_input.title.lower().replace(' ', '_')}_{uuid4().hex[:6]}"
