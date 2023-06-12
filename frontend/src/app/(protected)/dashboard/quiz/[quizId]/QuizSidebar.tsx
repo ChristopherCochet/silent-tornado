@@ -54,7 +54,9 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 				</Avatar>
 				<Stack alignItems="center">
 					<Typography variant="h6">Quiz</Typography>
-					<Typography variant="body2">{quiz.title}</Typography>
+					<Typography variant="body2" textAlign="center">
+						{quiz.title}
+					</Typography>
 				</Stack>
 			</Stack>
 			<Divider />

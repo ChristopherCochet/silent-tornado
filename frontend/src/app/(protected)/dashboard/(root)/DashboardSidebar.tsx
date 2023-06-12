@@ -2,8 +2,8 @@
 
 import { useNavigation } from "@/hooks/navigation";
 import CompanyIcon from "@mui/icons-material/Business";
-import HomeIcon from "@mui/icons-material/Home";
 import PersonIcon from "@mui/icons-material/Person";
+import QuizIcon from "@mui/icons-material/Quiz";
 import List from "@mui/material/List";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
@@ -23,9 +23,9 @@ const DashboardSidebar = (props: Props) => {
 					onClick={() => router.push(urlPrefix)}
 				>
 					<ListItemIcon>
-						<HomeIcon />
+						<QuizIcon />
 					</ListItemIcon>
-					<ListItemText primary="Home" />
+					<ListItemText primary="My quizzes" />
 				</ListItemButton>
 				<ListItemButton
 					selected={router.pathName === `${urlPrefix}/user`}

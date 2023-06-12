@@ -44,6 +44,10 @@ export function Header(props: HeaderProps) {
 								<Box
 									sx={{
 										display: { sm: "none", xs: "block" },
+										ml: {
+											sm: 0,
+											xs: 1,
+										},
 									}}
 								>
 									<IconButton

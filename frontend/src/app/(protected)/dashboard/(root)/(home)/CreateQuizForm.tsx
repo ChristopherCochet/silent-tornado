@@ -2,6 +2,7 @@
 
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
+import { useSnackbar } from "@/hooks/snackbar";
 import { CreateQuizInput, createQuiz } from "@/services/quiz.client";
 import LoadingButton from "@mui/lab/LoadingButton";
 import { Stack } from "@mui/material";
@@ -26,6 +27,7 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
 	const isMutating = isLoading || isPending;
+	const { showSuccessSnackbar } = useSnackbar();
 
 	const defaultValues: CreateQuizInput = {
 		title: "",
@@ -46,6 +48,7 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 		setIsLoading(true);
 		const quiz = await createQuiz(input);
 		setIsLoading(false);
+		showSuccessSnackbar("Quiz created successfully");
 		startTransition(() => {
 			router.refresh();
 		});

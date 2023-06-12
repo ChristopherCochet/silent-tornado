@@ -2,7 +2,6 @@
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { ellipsis } from "@/utils/ellipsis";
-import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import { Button, CardActions } from "@mui/material";
 import Card from "@mui/material/Card";
@@ -10,6 +9,7 @@ import CardActionArea from "@mui/material/CardActionArea";
 import CardContent from "@mui/material/CardContent";
 import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
+import DeleteQuizButton from "./DeleteQuizButton";
 
 type Props = {
 	quiz: Quiz;
@@ -57,9 +57,7 @@ const QuizCard = (props: Props) => {
 				>
 					Edit
 				</Button>
-				<Button startIcon={<DeleteIcon />} color="error">
-					Delete
-				</Button>
+				<DeleteQuizButton quizId={quiz.id} />
 			</CardActions>
 		</Card>
 	);
