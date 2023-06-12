@@ -59,7 +59,7 @@ const StyledBox = styled(Box)(({ theme }) => ({
 	},
 
 	[`& .${classes.contentPadding}`]: {
-		padding: theme.spacing(1),
+		padding: theme.spacing(2),
 	},
 
 	[`& .${classes.content}`]: {
@@ -105,7 +105,7 @@ export function DrawerLayout<MenuItemType>(
 		children,
 		component: DrawerMenu,
 		noScrolling,
-		noMainPadding,
+		noMainPadding = false,
 		selected,
 		menuProps,
 		me,

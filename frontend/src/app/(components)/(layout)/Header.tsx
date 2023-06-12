@@ -1,6 +1,8 @@
 "use client";
+import { colors } from "@/app/(utils)/(styles)/theme";
 import { User } from "@/interfaces/User";
 import MenuIcon from "@mui/icons-material/Menu";
+import { useTheme } from "@mui/material";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
@@ -21,9 +23,26 @@ const Offset = styled("div")(({ theme }) => theme.mixins.toolbar);
 export function Header(props: HeaderProps) {
 	const { me, onDrawerOpen } = props;
 
+	const theme = useTheme();
+
+	const appBarColor = colors.appBar;
+	const backgroundColor = appBarColor;
+	const appBarContrastColor = theme.palette.getContrastText(appBarColor);
+
+	console.log(appBarContrastColor);
+
 	return (
 		<>
-			<ColoredAppBar position="fixed">
+			<ColoredAppBar
+				position="fixed"
+				sx={{
+					backgroundColor: backgroundColor,
+					backgroundImage: "none",
+					color: appBarContrastColor,
+					zIndex: theme.zIndex.drawer + 1,
+					border: "none",
+				}}
+			>
 				<Toolbar
 					sx={{
 						paddingLeft: 1,
@@ -75,8 +94,9 @@ export function Header(props: HeaderProps) {
 								<Typography
 									fontSize={20}
 									sx={{
-										letterSpacing: 6,
 										textTransform: "uppercase",
+										fontWeight: "bold",
+										color: appBarContrastColor,
 									}}
 								>
 									Leadspotr
