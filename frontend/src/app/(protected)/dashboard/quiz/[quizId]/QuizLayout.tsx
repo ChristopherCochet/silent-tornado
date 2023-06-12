@@ -22,7 +22,8 @@ const QuizLayout = (props: QuizLayoutProps) => {
 		<DrawerLayout
 			{...props}
 			component={QuizSidebar}
-			menuProps={{ quiz, me }}
+			me={me}
+			menuProps={{ quiz }}
 		/>
 	);
 };

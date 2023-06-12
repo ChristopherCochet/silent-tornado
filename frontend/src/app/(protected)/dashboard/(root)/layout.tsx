@@ -1,7 +1,7 @@
-import { Layout } from "@/app/(components)/(layout)/Layout";
 import { getMe } from "@/services/auth";
+import DashboardLayout from "./DashboardLayout";
 
-export default async function DashboardLayout({ children }) {
+export default async function DashboardRootLayout({ children }) {
 	const me = await getMe();
-	return <Layout me={me}>{children}</Layout>;
+	return <DashboardLayout me={me}>{children}</DashboardLayout>;
 }

@@ -5,7 +5,7 @@ import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import AddQuizButton from "./AddQuizButton";
-import QuizTable from "./QuizTable";
+import QuizContainer from "./QuizContainer";
 
 interface Props {
 	quizzes: Quiz[];
@@ -38,7 +38,8 @@ export const DashboardHome = (props: Props) => {
 
 	return (
 		<Stack spacing={2}>
-			<QuizTable quizzes={quizzes} />
+			{/* <QuizTable quizzes={quizzes} /> */}
+			<QuizContainer quizzes={quizzes} />
 			<AddQuizButton />
 		</Stack>
 	);
