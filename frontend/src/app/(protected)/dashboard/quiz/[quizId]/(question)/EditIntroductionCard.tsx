@@ -9,10 +9,11 @@ import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
+import { Skeleton, Typography } from "@mui/material";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import Image from "next/image";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import AddQuestionButton from "./AddQuestionButton";
 
 type Props = {
@@ -25,9 +26,13 @@ type Props = {
 
 const EditIntroductionCard = (props: Props) => {
 	const { quiz, activeStep, setActiveStep, totalSteps, companyLogo } = props;
+	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+
+	const isMutating = isLoading || isPending;
+	const showCompanyLogo = quiz.showCompanyLogo && companyLogo;
 
 	const defaultValues = {
 		...quiz,
@@ -35,7 +40,9 @@ const EditIntroductionCard = (props: Props) => {
 
 	const onSave = async (data: Partial<Quiz>) => {
 		try {
+			setIsLoading(true);
 			await updateQuiz(quiz.id, data);
+			setIsLoading(false);
 			showSuccessSnackbar("Quiz updated successfully");
 			startTransition(() => {
 				router.refresh();
@@ -80,22 +87,43 @@ const EditIntroductionCard = (props: Props) => {
 						...config.image.sizes.logo,
 						position: "relative",
 						alignSelf: "center",
-						borderRadius: 1,
+						borderRadius: 2,
 						overflow: "hidden",
-						...(!(quiz.showCompanyLogo && companyLogo) && {
-							border: "1px solid",
+						...(!showCompanyLogo && {
+							border: "0.5px solid",
 						}),
 					}}
 				>
-					{quiz.showCompanyLogo && companyLogo && (
+					{isMutating ? (
+						<Skeleton
+							variant="rounded"
+							width="100%"
+							height="100%"
+						/>
+					) : showCompanyLogo ? (
 						<Image
 							src={companyLogo}
 							alt="Company logo"
 							fill
 							style={{
 								objectFit: "cover",
+								overflow: "hidden",
 							}}
 						/>
+					) : (
+						<Box
+							sx={{
+								display: "flex",
+								justifyContent: "center",
+								alignItems: "center",
+								textAlign: "center",
+								height: "100%",
+							}}
+						>
+							<Typography variant="body2" color="text.secondary">
+								Check the switch below to show company logo here
+							</Typography>
+						</Box>
 					)}
 				</Box>
 				<Box sx={{ alignSelf: "center" }}>

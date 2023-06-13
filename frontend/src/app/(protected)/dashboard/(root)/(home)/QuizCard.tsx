@@ -48,6 +48,7 @@ const QuizCard = (props: Props) => {
 			<CardActions
 				sx={{
 					display: "flex",
+					justifyContent: "flex-end",
 					width: "100%",
 				}}
 			>
