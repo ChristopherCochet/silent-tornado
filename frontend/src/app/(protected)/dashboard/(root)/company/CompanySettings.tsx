@@ -2,6 +2,7 @@
 import { ImagePicker } from "@/app/(components)/(image)/ImagePicker";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import { PageHeading } from "@/app/(components)/PageHeading";
 import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
@@ -70,82 +71,88 @@ const CompanySettings = (props: Props) => {
 	});
 
 	return (
-		<Card>
-			<CardHeader title="Company settings" />
-			<CardContent>
-				<Stack spacing={2}>
-					<TextFieldController
-						control={control}
-						name="name"
-						label="Company name"
-						required
-						helperText="The name of your company"
-					/>
-					<TextFieldController
-						control={control}
-						name="website"
-						label="Company website"
-						helperText="The website of your company"
-						controllerProps={{
-							rules: {
-								validate: {
-									url: (value) => {
-										if (value === "") {
+		<Stack spacing={1}>
+			<PageHeading
+				title="Company settings"
+				description="Update your company details here."
+			/>
+			<Card>
+				<CardHeader title="Company details" />
+				<CardContent>
+					<Stack spacing={2}>
+						<TextFieldController
+							control={control}
+							name="name"
+							label="Company name"
+							required
+							helperText="The name of your company"
+						/>
+						<TextFieldController
+							control={control}
+							name="website"
+							label="Company website"
+							helperText="The website of your company"
+							controllerProps={{
+								rules: {
+									validate: {
+										url: (value) => {
+											if (value === "") {
+												return true;
+											}
+
+											if (
+												!value.startsWith("http://") &&
+												!value.startsWith("https://")
+											) {
+												return "Url should start with http:// or https://";
+											}
+											const urlRegex = new RegExp(
+												/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/
+											);
+
+											if (!urlRegex.test(value)) {
+												return "Invalid url";
+											}
+
 											return true;
-										}
-
-										if (
-											!value.startsWith("http://") &&
-											!value.startsWith("https://")
-										) {
-											return "Url should start with http:// or https://";
-										}
-										const urlRegex = new RegExp(
-											/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/
-										);
-
-										if (!urlRegex.test(value)) {
-											return "Invalid url";
-										}
-
-										return true;
+										},
 									},
 								},
-							},
-						}}
-					/>
+							}}
+						/>
 
-					<StyledDesktopImagePicker
-						imageUrl={company?.logoUrl}
-						placeholderText={"Upload company logo"}
-						onPickImage={async (image, crop) => {
-							const { unit, ...rest } = crop;
+						<StyledDesktopImagePicker
+							imageUrl={company?.logoUrl}
+							placeholderText={"Upload company logo"}
+							onPickImage={async (image, crop) => {
+								const { unit, ...rest } = crop;
 
-							const formData = new FormData();
-							formData.append("crop", JSON.stringify(rest));
-							formData.append("logo", image, "image.png");
-							await uploadCompanyLogo(company.id, formData);
-							startTransition(() => {
-								router.refresh();
-							});
-						}}
-						onDelete={async () => {
-							await deleteCompanyLogo(company.id);
-							startTransition(() => {
-								router.refresh();
-							});
-						}}
-						classes={{
-							placeholder: classes.placeholder,
-						}}
-						aspectRatio={aspectRatio}
-						style={{
-							...config.image.sizes.logo,
-						}}
-					/>
-				</Stack>
-			</CardContent>
-		</Card>
+								const formData = new FormData();
+								formData.append("crop", JSON.stringify(rest));
+								formData.append("logo", image, "image.png");
+								await uploadCompanyLogo(company.id, formData);
+								startTransition(() => {
+									router.refresh();
+								});
+							}}
+							onDelete={async () => {
+								await deleteCompanyLogo(company.id);
+								startTransition(() => {
+									router.refresh();
+								});
+							}}
+							classes={{
+								placeholder: classes.placeholder,
+							}}
+							aspectRatio={aspectRatio}
+							style={{
+								...config.image.sizes.logo,
+							}}
+						/>
+					</Stack>
+				</CardContent>
+			</Card>
+		</Stack>
 	);
 };
 

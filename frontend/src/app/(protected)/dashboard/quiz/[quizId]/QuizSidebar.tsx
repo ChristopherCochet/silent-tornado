@@ -81,7 +81,7 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 					<ListItemIcon>
 						<QuestionsIcon />
 					</ListItemIcon>
-					<ListItemText primary="Questions" />
+					<ListItemText primary="Quiz" />
 				</ListItemButton>
 				<ListItemButton
 					selected={router.pathName === `${urlPrefix}/tiers`}

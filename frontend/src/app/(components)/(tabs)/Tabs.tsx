@@ -1,7 +1,7 @@
 "use client";
 
 import Tab from "@mui/material/Tab";
-import MuiTabs from "@mui/material/Tabs";
+import MuiTabs, { TabsProps as MUITabsProps } from "@mui/material/Tabs";
 import { ReactNode, useState } from "react";
 import TabPanel from "./TabPanel";
 
@@ -17,12 +17,12 @@ type Tab = {
 	children?: ReactNode;
 };
 
-interface TabsProps {
+interface TabsProps extends MUITabsProps {
 	tabs: Tab[];
 }
 
 export default function Tabs(props: TabsProps) {
-	const { tabs } = props;
+	const { tabs, ...rest } = props;
 
 	const [value, setValue] = useState(0);
 
@@ -37,6 +37,7 @@ export default function Tabs(props: TabsProps) {
 				onChange={handleChange}
 				aria-label="Score tier texts"
 				centered
+				{...rest}
 			>
 				{tabs.map((tab, index) => (
 					<Tab key={index} label={tab.label} {...a11yProps(index)} />

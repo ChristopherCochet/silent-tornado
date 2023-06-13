@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeading } from "@/app/(components)/PageHeading";
 import { Quiz } from "@/interfaces/Quiz";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
@@ -16,31 +17,35 @@ export const DashboardHome = (props: Props) => {
 
 	const hasQuizzes = (quizzes || []).length > 0;
 
-	if (!hasQuizzes) {
-		return (
-			<Box
-				display="flex"
-				alignItems="center"
-				justifyContent="center"
-				width="100%"
-				height="100%"
-			>
-				<Stack spacing={3} alignItems="center" textAlign="center">
-					<Typography variant="h5" color="text.secondary">
-						Welcome to Leadspotr! Create your first quiz to get
-						started.
-					</Typography>
-					<AddQuizButton size="large" />
-				</Stack>
-			</Box>
-		);
-	}
-
 	return (
-		<Stack spacing={2}>
+		<Stack spacing={1}>
 			{/* <QuizTable quizzes={quizzes} /> */}
-			<QuizContainer quizzes={quizzes} />
-			<AddQuizButton />
+			<PageHeading
+				title="Quizzes"
+				description="The quizzes you have created are displayed here."
+			/>
+			{hasQuizzes ? (
+				<>
+					<QuizContainer quizzes={quizzes} />
+					<AddQuizButton />
+				</>
+			) : (
+				<Box
+					display="flex"
+					alignItems="center"
+					justifyContent="center"
+					width="100%"
+					height="100%"
+				>
+					<Stack spacing={3} alignItems="center" textAlign="center">
+						<Typography variant="h5" color="text.secondary">
+							Welcome to Leadspotr! Create your first quiz to get
+							started.
+						</Typography>
+						<AddQuizButton size="large" />
+					</Stack>
+				</Box>
+			)}
 		</Stack>
 	);
 };

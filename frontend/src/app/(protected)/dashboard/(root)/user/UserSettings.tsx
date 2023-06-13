@@ -2,6 +2,7 @@
 
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import { PageHeading } from "@/app/(components)/PageHeading";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { User } from "@/interfaces/User";
@@ -45,26 +46,35 @@ const UserSettings = (props: Props) => {
 	});
 
 	return (
-		<Card>
-			<CardHeader title="User settings" />
-			<CardContent>
-				<Stack spacing={2}>
-					<TextFieldController
-						fullWidth
-						name="name"
-						control={control}
-						label="Full name"
-					/>
-					<TextFieldController
-						fullWidth
-						name="email"
-						control={control}
-						label="Email"
-						disabled
-					/>
-				</Stack>
-			</CardContent>
-		</Card>
+		<Stack spacing={1}>
+			<PageHeading
+				title="User settings"
+				description="Update your personal details here.
+					Note that you cannot change your email address."
+			/>
+			<Card>
+				<CardHeader title="Personal details" />
+				<CardContent>
+					<Stack spacing={2}>
+						<TextFieldController
+							fullWidth
+							name="name"
+							control={control}
+							label="Full name"
+							helperText="Your full name"
+						/>
+						<TextFieldController
+							fullWidth
+							name="email"
+							control={control}
+							label="Email"
+							disabled
+							helperText="Your email address"
+						/>
+					</Stack>
+				</CardContent>
+			</Card>
+		</Stack>
 	);
 };
 

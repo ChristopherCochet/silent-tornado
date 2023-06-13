@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import EditQuestionStepper from "./(question)/EditQuestionStepper";
 
 export const metadata: Metadata = {
-	title: "Questions",
+	title: "Quiz Home",
 };
 
 export default async function QuizPage({ params }) {

@@ -14,8 +14,7 @@ import { MarkdownShortcutPlugin } from "@lexical/react/LexicalMarkdownShortcutPl
 import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
 import { HeadingNode, QuoteNode } from "@lexical/rich-text";
 import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
-
-import Card from "@mui/material/Card";
+import Card, { CardProps } from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import AutoLinkPlugin from "./(plugins)/AutoLinkPlugin";
 import CodeHighlightPlugin from "./(plugins)/CodeHighlightPlugin";
@@ -29,17 +28,17 @@ export function Placeholder() {
 	return <div className="editor-placeholder">Enter some rich text...</div>;
 }
 
-interface LexicalRichTextInputProps {
+type LexicalRichTextInputProps = CardProps & {
 	placeholder?: string;
 	onChange: (value: string) => void;
 	value: string;
-}
+};
 
 export default function LexicalRichTextInput(props: LexicalRichTextInputProps) {
-	const { value, onChange } = props;
+	const { value, onChange, placeholder, ...rest } = props;
 
 	return (
-		<Card>
+		<Card {...rest}>
 			<CardContent sx={{ minHeight: 200 }}>
 				<LexicalComposer
 					initialConfig={{

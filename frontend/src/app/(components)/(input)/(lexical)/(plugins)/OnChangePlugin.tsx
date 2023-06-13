@@ -13,11 +13,14 @@ export default function OnChangePlugin({
 	return (
 		<LexicalOnchangePlugin
 			onChange={(editorState: EditorState, editor: LexicalEditor) => {
+				console.log("change");
 				editorState.read(() => {
 					const htmlString = $generateHtmlFromNodes(editor, null);
 					onChange(htmlString);
 				});
 			}}
+			ignoreHistoryMergeTagChange={true}
+			ignoreSelectionChange={true}
 		/>
 	);
 }

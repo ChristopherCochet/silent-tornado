@@ -1,6 +1,8 @@
 "use client";
 
+import { PageHeading } from "@/app/(components)/PageHeading";
 import { Submission } from "@/interfaces/Submission";
+import Stack from "@mui/material/Stack";
 import SubmissionsTable from "./SubmissionsTable";
 
 type Props = {
@@ -10,7 +12,15 @@ type Props = {
 const SubmissionsPage = (props: Props) => {
 	const { submissions } = props;
 
-	return <SubmissionsTable submissions={submissions} />;
+	return (
+		<Stack spacing={1}>
+			<PageHeading
+				title="Submissions"
+				description="The submissions of the users for the quiz is displayed here."
+			/>
+			<SubmissionsTable submissions={submissions} />;
+		</Stack>
+	);
 };
 
 export default SubmissionsPage;
