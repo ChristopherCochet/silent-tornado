@@ -75,14 +75,19 @@ const EditIntroductionCard = (props: Props) => {
 			}
 		>
 			<Stack spacing={1}>
-				{quiz.showCompanyLogo && companyLogo && (
-					<Box
-						sx={{
-							...config.image.sizes.logo,
-							position: "relative",
-							alignSelf: "center",
-						}}
-					>
+				<Box
+					sx={{
+						...config.image.sizes.logo,
+						position: "relative",
+						alignSelf: "center",
+						borderRadius: 1,
+						overflow: "hidden",
+						...(!(quiz.showCompanyLogo && companyLogo) && {
+							border: "1px solid",
+						}),
+					}}
+				>
+					{quiz.showCompanyLogo && companyLogo && (
 						<Image
 							src={companyLogo}
 							alt="Company logo"
@@ -91,8 +96,8 @@ const EditIntroductionCard = (props: Props) => {
 								objectFit: "cover",
 							}}
 						/>
-					</Box>
-				)}
+					)}
+				</Box>
 				<Box sx={{ alignSelf: "center" }}>
 					<SwitchController
 						control={control}
