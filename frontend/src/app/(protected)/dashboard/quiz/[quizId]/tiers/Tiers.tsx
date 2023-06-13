@@ -3,6 +3,7 @@ import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { SliderRangeController } from "@/app/(components)/(input)/SliderRangeController";
 import Tabs from "@/app/(components)/(tabs)/Tabs";
 import { useNavigation } from "@/hooks/navigation";
+import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
 import Card from "@mui/material/Card";
@@ -31,6 +32,8 @@ export const Tiers = (props: Props) => {
 	const [_isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
+	const { showSuccessSnackbar } = useSnackbar();
+
 	const defaultValues = {
 		...quiz,
 		cutoffRange: [quiz.lowMediumCutoff || 20, quiz.mediumHighCutoff || 80],
@@ -48,6 +51,7 @@ export const Tiers = (props: Props) => {
 				mediumHighCutoff,
 				...rest,
 			});
+			showSuccessSnackbar("Your changes have been saved.");
 			startTransition(() => {
 				router.refresh();
 			});

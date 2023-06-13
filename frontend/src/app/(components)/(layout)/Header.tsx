@@ -29,8 +29,6 @@ export function Header(props: HeaderProps) {
 	const backgroundColor = appBarColor;
 	const appBarContrastColor = theme.palette.getContrastText(appBarColor);
 
-	console.log(appBarContrastColor);
-
 	return (
 		<>
 			<ColoredAppBar

@@ -1,5 +1,6 @@
 "use client";
 import { useCopyToClipboard } from "@/hooks/copyToClipboard";
+import { useSnackbar } from "@/hooks/snackbar";
 import ContentCopy from "@mui/icons-material/ContentCopy";
 import IconButton, { type IconButtonProps } from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
@@ -14,9 +15,11 @@ export default function CopyToClipboardButton(
 ) {
 	const { text, tooltipTitle = "Copy code to clipboard", ...rest } = props;
 	const copy = useCopyToClipboard();
+	const { showSuccessSnackbar } = useSnackbar();
 
-	const handleCopyToClipboard = async () => {
+	const handleCopyToClipboard = () => {
 		copy(text);
+		showSuccessSnackbar("Copied to clipboard!");
 	};
 
 	return (

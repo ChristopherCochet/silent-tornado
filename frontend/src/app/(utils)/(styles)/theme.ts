@@ -21,7 +21,6 @@ let theme = createTheme({
 		fontFamily: mainFont.style.fontFamily,
 	},
 	palette: {
-		mode: "dark",
 		primary: {
 			main: colors.primary,
 		},
@@ -29,8 +28,8 @@ let theme = createTheme({
 			main: colors.secondary,
 		},
 		background: {
-			paper: colors.paperDark,
-			default: darken(colors.paperDark, 0.2),
+			paper: colors.paperLight,
+			default: darken(colors.paperLight, 0.05),
 		},
 		success: {
 			main: colors.success,
