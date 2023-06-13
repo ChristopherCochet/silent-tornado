@@ -78,11 +78,41 @@ const CompanySettings = (props: Props) => {
 						control={control}
 						name="name"
 						label="Company name"
+						required
+						helperText="The name of your company"
 					/>
 					<TextFieldController
 						control={control}
 						name="website"
 						label="Company website"
+						helperText="The website of your company"
+						controllerProps={{
+							rules: {
+								validate: {
+									url: (value) => {
+										if (value === "") {
+											return true;
+										}
+
+										if (
+											!value.startsWith("http://") &&
+											!value.startsWith("https://")
+										) {
+											return "Url should start with http:// or https://";
+										}
+										const urlRegex = new RegExp(
+											/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/
+										);
+
+										if (!urlRegex.test(value)) {
+											return "Invalid url";
+										}
+
+										return true;
+									},
+								},
+							},
+						}}
 					/>
 
 					<StyledDesktopImagePicker

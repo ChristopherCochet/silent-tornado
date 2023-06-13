@@ -1,7 +1,6 @@
 "use client";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
-import { findTier } from "@/utils/findTier";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import EmailIcon from "@mui/icons-material/Email";
 import ScoreboardIcon from "@mui/icons-material/Scoreboard";
@@ -27,7 +26,6 @@ type Props = {
 
 const SubmissionPreview = (props: Props) => {
 	const { quiz, submission } = props;
-	const tierExists = !!findTier(quiz, submission?.score || 0);
 
 	return (
 		<Stack spacing={2}>
