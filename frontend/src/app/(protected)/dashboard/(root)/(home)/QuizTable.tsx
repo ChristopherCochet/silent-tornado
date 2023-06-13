@@ -37,7 +37,7 @@ const QuizTable = (props: Props) => {
 
 	const isMutating = isDeleting || isPending;
 
-	const handleDelete = async () => {
+	const handleDeleteQuiz = async () => {
 		setIsDeleting(true);
 		await deleteQuiz(selectedRowID!);
 		setIsDeleting(false);
@@ -80,7 +80,7 @@ const QuizTable = (props: Props) => {
 							message="Are you sure you want to delete this quiz?"
 							open={deleteQuizDialogOpen}
 							onCancel={() => setDeleteQuizDialogOpen(false)}
-							onContinue={() => handleDelete()}
+							onContinue={() => handleDeleteQuiz()}
 							careful
 							waiting={isMutating}
 						/>
@@ -94,7 +94,6 @@ const QuizTable = (props: Props) => {
 		<DataTable
 			rows={quizzes}
 			columns={columns}
-			showToolbar
 			onRowClick={(params: GridRowParams<Quiz>) =>
 				router.push(`/dashboard/quiz/${params.row.id}`)
 			}
