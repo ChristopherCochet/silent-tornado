@@ -1,4 +1,7 @@
 import os
+
+from ..db.crud.user import get_user_by_id
+from ..db.crud.company import get_company_by_user_id
 from ..helpers.file import encode_file_to_base64
 from ..utils.email import send_mail, Attachment
 from ..db.schemas.answer import AnswerCreate
@@ -10,8 +13,8 @@ from ..db.crud.submission import (
     create_submission,
     delete_submission,
     get_submission_by_id,
-    get_submission_by_quiz_slug,
     get_all_submissions_by_quiz_slug,
+    get_all_submissions_this_month,
     update_submission,
 )
 from ..db import database
@@ -35,13 +38,24 @@ def create(
     create_submission_input: SubmissionCreate,
     db: Session = Depends(database.get_db),
 ):
-    db_questions = get_quiz_by_slug(
-        db, slug=create_submission_input.quiz_slug
-    ).questions
+    db_quiz = get_quiz_by_slug(db, slug=create_submission_input.quiz_slug)
+
+    if db_quiz is None:
+        raise HTTPException(status_code=404, detail="Quiz not found")
+
+    # Check if company submission cap is reached for this month
+    db_user = get_user_by_id(db, id=db_quiz.user_id)
+    db_company = get_company_by_user_id(db, user_id=db_user.id)
+    submissions_this_month = get_all_submissions_this_month(db=db, user_id=db_user.id)
+
+    if len(submissions_this_month) >= db_company.submissions_cap:
+        raise HTTPException(status_code=403, detail="Submission cap reached")
 
     db_submission = create_submission(
         db=db, create_submission_input=create_submission_input
     )
+    db_questions = db_quiz.questions
+
     # Create answers for submission
     for question in db_questions:
         # Create answer create input dict with question id and submission id

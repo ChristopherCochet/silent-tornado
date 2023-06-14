@@ -13,6 +13,7 @@ import {
 	uploadCompanyLogo,
 } from "@/services/company.client";
 import styled from "@emotion/styled";
+import { Alert } from "@mui/material";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
@@ -54,7 +55,7 @@ const CompanySettings = (props: Props) => {
 
 	const onSave = async (data) => {
 		try {
-			await updateCompany(company.id, data);
+			await updateCompany(data);
 			showSuccessSnackbar("Company settings updated");
 			startTransition(() => {
 				router.refresh();
@@ -77,6 +78,7 @@ const CompanySettings = (props: Props) => {
 				title="Company settings"
 				description="Update your company details here."
 			/>
+
 			<Card>
 				<CardHeader title="Company details" />
 				<CardContent>
@@ -121,6 +123,50 @@ const CompanySettings = (props: Props) => {
 								},
 							}}
 						/>
+
+						{company.quizzes_cap === 0 && (
+							<Alert severity="warning" variant="outlined">
+								You have reached your limit of quizzes. Please
+								delete some quizzes to create more.
+							</Alert>
+						)}
+						<TextFieldController
+							control={control}
+							name="quizzesCap"
+							label="Quiz cap"
+							type="number"
+							helperText="Number of quizzes left to create"
+							disabled
+							InputLabelProps={{
+								disabled: false,
+							}}
+							FormHelperTextProps={{
+								disabled: false,
+							}}
+						/>
+						{company.submissions_cap === 0 && (
+							<Alert severity="warning" variant="outlined">
+								You have reached your limit of submissions for
+								this month. You can either wait for the next
+								month or delete some submissions so that your
+								leads can submit more.
+							</Alert>
+						)}
+						<TextFieldController
+							control={control}
+							name="submissionsCap"
+							label="Submission cap"
+							type="number"
+							helperText="Number of submissions left for this month"
+							disabled
+							InputLabelProps={{
+								disabled: false,
+							}}
+							FormHelperTextProps={{
+								disabled: false,
+							}}
+						/>
+
 						<div>
 							<StyledDesktopImagePicker
 								imageUrl={company?.logoUrl}
@@ -134,16 +180,13 @@ const CompanySettings = (props: Props) => {
 										JSON.stringify(rest)
 									);
 									formData.append("logo", image, "image.png");
-									await uploadCompanyLogo(
-										company.id,
-										formData
-									);
+									await uploadCompanyLogo(formData);
 									startTransition(() => {
 										router.refresh();
 									});
 								}}
 								onDelete={async () => {
-									await deleteCompanyLogo(company.id);
+									await deleteCompanyLogo();
 									startTransition(() => {
 										router.refresh();
 									});

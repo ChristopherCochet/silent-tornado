@@ -1,7 +1,9 @@
-from sqlalchemy import and_
+from sqlalchemy import and_, func
 from sqlalchemy.orm import Session
 import uuid
+from datetime import datetime
 
+from ..crud.quiz import get_all_quizzes_by_user
 from .. import models
 from ..schemas.submission import SubmissionCreate, SubmissionUpdate
 
@@ -59,3 +61,25 @@ def delete_submission(db: Session, id: uuid.UUID):
         print(f"Submission {db_submission.id} deleted successfully")
         return True
     return False
+
+
+def get_all_submissions_this_month(db: Session, user_id: uuid.UUID):
+    quizzes = get_all_quizzes_by_user(db, user_id=user_id)
+
+    def is_this_month(date):
+        now = datetime.now()
+        current_month = now.month
+        current_year = now.year
+        month = func.extract("month", date)
+        year = func.extract("year", date)
+        return and_(month == current_month, year == current_year)
+
+    return (
+        db.query(models.Submission)
+        .filter(
+            models.Submission.quiz_slug.in_([quiz.slug for quiz in quizzes]),
+            is_this_month(models.Submission.created_at),
+            models.Submission.submitted_date != None,
+        )
+        .all()
+    )

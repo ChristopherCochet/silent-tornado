@@ -3,12 +3,11 @@
 import { Company } from "@/interfaces/Company";
 
 export const updateCompany = async (
-	companyId: string,
 	data: Partial<Company>
 ): Promise<Company> => {
 	try {
 		const response = await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}`,
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company`,
 			{
 				body: JSON.stringify({
 					...data,
@@ -28,12 +27,11 @@ export const updateCompany = async (
 };
 
 export const uploadCompanyLogo = async (
-	companyId: string,
 	formData: FormData
 ): Promise<Company> => {
 	try {
 		const response = await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/logo`,
 			{
 				body: formData,
 				method: "POST",
@@ -47,12 +45,10 @@ export const uploadCompanyLogo = async (
 	}
 };
 
-export const deleteCompanyLogo = async (
-	companyId: string
-): Promise<Company> => {
+export const deleteCompanyLogo = async (): Promise<Company> => {
 	try {
 		const response = await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/${companyId}/logo`,
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company/logo`,
 			{
 				method: "DELETE",
 				credentials: "include",
