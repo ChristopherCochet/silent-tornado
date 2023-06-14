@@ -2,13 +2,13 @@ import { getMe } from "@/services/auth";
 import { getQuizById } from "@/services/quiz";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import EditQuestionStepper from "./(question)/EditQuestionStepper";
+import QuizPage from "./QuizPage";
 
 export const metadata: Metadata = {
 	title: "Quiz Home",
 };
 
-export default async function QuizPage({ params }) {
+export default async function QuizHomePage({ params }) {
 	const { quizId } = params;
 
 	const quiz = await getQuizById(quizId);
@@ -17,5 +17,5 @@ export default async function QuizPage({ params }) {
 		notFound();
 	}
 
-	return <EditQuestionStepper quiz={quiz} me={me} />;
+	return <QuizPage quiz={quiz} me={me} />;
 }

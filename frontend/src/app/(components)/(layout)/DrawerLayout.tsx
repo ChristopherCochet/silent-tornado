@@ -59,7 +59,7 @@ const StyledBox = styled(Box)(({ theme }) => ({
 	},
 
 	[`& .${classes.contentPadding}`]: {
-		padding: theme.spacing(2),
+		padding: theme.spacing(1),
 	},
 
 	[`& .${classes.content}`]: {

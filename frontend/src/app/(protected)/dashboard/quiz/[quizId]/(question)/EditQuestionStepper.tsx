@@ -3,7 +3,6 @@
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { User } from "@/interfaces/User";
-import Stack from "@mui/material/Stack";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import EditIntroductionCard from "./EditIntroductionCard";
@@ -42,7 +41,7 @@ const EditQuestionStepper = (props: Props) => {
 	const totalSteps = questions.length + 1;
 
 	return (
-		<Stack spacing={2}>
+		<>
 			{quiz?.backgroundImageUrl && (
 				<Image
 					src={quiz?.backgroundImageUrl!}
@@ -72,7 +71,7 @@ const EditQuestionStepper = (props: Props) => {
 					totalSteps={totalSteps}
 				/>
 			)}
-		</Stack>
+		</>
 	);
 };
 

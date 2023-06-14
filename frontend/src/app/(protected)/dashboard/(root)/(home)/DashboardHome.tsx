@@ -19,7 +19,6 @@ export const DashboardHome = (props: Props) => {
 
 	return (
 		<Stack spacing={1}>
-			{/* <QuizTable quizzes={quizzes} /> */}
 			<PageHeading
 				title="Quizzes"
 				description="The quizzes you have created are displayed here."
