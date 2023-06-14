@@ -15,6 +15,7 @@ const LoadingSpinner = () => {
 				py: 8,
 				bgcolor: "rgba(255, 255, 255, 0.8)", // Add this line to add a semi-transparent background
 				borderRadius: 2,
+				width: "100%",
 			}}
 		>
 			<Stack spacing={2} alignItems="center">

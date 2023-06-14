@@ -16,28 +16,29 @@ type Props = {
 
 const QuizCompletedCard = (props: Props) => {
 	return (
-		<Card>
+		<Card
+			sx={(theme) => ({
+				[theme.breakpoints.up("sm")]: {
+					width: "70%",
+				},
+				width: "100%",
+			})}
+		>
 			<CardContent>
 				<Stack spacing={2} alignItems="center">
-					<Stack alignItems="center">
-						<Typography variant="h5">
-							Congrats, you have completed the quiz!
-						</Typography>
-						<Typography>
-							Thank you for participating. We have sent you an
-							email with your results.
-						</Typography>
-					</Stack>
-
 					<Box
-						sx={{
-							width: 490,
-							height: 320,
+						sx={(theme) => ({
+							[theme.breakpoints.up("sm")]: {
+								width: "120px",
+								height: "120px",
+							},
+							width: "100px",
+							height: "100px",
 							position: "relative",
-						}}
+						})}
 					>
 						<Image
-							src="/images/backgrounds/success.webp"
+							src="/images/icons/check-yes.svg"
 							alt={"Quiz completed"}
 							fill
 							style={{
@@ -45,6 +46,15 @@ const QuizCompletedCard = (props: Props) => {
 							}}
 						/>
 					</Box>
+					<Stack alignItems="center" spacing={2}>
+						<Typography variant="h5" textAlign="center">
+							Congrats, you have completed the quiz!
+						</Typography>
+						<Typography textAlign="center">
+							Thank you for participating. We have sent you an
+							email with your results.
+						</Typography>
+					</Stack>
 				</Stack>
 			</CardContent>
 		</Card>

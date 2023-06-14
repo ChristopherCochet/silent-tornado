@@ -2,7 +2,7 @@
 import { Submission } from "@/interfaces/Submission";
 
 export const createSubmissionForQuiz = async (
-	quizId: string
+	quizSlug: string
 ): Promise<Submission> => {
 	try {
 		const response = await fetch(
@@ -10,7 +10,7 @@ export const createSubmissionForQuiz = async (
 			{
 				method: "POST",
 				body: JSON.stringify({
-					quizId,
+					quizSlug,
 				}),
 				headers: {
 					"Content-Type": "application/json",

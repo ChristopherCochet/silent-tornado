@@ -13,7 +13,7 @@ import { useEffect, useState } from "react";
 function useSubmission(quiz: Quiz): Submission | undefined {
 	const router = useNavigation();
 	const [submissionId, setSubmissionId] = useLocalStorage(
-		`submissionId-${quiz.slug}`,
+		`submission-${quiz.slug}`,
 		""
 	);
 
@@ -25,7 +25,7 @@ function useSubmission(quiz: Quiz): Submission | undefined {
 		async function createAndRetrieveSubmission() {
 			// Create a new submission if there is no submissionId in localStorage
 			if (!submissionId) {
-				const newSubmission = await createSubmissionForQuiz(quiz?.id);
+				const newSubmission = await createSubmissionForQuiz(quiz?.slug);
 				setSubmissionId(newSubmission?.id?.toString());
 				setSubmission(newSubmission);
 			} else {

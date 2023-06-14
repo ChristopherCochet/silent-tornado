@@ -27,6 +27,8 @@ class Company(Base):
     stripe_customer_id = Column(String, nullable=True)
     api_key = Column(String, nullable=True)
     api_secret = Column(String, nullable=True)
+    quizzes_cap = Column(Integer, nullable=True, default=5)
+    submissions_cap = Column(Integer, nullable=True, default=10)
 
 
 class Quiz(Base):
@@ -76,7 +78,7 @@ class Submission(Base):
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     email = Column(String)
-    quiz_id = Column(UUID(as_uuid=True), ForeignKey("quizzes.id"))
+    quiz_slug = Column(String, ForeignKey("quizzes.slug"))
     score = Column(Integer)
     submitted_date = Column(DateTime, nullable=True)
 
@@ -99,7 +101,7 @@ Index("users_company_id_idx", User.company_id)
 Index("quizzes_user_id_idx", Quiz.user_id)
 
 # Index for Submission table on quiz_id column
-Index("submissions_quiz_id_idx", Submission.quiz_id)
+Index("submissions_quiz_slug_idx", Submission.quiz_slug)
 
 # Index for Submission table on email column
 Index("submissions_email_idx", Submission.email)

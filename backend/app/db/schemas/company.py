@@ -11,6 +11,8 @@ class CompanyBase(BaseModel):
     stripe_customer_id: str = None
     api_key: str = None
     api_secret: str = None
+    quizzes_cap: int = 5
+    submissions_cap: int = 10
 
 
 class CompanyCreate(BaseModel):

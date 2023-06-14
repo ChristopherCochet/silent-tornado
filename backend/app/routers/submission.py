@@ -4,13 +4,14 @@ from ..utils.email import send_mail, Attachment
 from ..db.schemas.answer import AnswerCreate
 from ..helpers.submission import compute_submission_score, generate_tier_pdf
 from ..db.crud.answer import create_answer
-from ..db.crud.quiz import get_quiz_by_id
+from ..db.crud.quiz import get_all_quizzes_by_user, get_quiz_by_id, get_quiz_by_slug
 from ..dependencies.security import get_current_user
 from ..db.crud.submission import (
     create_submission,
     delete_submission,
     get_submission_by_id,
-    get_submissions_by_quiz_id,
+    get_submission_by_quiz_slug,
+    get_all_submissions_by_quiz_slug,
     update_submission,
 )
 from ..db import database
@@ -34,7 +35,9 @@ def create(
     create_submission_input: SubmissionCreate,
     db: Session = Depends(database.get_db),
 ):
-    db_questions = get_quiz_by_id(db, id=create_submission_input.quiz_id).questions
+    db_questions = get_quiz_by_slug(
+        db, slug=create_submission_input.quiz_slug
+    ).questions
 
     db_submission = create_submission(
         db=db, create_submission_input=create_submission_input
@@ -57,11 +60,11 @@ def get_all_by_quiz_id(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, id=quiz_id)
+    db_quiz = get_quiz_by_id(db, id=quiz_id, user_id=current_user.id)
     if db_quiz.user_id != current_user.id:
         raise HTTPException(status_code=403, detail="Forbidden")
 
-    return get_submissions_by_quiz_id(db, quiz_id=quiz_id)
+    return get_all_submissions_by_quiz_slug(db, quiz_slug=db_quiz.slug)
 
 
 @router.get("/{id}", response_model=Submission)
@@ -76,8 +79,8 @@ def get(
 
 
 @router.put("/{id}", response_model=Submission)
-def submit_quiz(
-    id: UUID,
+def submit(
+    id: str,
     update_submission_input: SubmissionUpdate,
     db: Session = Depends(database.get_db),
 ):
@@ -131,7 +134,13 @@ def delete(
     current_user: User = Depends(get_current_user),
 ):
     db_submission = get_submission_by_id(db, id=id)
+
     if db_submission is None:
         raise HTTPException(status_code=404, detail="Submission not found")
+
+    db_quizzes = get_all_quizzes_by_user(db, user_id=current_user.id)
+    if db_submission.quiz_slug not in [quiz.slug for quiz in db_quizzes]:
+        raise HTTPException(status_code=403, detail="Forbidden")
+
     delete_submission(db, id=id)
     return {"status": 200, "message": "Submission deleted"}

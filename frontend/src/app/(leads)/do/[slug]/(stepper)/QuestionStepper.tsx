@@ -43,9 +43,16 @@ const QuestionStepper = (props: Props) => {
 	const totalSteps = questions.length + 1;
 
 	return (
-		<Stack spacing={2}>
+		<>
 			{activeStep === 0 && (
-				<Card>
+				<Card
+					sx={(theme) => ({
+						[theme.breakpoints.up("sm")]: {
+							width: "70%",
+						},
+						width: "100%",
+					})}
+				>
 					<CardHeader title={quiz.title} />
 					<CardContent>
 						<Stack spacing={2} alignItems="center">
@@ -72,6 +79,16 @@ const QuestionStepper = (props: Props) => {
 					activeStep={activeStep}
 					setActiveStep={handleStepChange}
 					totalSteps={totalSteps}
+					cardProps={{
+						sx(theme) {
+							return {
+								[theme.breakpoints.up("sm")]: {
+									width: "70%",
+								},
+								width: "100%",
+							};
+						},
+					}}
 				>
 					<QuestionPreview
 						question={questions[activeStep - 1]}
@@ -89,7 +106,7 @@ const QuestionStepper = (props: Props) => {
 					handleStepChange={handleStepChange}
 				/>
 			)}
-		</Stack>
+		</>
 	);
 };
 

@@ -5,8 +5,15 @@ from .. import models
 from ..schemas.quiz import QuizCreate, QuizUpdate
 
 
-def get_quiz_by_id(db: Session, id: UUID):
-    return db.query(models.Quiz).filter(models.Quiz.id == id).first()
+def get_quiz_by_id(db: Session, id: UUID, user_id: UUID):
+    # Check if the quiz belongs to the user
+    db_user = db.query(models.User).filter(models.User.id == user_id).first()
+    db_quiz = db.query(models.Quiz).filter(models.Quiz.id == id).first()
+
+    if db_quiz.user_id != db_user.id:
+        raise Exception("You do not have permission to view this quiz")
+
+    return db_quiz
 
 
 def get_quiz_by_slug(db: Session, slug: str):
@@ -33,20 +40,38 @@ def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100):
 
 
 def create_quiz(db: Session, quiz_create_input: QuizCreate, user_id: UUID):
+    # Check if the user has reached their quiz cap
+    db_user = db.query(models.User).filter(models.User.id == user_id).first()
+    db_company = (
+        db.query(models.Company).filter(models.Company.id == db_user.company_id).first()
+    )
+    if len(db_user.quizzes) >= db_company.quizzes_cap:
+        raise Exception("You have reached your quiz cap")
+
     db_quiz = models.Quiz(**quiz_create_input.dict(), user_id=user_id)
     # Generate a slug for the quiz
     db_quiz.slug = (
         f"{quiz_create_input.title.lower().replace(' ', '_')}_{uuid4().hex[:6]}"
     )
     db.add(db_quiz)
+    # Reduce the user's quiz cap by 1
+    db_company.quizzes_cap -= 1
+
     db.commit()
     db.refresh(db_quiz)
+    db.refresh(db_company)
     print(f"Quiz {db_quiz.id} created successfully")
     return db_quiz
 
 
-def update_quiz(db: Session, id: UUID, quiz_update_input: QuizUpdate):
-    db_quiz = get_quiz_by_id(db, id=id)
+def update_quiz(db: Session, id: UUID, quiz_update_input: QuizUpdate, user_id: UUID):
+    # Check if quiz belongs to user
+    db_user = db.query(models.User).filter(models.User.id == user_id).first()
+    db_quiz = get_quiz_by_id(db, id=id, user_id=user_id)
+
+    if db_quiz.user_id != db_user.id:
+        raise Exception("You do not have permission to update this quiz")
+
     for attr, value in quiz_update_input.dict(exclude_unset=True).items():
         setattr(db_quiz, attr, value)
     db.commit()
@@ -55,9 +80,22 @@ def update_quiz(db: Session, id: UUID, quiz_update_input: QuizUpdate):
     return db_quiz
 
 
-def delete_quiz(db: Session, id: UUID):
-    db_quiz = get_quiz_by_id(db, id=id)
+def delete_quiz(db: Session, id: UUID, user_id: UUID):
+    # Check if quiz belongs to user
+    db_user = db.query(models.User).filter(models.User.id == user_id).first()
+    db_quiz = get_quiz_by_id(db, id=id, user_id=user_id)
+
+    if db_quiz.user_id != db_user.id:
+        raise Exception("You do not have permission to delete this quiz")
+
+    # Increase the user's quiz cap by 1
+    db_company = (
+        db.query(models.Company).filter(models.Company.id == db_user.company_id).first()
+    )
+    db_company.quizzes_cap += 1
+
     db.delete(db_quiz)
     db.commit()
+    db.refresh(db_company)
     print(f"Quiz {db_quiz.id} deleted successfully")
     return db_quiz

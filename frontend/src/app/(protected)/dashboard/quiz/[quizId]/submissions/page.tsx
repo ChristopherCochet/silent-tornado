@@ -6,8 +6,17 @@ export const metadata: Metadata = {
 	title: "Submissions",
 };
 
-const Submissions = async ({ params }) => {
-	const { quizId } = params;
+interface Props {
+	params: {
+		quizId: string;
+	};
+}
+
+const Submissions = async (props: Props) => {
+	const {
+		params: { quizId },
+	} = props;
+
 	const submissions = await getSubmissionsByQuizId(quizId);
 
 	return <SubmissionsPage submissions={submissions} />;

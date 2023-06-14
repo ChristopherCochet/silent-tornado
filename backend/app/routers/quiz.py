@@ -43,8 +43,9 @@ async def get_all_by_user(
 async def get(
     id: UUID,
     db: Session = Depends(database.get_db),
+    current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, id=id)
+    db_quiz = get_quiz_by_id(db, id=id, user_id=current_user.id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
     return db_quiz
@@ -79,7 +80,7 @@ async def update(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, id=id)
+    db_quiz = get_quiz_by_id(db, id=id, user_id=current_user.id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
     update_quiz(db, id=id, quiz_update_input=quiz_update_input)
@@ -92,10 +93,10 @@ async def delete(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, id=id)
+    db_quiz = get_quiz_by_id(db, id=id, user_id=current_user.id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
-    delete_quiz(db, id)
+    delete_quiz(db, id, user_id=current_user.id)
     return {"status": 200, "message": f"Quiz {id} deleted successfully"}
 
 
@@ -107,7 +108,7 @@ def upload_background_image(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, id=id)
+    db_quiz = get_quiz_by_id(db, id=id, user_id=current_user.id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
 
@@ -138,7 +139,7 @@ def delete_background_image(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, id=id)
+    db_quiz = get_quiz_by_id(db, id=id, user_id=current_user.id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
 

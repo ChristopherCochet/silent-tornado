@@ -1,7 +1,7 @@
 "use client";
 
 import Box from "@mui/material/Box";
-import Card from "@mui/material/Card";
+import Card, { CardProps } from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
@@ -17,6 +17,7 @@ type StepperCardProps = ActiveStepProps & {
 	leftAction?: ReactNode;
 	rightAction?: ReactNode;
 	hideProgressBar?: boolean;
+	cardProps?: CardProps;
 };
 
 const StepperCard = (props: StepperCardProps) => {
@@ -41,9 +42,10 @@ const StepperCard = (props: StepperCardProps) => {
 			/>
 		),
 		hideProgressBar = false,
+		cardProps,
 	} = props;
 	return (
-		<Card>
+		<Card {...cardProps}>
 			<CardHeader title={title} />
 			<CardContent>{children}</CardContent>
 			<CardActions>

@@ -16,7 +16,7 @@ const QuizPage = (props: Props) => {
 		<Stack spacing={1}>
 			<PageHeading
 				title="Quiz home"
-				description="This is the quiz home page"
+				description="This is the quiz home page. You can update the quiz introduction page and add questions here. The stepper below is a preview of the quiz."
 			/>
 			<EditQuestionStepper quiz={quiz} me={me} />
 		</Stack>

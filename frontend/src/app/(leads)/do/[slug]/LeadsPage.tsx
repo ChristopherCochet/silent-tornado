@@ -2,6 +2,7 @@
 
 import LoadingSpinner from "@/app/(components)/LoadingSpinner";
 import { Quiz } from "@/interfaces/Quiz";
+import Box from "@mui/material/Box";
 import QuestionStepper from "./(stepper)/QuestionStepper";
 import QuizCompletedCard from "./(stepper)/QuizCompletedCard";
 import useSubmission from "./useSubmission";
@@ -16,7 +17,18 @@ const LeadsPage = (props: LeadsPageProps) => {
 	const submission = useSubmission(quiz);
 
 	if (!submission) {
-		return <LoadingSpinner />;
+		return (
+			<Box
+				sx={(theme) => ({
+					[theme.breakpoints.up("sm")]: {
+						width: "70%",
+					},
+					width: "100%",
+				})}
+			>
+				<LoadingSpinner />
+			</Box>
+		);
 	}
 
 	if (submission?.submittedDate) {

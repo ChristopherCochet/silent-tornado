@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from ..helpers.generate_pdf import generate_pdf
-from ..db.crud.quiz import get_quiz_by_id
+from ..db.crud.quiz import get_quiz_by_slug
 from ..db.models import Submission
 from ..db.crud.question_option import (
     get_question_option_by_id,
@@ -39,7 +39,7 @@ def compute_submission_score(db: Session, submission: Submission):
 
 
 def generate_tier_pdf(db: Session, submission: Submission):
-    db_quiz = get_quiz_by_id(db, id=submission.quiz_id)
+    db_quiz = get_quiz_by_slug(db, slug=submission.quiz_slug)
     low_medium_cutoff, medium_high_cutoff = (
         db_quiz.low_medium_cutoff,
         db_quiz.medium_high_cutoff,

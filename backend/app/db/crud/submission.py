@@ -10,12 +10,18 @@ def get_submission_by_id(db: Session, id: uuid.UUID):
     return db.query(models.Submission).filter(models.Submission.id == id).first()
 
 
-def get_submissions_by_quiz_id(db: Session, quiz_id: uuid.UUID):
+def get_submission_by_quiz_slug(db: Session, slug: str):
+    return (
+        db.query(models.Submission).filter(models.Submission.quiz_slug == slug).first()
+    )
+
+
+def get_all_submissions_by_quiz_slug(db: Session, quiz_slug: str):
     return (
         db.query(models.Submission)
         .filter(
             and_(
-                models.Submission.quiz_id == quiz_id,
+                models.Submission.quiz_slug == quiz_slug,
                 models.Submission.submitted_date != None,
             )
         )
@@ -25,7 +31,7 @@ def get_submissions_by_quiz_id(db: Session, quiz_id: uuid.UUID):
 
 
 def create_submission(db: Session, create_submission_input: SubmissionCreate):
-    db_submission = models.Submission(quiz_id=create_submission_input.quiz_id)
+    db_submission = models.Submission(quiz_slug=create_submission_input.quiz_slug)
     db.add(db_submission)
     db.commit()
     db.refresh(db_submission)

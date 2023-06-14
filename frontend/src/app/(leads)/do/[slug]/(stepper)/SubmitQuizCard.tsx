@@ -75,6 +75,16 @@ const SubmitQuizCard = (props: Props) => {
 					Submit
 				</LoadingButton>
 			}
+			cardProps={{
+				sx(theme) {
+					return {
+						[theme.breakpoints.up("sm")]: {
+							width: "70%",
+						},
+						width: "100%",
+					};
+				},
+			}}
 		>
 			<form id={"submit-quiz-form"} onSubmit={handleSubmit(onSubmit)}>
 				<Stack spacing={1}>

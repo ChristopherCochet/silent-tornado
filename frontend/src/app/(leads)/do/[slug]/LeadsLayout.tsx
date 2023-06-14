@@ -40,7 +40,9 @@ const LeadsLayout = (props: Props) => {
 			)}
 			<Container
 				sx={{
-					py: 4,
+					py: 8,
+					display: "flex",
+					justifyContent: "center",
 				}}
 			>
 				{children}

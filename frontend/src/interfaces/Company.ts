@@ -5,4 +5,6 @@ export interface Company extends Base {
 	website: string;
 	logoUrl: string;
 	stripeCustomerId: string;
+	quizzes_cap: number;
+	submissions_cap: number;
 }

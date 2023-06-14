@@ -18,7 +18,7 @@ const SubmissionsPage = (props: Props) => {
 				title="Submissions"
 				description="The submissions of the users for the quiz is displayed here."
 			/>
-			<SubmissionsTable submissions={submissions} />;
+			<SubmissionsTable submissions={submissions} />
 		</Stack>
 	);
 };

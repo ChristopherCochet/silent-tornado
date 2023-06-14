@@ -6,13 +6,15 @@ from uuid import UUID
 
 
 class SubmissionBase(BaseModel):
-    quiz_id: UUID
+    quiz_slug: str
     email: str = None
     submitted_date: datetime = None
     score: int = None
 
 
-class SubmissionCreate(SubmissionBase):
+class SubmissionCreate(BaseModel):
+    quiz_slug: str
+
     class Config:
         alias_generator = camelize
         allow_population_by_field_name = True
