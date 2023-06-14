@@ -15,10 +15,10 @@ import {
 	uploadQuizBackground,
 } from "@/services/quiz.client";
 import styled from "@emotion/styled";
-import { FormHelperText } from "@mui/material";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
+import FormHelperText from "@mui/material/FormHelperText";
 import Stack from "@mui/material/Stack";
 import { useTransition } from "react";
 

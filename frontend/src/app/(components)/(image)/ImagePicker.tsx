@@ -301,7 +301,10 @@ export function ImagePicker(props: ImagePickerProps) {
 				>
 					<AddAPhotoIcon
 						className={classes.placeholderIcon}
-						style={{ color: getThemeColor() }}
+						sx={{
+							color: getThemeColor(),
+							mr: 1,
+						}}
 					/>
 					{placeholderText && (
 						<Typography
@@ -310,7 +313,9 @@ export function ImagePicker(props: ImagePickerProps) {
 								classes.placeholderText,
 								propsClasses?.placeholderText
 							)}
-							style={{ color: getThemeColor() }}
+							sx={{
+								color: getThemeColor(),
+							}}
 						>
 							{placeholderText}
 						</Typography>

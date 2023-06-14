@@ -12,7 +12,7 @@ const DashboardLayout = (props: Props) => {
 	const { children, me } = props;
 
 	return (
-		<DrawerLayout me={me} component={DashboardSidebar}>
+		<DrawerLayout me={me} component={DashboardSidebar} menuProps={{ me }}>
 			{children}
 		</DrawerLayout>
 	);

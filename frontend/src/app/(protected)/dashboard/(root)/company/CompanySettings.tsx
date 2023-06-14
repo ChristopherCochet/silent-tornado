@@ -16,6 +16,7 @@ import styled from "@emotion/styled";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
+import FormHelperText from "@mui/material/FormHelperText";
 import Stack from "@mui/material/Stack";
 import { useState, useTransition } from "react";
 
@@ -120,35 +121,49 @@ const CompanySettings = (props: Props) => {
 								},
 							}}
 						/>
+						<div>
+							<StyledDesktopImagePicker
+								imageUrl={company?.logoUrl}
+								placeholderText={"Upload company logo"}
+								onPickImage={async (image, crop) => {
+									const { unit, ...rest } = crop;
 
-						<StyledDesktopImagePicker
-							imageUrl={company?.logoUrl}
-							placeholderText={"Upload company logo"}
-							onPickImage={async (image, crop) => {
-								const { unit, ...rest } = crop;
-
-								const formData = new FormData();
-								formData.append("crop", JSON.stringify(rest));
-								formData.append("logo", image, "image.png");
-								await uploadCompanyLogo(company.id, formData);
-								startTransition(() => {
-									router.refresh();
-								});
-							}}
-							onDelete={async () => {
-								await deleteCompanyLogo(company.id);
-								startTransition(() => {
-									router.refresh();
-								});
-							}}
-							classes={{
-								placeholder: classes.placeholder,
-							}}
-							aspectRatio={aspectRatio}
-							style={{
-								...config.image.sizes.logo,
-							}}
-						/>
+									const formData = new FormData();
+									formData.append(
+										"crop",
+										JSON.stringify(rest)
+									);
+									formData.append("logo", image, "image.png");
+									await uploadCompanyLogo(
+										company.id,
+										formData
+									);
+									startTransition(() => {
+										router.refresh();
+									});
+								}}
+								onDelete={async () => {
+									await deleteCompanyLogo(company.id);
+									startTransition(() => {
+										router.refresh();
+									});
+								}}
+								classes={{
+									placeholder: classes.placeholder,
+								}}
+								aspectRatio={aspectRatio}
+								style={{
+									...config.image.sizes.logo,
+								}}
+							/>
+							<FormHelperText
+								sx={{
+									marginX: "14px",
+								}}
+							>
+								The logo of your company
+							</FormHelperText>
+						</div>
 					</Stack>
 				</CardContent>
 			</Card>
