@@ -1,5 +1,5 @@
 import { Quiz } from "@/interfaces/Quiz";
-import Grid from "@mui/material/Grid";
+import Stack from "@mui/material/Stack";
 import QuizCard from "./QuizCard";
 
 type Props = {
@@ -10,15 +10,14 @@ const QuizContainer = (props: Props) => {
 	const { quizzes = [] } = props;
 
 	return (
-		<Grid container spacing={1}>
+		<Stack
+			direction={{ xs: "column", md: "row" }}
+			spacing={{ xs: 1, sm: 2 }}
+		>
 			{quizzes.map((quiz) => {
-				return (
-					<Grid key={quiz.id} item xs={12} md={6} lg={4}>
-						<QuizCard quiz={quiz} />
-					</Grid>
-				);
+				return <QuizCard key={quiz.id} quiz={quiz} />;
 			})}
-		</Grid>
+		</Stack>
 	);
 };
 

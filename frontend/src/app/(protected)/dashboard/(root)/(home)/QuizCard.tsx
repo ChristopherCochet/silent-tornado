@@ -19,7 +19,11 @@ const QuizCard = (props: Props) => {
 	const { quiz } = props;
 	const router = useNavigation();
 	return (
-		<Card>
+		<Card
+			sx={{
+				width: { xs: "100%", lg: "33%" },
+			}}
+		>
 			<CardActionArea
 				onClick={() => router.push(`/dashboard/quiz/${quiz.id}`)}
 			>
