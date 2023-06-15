@@ -63,20 +63,27 @@ const EditQuestionOptionListItem = (props: Props) => {
 				pl: 0,
 			}}
 		>
-			<Stack direction="row" spacing={1} alignItems="center">
+			<Stack
+				direction="row"
+				spacing={1}
+				alignItems="center"
+				sx={{ width: "70%" }}
+			>
 				<TextFieldController
 					control={control}
 					name="text"
 					label="Option text"
 					required
-					size="small"
+					fullWidth
 				/>
 				<SelectController
 					control={control}
 					name="score"
 					label="Score"
 					type="number"
-					size="small"
+					sx={{
+						minWidth: "70px",
+					}}
 				>
 					{Array.from({ length: 6 }, (_, i) => (
 						<MenuItem key={i} value={i}>

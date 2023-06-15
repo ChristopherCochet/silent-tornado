@@ -69,7 +69,9 @@ export function SelectController<
 								<OutlinedInput notched label={label} />
 							) : undefined
 						}
-						style={{ minWidth: 200 }}
+						sx={{
+							minWidth: "100px",
+						}}
 						{...rest}
 					/>
 				</FormControl>
