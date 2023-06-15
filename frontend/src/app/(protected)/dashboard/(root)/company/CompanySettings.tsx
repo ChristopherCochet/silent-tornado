@@ -124,7 +124,7 @@ const CompanySettings = (props: Props) => {
 							}}
 						/>
 
-						{company.quizzes_cap === 0 && (
+						{company.quizzesCap === 0 && (
 							<Alert severity="warning" variant="outlined">
 								You have reached your limit of quizzes. Please
 								delete some quizzes to create more.
@@ -144,7 +144,7 @@ const CompanySettings = (props: Props) => {
 								disabled: false,
 							}}
 						/>
-						{company.submissions_cap === 0 && (
+						{company.submissionsCap === 0 && (
 							<Alert severity="warning" variant="outlined">
 								You have reached your limit of submissions for
 								this month. You can either wait for the next

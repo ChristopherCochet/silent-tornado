@@ -2,7 +2,6 @@ import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Paper, { PaperProps } from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
-import { Theme } from "@mui/material/styles";
 import isString from "lodash/isString";
 import { ReactNode } from "react";
 
@@ -11,9 +10,6 @@ export interface PageHeadingProps extends PaperProps {
 	index?: number;
 	title?: string;
 	description?: string | ReactNode;
-	editableTitle?: string | ReactNode;
-	editableSubheader?: string | ReactNode;
-	readOnly?: boolean;
 }
 
 export function PageHeading(props: PageHeadingProps) {
@@ -22,18 +18,11 @@ export function PageHeading(props: PageHeadingProps) {
 		index,
 		title,
 		description,
-		editableTitle,
-		editableSubheader,
 		variant = "outlined",
 		square = true,
 		className,
 		...rest
 	} = props;
-
-	const editableStyles = {
-		marginLeft: (theme: Theme) =>
-			theme.spacing(6 * (index || 0)?.toString().length),
-	};
 
 	return (
 		<Paper
@@ -43,7 +32,6 @@ export function PageHeading(props: PageHeadingProps) {
 				paddingLeft: 2.5,
 				width: "100%",
 			}}
-			data-cy="pageHeading"
 			{...rest}
 		>
 			<Grid
@@ -76,25 +64,13 @@ export function PageHeading(props: PageHeadingProps) {
 					)}
 					{title && <Typography variant="h4">{title}</Typography>}
 					{description && isString(description) && (
-						<Typography>{description}</Typography>
+						<Typography
+							sx={{ color: (theme) => theme.palette.grey[600] }}
+						>
+							{description}
+						</Typography>
 					)}
 					{!isString(description) && <Box>{description}</Box>}
-					{editableTitle && isString(editableTitle) && (
-						<Typography variant="h4" sx={editableStyles}>
-							{editableTitle}
-						</Typography>
-					)}
-					{!isString(editableTitle) && (
-						<Box sx={editableStyles}>{editableTitle}</Box>
-					)}
-					{editableSubheader && isString(editableSubheader) && (
-						<Typography sx={editableStyles}>
-							{editableSubheader}
-						</Typography>
-					)}
-					{!isString(editableSubheader) && (
-						<Box sx={editableStyles}>{editableSubheader}</Box>
-					)}
 				</Grid>
 			</Grid>
 			<Box

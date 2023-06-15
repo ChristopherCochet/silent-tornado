@@ -2,48 +2,55 @@
 
 import { PageHeading } from "@/app/(components)/PageHeading";
 import { Quiz } from "@/interfaces/Quiz";
-import Box from "@mui/material/Box";
+import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
 import AddQuizButton from "./AddQuizButton";
+import DashboardQuizzesEmpty from "./DashboardQuizzesEmpty";
 import QuizContainer from "./QuizContainer";
 
 interface Props {
 	quizzes: Quiz[];
+	quizzesCap: number;
 }
 
 export const DashboardHome = (props: Props) => {
-	const { quizzes } = props;
+	const { quizzes, quizzesCap } = props;
 
-	const hasQuizzes = (quizzes || []).length > 0;
+	const hasQuizzes = quizzes && quizzes.length > 0;
+	const quizzesCapExceeded = quizzesCap === 0 && quizzes.length >= quizzesCap;
 
 	return (
-		<Stack spacing={1}>
+		<Stack
+			spacing={1}
+			sx={{
+				width: "100%",
+				height: "80vh",
+			}}
+		>
 			<PageHeading
 				title="Quizzes"
-				description="The quizzes you have created are displayed here."
+				description={`The quizzes you have created are displayed here. You have created ${
+					quizzes.length
+				} out of
+					${
+						quizzesCap + quizzes.length
+					} quizzes. If you exceed the limit, you will not be able to create more quizzes before you delete some.`}
 			/>
+
+			{quizzesCapExceeded && (
+				<Alert severity="warning" variant="outlined">
+					You have reached the maximum number of quizzes you can
+					create. Please delete some quizzes to create more.
+				</Alert>
+			)}
+
 			{hasQuizzes ? (
 				<>
 					<QuizContainer quizzes={quizzes} />
-					<AddQuizButton />
+					{!quizzesCapExceeded && <AddQuizButton size="large" />}
 				</>
 			) : (
-				<Box
-					display="flex"
-					alignItems="center"
-					justifyContent="center"
-					width="100%"
-					height="100%"
-				>
-					<Stack spacing={3} alignItems="center" textAlign="center">
-						<Typography variant="h5" color="text.secondary">
-							Welcome to Leadspotr! Create your first quiz to get
-							started.
-						</Typography>
-						<AddQuizButton size="large" />
-					</Stack>
-				</Box>
+				<DashboardQuizzesEmpty />
 			)}
 		</Stack>
 	);
