@@ -1,6 +1,6 @@
 "use client";
 
-import { CardProps } from "@mui/material";
+import { CardProps } from "@mui/material/Card";
 import { Controller } from "react-hook-form";
 import LexicalRichTextInput from "./(lexical)/LexicalRichTextInput";
 

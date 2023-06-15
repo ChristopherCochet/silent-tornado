@@ -5,10 +5,9 @@ import { useNavigation } from "@/hooks/navigation";
 import { Submission } from "@/interfaces/Submission";
 import { deleteSubmission } from "@/services/submission.client";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { IconButton } from "@mui/material";
+import IconButton from "@mui/material/IconButton";
 import Skeleton from "@mui/material/Skeleton";
 import { GridColDef, GridRowParams } from "@mui/x-data-grid";
-
 import dynamic from "next/dynamic";
 import { useState, useTransition } from "react";
 

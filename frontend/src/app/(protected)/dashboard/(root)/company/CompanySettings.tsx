@@ -14,7 +14,10 @@ import {
 	uploadCompanyLogo,
 } from "@/services/company.client";
 import styled from "@emotion/styled";
-import { Alert } from "@mui/material";
+import ChevronLeft from "@mui/icons-material/ChevronLeft";
+import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
@@ -79,7 +82,15 @@ const CompanySettings = (props: Props) => {
 				title="Company settings"
 				description="Update your company details here."
 			/>
-
+			<Box>
+				<Button
+					startIcon={<ChevronLeft />}
+					color="inherit"
+					onClick={() => router.push("/dashboard")}
+				>
+					Home
+				</Button>
+			</Box>
 			<Card>
 				<CardHeader title="Company details" />
 				<CardContent>

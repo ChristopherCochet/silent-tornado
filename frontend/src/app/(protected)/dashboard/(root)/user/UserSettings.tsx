@@ -7,6 +7,9 @@ import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { User } from "@/interfaces/User";
 import { updateMe } from "@/services/user.client";
+import ChevronLeft from "@mui/icons-material/ChevronLeft";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
@@ -52,6 +55,15 @@ const UserSettings = (props: Props) => {
 				description="Update your personal details here.
 					Note that you cannot change your email address."
 			/>
+			<Box>
+				<Button
+					startIcon={<ChevronLeft />}
+					color="inherit"
+					onClick={() => router.push("/dashboard")}
+				>
+					Home
+				</Button>
+			</Box>
 			<Card>
 				<CardHeader title="Personal details" />
 				<CardContent>
