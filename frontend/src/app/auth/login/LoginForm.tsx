@@ -1,6 +1,7 @@
 "use client";
 
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
+import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { LoginInput, login } from "@/services/auth.client";
 import LoadingButton from "@mui/lab/LoadingButton";
@@ -14,12 +15,17 @@ import { useForm } from "react-hook-form";
 import LoginFormSuccess from "./LoginFormSuccess";
 
 export default function LoginForm() {
+	const router = useNavigation();
+
 	const {
 		control,
 		handleSubmit,
 		formState: { isValid },
 	} = useForm<Partial<LoginInput>>({
 		mode: "onChange",
+		defaultValues: {
+			email: router.searchParams.get("email")?.toString() || "",
+		},
 	});
 
 	const [isLoading, setIsLoading] = useState(false);
@@ -38,6 +44,7 @@ export default function LoginForm() {
 				showErrorSnackbar(
 					"No account found with this email. Please sign up first!"
 				);
+				router.push("/auth/signup?email=" + data.email);
 			} else {
 				showErrorSnackbar(
 					"Something went wrong, please try again later"
@@ -51,21 +58,6 @@ export default function LoginForm() {
 
 	return (
 		<Grid container component="main" sx={{ height: "100vh" }}>
-			<Grid
-				item
-				xs={false}
-				md={7}
-				sx={{
-					backgroundImage: "url(/images/backgrounds/login.webp)",
-					backgroundRepeat: "no-repeat",
-					backgroundColor: (t) =>
-						t.palette.mode === "light"
-							? t.palette.grey[50]
-							: t.palette.grey[900],
-					backgroundSize: "cover",
-					backgroundPosition: "center",
-				}}
-			/>
 			<Grid
 				item
 				xs={12}
@@ -149,6 +141,21 @@ export default function LoginForm() {
 					</Box>
 				)}
 			</Grid>
+			<Grid
+				item
+				xs={false}
+				md={7}
+				sx={{
+					backgroundImage: "url(/images/backgrounds/login.webp)",
+					backgroundRepeat: "no-repeat",
+					backgroundColor: (t) =>
+						t.palette.mode === "light"
+							? t.palette.grey[50]
+							: t.palette.grey[900],
+					backgroundSize: "cover",
+					backgroundPosition: "center",
+				}}
+			/>
 		</Grid>
 	);
 }

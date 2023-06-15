@@ -2,6 +2,7 @@
 
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { SignUpInput, signUp } from "@/services/auth.client";
 import LoadingButton from "@mui/lab/LoadingButton";
@@ -16,6 +17,8 @@ import { useForm } from "react-hook-form";
 import SignUpFormSuccess from "./SignupFormSuccess";
 
 export default function SignupForm() {
+	const router = useNavigation();
+
 	const {
 		control,
 		handleSubmit,
@@ -23,7 +26,7 @@ export default function SignupForm() {
 	} = useForm<Partial<SignUpInput>>({
 		mode: "onChange",
 		defaultValues: {
-			email: "",
+			email: router.searchParams.get("email")?.toString() || "",
 			name: "",
 			companyName: "",
 		},
@@ -41,7 +44,10 @@ export default function SignupForm() {
 			if (response.status === 200) {
 				setIsSuccess(true);
 			} else if (response.status === 409) {
-				showErrorSnackbar("An account already exists with this email.");
+				showErrorSnackbar(
+					"An account already exists with this email. Please sign in!"
+				);
+				router.push("/auth/login?email=" + data.email);
 			} else {
 				showErrorSnackbar("Something went wrong. Please try again.");
 			}
@@ -53,20 +59,6 @@ export default function SignupForm() {
 
 	return (
 		<Grid container component="main" sx={{ height: "100vh" }}>
-			<Grid
-				item
-				xs={false}
-				md={7}
-				sx={{
-					backgroundImage: "url(/images/backgrounds/register.webp)",
-					backgroundRepeat: "no-repeat",
-					backgroundColor: (t) =>
-						t.palette.mode === "light"
-							? t.palette.grey[50]
-							: t.palette.grey[900],
-					backgroundSize: "cover",
-				}}
-			/>
 			<Grid
 				item
 				xs={12}
@@ -176,6 +168,20 @@ export default function SignupForm() {
 					</Box>
 				)}
 			</Grid>
+			<Grid
+				item
+				xs={false}
+				md={7}
+				sx={{
+					backgroundImage: "url(/images/backgrounds/register.webp)",
+					backgroundRepeat: "no-repeat",
+					backgroundColor: (t) =>
+						t.palette.mode === "light"
+							? t.palette.grey[50]
+							: t.palette.grey[900],
+					backgroundSize: "cover",
+				}}
+			/>
 		</Grid>
 	);
 }

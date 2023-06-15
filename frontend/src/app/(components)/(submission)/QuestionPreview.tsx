@@ -27,7 +27,7 @@ const QuestionPreview = (props: Props) => {
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
-	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+	const { showErrorSnackbar } = useSnackbar();
 
 	const [value, setValue] = useDerivedStateValue(
 		(submission?.answers || [])
@@ -49,7 +49,6 @@ const QuestionPreview = (props: Props) => {
 				questionId: question.id,
 				questionOptionId: (event.target as HTMLInputElement).value,
 			});
-			showSuccessSnackbar("Answer updated successfully");
 			startTransition(() => router.refresh());
 		} catch (error) {
 			showErrorSnackbar("Failed to update answer");

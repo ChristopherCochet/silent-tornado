@@ -10,9 +10,9 @@ export default function RootLayout(props: RootLayoutProps) {
 	const { children } = props;
 	return (
 		<html lang="en" className={mainFont.className}>
-			<Providers>
-				<body>{children}</body>
-			</Providers>
+			<body>
+				<Providers>{children}</Providers>
+			</body>
 		</html>
 	);
 }
