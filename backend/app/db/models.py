@@ -63,7 +63,7 @@ class Question(Base):
     __tablename__ = "questions"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    text = Column(String)
+    text = Column(String, nullable=True)
     quiz_id = Column(UUID(as_uuid=True), ForeignKey("quizzes.id"))
 
     options = relationship(
@@ -77,7 +77,7 @@ class QuestionOption(Base):
     __tablename__ = "question_options"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    text = Column(String)
+    text = Column(String, nullable=True)
     score = Column(Integer)
     question_id = Column(UUID(as_uuid=True), ForeignKey("questions.id"))
 

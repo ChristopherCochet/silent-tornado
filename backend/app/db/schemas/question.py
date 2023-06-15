@@ -6,7 +6,7 @@ from .question_option import QuestionOption
 
 
 class QuestionBase(BaseModel):
-    text: str
+    text: str = None
 
 
 class QuestionCreate(QuestionBase):

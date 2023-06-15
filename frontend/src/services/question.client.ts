@@ -2,7 +2,6 @@ import { Question } from "@/interfaces/Question";
 
 interface addQuestionOptions {
 	quizId: string;
-	text: string;
 }
 
 export const addQuestion = async (

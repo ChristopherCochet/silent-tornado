@@ -42,7 +42,7 @@ def create(
 
     for i in range(4):
         default_question_option = QuestionOptionCreate(
-            question_id=db_question.id, text=f"Option {i+1}", score=0
+            question_id=db_question.id, text="", score=0
         )
 
         create_question_option(
