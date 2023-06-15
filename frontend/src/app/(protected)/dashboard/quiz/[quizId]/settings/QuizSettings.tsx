@@ -3,7 +3,6 @@
 import { ImagePicker } from "@/app/(components)/(image)/ImagePicker";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
-import CopyToClipboardButton from "@/app/(components)/CopyToClipboardButton";
 import { PageHeading } from "@/app/(components)/PageHeading";
 import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
@@ -89,21 +88,6 @@ export const QuizSettings = (props: Props) => {
 							label="Title"
 							required
 							helperText="This is the title of your quiz"
-						/>
-						<TextFieldController
-							control={control}
-							name="slug"
-							label="Slug"
-							disabled
-							InputProps={{
-								endAdornment: (
-									<CopyToClipboardButton text={quiz.slug} />
-								),
-							}}
-							FormHelperTextProps={{
-								disabled: false,
-							}}
-							helperText="This is the unchangeable slug of you quiz. It identifies your quiz in the URL."
 						/>
 						<div>
 							<StyledDesktopImagePicker

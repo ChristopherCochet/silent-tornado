@@ -7,6 +7,7 @@ import { Submission } from "@/interfaces/Submission";
 import { submitQuiz } from "@/services/submission.client";
 import Send from "@mui/icons-material/Send";
 import LoadingButton from "@mui/lab/LoadingButton";
+import { Typography } from "@mui/material";
 import Stack from "@mui/material/Stack";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
@@ -20,13 +21,7 @@ type Props = {
 };
 
 const SubmitQuizCard = (props: Props) => {
-	const {
-		submission,
-		activeStep,
-		setActiveStep,
-		totalSteps,
-		handleStepChange,
-	} = props;
+	const { submission, activeStep, totalSteps, handleStepChange } = props;
 
 	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
@@ -53,7 +48,7 @@ const SubmitQuizCard = (props: Props) => {
 	};
 	return (
 		<StepperCard
-			title={"Submit Quiz"}
+			title={"Your report is ready!"}
 			activeStep={activeStep}
 			setActiveStep={handleStepChange}
 			totalSteps={totalSteps}
@@ -70,9 +65,9 @@ const SubmitQuizCard = (props: Props) => {
 					type="submit"
 					variant="contained"
 					startIcon={<Send />}
-					form={"submit-quiz-form"}
+					form={"send-report-form"}
 				>
-					Submit
+					Send report
 				</LoadingButton>
 			}
 			cardProps={{
@@ -86,8 +81,12 @@ const SubmitQuizCard = (props: Props) => {
 				},
 			}}
 		>
-			<form id={"submit-quiz-form"} onSubmit={handleSubmit(onSubmit)}>
+			<form id={"send-report-form"} onSubmit={handleSubmit(onSubmit)}>
 				<Stack spacing={1}>
+					<Typography>
+						Enter your email address to see how you did and get a
+						customized report of your answers.
+					</Typography>
 					<EmailAddressController
 						control={control}
 						name="email"

@@ -7,14 +7,12 @@ import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { updateQuestionOption } from "@/services/questionOptions.client";
-import Delete from "@mui/icons-material/Delete";
 import Box from "@mui/material/Box";
-import IconButton from "@mui/material/IconButton";
 import ListItem from "@mui/material/ListItem";
 import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import { useState, useTransition } from "react";
-import DeleteQuestionOptionWarningDialog from "./DeleteQuestionOptionWarningDialog";
+import DeleteQuestionOptionButton from "./DeleteQuestionOptionButton";
 
 type Props = {
 	option: QuestionOption;
@@ -24,7 +22,6 @@ const EditQuestionOptionListItem = (props: Props) => {
 	const { option } = props;
 
 	const [hovered, setHovered] = useState(false);
-	const [deleteOptionDialogOpen, setDeleteOptionDialogOpen] = useState(false);
 
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
@@ -92,15 +89,8 @@ const EditQuestionOptionListItem = (props: Props) => {
 						visibility: hovered ? "visible" : "hidden",
 					}}
 				>
-					<IconButton onClick={() => setDeleteOptionDialogOpen(true)}>
-						<Delete />
-					</IconButton>
+					<DeleteQuestionOptionButton option={option} />
 				</Box>
-				<DeleteQuestionOptionWarningDialog
-					open={deleteOptionDialogOpen}
-					onClose={() => setDeleteOptionDialogOpen(false)}
-					option={option}
-				/>
 			</Stack>
 		</ListItem>
 	);
