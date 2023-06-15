@@ -82,8 +82,8 @@ const SubmitQuizCard = (props: Props) => {
 			}}
 		>
 			<form id={"send-report-form"} onSubmit={handleSubmit(onSubmit)}>
-				<Stack spacing={1}>
-					<Typography>
+				<Stack spacing={2}>
+					<Typography gutterBottom>
 						Enter your email address to see how you did and get a
 						customized report of your answers.
 					</Typography>

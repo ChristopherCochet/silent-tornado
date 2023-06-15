@@ -1,19 +1,16 @@
 "use client";
 
-import useDerivedStateValue from "@/hooks/derivedState";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
+import { Answer } from "@/interfaces/Answer";
 import { Question } from "@/interfaces/Question";
 import { Submission } from "@/interfaces/Submission";
 import { updateAnswer } from "@/services/answer.client";
-import Box from "@mui/material/Box";
-import FormControl from "@mui/material/FormControl";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Radio from "@mui/material/Radio";
-import RadioGroup from "@mui/material/RadioGroup";
+import List from "@mui/material/List";
+import ListItemButton from "@mui/material/ListItemButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { ChangeEvent, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 
 type Props = {
 	question: Question;
@@ -27,27 +24,25 @@ const QuestionPreview = (props: Props) => {
 	const [isPending, startTransition] = useTransition();
 	const router = useNavigation();
 
-	const { showErrorSnackbar } = useSnackbar();
-
-	const [value, setValue] = useDerivedStateValue(
-		(submission?.answers || [])
-			.find((answer) => answer?.questionId === question?.id)
-			?.questionOptionId?.toString() || "",
-		[question, submission]
+	const [answer, setAnswer] = useState<Partial<Answer | undefined>>(
+		(submission?.answers || []).find(
+			(answer) => answer.questionId === question.id
+		)
 	);
 
-	const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
-		if (readOnly) return;
+	const { showErrorSnackbar } = useSnackbar();
 
-		setValue((event.target as HTMLInputElement).value);
+	const handleChange = async (questionOptionId: string) => {
+		if (readOnly || !!answer?.questionOptionId) return;
 		try {
+			setAnswer({ ...answer, questionOptionId });
 			await updateAnswer({
 				id: (submission?.answers || []).find(
 					(answer) => answer.questionId === question.id
 				)?.id,
 				submissionId: submission.id,
 				questionId: question.id,
-				questionOptionId: (event.target as HTMLInputElement).value,
+				questionOptionId,
 			});
 			startTransition(() => router.refresh());
 		} catch (error) {
@@ -55,55 +50,58 @@ const QuestionPreview = (props: Props) => {
 		}
 	};
 
+	useEffect(() => {
+		setAnswer(
+			(submission?.answers || []).find(
+				(answer) => answer.questionId === question.id
+			)
+		);
+	}, [question.id]);
+
 	return (
 		<Stack spacing={1}>
 			<Typography>{question?.text || ""}</Typography>
-			<FormControl fullWidth>
-				<RadioGroup
-					aria-labelledby="demo-controlled-radio-buttons-group"
-					name="controlled-radio-buttons-group"
-					value={value}
-					onChange={handleChange}
-					sx={{
-						width: "100%",
-					}}
-				>
-					{(question?.options || []).map((option) => {
-						return (
-							<FormControlLabel
-								key={option?.id}
-								value={option?.id}
-								control={
-									<Radio
-										sx={{
-											cursor: readOnly
-												? "default"
-												: "pointer",
-										}}
-										disableRipple
-										color="secondary"
-									/>
-								}
-								label={
-									<Box
-										sx={{
-											display: "flex",
-											width: "100%",
-										}}
-									>
-										<Typography>
-											{option?.text || ""}
-										</Typography>{" "}
-									</Box>
-								}
-								sx={{
-									cursor: readOnly ? "default" : "pointer",
-								}}
-							/>
-						);
-					})}
-				</RadioGroup>
-			</FormControl>
+
+			<List>
+				{(question?.options || []).map((option) => {
+					return (
+						<ListItemButton
+							key={option.id}
+							sx={{
+								border: (theme) =>
+									`1px solid ${theme.palette.divider}`,
+								borderRadius: (theme) =>
+									`${theme.shape.borderRadius}px`,
+								mb: 1,
+								...(!!answer?.questionOptionId && {
+									"&:hover": {
+										bgcolor: (theme) =>
+											option.id ===
+											answer?.questionOptionId
+												? theme.palette.primary.main
+												: "transparent",
+									},
+									cursor: "default",
+								}),
+								...(option.id === answer?.questionOptionId && {
+									bgcolor: (theme) =>
+										theme.palette.primary.main,
+									color: (theme) =>
+										theme.palette.primary.contrastText,
+								}),
+							}}
+							onClick={async () => await handleChange(option.id)}
+							disableRipple={
+								readOnly ||
+								isPending ||
+								!!answer?.questionOptionId
+							}
+						>
+							{option?.text || ""}
+						</ListItemButton>
+					);
+				})}
+			</List>
 		</Stack>
 	);
 };
