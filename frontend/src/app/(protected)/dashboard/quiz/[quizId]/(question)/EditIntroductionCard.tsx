@@ -4,18 +4,15 @@ import { SwitchController } from "@/app/(components)/(input)/SwitchController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
-import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
 import Box from "@mui/material/Box";
-import Skeleton from "@mui/material/Skeleton";
 import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import Image from "next/image";
 import { useState, useTransition } from "react";
 import AddQuestionButton from "./AddQuestionButton";
+import QuizCompanyLogoContainer from "./QuizCompanyLogoContainer";
 
 type Props = {
 	quiz: Quiz;
@@ -43,9 +40,9 @@ const EditIntroductionCard = (props: Props) => {
 			setIsLoading(true);
 			await updateQuiz(quiz.id, data);
 			setIsLoading(false);
-			showSuccessSnackbar("Quiz updated successfully");
 			startTransition(() => {
 				router.refresh();
+				showSuccessSnackbar("Quiz updated successfully");
 			});
 		} catch (error) {
 			showErrorSnackbar("Failed to update quiz");
@@ -85,61 +82,18 @@ const EditIntroductionCard = (props: Props) => {
 			<Stack spacing={1}>
 				{companyLogo && (
 					<>
-						<Box
-							sx={{
-								...config.image.sizes.logo,
-								position: "relative",
-								alignSelf: "center",
-								borderRadius: 2,
-								overflow: "hidden",
-								...(!quiz?.showCompanyLogo && {
-									border: "0.5px solid",
-								}),
-							}}
-						>
-							{isMutating ? (
-								<Skeleton
-									variant="rounded"
-									width="100%"
-									height="100%"
-								/>
-							) : quiz?.showCompanyLogo ? (
-								<Image
-									src={companyLogo}
-									alt="Company logo"
-									fill
-									style={{
-										objectFit: "cover",
-										overflow: "hidden",
-									}}
-								/>
-							) : (
-								<Box
-									sx={{
-										display: "flex",
-										justifyContent: "center",
-										alignItems: "center",
-										textAlign: "center",
-										height: "100%",
-									}}
-								>
-									<Typography
-										variant="body2"
-										color="text.secondary"
-									>
-										Check the switch below to show company
-										logo here
-									</Typography>
-								</Box>
-							)}
-						</Box>
+						<QuizCompanyLogoContainer
+							isLoading={isMutating}
+							companyLogo={companyLogo}
+							showCompanyLogo={quiz?.showCompanyLogo}
+						/>
 						<Box sx={{ alignSelf: "center" }}>
 							<SwitchController
 								control={control}
 								name="showCompanyLogo"
 								label="Show company logo"
 							/>
-						</Box>{" "}
+						</Box>
 					</>
 				)}
 
