@@ -3,7 +3,6 @@ import { Quiz } from "@/interfaces/Quiz";
 
 export interface CreateQuizInput {
 	title: string;
-	introduction: string;
 }
 
 export interface UpdateQuizInput extends Partial<CreateQuizInput> {}

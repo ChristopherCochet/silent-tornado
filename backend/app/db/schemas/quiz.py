@@ -21,7 +21,6 @@ class QuizBase(BaseModel):
 
 class QuizCreate(BaseModel):
     title: str = None
-    introduction: str = None
 
     class Config:
         alias_generator = camelize

@@ -31,7 +31,6 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 
 	const defaultValues: CreateQuizInput = {
 		title: "",
-		introduction: "",
 	};
 
 	const {
@@ -75,7 +74,7 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 				<DialogTitle>Create Quiz</DialogTitle>
 				<DialogContent>
 					<DialogContentText>
-						Please enter the title and introduction of the quiz.
+						Please enter the title of the quiz.
 					</DialogContentText>
 					<Stack spacing={1} mt={2}>
 						<TextFieldController
@@ -87,18 +86,6 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 							required
 							fullWidth
 							helperText="The title of the quiz"
-						/>
-						<TextFieldController
-							name="introduction"
-							label="Introduction"
-							variant="outlined"
-							placeholder="An introduction text that will be shown to the user before starting the quiz"
-							multiline
-							minRows={2}
-							control={control}
-							required
-							fullWidth
-							helperText="The introduction of the quiz"
 						/>
 					</Stack>
 				</DialogContent>
