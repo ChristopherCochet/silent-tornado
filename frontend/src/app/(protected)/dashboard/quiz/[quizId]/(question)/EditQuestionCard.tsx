@@ -10,7 +10,7 @@ import { Question } from "@/interfaces/Question";
 import { updateQuestion } from "@/services/question.client";
 import List from "@mui/material/List";
 import Stack from "@mui/material/Stack";
-import { useTransition } from "react";
+import { useEffect, useTransition } from "react";
 import AddQuestionOptionButton from "../(questionOptions)/AddQuestionOptionButton";
 import EditQuestionOptionListItem from "../(questionOptions)/EditQuestionOptionListItem";
 import AddQuestionButton from "./AddQuestionButton";
@@ -47,11 +47,15 @@ const EditQuestionCard = (props: Props) => {
 		}
 	};
 
-	const { control } = useAutosaveForm({
+	const { control, reset } = useAutosaveForm({
 		defaultValues,
 		onSave,
 		mode: "onChange",
 	});
+
+	useEffect(() => {
+		reset(defaultValues);
+	}, [question?.id]);
 
 	return (
 		<StepperCard
