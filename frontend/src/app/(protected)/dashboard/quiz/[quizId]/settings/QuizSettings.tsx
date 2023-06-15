@@ -21,6 +21,7 @@ import CardHeader from "@mui/material/CardHeader";
 import FormHelperText from "@mui/material/FormHelperText";
 import Stack from "@mui/material/Stack";
 import { useTransition } from "react";
+import { Tiers } from "./Tiers";
 
 type Props = {
 	quiz: Quiz;
@@ -153,6 +154,7 @@ export const QuizSettings = (props: Props) => {
 					</Stack>
 				</CardContent>
 			</Card>
+			<Tiers quiz={quiz} />
 		</Stack>
 	);
 };

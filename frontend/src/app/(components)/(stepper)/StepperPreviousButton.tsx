@@ -6,7 +6,7 @@ import { ActiveStepProps } from "./types";
 type StepperPreviousButtonProps = ButtonProps & ActiveStepProps;
 
 const StepperPreviousButton = (props: StepperPreviousButtonProps) => {
-	const { activeStep, setActiveStep, ...rest } = props;
+	const { activeStep, setActiveStep, totalSteps, ...rest } = props;
 
 	const handleClickPrevious = () => setActiveStep(activeStep - 1);
 

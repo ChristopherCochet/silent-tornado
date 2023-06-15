@@ -4,7 +4,6 @@ import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import SubmissionIcon from "@mui/icons-material/Assessment";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import TierIcon from "@mui/icons-material/FormatListNumbered";
 import PsychologyAltIcon from "@mui/icons-material/PsychologyAlt";
 import {
 	default as QuestionsIcon,
@@ -68,9 +67,7 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 					</ListItemIcon>
 					<ListItemText
 						disableTypography
-						primary={
-							<Typography variant="button">{"Back"}</Typography>
-						}
+						primary={<Typography variant="button">Home</Typography>}
 					/>
 				</ListItemButton>
 				<Divider />
@@ -81,16 +78,7 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 					<ListItemIcon>
 						<QuestionsIcon />
 					</ListItemIcon>
-					<ListItemText primary="Quiz" />
-				</ListItemButton>
-				<ListItemButton
-					selected={router.pathName === `${urlPrefix}/tiers`}
-					onClick={() => router.push(`${urlPrefix}/tiers`)}
-				>
-					<ListItemIcon>
-						<TierIcon />
-					</ListItemIcon>
-					<ListItemText primary="Tiers" />
+					<ListItemText primary="Questions" />
 				</ListItemButton>
 				<ListItemButton
 					selected={router.pathName === `${urlPrefix}/submissions`}
@@ -115,13 +103,13 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 			<List>
 				<Divider />
 				<ListItemButton
-					key="test-quiz"
+					key="do-quiz"
 					onClick={() => router.newTab(`/do/${quiz.slug}`)}
 				>
 					<ListItemIcon>
 						<PsychologyAltIcon />
 					</ListItemIcon>
-					<ListItemText primary="Test Quiz" />
+					<ListItemText primary="Do Quiz" />
 				</ListItemButton>
 			</List>
 		</>
