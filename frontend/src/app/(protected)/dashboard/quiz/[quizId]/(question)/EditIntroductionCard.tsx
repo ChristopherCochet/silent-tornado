@@ -33,7 +33,6 @@ const EditIntroductionCard = (props: Props) => {
 	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
 	const isMutating = isLoading || isPending;
-	const showCompanyLogo = quiz.showCompanyLogo && companyLogo;
 
 	const defaultValues = {
 		...quiz,
@@ -78,55 +77,62 @@ const EditIntroductionCard = (props: Props) => {
 						quizId={quiz.id}
 						size="medium"
 						variant="text"
+						onClickAdd={() => setActiveStep(1)}
 					/>
 				)
 			}
 		>
 			<Stack spacing={1}>
-				<Box
-					sx={{
-						...config.image.sizes.logo,
-						position: "relative",
-						alignSelf: "center",
-						borderRadius: 2,
-						overflow: "hidden",
-						...(!showCompanyLogo && {
-							border: "0.5px solid",
-						}),
-					}}
-				>
-					{isMutating ? (
-						<Skeleton
-							variant="rounded"
-							width="100%"
-							height="100%"
-						/>
-					) : showCompanyLogo ? (
-						<Image
-							src={companyLogo}
-							alt="Company logo"
-							fill
-							style={{
-								objectFit: "cover",
-								overflow: "hidden",
-							}}
-						/>
-					) : (
-						<Box
-							sx={{
-								display: "flex",
-								justifyContent: "center",
-								alignItems: "center",
-								textAlign: "center",
-								height: "100%",
-							}}
-						>
-							<Typography variant="body2" color="text.secondary">
-								Check the switch below to show company logo here
-							</Typography>
-						</Box>
-					)}
-				</Box>
+				{companyLogo && (
+					<Box
+						sx={{
+							...config.image.sizes.logo,
+							position: "relative",
+							alignSelf: "center",
+							borderRadius: 2,
+							overflow: "hidden",
+							...(!quiz?.showCompanyLogo && {
+								border: "0.5px solid",
+							}),
+						}}
+					>
+						{isMutating ? (
+							<Skeleton
+								variant="rounded"
+								width="100%"
+								height="100%"
+							/>
+						) : quiz?.showCompanyLogo ? (
+							<Image
+								src={companyLogo}
+								alt="Company logo"
+								fill
+								style={{
+									objectFit: "cover",
+									overflow: "hidden",
+								}}
+							/>
+						) : (
+							<Box
+								sx={{
+									display: "flex",
+									justifyContent: "center",
+									alignItems: "center",
+									textAlign: "center",
+									height: "100%",
+								}}
+							>
+								<Typography
+									variant="body2"
+									color="text.secondary"
+								>
+									Check the switch below to show company logo
+									here
+								</Typography>
+							</Box>
+						)}
+					</Box>
+				)}
 				<Box sx={{ alignSelf: "center" }}>
 					<SwitchController
 						control={control}

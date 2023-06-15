@@ -9,11 +9,11 @@ import { useState, useTransition } from "react";
 
 type Props = LoadingButtonProps & {
 	quizId: string;
+	onClickAdd?: () => void;
 };
 
 const AddQuestionButton = (props: Props) => {
-	const { quizId, ...rest } = props;
-
+	const { quizId, onClickAdd, ...rest } = props;
 	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
 
@@ -27,6 +27,7 @@ const AddQuestionButton = (props: Props) => {
 		setIsLoading(false);
 		startTransition(() => {
 			router.refresh();
+			if (onClickAdd) onClickAdd();
 		});
 	};
 
@@ -35,7 +36,9 @@ const AddQuestionButton = (props: Props) => {
 			<LoadingButton
 				variant="contained"
 				startIcon={<Add />}
-				onClick={handleClick}
+				onClick={() => {
+					handleClick();
+				}}
 				disabled={isMutating}
 				loading={isMutating}
 				{...rest}

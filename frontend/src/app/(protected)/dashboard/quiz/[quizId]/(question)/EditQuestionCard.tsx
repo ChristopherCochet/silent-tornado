@@ -64,6 +64,7 @@ const EditQuestionCard = (props: Props) => {
 					<AddQuestionButton
 						quizId={question?.quizId}
 						size="medium"
+						onClickAdd={() => setActiveStep(activeStep + 1)}
 					/>
 				) : (
 					<StepperNextButton
