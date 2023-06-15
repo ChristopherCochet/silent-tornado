@@ -13,6 +13,7 @@ import ListItem from "@mui/material/ListItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
+import { PageHeading } from "../PageHeading";
 import QuestionPreview from "./QuestionPreview";
 
 const CustomListItemIcon = styled(ListItemIcon)(({ theme }) => ({
@@ -28,10 +29,10 @@ const SubmissionPreview = (props: Props) => {
 	const { quiz, submission } = props;
 
 	return (
-		<Stack spacing={2}>
-			<Card>
-				<CardHeader title="Submission Details" />
-				<CardContent>
+		<Stack spacing={1}>
+			<PageHeading
+				title="Submission Details"
+				description={
 					<List dense>
 						<ListItem>
 							<CustomListItemIcon>
@@ -63,8 +64,8 @@ const SubmissionPreview = (props: Props) => {
 							/>
 						</ListItem>
 					</List>
-				</CardContent>
-			</Card>
+				}
+			/>
 
 			{submission?.answers?.map((answer, index) => (
 				<Card key={answer.id}>

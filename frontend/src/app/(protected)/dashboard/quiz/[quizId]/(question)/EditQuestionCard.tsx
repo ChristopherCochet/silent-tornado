@@ -24,7 +24,7 @@ type Props = {
 
 const EditQuestionCard = (props: Props) => {
 	const { question, activeStep, setActiveStep, totalSteps } = props;
-	const { text, options } = question;
+	const options = question?.options || [];
 
 	const [isPending, startTransition] = useTransition();
 	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
@@ -37,7 +37,7 @@ const EditQuestionCard = (props: Props) => {
 
 	const onSave = async (data: Partial<Question>) => {
 		try {
-			await updateQuestion(question.id, data);
+			await updateQuestion(question?.id, data);
 			showSuccessSnackbar("Question updated successfully");
 			startTransition(() => {
 				router.refresh();
@@ -61,7 +61,10 @@ const EditQuestionCard = (props: Props) => {
 			totalSteps={totalSteps}
 			rightAction={
 				activeStep === totalSteps - 1 ? (
-					<AddQuestionButton quizId={question.quizId} size="medium" />
+					<AddQuestionButton
+						quizId={question?.quizId}
+						size="medium"
+					/>
 				) : (
 					<StepperNextButton
 						activeStep={activeStep}

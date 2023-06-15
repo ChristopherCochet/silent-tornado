@@ -3,6 +3,7 @@ from sqlalchemy import Column, String, Boolean, ForeignKey, DateTime, Index, Int
 from sqlalchemy.orm import relationship, backref
 from .database import Base, engine
 from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.ext.orderinglist import ordering_list
 
 
 class User(Base):
@@ -14,7 +15,7 @@ class User(Base):
     company_id = Column(UUID(as_uuid=True), ForeignKey("companies.id"))
 
     company = relationship("Company", backref=backref("users"))
-    quizzes = relationship("Quiz", backref=backref("user"))
+    quizzes = relationship("Quiz", backref=backref("user"), order_by="Quiz.created_at")
 
 
 class Company(Base):
@@ -50,8 +51,12 @@ class Quiz(Base):
     low_medium_cutoff = Column(Integer, nullable=True, default=20)
     medium_high_cutoff = Column(Integer, nullable=True, default=80)
 
-    questions = relationship("Question", backref=backref("quiz"))
-    submissions = relationship("Submission", backref=backref("quiz"))
+    questions = relationship(
+        "Question", backref=backref("quiz"), order_by="Question.created_at"
+    )
+    submissions = relationship(
+        "Submission", backref=backref("quiz"), order_by="Submission.updated_at"
+    )
 
 
 class Question(Base):
@@ -61,7 +66,11 @@ class Question(Base):
     text = Column(String)
     quiz_id = Column(UUID(as_uuid=True), ForeignKey("quizzes.id"))
 
-    options = relationship("QuestionOption", backref=backref("question"))
+    options = relationship(
+        "QuestionOption",
+        backref=backref("question"),
+        order_by="QuestionOption.created_at",
+    )
 
 
 class QuestionOption(Base):

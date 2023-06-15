@@ -1,6 +1,7 @@
 "use client";
 import { ImagePicker } from "@/app/(components)/(image)/ImagePicker";
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
+import { NumberFieldController } from "@/app/(components)/(input)/NumberFieldController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { PageHeading } from "@/app/(components)/PageHeading";
 import { config } from "@/config";
@@ -130,11 +131,10 @@ const CompanySettings = (props: Props) => {
 								delete some quizzes to create more.
 							</Alert>
 						)}
-						<TextFieldController
+						<NumberFieldController
 							control={control}
 							name="quizzesCap"
 							label="Quiz cap"
-							type="number"
 							helperText="Number of quizzes left to create"
 							disabled
 							InputLabelProps={{
@@ -152,11 +152,10 @@ const CompanySettings = (props: Props) => {
 								leads can submit more.
 							</Alert>
 						)}
-						<TextFieldController
+						<NumberFieldController
 							control={control}
 							name="submissionsCap"
 							label="Submission cap"
-							type="number"
 							helperText="Number of submissions left for this month"
 							disabled
 							InputLabelProps={{

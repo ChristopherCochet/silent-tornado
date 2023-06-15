@@ -24,7 +24,7 @@ const AddQuestionOptionButton = (props: Props) => {
 
 	const handleClick = async () => {
 		setIsLoading(true);
-		await addQuestionOption(question.id);
+		await addQuestionOption(question?.id);
 		setIsLoading(false);
 		startTransition(() => {
 			router.refresh();

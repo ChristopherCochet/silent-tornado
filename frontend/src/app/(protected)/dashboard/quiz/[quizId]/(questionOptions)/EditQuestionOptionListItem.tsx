@@ -30,10 +30,6 @@ const EditQuestionOptionListItem = (props: Props) => {
 	const router = useNavigation();
 	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-	const defaultValues = {
-		...option,
-	};
-
 	const onSave = async (data: Partial<QuestionOption>) => {
 		try {
 			await updateQuestionOption(option.id, data);
@@ -46,8 +42,10 @@ const EditQuestionOptionListItem = (props: Props) => {
 		}
 	};
 
-	const { control } = useAutosaveForm({
-		defaultValues,
+	const { control } = useAutosaveForm<Partial<QuestionOption>>({
+		defaultValues: {
+			...option,
+		},
 		onSave,
 		mode: "onChange",
 	});
@@ -80,7 +78,6 @@ const EditQuestionOptionListItem = (props: Props) => {
 					control={control}
 					name="score"
 					label="Score"
-					required
 					type="number"
 					size="small"
 				>

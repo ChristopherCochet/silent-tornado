@@ -17,6 +17,8 @@ const EditQuestionStepper = (props: Props) => {
 	const { quiz, me } = props;
 	const { questions = [] } = quiz;
 
+	const totalSteps = questions.length + 1;
+
 	const [activeStep, setActiveStep] = useState(0);
 	const [activeQuestion, setActiveQuestion] = useState(
 		questions[activeStep - 1]
@@ -38,7 +40,9 @@ const EditQuestionStepper = (props: Props) => {
 		setActiveQuestion(questions[step - 1]);
 	}, [searchParams]);
 
-	const totalSteps = questions.length + 1;
+	useEffect(() => {
+		setActiveQuestion(questions[activeStep - 1]);
+	}, [activeStep, questions]);
 
 	return (
 		<>
