@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 from uuid import UUID, uuid4
 
+from ..crud.question import delete_question
 from .. import models
 from ..schemas.quiz import QuizCreate, QuizUpdate
 
@@ -88,13 +89,18 @@ def delete_quiz(db: Session, id: UUID, user_id: UUID):
     if db_quiz.user_id != db_user.id:
         raise Exception("You do not have permission to delete this quiz")
 
+    db.delete(db_quiz)
+    # Delete all questions associated with the quiz
+    db_questions = db.query(models.Question).filter(models.Question.quiz_id == id).all()
+    for db_question in db_questions:
+        delete_question(db, id=db_question.id)
+
     # Increase the user's quiz cap by 1
     db_company = (
         db.query(models.Company).filter(models.Company.id == db_user.company_id).first()
     )
     db_company.quizzes_cap += 1
 
-    db.delete(db_quiz)
     db.commit()
     db.refresh(db_company)
     print(f"Quiz {db_quiz.id} deleted successfully")

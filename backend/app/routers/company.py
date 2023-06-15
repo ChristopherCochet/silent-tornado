@@ -30,6 +30,16 @@ def get_company_by_user(
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
 
+    submissions_this_month = get_all_submissions_this_month(
+        db=db, user_id=current_user.id
+    )
+    db_company.submissions_cap = db_company.submissions_cap - len(
+        submissions_this_month
+    )
+
+    if db_company.submissions_cap < 0:
+        db_company.submissions_cap = 0
+
     return db_company
 
 

@@ -15,13 +15,6 @@ def get_company_by_user_id(db: Session, user_id: UUID = None):
     if not db_company:
         return None
 
-    submissions_this_month = get_all_submissions_this_month(db=db, user_id=user_id)
-    db_company.submissions_cap = db_company.submissions_cap - len(
-        submissions_this_month
-    )
-
-    if db_company.submissions_cap < 0:
-        db_company.submissions_cap = 0
     return db_company
 
 

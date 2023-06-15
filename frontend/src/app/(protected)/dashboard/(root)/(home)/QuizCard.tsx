@@ -1,7 +1,6 @@
 "use client";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
-import { ellipsis } from "@/utils/ellipsis";
 import EditIcon from "@mui/icons-material/Edit";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -39,14 +38,11 @@ const QuizCard = (props: Props) => {
 				/>
 				<CardContent
 					sx={{
-						height: 140,
+						height: 100,
 					}}
 				>
 					<Typography gutterBottom variant="h5" component="div">
 						{quiz.title}
-					</Typography>
-					<Typography variant="body2" color="text.secondary">
-						{ellipsis(quiz.introduction || "", 180)}
 					</Typography>
 				</CardContent>
 			</CardActionArea>

@@ -35,6 +35,12 @@ def update_question(
 def delete_question(db: Session, id: UUID):
     db_question = get_question_by_id(db, id=id)
     db.delete(db_question)
+    # Delete all question options associated with the question
+    db_question_options = db.query(models.QuestionOption).filter(
+        models.QuestionOption.question_id == id
+    )
+    for db_question_option in db_question_options:
+        db.delete(db_question_option)
     db.commit()
     print(f"Question {db_question.id} deleted successfully")
     return db_question

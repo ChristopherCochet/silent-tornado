@@ -84,62 +84,65 @@ const EditIntroductionCard = (props: Props) => {
 		>
 			<Stack spacing={1}>
 				{companyLogo && (
-					<Box
-						sx={{
-							...config.image.sizes.logo,
-							position: "relative",
-							alignSelf: "center",
-							borderRadius: 2,
-							overflow: "hidden",
-							...(!quiz?.showCompanyLogo && {
-								border: "0.5px solid",
-							}),
-						}}
-					>
-						{isMutating ? (
-							<Skeleton
-								variant="rounded"
-								width="100%"
-								height="100%"
-							/>
-						) : quiz?.showCompanyLogo ? (
-							<Image
-								src={companyLogo}
-								alt="Company logo"
-								fill
-								style={{
-									objectFit: "cover",
-									overflow: "hidden",
-								}}
-							/>
-						) : (
-							<Box
-								sx={{
-									display: "flex",
-									justifyContent: "center",
-									alignItems: "center",
-									textAlign: "center",
-									height: "100%",
-								}}
-							>
-								<Typography
-									variant="body2"
-									color="text.secondary"
+					<>
+						<Box
+							sx={{
+								...config.image.sizes.logo,
+								position: "relative",
+								alignSelf: "center",
+								borderRadius: 2,
+								overflow: "hidden",
+								...(!quiz?.showCompanyLogo && {
+									border: "0.5px solid",
+								}),
+							}}
+						>
+							{isMutating ? (
+								<Skeleton
+									variant="rounded"
+									width="100%"
+									height="100%"
+								/>
+							) : quiz?.showCompanyLogo ? (
+								<Image
+									src={companyLogo}
+									alt="Company logo"
+									fill
+									style={{
+										objectFit: "cover",
+										overflow: "hidden",
+									}}
+								/>
+							) : (
+								<Box
+									sx={{
+										display: "flex",
+										justifyContent: "center",
+										alignItems: "center",
+										textAlign: "center",
+										height: "100%",
+									}}
 								>
-									Check the switch below to show company logo
-									here
-								</Typography>
-							</Box>
-						)}
-					</Box>
+									<Typography
+										variant="body2"
+										color="text.secondary"
+									>
+										Check the switch below to show company
+										logo here
+									</Typography>
+								</Box>
+							)}
+						</Box>
+						<Box sx={{ alignSelf: "center" }}>
+							<SwitchController
+								control={control}
+								name="showCompanyLogo"
+								label="Show company logo"
+							/>
+						</Box>{" "}
+					</>
 				)}
-				<Box sx={{ alignSelf: "center" }}>
-					<SwitchController
-						control={control}
-						name="showCompanyLogo"
-						label="Show company logo"
-					/>
-				</Box>
+
 				<TextFieldController
 					control={control}
 					name="introduction"

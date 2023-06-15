@@ -83,7 +83,7 @@ async def update(
     db_quiz = get_quiz_by_id(db, id=id, user_id=current_user.id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
-    update_quiz(db, id=id, quiz_update_input=quiz_update_input)
+    update_quiz(db, id=id, quiz_update_input=quiz_update_input, user_id=current_user.id)
     return db_quiz
 
 
@@ -128,6 +128,7 @@ def upload_background_image(
         db,
         id=id,
         quiz_update_input=QuizUpdate(**update_data),
+        user_id=current_user.id,
     )
 
     return db_quiz
@@ -148,6 +149,8 @@ def delete_background_image(
 
     # Update the background_image_url of the quiz to None
     update_data = {"background_image_url": None}
-    db_quiz = update_quiz(db, id=id, quiz_update_input=QuizUpdate(**update_data))
+    db_quiz = update_quiz(
+        db, id=id, quiz_update_input=QuizUpdate(**update_data), user_id=current_user.id
+    )
 
     return db_quiz

@@ -56,7 +56,7 @@ const QuestionStepper = (props: Props) => {
 					<CardHeader title={quiz.title} />
 					<CardContent>
 						<Stack spacing={2} alignItems="center">
-							<Typography>{quiz.introduction}</Typography>
+							<Typography>{quiz?.introduction}</Typography>
 							<Box>
 								<Button
 									size="large"
