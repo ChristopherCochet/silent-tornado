@@ -8,7 +8,6 @@ import CardHeader from "@mui/material/CardHeader";
 import LinearProgress from "@mui/material/LinearProgress";
 import Typography from "@mui/material/Typography";
 import { ReactNode } from "react";
-import StepperNextButton from "./StepperNextButton";
 import { ActiveStepProps } from "./types";
 
 type StepperCardProps = ActiveStepProps & {
@@ -28,13 +27,7 @@ const StepperCard = (props: StepperCardProps) => {
 		title,
 		children,
 		leftAction = null,
-		rightAction = (
-			<StepperNextButton
-				activeStep={activeStep}
-				setActiveStep={setActiveStep}
-				totalSteps={totalSteps}
-			/>
-		),
+		rightAction = null,
 		hideProgressBar = false,
 		cardProps,
 	} = props;

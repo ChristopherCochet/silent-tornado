@@ -1,6 +1,7 @@
 "use client";
 
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
+import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import QuestionPreview from "@/app/(components)/(submission)/QuestionPreview";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
@@ -79,6 +80,20 @@ const QuestionStepper = (props: Props) => {
 					activeStep={activeStep}
 					setActiveStep={handleStepChange}
 					totalSteps={totalSteps}
+					rightAction={
+						<StepperNextButton
+							activeStep={activeStep}
+							setActiveStep={handleStepChange}
+							totalSteps={totalSteps}
+							disabled={
+								!(submission.answers || []).find(
+									(answer) =>
+										answer.questionId ===
+										questions[activeStep - 1].id
+								)
+							}
+						/>
+					}
 					cardProps={{
 						sx(theme) {
 							return {

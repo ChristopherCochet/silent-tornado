@@ -35,7 +35,6 @@ const QuestionPreview = (props: Props) => {
 	const handleChange = async (questionOptionId: string) => {
 		if (readOnly || !!answer?.questionOptionId) return;
 		try {
-			setAnswer({ ...answer, questionOptionId });
 			await updateAnswer({
 				id: (submission?.answers || []).find(
 					(answer) => answer.questionId === question.id
@@ -44,6 +43,7 @@ const QuestionPreview = (props: Props) => {
 				questionId: question.id,
 				questionOptionId,
 			});
+			setAnswer({ ...answer, questionOptionId });
 			startTransition(() => router.refresh());
 		} catch (error) {
 			showErrorSnackbar("Failed to update answer");
