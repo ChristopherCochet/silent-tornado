@@ -44,7 +44,7 @@ const QuestionNavigator = (props: QuestionNavigatorProps) => {
 					justifyContent: "center",
 				}}
 			>
-				<FormControl sx={{ minWidth: 180 }}>
+				<FormControl sx={{ minWidth: 220 }}>
 					<InputLabel id="question-navigator-label">Go to</InputLabel>
 					<Select
 						labelId="question-navigator-label"

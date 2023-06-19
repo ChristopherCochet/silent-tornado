@@ -68,6 +68,19 @@ export function SliderRangeController(props: SliderRangeControllerProps) {
 									Math.max(newValue[1], min + minDistance),
 								]);
 							}
+
+							// Prevents the slider from going to the minimum and maximum values
+							if (newValue[0] === 0 && newValue[1] === 100) {
+								return;
+							}
+
+							if (newValue[0] === 0) {
+								onChange([minDistance, newValue[1]]);
+							}
+
+							if (newValue[1] === 100) {
+								onChange([newValue[0], 100 - minDistance]);
+							}
 						}}
 						valueLabelDisplay="on"
 						size="medium"
