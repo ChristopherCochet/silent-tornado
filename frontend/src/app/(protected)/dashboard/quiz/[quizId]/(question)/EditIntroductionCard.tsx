@@ -2,16 +2,17 @@
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { SwitchController } from "@/app/(components)/(input)/SwitchController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
-import StepperCard from "@/app/(components)/(stepper)/StepperCard";
-import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
 import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardActions from "@mui/material/CardActions";
+import CardContent from "@mui/material/CardContent";
 import Stack from "@mui/material/Stack";
 import { useState, useTransition } from "react";
-import AddQuestionButton from "./AddQuestionButton";
+import QuestionNavigator from "./QuestionNavigator";
 import QuizCompanyLogoContainer from "./QuizCompanyLogoContainer";
 
 type Props = {
@@ -55,57 +56,44 @@ const EditIntroductionCard = (props: Props) => {
 		mode: "onChange",
 	});
 	return (
-		<StepperCard
-			title="Introduction"
-			activeStep={activeStep}
-			setActiveStep={setActiveStep}
-			totalSteps={totalSteps}
-			leftAction={null}
-			hideProgressBar
-			rightAction={
-				(quiz?.questions || []).length ? (
-					<StepperNextButton
-						activeStep={activeStep}
-						setActiveStep={setActiveStep}
-						totalSteps={totalSteps}
-					/>
-				) : (
-					<AddQuestionButton
-						quizId={quiz.id}
-						size="medium"
-						variant="text"
-						onClickAdd={() => setActiveStep(1)}
-					/>
-				)
-			}
-		>
-			<Stack spacing={1}>
-				{companyLogo && (
-					<>
-						<QuizCompanyLogoContainer
-							isLoading={isMutating}
-							companyLogo={companyLogo}
-							showCompanyLogo={quiz?.showCompanyLogo}
-						/>
-						<Box sx={{ alignSelf: "center" }}>
-							<SwitchController
-								control={control}
-								name="showCompanyLogo"
-								label="Show company logo"
-							/>
-						</Box>
-					</>
-				)}
-
-				<TextFieldController
-					control={control}
-					name="introduction"
-					label="Introduction"
-					multiline
-					minRows={4}
+		<Card>
+			<CardActions>
+				<QuestionNavigator
+					quiz={quiz}
+					activeStep={activeStep}
+					setActiveStep={setActiveStep}
+					totalSteps={totalSteps}
 				/>
-			</Stack>
-		</StepperCard>
+			</CardActions>
+			<CardContent>
+				<Stack spacing={1}>
+					{companyLogo && (
+						<>
+							<QuizCompanyLogoContainer
+								isLoading={isMutating}
+								companyLogo={companyLogo}
+								showCompanyLogo={quiz?.showCompanyLogo}
+							/>
+							<Box sx={{ alignSelf: "center" }}>
+								<SwitchController
+									control={control}
+									name="showCompanyLogo"
+									label="Show company logo"
+								/>
+							</Box>
+						</>
+					)}
+
+					<TextFieldController
+						control={control}
+						name="introduction"
+						label="Introduction"
+						multiline
+						minRows={4}
+					/>
+				</Stack>
+			</CardContent>
+		</Card>
 	);
 };
 

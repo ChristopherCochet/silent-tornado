@@ -69,6 +69,7 @@ const EditQuestionStepper = (props: Props) => {
 			)}
 			{activeStep > 0 && (
 				<EditQuestionCard
+					quiz={quiz}
 					question={activeQuestion}
 					activeStep={activeStep}
 					setActiveStep={handleStepChange}
