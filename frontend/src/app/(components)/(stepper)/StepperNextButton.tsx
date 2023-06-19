@@ -1,6 +1,8 @@
 "use client";
 import ChevronRight from "@mui/icons-material/ChevronRight";
+
 import Button, { ButtonProps } from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
 import { ActiveStepProps } from "./types";
 
 type StepperNextButtonProps = ButtonProps & ActiveStepProps;
@@ -18,7 +20,12 @@ const StepperNextButton = (props: StepperNextButtonProps) => {
 			disabled={activeStep === totalSteps}
 			{...rest}
 		>
-			Next
+			<Typography
+				variant="overline"
+				fontSize={(theme) => theme.typography.body2.fontSize}
+			>
+				Next
+			</Typography>
 		</Button>
 	);
 };

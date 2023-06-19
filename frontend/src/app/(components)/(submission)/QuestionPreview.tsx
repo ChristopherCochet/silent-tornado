@@ -60,14 +60,17 @@ const QuestionPreview = (props: Props) => {
 
 	return (
 		<Stack spacing={1}>
-			<Typography>{question?.text || ""}</Typography>
-
+			<Typography variant="subtitle1">
+				{question?.text || "Question text placeholder"}
+			</Typography>
 			<List>
 				{(question?.options || []).map((option) => {
 					return (
 						<ListItemButton
 							key={option.id}
 							sx={{
+								display: "flex",
+								justifyContent: "center",
 								border: (theme) =>
 									`1px solid ${theme.palette.divider}`,
 								borderRadius: (theme) =>
@@ -97,7 +100,9 @@ const QuestionPreview = (props: Props) => {
 								!!answer?.questionOptionId
 							}
 						>
-							{option?.text || ""}
+							<Typography>
+								{option?.text || "Placeholder"}
+							</Typography>
 						</ListItemButton>
 					);
 				})}

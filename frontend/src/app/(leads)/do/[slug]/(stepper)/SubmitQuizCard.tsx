@@ -7,8 +7,9 @@ import { Submission } from "@/interfaces/Submission";
 import { submitQuiz } from "@/services/submission.client";
 import Send from "@mui/icons-material/Send";
 import LoadingButton from "@mui/lab/LoadingButton";
-import { Typography } from "@mui/material";
+
 import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 

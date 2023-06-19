@@ -6,9 +6,9 @@ import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import LinearProgress from "@mui/material/LinearProgress";
+import Typography from "@mui/material/Typography";
 import { ReactNode } from "react";
 import StepperNextButton from "./StepperNextButton";
-import StepperPreviousButton from "./StepperPreviousButton";
 import { ActiveStepProps } from "./types";
 
 type StepperCardProps = ActiveStepProps & {
@@ -27,13 +27,7 @@ const StepperCard = (props: StepperCardProps) => {
 		totalSteps,
 		title,
 		children,
-		leftAction = (
-			<StepperPreviousButton
-				activeStep={activeStep}
-				setActiveStep={setActiveStep}
-				totalSteps={totalSteps}
-			/>
-		),
+		leftAction = null,
 		rightAction = (
 			<StepperNextButton
 				activeStep={activeStep}
@@ -46,7 +40,7 @@ const StepperCard = (props: StepperCardProps) => {
 	} = props;
 	return (
 		<Card {...cardProps}>
-			<CardHeader title={title} />
+			<CardHeader title={<Typography variant="h6">{title}</Typography>} />
 			<CardContent>{children}</CardContent>
 			<CardActions>
 				<Box
@@ -54,17 +48,24 @@ const StepperCard = (props: StepperCardProps) => {
 					justifyContent="space-between"
 					alignItems="center"
 					display="flex"
+					flexDirection="row-reverse"
 				>
-					<Box>{leftAction}</Box>
+					{rightAction}
 					{!hideProgressBar && (
-						<Box sx={{ width: "60%" }}>
+						<Box sx={{ width: "100%" }}>
 							<LinearProgress
 								variant="determinate"
 								value={(activeStep / (totalSteps - 1)) * 100}
+								sx={{
+									height: 12,
+									borderRadius: 2,
+									ml: 2,
+									mr: 5,
+								}}
 							/>
 						</Box>
 					)}
-					<Box>{rightAction}</Box>
+					{leftAction}
 				</Box>
 			</CardActions>
 		</Card>

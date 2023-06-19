@@ -7,6 +7,7 @@ import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
+import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
@@ -103,7 +104,7 @@ export const Tiers = (props: Props) => {
 			<CardContent>
 				<Typography
 					sx={{
-						mb: 4,
+						mb: 8,
 					}}
 				>
 					We use a 3-tier system to categorize the text that will be
@@ -114,16 +115,21 @@ export const Tiers = (props: Props) => {
 					slider. The slider represents the percentage of the total
 					score.
 				</Typography>
-				<SliderRangeController
-					control={control}
-					name="cutoffRange"
-					step={10}
-					min={0}
-					max={100}
-					valueLabelDisplay="auto"
-				/>
+				<Box display="flex" justifyContent="center">
+					<SliderRangeController
+						control={control}
+						name="cutoffRange"
+						step={10}
+						min={0}
+						max={100}
+						valueLabelDisplay="auto"
+						sx={{
+							width: "90%",
+						}}
+					/>
+				</Box>
 
-				<Typography gutterBottom sx={{ mt: 4 }}>
+				<Typography gutterBottom sx={{ mt: 8, mb: 4 }}>
 					You can customize the text that will be shown to the user
 					for each tier. The text can be written in markdown and you
 					can use the toolbar above to help you format the text. For
