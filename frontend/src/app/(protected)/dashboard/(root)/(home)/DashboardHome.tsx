@@ -24,7 +24,6 @@ export const DashboardHome = (props: Props) => {
 			spacing={1}
 			sx={{
 				width: "100%",
-				height: "80vh",
 			}}
 		>
 			<PageHeading
@@ -38,17 +37,23 @@ export const DashboardHome = (props: Props) => {
 			/>
 
 			{quizzesCapExceeded && (
-				<Alert severity="warning" variant="outlined">
+				<Alert
+					severity="warning"
+					variant="outlined"
+					sx={{
+						width: "100%",
+					}}
+				>
 					You have reached the maximum number of quizzes you can
 					create. Please delete some quizzes to create more.
 				</Alert>
 			)}
 
 			{hasQuizzes ? (
-				<>
+				<Stack spacing={1}>
 					<QuizContainer quizzes={quizzes} />
 					{!quizzesCapExceeded && <AddQuizButton size="large" />}
-				</>
+				</Stack>
 			) : (
 				<DashboardQuizzesEmpty />
 			)}

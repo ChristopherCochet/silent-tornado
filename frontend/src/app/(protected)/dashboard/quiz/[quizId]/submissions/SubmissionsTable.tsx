@@ -52,6 +52,15 @@ const SubmissionsTable = (props: Props) => {
 	const columns: GridColDef<Submission>[] = [
 		{ field: "email", headerName: "Email", flex: 1 },
 		{ field: "score", headerName: "Total score", flex: 1 },
+
+		{
+			field: "submittedDate",
+			headerName: "Submitted date",
+			flex: 1,
+			valueFormatter: (params) => {
+				return new Date(params.value as string).toLocaleString();
+			},
+		},
 		{
 			field: "actions",
 			headerName: "Actions",
@@ -73,8 +82,8 @@ const SubmissionsTable = (props: Props) => {
 							<DeleteIcon />
 						</IconButton>
 						<ConfirmationDialog
-							title="Delete Quiz"
-							message="Are you sure you want to delete this quiz?"
+							title="Delete submission"
+							message="Are you sure you want to delete this submission?"
 							open={deleteSubmissionDialogOpen}
 							onCancel={() =>
 								setDeleteSubmissionDialogOpen(false)

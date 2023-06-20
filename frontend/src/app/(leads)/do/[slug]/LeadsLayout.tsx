@@ -44,6 +44,7 @@ const LeadsLayout = (props: Props) => {
 					display: "flex",
 					justifyContent: "center",
 				}}
+				disableGutters
 			>
 				{children}
 			</Container>

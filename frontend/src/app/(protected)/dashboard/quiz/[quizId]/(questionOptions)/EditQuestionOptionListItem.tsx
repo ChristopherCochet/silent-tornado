@@ -67,7 +67,9 @@ const EditQuestionOptionListItem = (props: Props) => {
 				direction="row"
 				spacing={1}
 				alignItems="center"
-				sx={{ width: "70%" }}
+				sx={{
+					width: "100%",
+				}}
 			>
 				<TextFieldController
 					control={control}
@@ -82,7 +84,8 @@ const EditQuestionOptionListItem = (props: Props) => {
 					label="Score"
 					type="number"
 					sx={{
-						minWidth: "70px",
+						minWidth: "100px",
+						mr: 2,
 					}}
 				>
 					{Array.from({ length: 6 }, (_, i) => (

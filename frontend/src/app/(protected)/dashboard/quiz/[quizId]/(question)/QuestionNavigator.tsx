@@ -3,13 +3,9 @@
 import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import StepperPreviousButton from "@/app/(components)/(stepper)/StepperPreviousButton";
 import { Quiz } from "@/interfaces/Quiz";
-import Box from "@mui/material/Box";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import Select, { SelectChangeEvent } from "@mui/material/Select";
+import { Typography } from "@mui/material";
+import { SelectChangeEvent } from "@mui/material/Select";
 import Stack from "@mui/material/Stack";
-import AddQuestionButton from "./AddQuestionButton";
 
 type QuestionNavigatorProps = {
 	quiz: Quiz;
@@ -37,50 +33,17 @@ const QuestionNavigator = (props: QuestionNavigatorProps) => {
 				setActiveStep={setActiveStep}
 				totalSteps={totalSteps}
 			/>
-			<Box
-				width={"100%"}
-				sx={{
-					display: "flex",
-					justifyContent: "center",
-				}}
-			>
-				<FormControl sx={{ minWidth: 220 }}>
-					<InputLabel id="question-navigator-label">Go to</InputLabel>
-					<Select
-						labelId="question-navigator-label"
-						id="question-navigator"
-						value={activeStep.toString()}
-						label="Go to"
-						onChange={handleChange}
-					>
-						<MenuItem value={0}>Introduction</MenuItem>
-						{Array.from(Array(totalSteps - 1).keys()).map(
-							(step) => (
-								<MenuItem
-									key={`question_${step + 1}`}
-									value={step + 1}
-								>
-									Question {step + 1}
-								</MenuItem>
-							)
-						)}
-					</Select>
-				</FormControl>
-			</Box>
-			{activeStep === totalSteps - 1 ? (
-				<AddQuestionButton
-					quizId={quiz.id}
-					sx={{
-						minWidth: 170,
-					}}
-				/>
-			) : (
-				<StepperNextButton
-					activeStep={activeStep}
-					setActiveStep={setActiveStep}
-					totalSteps={totalSteps}
-				/>
-			)}
+
+			<Typography variant="h6">
+				{!activeStep ? "Introduction" : `Question ${activeStep}`}
+			</Typography>
+
+			<StepperNextButton
+				activeStep={activeStep}
+				setActiveStep={setActiveStep}
+				totalSteps={totalSteps}
+				disabled={activeStep === totalSteps - 1}
+			/>
 		</Stack>
 	);
 };

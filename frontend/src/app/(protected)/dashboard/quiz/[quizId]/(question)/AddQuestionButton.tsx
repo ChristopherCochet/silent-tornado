@@ -2,6 +2,7 @@
 
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
+import { Quiz } from "@/interfaces/Quiz";
 import { addQuestion } from "@/services/question.client";
 import Add from "@mui/icons-material/Add";
 import LoadingButton, { LoadingButtonProps } from "@mui/lab/LoadingButton";
@@ -9,12 +10,11 @@ import LoadingButton, { LoadingButtonProps } from "@mui/lab/LoadingButton";
 import { useState, useTransition } from "react";
 
 type Props = LoadingButtonProps & {
-	quizId: string;
-	onClickAdd?: () => void;
+	quiz: Quiz;
 };
 
 const AddQuestionButton = (props: Props) => {
-	const { quizId, onClickAdd, ...rest } = props;
+	const { quiz, ...rest } = props;
 	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
 
@@ -26,12 +26,11 @@ const AddQuestionButton = (props: Props) => {
 	const handleClick = async () => {
 		try {
 			setIsLoading(true);
-			await addQuestion({ quizId });
+			await addQuestion({ quizId: quiz.id });
 			setIsLoading(false);
 			startTransition(() => {
 				router.refresh();
 				showSuccessSnackbar("Question added successfully");
-				if (onClickAdd) onClickAdd();
 			});
 		} catch (error) {
 			setIsLoading(false);

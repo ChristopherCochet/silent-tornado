@@ -17,6 +17,7 @@ import styled from "@emotion/styled";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
+import Container from "@mui/material/Container";
 import FormHelperText from "@mui/material/FormHelperText";
 import Stack from "@mui/material/Stack";
 import { useTransition } from "react";
@@ -73,72 +74,79 @@ export const QuizSettings = (props: Props) => {
 	});
 
 	return (
-		<Stack spacing={1}>
+		<Stack spacing={1} alignItems="center">
 			<PageHeading
 				title="Quiz settings"
 				description="Update your quiz settings here"
 			/>
-			<Card>
-				<CardHeader title="Settings" />
-				<CardContent>
-					<Stack spacing={2}>
-						<TextFieldController
-							control={control}
-							name="title"
-							label="Title"
-							required
-							helperText="This is the title of your quiz"
-						/>
-						<div>
-							<StyledDesktopImagePicker
-								imageUrl={quiz?.backgroundImageUrl}
-								placeholderText={"Upload background image"}
-								onPickImage={async (image, crop) => {
-									const formData = new FormData();
-									const { unit, ...rest } = crop;
-									formData.append(
-										"crop",
-										JSON.stringify(rest)
-									);
-									formData.append(
-										"background_image",
-										image,
-										"image.png"
-									);
-									await uploadQuizBackground(
-										quiz.id,
-										formData
-									);
-									startTransition(() => {
-										router.refresh();
-									});
-								}}
-								onDelete={async () => {
-									await deleteQuizBackground(quiz.id);
-									startTransition(() => {
-										router.refresh();
-									});
-								}}
-								classes={{
-									placeholder: classes.placeholder,
-								}}
-								aspectRatio={aspectRatio}
-								style={{
-									...config.image.sizes.thumbnail,
-								}}
-							/>
-							<FormHelperText
-								sx={{
-									marginX: "14px",
-								}}
-							>
-								This is the background image of your quiz.
-							</FormHelperText>
-						</div>
-					</Stack>
-				</CardContent>
-			</Card>
-			<Tiers quiz={quiz} />
+			<Container maxWidth="lg" disableGutters>
+				<Stack spacing={1}>
+					<Card>
+						<CardHeader title="Settings" />
+						<CardContent>
+							<Stack spacing={2}>
+								<TextFieldController
+									control={control}
+									name="title"
+									label="Title"
+									required
+									helperText="This is the title of your quiz"
+								/>
+								<div>
+									<StyledDesktopImagePicker
+										imageUrl={quiz?.backgroundImageUrl}
+										placeholderText={
+											"Upload background image"
+										}
+										onPickImage={async (image, crop) => {
+											const formData = new FormData();
+											const { unit, ...rest } = crop;
+											formData.append(
+												"crop",
+												JSON.stringify(rest)
+											);
+											formData.append(
+												"background_image",
+												image,
+												"image.png"
+											);
+											await uploadQuizBackground(
+												quiz.id,
+												formData
+											);
+											startTransition(() => {
+												router.refresh();
+											});
+										}}
+										onDelete={async () => {
+											await deleteQuizBackground(quiz.id);
+											startTransition(() => {
+												router.refresh();
+											});
+										}}
+										classes={{
+											placeholder: classes.placeholder,
+										}}
+										aspectRatio={aspectRatio}
+										style={{
+											...config.image.sizes.thumbnail,
+										}}
+									/>
+									<FormHelperText
+										sx={{
+											marginX: "14px",
+										}}
+									>
+										This is the background image of your
+										quiz.
+									</FormHelperText>
+								</div>
+							</Stack>
+						</CardContent>
+					</Card>
+					<Tiers quiz={quiz} />
+				</Stack>
+			</Container>
 		</Stack>
 	);
 };

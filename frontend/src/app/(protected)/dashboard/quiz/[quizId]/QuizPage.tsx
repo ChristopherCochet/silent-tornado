@@ -2,8 +2,11 @@
 import { PageHeading } from "@/app/(components)/PageHeading";
 import { Quiz } from "@/interfaces/Quiz";
 import { User } from "@/interfaces/User";
+import Box from "@mui/material/Box";
+import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import AddQuestionButton from "./(question)/AddQuestionButton";
 import EditQuestionStepper from "./(question)/EditQuestionStepper";
 
 type Props = {
@@ -14,7 +17,7 @@ type Props = {
 const QuizPage = (props: Props) => {
 	const { quiz, me } = props;
 	return (
-		<Stack spacing={1}>
+		<Stack spacing={1} alignItems="center">
 			<PageHeading
 				title="Questions"
 				description={
@@ -25,7 +28,19 @@ const QuizPage = (props: Props) => {
 					</Typography>
 				}
 			/>
-			<EditQuestionStepper quiz={quiz} me={me} />
+			<Container maxWidth="lg" disableGutters>
+				<Stack spacing={1}>
+					<EditQuestionStepper quiz={quiz} me={me} />
+					<Box
+						sx={{
+							display: "flex",
+							justifyContent: "flex-end",
+						}}
+					>
+						<AddQuestionButton quiz={quiz} />
+					</Box>
+				</Stack>
+			</Container>
 		</Stack>
 	);
 };

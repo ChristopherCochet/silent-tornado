@@ -27,6 +27,7 @@ export default function Error({
 				justifyContent: "center",
 				height: "100vh",
 			}}
+			disableGutters
 		>
 			<Stack spacing={2} alignItems="center">
 				<Typography variant="h4">Something went wrong!</Typography>

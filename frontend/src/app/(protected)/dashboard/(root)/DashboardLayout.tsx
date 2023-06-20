@@ -12,7 +12,9 @@ const DashboardLayout = (props: Props) => {
 
 	return (
 		<Layout me={me}>
-			<Container maxWidth="lg">{children}</Container>
+			<Container maxWidth="lg" disableGutters>
+				{children}
+			</Container>
 		</Layout>
 	);
 };

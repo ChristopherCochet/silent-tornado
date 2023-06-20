@@ -70,14 +70,17 @@ const EditQuestionCard = (props: Props) => {
 					totalSteps={totalSteps}
 				/>
 			</CardActions>
-			<CardContent>
-				<Stack spacing={1}>
+			<CardContent sx={{ px: 4 }}>
+				<Stack spacing={1} width="100%">
 					<TextFieldController
 						control={control}
 						name="text"
-						label="Question Text"
+						label="Question text"
 						multiline
 						minRows={3}
+						sx={{
+							mr: 8,
+						}}
 					/>
 					<List>
 						{options.map((option) => (

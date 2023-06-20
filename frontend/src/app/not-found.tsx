@@ -19,6 +19,7 @@ export default function NotFound() {
 				justifyContent: "center",
 				height: "100vh",
 			}}
+			disableGutters
 		>
 			<Stack spacing={2} alignItems="center">
 				<Stack alignItems="center">
