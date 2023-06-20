@@ -50,3 +50,23 @@ export const updateQuestion = async (
 		throw new Error("Error updating question");
 	}
 };
+
+export const deleteQuestion = async (questionId: string): Promise<Question> => {
+	try {
+		const response = await fetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/question/${questionId}`,
+			{
+				method: "DELETE",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				credentials: "include",
+			}
+		);
+		const question = (await response.json()) as Question;
+		return question;
+	} catch (error) {
+		console.log(error);
+		throw new Error("Error creating question");
+	}
+};

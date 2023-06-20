@@ -1,6 +1,5 @@
 "use client";
 
-import { CircledNumberIcon } from "@/app/(components)/CircledNumberIcon";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import SubmissionIcon from "@mui/icons-material/Assessment";
@@ -24,6 +23,7 @@ import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
+import QuestionsListItem from "./QuestionsListItem";
 
 export type QuizSidebarItem =
 	| "questions"
@@ -106,37 +106,13 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 				<Collapse in={open} timeout="auto" unmountOnExit>
 					<List component="div" disablePadding dense>
 						{(quiz?.questions ?? []).map((question, index) => {
-							const isSelected =
-								router.pathName === urlPrefix &&
-								router.searchParams.get("step") ===
-									`${index + 1}`;
-
 							return (
-								<ListItemButton
+								<QuestionsListItem
 									key={question.id}
-									sx={{ pl: 4 }}
-									onClick={() =>
-										router.push(
-											urlPrefix + `?step=${index + 1}`
-										)
-									}
-									selected={isSelected}
-									autoFocus={isSelected}
-								>
-									<ListItemIcon>
-										<CircledNumberIcon
-											index={index + 1}
-											color={
-												isSelected
-													? "primary"
-													: "disabled"
-											}
-										/>
-									</ListItemIcon>
-									<ListItemText
-										primary={`Question ${index + 1}`}
-									/>
-								</ListItemButton>
+									question={question}
+									index={index}
+									urlPrefix={urlPrefix}
+								/>
 							);
 						})}
 					</List>
