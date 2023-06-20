@@ -1,8 +1,8 @@
 "use client";
 
+import QuestionPreview from "@/app/(components)/(question)/QuestionPreview";
 import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
-import QuestionPreview from "@/app/(components)/(submission)/QuestionPreview";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";

@@ -6,13 +6,13 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { ReactNode } from "react";
 import { Header } from "./Header";
 
-interface LayoutProps {
+interface CommonLayoutProps {
 	noMainPadding?: boolean;
 	children: ReactNode;
 	me?: User;
 }
 
-export function Layout(props: LayoutProps) {
+export function CommonLayout(props: CommonLayoutProps) {
 	const { noMainPadding, children, me } = props;
 
 	return (

@@ -18,8 +18,8 @@ import ListItem from "@mui/material/ListItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
-import { PageHeading } from "../PageHeading";
-import QuestionPreview from "./QuestionPreview";
+import QuestionPreview from "../../../../../../(components)/(question)/QuestionPreview";
+import { PageHeading } from "../../../../../../(components)/PageHeading";
 
 const CustomListItemIcon = styled(ListItemIcon)(({ theme }) => ({
 	minWidth: theme.spacing(5),

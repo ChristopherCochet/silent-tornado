@@ -4,7 +4,6 @@ import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import StepperPreviousButton from "@/app/(components)/(stepper)/StepperPreviousButton";
 import { Quiz } from "@/interfaces/Quiz";
 import { Typography } from "@mui/material";
-import { SelectChangeEvent } from "@mui/material/Select";
 import Stack from "@mui/material/Stack";
 
 type QuestionNavigatorProps = {
@@ -16,10 +15,6 @@ type QuestionNavigatorProps = {
 
 const QuestionNavigator = (props: QuestionNavigatorProps) => {
 	const { quiz, activeStep, setActiveStep, totalSteps } = props;
-
-	const handleChange = (event: SelectChangeEvent) => {
-		setActiveStep(Number(event.target.value));
-	};
 
 	return (
 		<Stack
