@@ -22,14 +22,10 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import QuestionsListItem from "./QuestionsListItem";
 
-export type QuizSidebarItem =
-	| "questions"
-	| "tiers"
-	| "submissions"
-	| "settings";
+export type QuizSidebarItem = "" | "submissions" | "settings";
 
 type QuizSidebarProps = {
 	selected?: QuizSidebarItem;
@@ -39,10 +35,9 @@ type QuizSidebarProps = {
 const QuizSidebar = (props: QuizSidebarProps) => {
 	const { quiz } = props;
 	const router = useNavigation();
-
-	const [open, setOpen] = useState(true);
-
 	const urlPrefix = `/dashboard/quiz/${quiz.id}`;
+
+	const [open, setOpen] = useState(router.pathName === urlPrefix);
 
 	const isIntroductionStep =
 		router.searchParams.get("step") === null ||
@@ -55,6 +50,14 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 		}
 		router.push(urlPrefix);
 	};
+
+	useEffect(() => {
+		if (router.pathName === urlPrefix) {
+			setOpen(true);
+		} else {
+			setOpen(false);
+		}
+	}, [router.pathName]);
 
 	return (
 		<>
@@ -118,7 +121,9 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 					</List>
 				</Collapse>
 				<ListItemButton
-					selected={router.pathName === `${urlPrefix}/submissions`}
+					selected={(router.pathName || "").startsWith(
+						`${urlPrefix}/submissions`
+					)}
 					onClick={() => router.push(`${urlPrefix}/submissions`)}
 				>
 					<ListItemIcon>
