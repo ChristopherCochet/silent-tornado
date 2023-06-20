@@ -1,10 +1,8 @@
 from sqlalchemy.orm import Session
 from uuid import UUID
-
-from ..crud.submission import get_all_submissions_this_month
-
 from .. import models
 from ..schemas.company import CompanyCreate, CompanyUpdate
+from ...utils.logger import logger
 
 
 def get_company_by_user_id(db: Session, user_id: UUID = None):
@@ -23,7 +21,7 @@ def create_company(db: Session, company: CompanyCreate):
     db.add(db_company)
     db.commit()
     db.refresh(db_company)
-    print(f"Company {db_company.id} created successfully")
+    logger.info(f"Company {db_company.id} created successfully")
     return db_company
 
 
@@ -33,7 +31,7 @@ def update_company(db: Session, user_id: UUID, company: CompanyUpdate):
         setattr(db_company, key, value)
     db.commit()
     db.refresh(db_company)
-    print(f"Company {db_company.id} updated successfully")
+    logger.info(f"Company {db_company.id} updated successfully")
     return db_company
 
 
@@ -41,5 +39,5 @@ def delete_company(db: Session, user_id: UUID):
     db_company = get_company_by_user_id(db, user_id=user_id)
     db.delete(db_company)
     db.commit()
-    print(f"Company {db_company.id} deleted successfully")
+    logger.info(f"Company {db_company.id} deleted successfully")
     return db_company

@@ -116,8 +116,9 @@ const CompanySettings = (props: Props) => {
 											}
 
 											if (
-												!value.startsWith("http://") &&
-												!value.startsWith("https://")
+												value &&
+												!value?.startsWith("http://") &&
+												!value?.startsWith("https://")
 											) {
 												return "Url should start with http:// or https://";
 											}
@@ -125,7 +126,10 @@ const CompanySettings = (props: Props) => {
 												/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/
 											);
 
-											if (!urlRegex.test(value)) {
+											if (
+												value &&
+												!urlRegex.test(value)
+											) {
 												return "Invalid url";
 											}
 

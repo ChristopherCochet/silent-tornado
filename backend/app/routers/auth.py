@@ -55,7 +55,6 @@ def request_login(
             recipients=[email],
         )
     except Exception as e:
-        print(e)
         raise HTTPException(status_code=500, detail="Something went wrong")
 
     return {"message": "Email successfully sent"}
@@ -138,7 +137,6 @@ def register_user(
             recipients=[registration_data.email],
         )
     except Exception as e:
-        print(e)
         raise HTTPException(status_code=500, detail="Something went wrong")
 
     return {"status": 200, "message": "User created"}

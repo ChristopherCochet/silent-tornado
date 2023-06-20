@@ -10,6 +10,7 @@ from ..db.crud.user import (
 )
 from uuid import UUID
 from ..utils.router import APIRouter
+from ..utils.logger import logger
 
 
 router = APIRouter()

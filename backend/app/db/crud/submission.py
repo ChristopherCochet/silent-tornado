@@ -2,10 +2,10 @@ from sqlalchemy import and_, func
 from sqlalchemy.orm import Session
 import uuid
 from datetime import datetime
-
 from ..crud.quiz import get_all_quizzes_by_user
 from .. import models
 from ..schemas.submission import SubmissionCreate, SubmissionUpdate
+from ...utils.logger import logger
 
 
 def get_submission_by_id(db: Session, id: uuid.UUID):
@@ -37,7 +37,7 @@ def create_submission(db: Session, create_submission_input: SubmissionCreate):
     db.add(db_submission)
     db.commit()
     db.refresh(db_submission)
-    print(f"Submission {db_submission.id} created successfully")
+    logger.info(f"Submission {db_submission.id} created successfully")
     return db_submission
 
 
@@ -49,7 +49,7 @@ def update_submission(
         setattr(db_submission, key, value)
     db.commit()
     db.refresh(db_submission)
-    print(f"Submission {db_submission.id} updated successfully")
+    logger.info(f"Submission {db_submission.id} updated successfully")
     return db_submission
 
 
@@ -58,7 +58,7 @@ def delete_submission(db: Session, id: uuid.UUID):
     if db_submission:
         db.delete(db_submission)
         db.commit()
-        print(f"Submission {db_submission.id} deleted successfully")
+        logger.info(f"Submission {db_submission.id} deleted successfully")
         return True
     return False
 

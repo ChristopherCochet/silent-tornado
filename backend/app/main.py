@@ -1,3 +1,4 @@
+from .utils.logger import setup_logger, logger
 from .config import settings
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -28,6 +29,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+setup_logger()
 
 
 @app.get("/")

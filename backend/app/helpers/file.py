@@ -2,6 +2,7 @@ import base64
 from google.cloud import storage
 from ..config import settings
 from uuid import uuid4
+from ..utils.logger import logger
 
 
 def encode_file_to_base64(file_path: str):
@@ -32,7 +33,7 @@ def upload_file(file_data: bytes, content_type: str, folder_name: str):
     blob = bucket.blob(filename)
 
     blob.upload_from_string(data=file_data, content_type=content_type)
-    print(f"Uploaded {filename} to {bucketname} bucket")
+    logger.info(f"Uploaded {filename} to {bucketname} bucket")
 
     # Generate signed url requires expiration time so we set it to 100 years
     # url = blob.generate_signed_url(
@@ -63,4 +64,4 @@ def delete_uploaded_file(file_url: str):
     generation_match_precondition = blob.generation
 
     blob.delete(if_generation_match=generation_match_precondition)
-    print(f"Deleted {filename} from {bucketname} bucket")
+    logger.info(f"Deleted {filename} from {bucketname} bucket")

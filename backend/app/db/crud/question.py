@@ -1,8 +1,8 @@
 from sqlalchemy.orm import Session
-
 from .. import models
 from ..schemas.question import QuestionCreate, QuestionUpdate
 from uuid import UUID
+from ...utils.logger import logger
 
 
 def get_question_by_id(db: Session, id: UUID):
@@ -14,7 +14,7 @@ def create_question(db: Session, question_create_input: QuestionCreate):
     db.add(db_question)
     db.commit()
     db.refresh(db_question)
-    print(f"Question {db_question.id} created successfully")
+    logger.info(f"Question {db_question.id} created successfully")
     return db_question
 
 
@@ -28,7 +28,7 @@ def update_question(
         setattr(db_question, attr, value)
     db.commit()
     db.refresh(db_question)
-    print(f"Question {db_question.id} updated successfully")
+    logger.info(f"Question {db_question.id} updated successfully")
     return db_question
 
 
@@ -42,5 +42,5 @@ def delete_question(db: Session, id: UUID):
     for db_question_option in db_question_options:
         db.delete(db_question_option)
     db.commit()
-    print(f"Question {db_question.id} deleted successfully")
+    logger.info(f"Question {db_question.id} deleted successfully")
     return db_question

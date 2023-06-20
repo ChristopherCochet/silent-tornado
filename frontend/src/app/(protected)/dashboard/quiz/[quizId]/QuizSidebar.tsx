@@ -161,7 +161,15 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 				</ListItemButton>
 			</List>
 			<Box sx={{ minHeight: 80, flexGrow: 1 }} />
-			<List>
+			<Box
+				sx={{
+					position: "fixed",
+					bottom: 0,
+					left: 0,
+					zIndex: (theme) => theme.zIndex.drawer + 1,
+					width: 239,
+				}}
+			>
 				<Divider />
 				<ListItemButton
 					key="do-quiz"
@@ -172,7 +180,7 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 					</ListItemIcon>
 					<ListItemText primary="Do Quiz" />
 				</ListItemButton>
-			</List>
+			</Box>
 		</>
 	);
 };

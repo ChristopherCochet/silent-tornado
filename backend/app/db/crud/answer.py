@@ -3,6 +3,7 @@ from uuid import UUID
 
 from .. import models
 from ..schemas.answer import AnswerCreate, AnswerUpdate
+from ...utils.logger import logger
 
 
 def get_answer_by_id(db: Session, id: UUID):
@@ -22,7 +23,7 @@ def create_answer(db: Session, answer_create_input: AnswerCreate):
     db.add(db_answer)
     db.commit()
     db.refresh(db_answer)
-    print(f"Answer {db_answer.id} created successfully")
+    logger.info(f"Answer {db_answer.id} created successfully")
     return db_answer
 
 
@@ -32,7 +33,7 @@ def update_answer(db: Session, id: UUID, answer: AnswerUpdate):
         setattr(db_answer, key, value)
     db.commit()
     db.refresh(db_answer)
-    print(f"Answer {db_answer.id} updated successfully")
+    logger.info(f"Answer {db_answer.id} updated successfully")
     return db_answer
 
 
@@ -40,5 +41,5 @@ def delete_answer(db: Session, id: UUID):
     db_answer = get_answer_by_id(db, id=id)
     db.delete(db_answer)
     db.commit()
-    print(f"Answer {db_answer.id} deleted successfully")
+    logger.info(f"Answer {db_answer.id} deleted successfully")
     return db_answer

@@ -7,6 +7,7 @@ from ..db.crud.question_option import (
 )
 from ..db.crud.answer import get_answers_by_submission_id
 import math
+from ..utils.logger import logger
 
 
 def normalize_score(total_score: int, number_of_questions: int, max_answer_score: int):
@@ -29,7 +30,7 @@ def compute_submission_score(db: Session, submission: Submission):
         max_answer_score=5,
     )
 
-    print(f"The score for submission {submission.id} is {score}")
+    logger.info(f"The score for submission {submission.id} is {score}")
 
     submission.score = score
     db.commit()

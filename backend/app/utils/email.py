@@ -4,6 +4,7 @@ from sendgrid.helpers.mail import (
     Attachment,
 )
 from ..config import settings
+from .logger import logger
 
 
 def send_mail(
@@ -28,7 +29,7 @@ def send_mail(
 
     if attachments is not None and len(attachments) != 0:
         for attachment in attachments:
-            print(f"Adding attachment: {attachment.file_name.get()}")
+            logger.info(f"Adding attachment: {attachment.file_name.get()}")
             mail.attachment = attachment
 
     try:

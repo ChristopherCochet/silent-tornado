@@ -1,8 +1,8 @@
 from sqlalchemy.orm import Session
 import uuid
-
 from .. import models
 from ..schemas.user import UserCreate, UserUpdate
+from ...utils.logger import logger
 
 
 def get_user_by_email(db: Session, email: str):
@@ -24,7 +24,7 @@ def create_user(db: Session, user: UserCreate):
     db.add(db_user)
     db.commit()
     db.refresh(db_user)
-    print(f"User {db_user.id} created successfully")
+    logger.info(f"User {db_user.id} created successfully")
     return db_user
 
 
@@ -34,5 +34,5 @@ def update_user(db: Session, id: uuid.UUID, user: UserUpdate):
         setattr(db_user, attr, value)
     db.commit()
     db.refresh(db_user)
-    print(f"User {db_user.id} updated successfully")
+    logger.info(f"User {db_user.id} updated successfully")
     return db_user

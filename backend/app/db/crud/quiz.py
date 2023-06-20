@@ -1,9 +1,9 @@
 from sqlalchemy.orm import Session
 from uuid import UUID, uuid4
-
 from ..crud.question import delete_question
 from .. import models
 from ..schemas.quiz import QuizCreate, QuizUpdate
+from ...utils.logger import logger
 
 
 def get_quiz_by_id(db: Session, id: UUID, user_id: UUID):
@@ -61,7 +61,7 @@ def create_quiz(db: Session, quiz_create_input: QuizCreate, user_id: UUID):
     db.commit()
     db.refresh(db_quiz)
     db.refresh(db_company)
-    print(f"Quiz {db_quiz.id} created successfully")
+    logger.info(f"Quiz {db_quiz.id} created successfully")
     return db_quiz
 
 
@@ -77,7 +77,7 @@ def update_quiz(db: Session, id: UUID, quiz_update_input: QuizUpdate, user_id: U
         setattr(db_quiz, attr, value)
     db.commit()
     db.refresh(db_quiz)
-    print(f"Quiz {db_quiz.id} updated successfully")
+    logger.info(f"Quiz {db_quiz.id} updated successfully")
     return db_quiz
 
 
@@ -103,5 +103,5 @@ def delete_quiz(db: Session, id: UUID, user_id: UUID):
 
     db.commit()
     db.refresh(db_company)
-    print(f"Quiz {db_quiz.id} deleted successfully")
+    logger.info(f"Quiz {db_quiz.id} deleted successfully")
     return db_quiz
