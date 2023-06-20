@@ -43,6 +43,9 @@ const QuestionNavigator = (props: QuestionNavigatorProps) => {
 				setActiveStep={setActiveStep}
 				totalSteps={totalSteps}
 				disabled={activeStep === totalSteps - 1}
+				sx={{
+					ml: 3,
+				}}
 			/>
 		</Stack>
 	);
