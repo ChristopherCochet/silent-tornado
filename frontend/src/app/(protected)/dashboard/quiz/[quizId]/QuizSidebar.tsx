@@ -1,9 +1,12 @@
 "use client";
 
+import { CircledNumberIcon } from "@/app/(components)/CircledNumberIcon";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import SubmissionIcon from "@mui/icons-material/Assessment";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
 import PsychologyAltIcon from "@mui/icons-material/PsychologyAlt";
 import {
 	default as QuestionsIcon,
@@ -12,6 +15,7 @@ import {
 import SettingsIcon from "@mui/icons-material/Settings";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
+import Collapse from "@mui/material/Collapse";
 import Divider from "@mui/material/Divider";
 import List from "@mui/material/List";
 import ListItemButton from "@mui/material/ListItemButton";
@@ -19,6 +23,7 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { useState } from "react";
 
 export type QuizSidebarItem =
 	| "questions"
@@ -35,7 +40,21 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 	const { quiz } = props;
 	const router = useNavigation();
 
+	const [open, setOpen] = useState(true);
+
 	const urlPrefix = `/dashboard/quiz/${quiz.id}`;
+
+	const isIntroductionStep =
+		router.searchParams.get("step") === null ||
+		router.searchParams.get("step") === "0";
+
+	const handleClick = () => {
+		if (router.pathName === urlPrefix && isIntroductionStep) {
+			setOpen(!open);
+			return;
+		}
+		router.push(urlPrefix);
+	};
 
 	return (
 		<>
@@ -70,16 +89,58 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 						primary={<Typography variant="button">Home</Typography>}
 					/>
 				</ListItemButton>
+
 				<Divider />
 				<ListItemButton
-					selected={router.pathName === urlPrefix}
-					onClick={() => router.push(urlPrefix)}
+					selected={
+						router.pathName === urlPrefix && isIntroductionStep
+					}
+					onClick={handleClick}
 				>
 					<ListItemIcon>
 						<QuestionsIcon />
 					</ListItemIcon>
 					<ListItemText primary="Questions" />
+					{open ? <ExpandLess /> : <ExpandMore />}
 				</ListItemButton>
+				<Collapse in={open} timeout="auto" unmountOnExit>
+					<List component="div" disablePadding dense>
+						{(quiz?.questions ?? []).map((question, index) => {
+							const isSelected =
+								router.pathName === urlPrefix &&
+								router.searchParams.get("step") ===
+									`${index + 1}`;
+
+							return (
+								<ListItemButton
+									key={question.id}
+									sx={{ pl: 4 }}
+									onClick={() =>
+										router.push(
+											urlPrefix + `?step=${index + 1}`
+										)
+									}
+									selected={isSelected}
+									autoFocus={isSelected}
+								>
+									<ListItemIcon>
+										<CircledNumberIcon
+											index={index + 1}
+											color={
+												isSelected
+													? "primary"
+													: "disabled"
+											}
+										/>
+									</ListItemIcon>
+									<ListItemText
+										primary={`Question ${index + 1}`}
+									/>
+								</ListItemButton>
+							);
+						})}
+					</List>
+				</Collapse>
 				<ListItemButton
 					selected={router.pathName === `${urlPrefix}/submissions`}
 					onClick={() => router.push(`${urlPrefix}/submissions`)}
