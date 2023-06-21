@@ -68,7 +68,7 @@ class Question(Base):
     options = relationship(
         "QuestionOption",
         backref=backref("question"),
-        order_by="QuestionOption.created_at",
+        order_by="QuestionOption.position",
     )
 
 
@@ -78,6 +78,7 @@ class QuestionOption(Base):
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     text = Column(String, nullable=True)
     score = Column(Integer)
+    position = Column(Integer, nullable=False)
     question_id = Column(UUID(as_uuid=True), ForeignKey("questions.id"))
 
 
