@@ -1,4 +1,6 @@
-from ..db.crud.question_option import create_question_option
+from ..db.crud.question_option import (
+    create_question_option,
+)
 from ..db.crud.question import (
     create_question,
     delete_question,

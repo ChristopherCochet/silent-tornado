@@ -32,11 +32,20 @@ class QuestionOptionUpdate(QuestionOptionBase):
         allow_population_by_field_name = True
 
 
+class QuestionOptionPositionUpdate(BaseModel):
+    position: int
+
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
+
+
 class QuestionOption(QuestionOptionBase):
     id: UUID
     question_id: UUID
     created_at: datetime
     updated_at: datetime
+    position: int
 
     class Config:
         orm_mode = True

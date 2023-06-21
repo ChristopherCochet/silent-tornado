@@ -1,6 +1,14 @@
 import uuid
-from sqlalchemy import Column, String, Boolean, ForeignKey, DateTime, Index, Integer
-from sqlalchemy.orm import relationship, backref
+from sqlalchemy import (
+    Column,
+    String,
+    Boolean,
+    ForeignKey,
+    DateTime,
+    Index,
+    Integer,
+)
+from sqlalchemy.orm import relationship
 from .database import Base, engine
 from sqlalchemy.dialects.postgresql import UUID
 
@@ -13,8 +21,8 @@ class User(Base):
     email = Column(String, unique=True, index=True)
     company_id = Column(UUID(as_uuid=True), ForeignKey("companies.id"))
 
-    company = relationship("Company", backref=backref("users"))
-    quizzes = relationship("Quiz", backref=backref("user"), order_by="Quiz.created_at")
+    company = relationship("Company", back_populates="users")
+    quizzes = relationship("Quiz", back_populates="user", order_by="Quiz.created_at")
 
 
 class Company(Base):
@@ -29,6 +37,8 @@ class Company(Base):
     api_secret = Column(String, nullable=True)
     quizzes_cap = Column(Integer, nullable=True, default=5)
     submissions_cap = Column(Integer, nullable=True, default=10)
+
+    users = relationship("User", back_populates="company")
 
 
 class Quiz(Base):
@@ -50,11 +60,12 @@ class Quiz(Base):
     low_medium_cutoff = Column(Integer, nullable=True, default=20)
     medium_high_cutoff = Column(Integer, nullable=True, default=80)
 
+    user = relationship("User", back_populates="quizzes")
     questions = relationship(
-        "Question", backref=backref("quiz"), order_by="Question.created_at"
+        "Question", back_populates="quiz", order_by="Question.created_at"
     )
     submissions = relationship(
-        "Submission", backref=backref("quiz"), order_by="Submission.updated_at"
+        "Submission", back_populates="quiz", order_by="Submission.updated_at"
     )
 
 
@@ -65,10 +76,9 @@ class Question(Base):
     text = Column(String, nullable=True)
     quiz_id = Column(UUID(as_uuid=True), ForeignKey("quizzes.id"))
 
+    quiz = relationship("Quiz", back_populates="questions")
     options = relationship(
-        "QuestionOption",
-        backref=backref("question"),
-        order_by="QuestionOption.position",
+        "QuestionOption", back_populates="question", order_by="QuestionOption.position"
     )
 
 
@@ -81,6 +91,8 @@ class QuestionOption(Base):
     position = Column(Integer, nullable=False)
     question_id = Column(UUID(as_uuid=True), ForeignKey("questions.id"))
 
+    question = relationship("Question", back_populates="options")
+
 
 class Submission(Base):
     __tablename__ = "submissions"
@@ -91,7 +103,8 @@ class Submission(Base):
     score = Column(Integer)
     submitted_date = Column(DateTime, nullable=True)
 
-    answers = relationship("Answer", backref=backref("submission"))
+    quiz = relationship("Quiz", back_populates="submissions")
+    answers = relationship("Answer", back_populates="submission")
 
 
 class Answer(Base):
@@ -102,6 +115,10 @@ class Answer(Base):
     question_id = Column(UUID(as_uuid=True), ForeignKey("questions.id"))
     submission_id = Column(UUID(as_uuid=True), ForeignKey("submissions.id"))
 
+    submission = relationship("Submission", back_populates="answers")
+
+
+# Indexes for various columns
 
 # Index for User table on company_id column
 Index("users_company_id_idx", User.company_id)
@@ -126,6 +143,3 @@ Index("question_options_question_id_idx", QuestionOption.question_id)
 
 # Index for Question table on quiz_id column
 Index("questions_quiz_id_idx", Question.quiz_id)
-
-# Add the indexes to your Base.metadata object
-Base.metadata.create_all(bind=engine)
