@@ -111,7 +111,7 @@ class Answer(Base):
     __tablename__ = "answers"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    question_option_id = Column(UUID(as_uuid=True), ForeignKey("question_options.id"))
+    question_option_id = Column(UUID(as_uuid=True), nullable=True)
     question_id = Column(UUID(as_uuid=True), ForeignKey("questions.id"))
     submission_id = Column(UUID(as_uuid=True), ForeignKey("submissions.id"))
 
