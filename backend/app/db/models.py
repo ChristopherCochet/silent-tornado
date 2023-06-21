@@ -3,7 +3,6 @@ from sqlalchemy import Column, String, Boolean, ForeignKey, DateTime, Index, Int
 from sqlalchemy.orm import relationship, backref
 from .database import Base, engine
 from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.ext.orderinglist import ordering_list
 
 
 class User(Base):
