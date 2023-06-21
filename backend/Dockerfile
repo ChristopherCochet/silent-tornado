@@ -27,9 +27,6 @@ RUN pip install --no-cache-dir poetry \
 # Copy the rest of the application code into the container
 COPY . .
 
-# Run alembic migrations
-RUN poetry run alembic upgrade head
-
 # Expose the specified port for FastAPI
 EXPOSE $PORT
 
