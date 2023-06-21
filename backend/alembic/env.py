@@ -12,11 +12,9 @@ from app.db.models import Base
 
 load_dotenv()
 
-# When using local development, use the service account credentials
-if settings.ENVIRONMENT == Environment.DEVELOPMENT.value:
-    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "../service-account.json"
-    )
+os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "../service-account.json"
+)
 
 
 # this is the Alembic Config object, which provides
