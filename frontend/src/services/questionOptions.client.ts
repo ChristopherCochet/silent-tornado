@@ -64,3 +64,27 @@ export const deleteQuestionOption = async (
 		throw new Error("Error deleting question option");
 	}
 };
+
+export const moveQuestionOptionToIndex = async (
+	questionOptionId: string,
+	position: number
+): Promise<QuestionOption> => {
+	try {
+		const response = await fetch(
+			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/questionOption/${questionOptionId}/moveToPosition`,
+			{
+				method: "PUT",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({ position }),
+				credentials: "include",
+			}
+		);
+		const questionOption = (await response.json()) as QuestionOption;
+		return questionOption;
+	} catch (error) {
+		console.log(error);
+		throw new Error("Error updating question option");
+	}
+};

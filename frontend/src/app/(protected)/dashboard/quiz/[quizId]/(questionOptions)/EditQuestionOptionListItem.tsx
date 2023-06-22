@@ -7,6 +7,7 @@ import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { updateQuestionOption } from "@/services/questionOptions.client";
+import { Draggable } from "@hello-pangea/dnd";
 import Box from "@mui/material/Box";
 import ListItem from "@mui/material/ListItem";
 import MenuItem from "@mui/material/MenuItem";
@@ -16,10 +17,11 @@ import DeleteQuestionOptionButton from "./DeleteQuestionOptionButton";
 
 type Props = {
 	option: QuestionOption;
+	index: number;
 };
 
 const EditQuestionOptionListItem = (props: Props) => {
-	const { option } = props;
+	const { option, index } = props;
 
 	const [hovered, setHovered] = useState(false);
 
@@ -56,53 +58,60 @@ const EditQuestionOptionListItem = (props: Props) => {
 	};
 
 	return (
-		<ListItem
-			onMouseEnter={handleMouseEnter}
-			onMouseLeave={handleMouseLeave}
-			sx={{
-				pl: 0,
-			}}
-		>
-			<Stack
-				direction="row"
-				spacing={1}
-				alignItems="center"
-				sx={{
-					width: "100%",
-				}}
-			>
-				<TextFieldController
-					control={control}
-					name="text"
-					label="Option text"
-					required
-					fullWidth
-				/>
-				<SelectController
-					control={control}
-					name="score"
-					label="Score"
-					type="number"
+		<Draggable draggableId={option.id} index={index}>
+			{(provided) => (
+				<ListItem
+					ref={provided.innerRef}
+					{...provided.draggableProps}
+					{...provided.dragHandleProps}
+					onMouseEnter={handleMouseEnter}
+					onMouseLeave={handleMouseLeave}
 					sx={{
-						minWidth: "100px",
-						mr: 2,
+						pl: 0,
 					}}
 				>
-					{Array.from({ length: 6 }, (_, i) => (
-						<MenuItem key={i} value={i}>
-							{i}
-						</MenuItem>
-					))}
-				</SelectController>
-				<Box
-					sx={{
-						visibility: hovered ? "visible" : "hidden",
-					}}
-				>
-					<DeleteQuestionOptionButton option={option} />
-				</Box>
-			</Stack>
-		</ListItem>
+					<Stack
+						direction="row"
+						spacing={1}
+						alignItems="center"
+						sx={{
+							width: "100%",
+						}}
+					>
+						<TextFieldController
+							control={control}
+							name="text"
+							label="Option text"
+							required
+							fullWidth
+						/>
+						<SelectController
+							control={control}
+							name="score"
+							label="Score"
+							type="number"
+							sx={{
+								minWidth: "100px",
+								mr: 2,
+							}}
+						>
+							{Array.from({ length: 6 }, (_, i) => (
+								<MenuItem key={i} value={i}>
+									{i}
+								</MenuItem>
+							))}
+						</SelectController>
+						<Box
+							sx={{
+								visibility: hovered ? "visible" : "hidden",
+							}}
+						>
+							<DeleteQuestionOptionButton option={option} />
+						</Box>
+					</Stack>
+				</ListItem>
+			)}
+		</Draggable>
 	);
 };
 
