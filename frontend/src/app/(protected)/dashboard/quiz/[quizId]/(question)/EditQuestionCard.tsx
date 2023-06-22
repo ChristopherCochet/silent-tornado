@@ -81,9 +81,6 @@ const EditQuestionCard = (props: Props) => {
 						label="Question text"
 						multiline
 						minRows={3}
-						sx={{
-							mr: 8,
-						}}
 					/>
 					<EditQuestionOptionsList
 						options={options}

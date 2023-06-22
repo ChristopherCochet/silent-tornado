@@ -5,10 +5,10 @@ import { useSnackbar } from "@/hooks/snackbar";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { deleteQuestionOption } from "@/services/questionOptions.client";
 import Delete from "@mui/icons-material/Delete";
-import IconButton from "@mui/material/IconButton";
+import IconButton, { IconButtonProps } from "@mui/material/IconButton";
 import { useState, useTransition } from "react";
 
-type Props = {
+type Props = IconButtonProps & {
 	option: QuestionOption;
 };
 

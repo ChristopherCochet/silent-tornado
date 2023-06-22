@@ -8,6 +8,7 @@ import { useSnackbar } from "@/hooks/snackbar";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { updateQuestionOption } from "@/services/questionOptions.client";
 import { Draggable } from "@hello-pangea/dnd";
+import DragIndicatorIcon from "@mui/icons-material/DragIndicator";
 import Box from "@mui/material/Box";
 import ListItem from "@mui/material/ListItem";
 import MenuItem from "@mui/material/MenuItem";
@@ -23,9 +24,10 @@ type Props = {
 const EditQuestionOptionListItem = (props: Props) => {
 	const { option, index } = props;
 
-	const [hovered, setHovered] = useState(false);
-
+	const [isLoading, setIsLoading] = useState(false);
 	const [isPending, startTransition] = useTransition();
+
+	const isMutating = isLoading || isPending;
 	const router = useNavigation();
 	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
@@ -49,25 +51,20 @@ const EditQuestionOptionListItem = (props: Props) => {
 		mode: "onChange",
 	});
 
-	const handleMouseEnter = () => {
-		setHovered(true);
-	};
-
-	const handleMouseLeave = () => {
-		setHovered(false);
-	};
-
 	return (
-		<Draggable draggableId={option.id} index={index}>
+		<Draggable
+			draggableId={option.id}
+			index={index}
+			isDragDisabled={isMutating}
+		>
 			{(provided) => (
 				<ListItem
 					ref={provided.innerRef}
 					{...provided.draggableProps}
 					{...provided.dragHandleProps}
-					onMouseEnter={handleMouseEnter}
-					onMouseLeave={handleMouseLeave}
 					sx={{
 						pl: 0,
+						pr: 0,
 					}}
 				>
 					<Stack
@@ -78,6 +75,8 @@ const EditQuestionOptionListItem = (props: Props) => {
 							width: "100%",
 						}}
 					>
+						<DragIndicatorIcon fontSize="small" color="action" />
+
 						<TextFieldController
 							control={control}
 							name="text"
@@ -101,12 +100,11 @@ const EditQuestionOptionListItem = (props: Props) => {
 								</MenuItem>
 							))}
 						</SelectController>
-						<Box
-							sx={{
-								visibility: hovered ? "visible" : "hidden",
-							}}
-						>
-							<DeleteQuestionOptionButton option={option} />
+						<Box>
+							<DeleteQuestionOptionButton
+								option={option}
+								disabled={isMutating}
+							/>
 						</Box>
 					</Stack>
 				</ListItem>
