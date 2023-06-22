@@ -4,7 +4,7 @@ import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { User } from "@/interfaces/User";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import EditIntroductionCard from "./EditIntroductionCard";
 import EditQuestionCard from "./EditQuestionCard";
 
@@ -34,13 +34,13 @@ const EditQuestionStepper = (props: Props) => {
 		router.replace(url);
 	};
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		const step = parseInt(searchParams.get("step") || "0");
 		setActiveStep(step);
 		setActiveQuestion(questions[step - 1]);
 	}, [searchParams]);
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		setActiveQuestion(questions[activeStep - 1]);
 	}, [activeStep, questions]);
 
