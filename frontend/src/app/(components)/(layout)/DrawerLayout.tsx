@@ -18,7 +18,9 @@ const classes = {
 	menuButton: `${PREFIX}-menuButton`,
 	hide: `${PREFIX}-hide`,
 	drawer: `${PREFIX}-drawer`,
+	drawerMobile: `${PREFIX}-drawerMobile`,
 	drawerPaper: `${PREFIX}-drawerPaper`,
+	drawerPaperMobile: `${PREFIX}-drawerPaperMobile`,
 	drawerHeader: `${PREFIX}-drawerHeader`,
 	contentPadding: `${PREFIX}-contentPadding`,
 	content: `${PREFIX}-content`,
@@ -148,12 +150,12 @@ export function DrawerLayout<MenuItemType>(
 			<Box sx={{ display: { sm: "none", xs: "block" } }}>
 				{DrawerMenu && (
 					<Drawer
-						className={classes.drawer}
+						className={classes.drawerMobile}
 						anchor="left"
 						open={drawerOpen}
 						onClose={() => setDrawerOpen(false)}
 						classes={{
-							paper: classes.drawerPaper,
+							paper: classes.drawerPaperMobile,
 						}}
 					>
 						<Toolbar />

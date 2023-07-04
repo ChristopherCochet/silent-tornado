@@ -1,5 +1,5 @@
 "use client";
-import { darken } from "@mui/material";
+import { darken } from "@mui/material/styles";
 import createTheme from "@mui/material/styles/createTheme";
 import { mainFont } from "./fonts";
 

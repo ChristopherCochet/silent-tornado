@@ -4,7 +4,7 @@ import { useNavigation } from "@/hooks/navigation";
 import { Question } from "@/interfaces/Question";
 import { deleteQuestion } from "@/services/question.client";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { IconButton } from "@mui/material";
+import IconButton from "@mui/material/IconButton";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemSecondaryAction from "@mui/material/ListItemSecondaryAction";

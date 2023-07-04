@@ -38,7 +38,7 @@ export const QuizTierCard = (props: Props) => {
 
 	const defaultValues = {
 		...quiz,
-		cutoffRange: [quiz.lowMediumCutoff || 20, quiz.mediumHighCutoff || 80],
+		cutoffRange: [quiz.lowMediumCutoff || 30, quiz.mediumHighCutoff || 70],
 	};
 
 	const { control } = useAutosaveForm({
@@ -120,7 +120,6 @@ export const QuizTierCard = (props: Props) => {
 						step={10}
 						min={0}
 						max={100}
-						valueLabelDisplay="auto"
 						sx={{
 							width: "90%",
 						}}

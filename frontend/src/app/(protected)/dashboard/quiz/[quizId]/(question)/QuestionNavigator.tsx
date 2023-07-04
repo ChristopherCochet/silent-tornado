@@ -3,8 +3,8 @@
 import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import StepperPreviousButton from "@/app/(components)/(stepper)/StepperPreviousButton";
 import { Quiz } from "@/interfaces/Quiz";
-import { Typography } from "@mui/material";
 import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 
 type QuestionNavigatorProps = {
 	quiz: Quiz;

@@ -23,7 +23,7 @@ import Typography from "@mui/material/Typography";
 import { useEffect, useState } from "react";
 import QuestionsListItem from "./QuestionsListItem";
 
-export type QuizSidebarItem = "" | "submissions" | "settings";
+export type QuizSidebarItem = "" | "submissions" | "tiers";
 
 type QuizSidebarProps = {
 	selected?: QuizSidebarItem;
@@ -130,8 +130,8 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 					<ListItemText primary="Submissions" />
 				</ListItemButton>
 				<ListItemButton
-					selected={router.pathName === `${urlPrefix}/settings`}
-					onClick={() => router.push(`${urlPrefix}/settings`)}
+					selected={router.pathName === `${urlPrefix}/tiers`}
+					onClick={() => router.push(`${urlPrefix}/tiers`)}
 				>
 					<ListItemIcon>
 						<CategoryIcon />

@@ -1,5 +1,8 @@
+"use client";
+import { theme } from "@/app/(utils)/(styles)/theme";
 import { type Mark } from "@mui/base/useSlider";
 import Slider, { type SliderProps } from "@mui/material/Slider";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import {
 	Control,
 	Controller,
@@ -24,6 +27,8 @@ const minDistance = 10;
 
 export function SliderRangeController(props: SliderRangeControllerProps) {
 	const { control, name, controllerProps, ...rest } = props;
+
+	const match = useMediaQuery(theme.breakpoints.up("sm"));
 
 	return (
 		<Controller
@@ -82,9 +87,9 @@ export function SliderRangeController(props: SliderRangeControllerProps) {
 								onChange([newValue[0], 100 - minDistance]);
 							}
 						}}
-						valueLabelDisplay="on"
+						valueLabelDisplay="auto"
 						valueLabelFormat={(value) => `${value}%`}
-						size="medium"
+						size={match ? "medium" : "small"}
 						marks={marks}
 						disableSwap
 						{...rest}

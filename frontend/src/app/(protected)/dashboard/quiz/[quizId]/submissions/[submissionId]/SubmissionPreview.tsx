@@ -1,4 +1,6 @@
 "use client";
+import QuestionPreview from "@/app/(components)/(question)/QuestionPreview";
+import { PageHeading } from "@/app/(components)/PageHeading";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
@@ -6,7 +8,6 @@ import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import EmailIcon from "@mui/icons-material/Email";
 import ScoreboardIcon from "@mui/icons-material/Scoreboard";
-import { styled } from "@mui/material";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
@@ -18,8 +19,7 @@ import ListItem from "@mui/material/ListItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
-import QuestionPreview from "../../../../../../(components)/(question)/QuestionPreview";
-import { PageHeading } from "../../../../../../(components)/PageHeading";
+import { styled } from "@mui/material/styles";
 
 const CustomListItemIcon = styled(ListItemIcon)(({ theme }) => ({
 	minWidth: theme.spacing(5),

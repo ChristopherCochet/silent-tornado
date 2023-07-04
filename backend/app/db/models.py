@@ -57,8 +57,8 @@ class Quiz(Base):
         String, nullable=True, default="<h1>Medium score text</h1>"
     )
     high_score_text = Column(String, nullable=True, default="<h1>High score text</h1>")
-    low_medium_cutoff = Column(Integer, nullable=True, default=20)
-    medium_high_cutoff = Column(Integer, nullable=True, default=80)
+    low_medium_cutoff = Column(Integer, nullable=True, default=30)
+    medium_high_cutoff = Column(Integer, nullable=True, default=70)
 
     user = relationship("User", back_populates="quizzes")
     questions = relationship(
