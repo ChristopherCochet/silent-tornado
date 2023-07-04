@@ -1,7 +1,7 @@
-import { Inter } from "next/font/google";
+import { Cabin } from "next/font/google";
 
-export const mainFont = Inter({
-	weight: ["300", "400", "500", "700"],
+export const mainFont = Cabin({
+	weight: ["400", "500", "700"],
 	subsets: ["latin"],
 	display: "swap",
 	fallback: ["Helvetica", "Arial", "sans-serif"],

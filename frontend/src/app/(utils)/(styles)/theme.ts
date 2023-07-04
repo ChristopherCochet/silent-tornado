@@ -5,9 +5,9 @@ import { mainFont } from "./fonts";
 
 // default colors
 export const colors = {
-	appBar: "#17215C",
-	primary: "#1C9EFF",
-	secondary: "#FF520D",
+	appBar: "#142D45",
+	primary: "#00D396",
+	secondary: "#0A806D",
 	error: "#f44336",
 	warning: "#ff9800",
 	info: "#2196f3",

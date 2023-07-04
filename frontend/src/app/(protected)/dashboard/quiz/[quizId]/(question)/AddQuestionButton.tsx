@@ -27,14 +27,15 @@ const AddQuestionButton = (props: Props) => {
 		try {
 			setIsLoading(true);
 			await addQuestion({ quizId: quiz.id });
-			setIsLoading(false);
 			startTransition(() => {
 				router.refresh();
-				showSuccessSnackbar("Question added successfully");
 			});
+			showSuccessSnackbar("Question added successfully");
 		} catch (error) {
 			setIsLoading(false);
 			showErrorSnackbar("Something went wrong, please try again later");
+		} finally {
+			setIsLoading(false);
 		}
 	};
 
