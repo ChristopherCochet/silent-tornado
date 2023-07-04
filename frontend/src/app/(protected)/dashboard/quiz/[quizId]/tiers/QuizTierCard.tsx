@@ -10,7 +10,6 @@ import { updateQuiz } from "@/services/quiz.client";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
-import CardHeader from "@mui/material/CardHeader";
 import Skeleton from "@mui/material/Skeleton";
 import Typography from "@mui/material/Typography";
 import dynamic from "next/dynamic";
@@ -29,7 +28,7 @@ const LexicalController = dynamic(
 
 type Props = { quiz: Quiz };
 
-export const Tiers = (props: Props) => {
+export const QuizTierCard = (props: Props) => {
 	const { quiz } = props;
 
 	const [_isPending, startTransition] = useTransition();
@@ -100,7 +99,6 @@ export const Tiers = (props: Props) => {
 
 	return (
 		<Card sx={{ minHeight: 250 }}>
-			<CardHeader title="Tiers" />
 			<CardContent>
 				<Typography
 					sx={{

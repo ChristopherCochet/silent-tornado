@@ -1,10 +1,10 @@
 import { getQuizById } from "@/services/quiz";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { QuizSettings } from "./QuizSettings";
+import { QuizTiersPage } from "./QuizTiersPage";
 
 export const metadata: Metadata = {
-	title: "Quiz settings",
+	title: "Tiers",
 };
 
 const Page = async ({ params }) => {
@@ -14,7 +14,7 @@ const Page = async ({ params }) => {
 		notFound();
 	}
 
-	return <QuizSettings quiz={quiz} />;
+	return <QuizTiersPage quiz={quiz} />;
 };
 
 export default Page;

@@ -19,12 +19,12 @@ const QuizPage = (props: Props) => {
 	return (
 		<Stack spacing={1} alignItems="center">
 			<PageHeading
-				title="Questions"
+				title="Editor"
 				description={
 					<Typography color="text.secondary">
-						This is the questions page. You can update the quiz
-						introduction page and add questions here. The stepper
-						below is a preview of the quiz.
+						This is the editor page. You can update the quiz
+						settings and introduction, and add questions here. The
+						stepper below is a preview of the quiz.
 					</Typography>
 				}
 			/>

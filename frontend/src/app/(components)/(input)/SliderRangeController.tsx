@@ -33,9 +33,9 @@ export function SliderRangeController(props: SliderRangeControllerProps) {
 			render={({ field: { value, onChange } }) => {
 				const [min, max] = value || [0, 0];
 				const marks: Mark[] = [
-					{ value: 0, label: "0" },
-					{ value: min / 2, label: "Low" },
-					{ value: min, label: min },
+					{ value: 0, label: "0%" },
+					{ value: min / 3, label: "Low" },
+					{ value: min, label: `${min}%` },
 					...(min !== max
 						? [
 								{
@@ -45,8 +45,8 @@ export function SliderRangeController(props: SliderRangeControllerProps) {
 						  ]
 						: []),
 					{ value: 100 - (100 - max) / 2, label: "High" },
-					{ value: max, label: max },
-					{ value: 100, label: "100" },
+					{ value: max, label: `${max}%` },
+					{ value: 100, label: "100%" },
 				];
 				return (
 					<Slider
@@ -83,6 +83,7 @@ export function SliderRangeController(props: SliderRangeControllerProps) {
 							}
 						}}
 						valueLabelDisplay="on"
+						valueLabelFormat={(value) => `${value}%`}
 						size="medium"
 						marks={marks}
 						disableSwap

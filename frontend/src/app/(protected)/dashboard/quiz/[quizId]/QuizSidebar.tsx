@@ -3,15 +3,13 @@
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import SubmissionIcon from "@mui/icons-material/Assessment";
+import BorderColorOutlinedIcon from "@mui/icons-material/BorderColor";
+import CategoryIcon from "@mui/icons-material/Category";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import PsychologyAltIcon from "@mui/icons-material/PsychologyAlt";
-import {
-	default as QuestionsIcon,
-	default as QuizIcon,
-} from "@mui/icons-material/Quiz";
-import SettingsIcon from "@mui/icons-material/Settings";
+import QuizIcon from "@mui/icons-material/Quiz";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Collapse from "@mui/material/Collapse";
@@ -101,9 +99,9 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 					onClick={handleClick}
 				>
 					<ListItemIcon>
-						<QuestionsIcon />
+						<BorderColorOutlinedIcon />
 					</ListItemIcon>
-					<ListItemText primary="Questions" />
+					<ListItemText primary="Editor" />
 					{open ? <ExpandLess /> : <ExpandMore />}
 				</ListItemButton>
 				<Collapse in={open} timeout="auto" unmountOnExit>
@@ -136,9 +134,9 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 					onClick={() => router.push(`${urlPrefix}/settings`)}
 				>
 					<ListItemIcon>
-						<SettingsIcon />
+						<CategoryIcon />
 					</ListItemIcon>
-					<ListItemText primary="Settings" />
+					<ListItemText primary="Tiers" />
 				</ListItemButton>
 			</List>
 			<Box sx={{ minHeight: 80, flexGrow: 1 }} />
