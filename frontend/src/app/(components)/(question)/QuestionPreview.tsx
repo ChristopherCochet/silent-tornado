@@ -6,6 +6,7 @@ import { Answer } from "@/interfaces/Answer";
 import { Question } from "@/interfaces/Question";
 import { Submission } from "@/interfaces/Submission";
 import { updateAnswer } from "@/services/answer.client";
+import { ListItemSecondaryAction, ListItemText } from "@mui/material";
 import List from "@mui/material/List";
 import ListItemButton from "@mui/material/ListItemButton";
 import Stack from "@mui/material/Stack";
@@ -100,9 +101,19 @@ const QuestionPreview = (props: Props) => {
 								!!answer?.questionOptionId
 							}
 						>
-							<Typography>
+							<ListItemText
+								sx={{
+									textAlign: "center",
+								}}
+							>
 								{option?.text || "Placeholder"}
-							</Typography>
+							</ListItemText>
+							{readOnly &&
+								answer?.questionOptionId === option.id && (
+									<ListItemSecondaryAction>
+										{option?.score || 0} points
+									</ListItemSecondaryAction>
+								)}
 						</ListItemButton>
 					);
 				})}

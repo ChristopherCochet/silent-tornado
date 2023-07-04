@@ -101,6 +101,8 @@ class Submission(Base):
     email = Column(String)
     quiz_slug = Column(String, ForeignKey("quizzes.slug"))
     score = Column(Integer)
+    points = Column(Integer)
+    tier = Column(String, nullable=True)
     submitted_date = Column(DateTime, nullable=True)
 
     quiz = relationship("Quiz", back_populates="submissions")

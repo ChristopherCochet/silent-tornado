@@ -92,12 +92,11 @@ export function Header(props: HeaderProps) {
 								<Typography
 									fontSize={20}
 									sx={{
-										textTransform: "uppercase",
-										fontWeight: "bold",
+										letterSpacing: 2,
 										color: appBarContrastColor,
 									}}
 								>
-									Leadspotr
+									LeadSpotr
 								</Typography>
 							</Box>
 						</Grid>

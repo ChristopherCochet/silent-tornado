@@ -3,6 +3,14 @@ from .answer import Answer
 from pydantic import BaseModel
 from datetime import datetime
 from uuid import UUID
+from enum import Enum
+
+
+# Create enum for tier
+class Tier(str, Enum):
+    low = "low"
+    medium = "medium"
+    high = "high"
 
 
 class SubmissionBase(BaseModel):
@@ -10,6 +18,8 @@ class SubmissionBase(BaseModel):
     email: str = None
     submitted_date: datetime = None
     score: int = None
+    points: int = None
+    tier: Tier = None
 
 
 class SubmissionCreate(BaseModel):

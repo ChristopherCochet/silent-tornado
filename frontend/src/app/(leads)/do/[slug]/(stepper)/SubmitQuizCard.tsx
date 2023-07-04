@@ -60,7 +60,6 @@ const SubmitQuizCard = (props: Props) => {
 					disabled={
 						!watch("email") ||
 						isMutating ||
-						!!submission.email ||
 						!!submission.submittedDate
 					}
 					type="submit"

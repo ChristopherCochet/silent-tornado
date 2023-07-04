@@ -51,8 +51,29 @@ const SubmissionsTable = (props: Props) => {
 
 	const columns: GridColDef<Submission>[] = [
 		{ field: "email", headerName: "Email", flex: 1 },
-		{ field: "score", headerName: "Total score", flex: 1 },
 
+		{
+			field: "score",
+			headerName: "Score percentage",
+			flex: 1,
+			valueFormatter: (params) => {
+				return params.value + "%";
+			},
+		},
+		{
+			field: "points",
+			headerName: "Points",
+			flex: 1,
+		},
+		{
+			field: "tier",
+			headerName: "Tier",
+			flex: 1,
+			valueFormatter: (params) => {
+				const tier = params.value as string;
+				return tier.charAt(0).toUpperCase() + tier.slice(1);
+			},
+		},
 		{
 			field: "submittedDate",
 			headerName: "Submitted date",
