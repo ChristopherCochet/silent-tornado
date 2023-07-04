@@ -70,7 +70,11 @@ const QuizSettingsCard = (props: Props) => {
 		mode: "onChange",
 	});
 	return (
-		<Card>
+		<Card
+			sx={{
+				mb: 2,
+			}}
+		>
 			<CardHeader title="Settings" />
 			<CardContent>
 				<Stack spacing={2}>
