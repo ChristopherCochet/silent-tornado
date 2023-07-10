@@ -3,8 +3,10 @@
 import { PageHeading } from "@/app/(components)/PageHeading";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
+import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
+import AddQuestionButton from "../question/AddQuestionButton";
 import EditQuizIntroductionCard from "./EditQuizIntroductionCard";
 
 type Props = {
@@ -29,13 +31,23 @@ const QuizIntroductionPage = (props: Props) => {
     <Stack spacing={1} alignItems="center">
       <PageHeading title="Introduction" />
       <Container maxWidth="lg" disableGutters>
-        <EditQuizIntroductionCard
-          quiz={quiz}
-          activeStep={0}
-          setActiveStep={handleSetActiveStep}
-          totalSteps={totalSteps}
-          companyLogo={""}
-        />
+        <Stack spacing={1}>
+          <EditQuizIntroductionCard
+            quiz={quiz}
+            activeStep={0}
+            setActiveStep={handleSetActiveStep}
+            totalSteps={totalSteps}
+            companyLogo={""}
+          />
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "flex-end",
+            }}
+          >
+            <AddQuestionButton quiz={quiz} />
+          </Box>
+        </Stack>
       </Container>
     </Stack>
   );
