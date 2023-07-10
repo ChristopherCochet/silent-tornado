@@ -61,7 +61,7 @@ export function SelectController<
 					<Select
 						label={label}
 						value={value || (type === "number" ? 0 : "")}
-						onChange={onChange}
+						onChange={onChange as any}
 						required={required}
 						variant={variant}
 						input={

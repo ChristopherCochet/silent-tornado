@@ -14,7 +14,7 @@ const DashboardQuizzesEmpty = (props: Props) => {
 			alignItems="center"
 			justifyContent="center"
 			width="100%"
-			height="100%"
+			height={300}
 		>
 			<Stack spacing={3} alignItems="center" textAlign="center">
 				<Typography variant="h5" color="text.secondary">

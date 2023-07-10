@@ -6,9 +6,10 @@ import { Answer } from "@/interfaces/Answer";
 import { Question } from "@/interfaces/Question";
 import { Submission } from "@/interfaces/Submission";
 import { updateAnswer } from "@/services/answer.client";
-import { ListItemSecondaryAction, ListItemText } from "@mui/material";
 import List from "@mui/material/List";
 import ListItemButton from "@mui/material/ListItemButton";
+import ListItemSecondaryAction from "@mui/material/ListItemSecondaryAction";
+import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useEffect, useState, useTransition } from "react";
@@ -34,7 +35,7 @@ const QuestionPreview = (props: Props) => {
 	const { showErrorSnackbar } = useSnackbar();
 
 	const handleChange = async (questionOptionId: string) => {
-		if (readOnly || !!answer?.questionOptionId) return;
+		if (readOnly ) return;
 		try {
 			await updateAnswer({
 				id: (submission?.answers || []).find(
@@ -83,9 +84,8 @@ const QuestionPreview = (props: Props) => {
 											option.id ===
 											answer?.questionOptionId
 												? theme.palette.primary.main
-												: "transparent",
+												: theme.palette.action.hover,
 									},
-									cursor: "default",
 								}),
 								...(option.id === answer?.questionOptionId && {
 									bgcolor: (theme) =>
@@ -97,8 +97,7 @@ const QuestionPreview = (props: Props) => {
 							onClick={async () => await handleChange(option.id)}
 							disableRipple={
 								readOnly ||
-								isPending ||
-								!!answer?.questionOptionId
+								isPending 
 							}
 						>
 							<ListItemText

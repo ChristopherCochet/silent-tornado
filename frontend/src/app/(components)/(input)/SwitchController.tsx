@@ -37,7 +37,7 @@ export function SwitchController<
 				<LabeledSwitch
 					checked={Boolean(value || false)}
 					onChange={(e: ChangeEvent<HTMLInputElement>) =>
-						onChange(e.target.checked)
+						onChange(e.target.checked as any)
 					}
 					{...rest}
 				/>
