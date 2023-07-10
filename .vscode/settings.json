@@ -1,13 +1,14 @@
 {
-	"python.formatting.provider": "none",
-	"python.analysis.typeCheckingMode": "off",
-	"editor.defaultFormatter": "esbenp.prettier-vscode",
-	"editor.formatOnSaveMode": "file",
-	"editor.formatOnSave": true,
-	"editor.codeActionsOnSave": {
-		"source.organizeImports": true
-	},
-	"[python]": {
-		"editor.defaultFormatter": "ms-python.black-formatter"
-	}
+  "python.formatting.provider": "none",
+  "python.analysis.typeCheckingMode": "off",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSaveMode": "file",
+  "editor.formatOnSave": true,
+  "editor.detectIndentation": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": true
+  },
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter"
+  }
 }
