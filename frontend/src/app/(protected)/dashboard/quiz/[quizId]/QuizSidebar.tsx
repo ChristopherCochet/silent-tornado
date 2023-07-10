@@ -1,5 +1,6 @@
 "use client";
 
+import { CircledNumberIcon } from "@/app/(components)/CircledNumberIcon";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import SubmissionIcon from "@mui/icons-material/Assessment";
@@ -20,10 +21,10 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import QuestionsListItem from "./QuestionsListItem";
 
-export type QuizSidebarItem = "" | "submissions" | "tiers";
+export type QuizSidebarItem = "" | "introduction" | "submissions" | "tiers";
 
 type QuizSidebarProps = {
 	selected?: QuizSidebarItem;
@@ -35,7 +36,7 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 	const router = useNavigation();
 	const urlPrefix = `/dashboard/quiz/${quiz.id}`;
 
-	const [open, setOpen] = useState(router.pathName === urlPrefix);
+	const [open, setOpen] = useState(true);
 
 	const isIntroductionStep =
 		router.searchParams.get("step") === null ||
@@ -48,14 +49,6 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 		}
 		router.push(urlPrefix);
 	};
-
-	useEffect(() => {
-		if (router.pathName === urlPrefix) {
-			setOpen(true);
-		} else {
-			setOpen(false);
-		}
-	}, [router.pathName]);
 
 	return (
 		<>
@@ -106,6 +99,20 @@ const QuizSidebar = (props: QuizSidebarProps) => {
 				</ListItemButton>
 				<Collapse in={open} timeout="auto" unmountOnExit>
 					<List component="div" disablePadding dense>
+						<ListItemButton
+							sx={{ pl: 4 }}
+							selected={
+								router.pathName === `${urlPrefix}/introduction`
+							}
+							onClick={() =>
+								router.push(`${urlPrefix}/introduction`)
+							}
+						>
+							<ListItemIcon>
+								<CircledNumberIcon />
+							</ListItemIcon>
+							<ListItemText primary="Introduction" />
+						</ListItemButton>
 						{(quiz?.questions ?? []).map((question, index) => {
 							return (
 								<QuestionsListItem

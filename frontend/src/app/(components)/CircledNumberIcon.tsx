@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import SvgIcon, { type SvgIconProps } from "@mui/material/SvgIcon";
 
 export interface CircledNumberIconProps extends SvgIconProps {
-	index: number;
+	index?: number;
 }
 
 export const CircledNumberIcon = (props: CircledNumberIconProps) => {

@@ -29,8 +29,7 @@ const QuestionsListItem = (props: Props) => {
 	const isMutating = isLoading || isPending;
 
 	const isSelected =
-		router.pathName === urlPrefix &&
-		router.searchParams.get("step") === `${index + 1}`;
+		router.pathName === urlPrefix + `/question/${question.id}`;
 
 	const handleDelete = async () => {
 		setIsLoading(true);
@@ -39,7 +38,7 @@ const QuestionsListItem = (props: Props) => {
 		startTransition(() => {
 			router.refresh();
 			if (isSelected) {
-				router.push(urlPrefix + `?step=${index}`);
+				router.push(urlPrefix + `/question/${question.id}`);
 			}
 		});
 	};
@@ -65,7 +64,7 @@ const QuestionsListItem = (props: Props) => {
 	return (
 		<ListItemButton
 			sx={{ pl: 4 }}
-			onClick={() => router.push(urlPrefix + `?step=${index + 1}`)}
+			onClick={() => router.push(urlPrefix + `/question/${question.id}`)}
 			selected={isSelected}
 			autoFocus={isSelected}
 			onMouseEnter={handleMouseEnter}

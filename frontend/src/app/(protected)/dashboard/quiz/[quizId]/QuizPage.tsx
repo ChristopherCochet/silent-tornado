@@ -6,8 +6,8 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import AddQuestionButton from "./(question)/AddQuestionButton";
-import EditQuestionStepper from "./(question)/EditQuestionStepper";
+import AddQuestionButton from "./question/AddQuestionButton";
+import EditQuestionStepper from "./question/EditQuestionStepper";
 
 type Props = {
 	quiz: Quiz;
@@ -16,6 +16,7 @@ type Props = {
 
 const QuizPage = (props: Props) => {
 	const { quiz, me } = props;
+
 	return (
 		<Stack spacing={1} alignItems="center">
 			<PageHeading
