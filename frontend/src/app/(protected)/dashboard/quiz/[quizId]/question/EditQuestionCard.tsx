@@ -18,79 +18,76 @@ import EditQuestionOptionsList from "../(questionOptions)/EditQuestionOptionsLis
 import QuestionNavigator from "./QuestionNavigator";
 
 type Props = {
-	quiz: Quiz;
-	question: Question;
-	activeStep: number;
-	setActiveStep: (step: number) => void;
-	totalSteps: number;
+  quiz: Quiz;
+  question: Question;
+  activeStep: number;
+  setActiveStep: (step: number) => void;
+  totalSteps: number;
 };
 
 const EditQuestionCard = (props: Props) => {
-	const { quiz, question, activeStep, setActiveStep, totalSteps } = props;
-	const [options, setOptions] = useState<QuestionOption[]>(
-		question?.options || []
-	);
+  const { quiz, question, activeStep, setActiveStep, totalSteps } = props;
+  const [options, setOptions] = useState<QuestionOption[]>(
+    question?.options || []
+  );
 
-	const [isPending, startTransition] = useTransition();
-	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const [isPending, startTransition] = useTransition();
+  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-	const router = useNavigation();
+  const router = useNavigation();
 
-	const defaultValues = {
-		...question,
-	};
+  const defaultValues = {
+    ...question,
+  };
 
-	const onSave = async (data: Partial<Question>) => {
-		try {
-			await updateQuestion(question?.id, data);
-			showSuccessSnackbar("Question updated successfully");
-			startTransition(() => {
-				router.refresh();
-			});
-		} catch (error) {
-			showErrorSnackbar("Failed to update question");
-		}
-	};
+  const onSave = async (data: Partial<Question>) => {
+    try {
+      await updateQuestion(question?.id, data);
+      showSuccessSnackbar("Question updated successfully");
+      startTransition(() => {
+        router.refresh();
+      });
+    } catch (error) {
+      showErrorSnackbar("Failed to update question");
+    }
+  };
 
-	const { control, reset } = useAutosaveForm({
-		defaultValues,
-		onSave,
-		mode: "onChange",
-	});
+  const { control, reset } = useAutosaveForm({
+    defaultValues,
+    onSave,
+    mode: "onChange",
+  });
 
-	useLayoutEffect(() => {
-		reset(defaultValues);
-		setOptions(question?.options || []);
-	}, [question?.id]);
+  useLayoutEffect(() => {
+    reset(defaultValues);
+    setOptions(question?.options || []);
+  }, [question?.id, question?.options]);
 
-	return (
-		<Card>
-			<CardActions>
-				<QuestionNavigator
-					quiz={quiz}
-					activeStep={activeStep}
-					setActiveStep={setActiveStep}
-					totalSteps={totalSteps}
-				/>
-			</CardActions>
-			<CardContent sx={{ px: 4 }}>
-				<Stack spacing={1} width="100%">
-					<TextFieldController
-						control={control}
-						name="text"
-						label="Question text"
-						multiline
-						minRows={3}
-					/>
-					<EditQuestionOptionsList
-						options={options}
-						setOptions={setOptions}
-					/>
-					<AddQuestionOptionButton question={question} />
-				</Stack>
-			</CardContent>
-		</Card>
-	);
+  return (
+    <Card>
+      <CardActions>
+        <QuestionNavigator
+          quiz={quiz}
+          activeStep={activeStep}
+          setActiveStep={setActiveStep}
+          totalSteps={totalSteps}
+        />
+      </CardActions>
+      <CardContent sx={{ px: 4 }}>
+        <Stack spacing={1} width="100%">
+          <TextFieldController
+            control={control}
+            name="text"
+            label="Question text"
+            multiline
+            minRows={3}
+          />
+          <EditQuestionOptionsList options={options} setOptions={setOptions} />
+          <AddQuestionOptionButton question={question} />
+        </Stack>
+      </CardContent>
+    </Card>
+  );
 };
 
 export default EditQuestionCard;
