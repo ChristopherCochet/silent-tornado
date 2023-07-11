@@ -13,12 +13,11 @@ import Image from "next/image";
 
 type Props = {
   quiz: Quiz;
-  activeStep: number;
   handleStepChange: (step: number) => void;
 };
 
 const QuizIntroductionCard = (props: Props) => {
-  const { quiz, activeStep, handleStepChange } = props;
+  const { quiz, handleStepChange } = props;
   return (
     <Card
       sx={(theme) => ({
@@ -56,7 +55,7 @@ const QuizIntroductionCard = (props: Props) => {
             <Button
               size="large"
               onClick={() => {
-                handleStepChange(activeStep + 1);
+                handleStepChange(1);
               }}
               variant="contained"
             >

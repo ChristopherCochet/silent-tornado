@@ -1,13 +1,15 @@
 "use client";
 
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
-import StepperCard from "@/app/(components)/(stepper)/StepperCard";
 import { useNavigation } from "@/hooks/navigation";
 import { Submission } from "@/interfaces/Submission";
 import { submitQuiz } from "@/services/submission.client";
 import Send from "@mui/icons-material/Send";
 import LoadingButton from "@mui/lab/LoadingButton";
-
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState, useTransition } from "react";
@@ -15,14 +17,10 @@ import { useForm } from "react-hook-form";
 
 type Props = {
   submission: Submission;
-  activeStep: number;
-  setActiveStep: (step: number) => void;
-  totalSteps: number;
-  handleStepChange: (step: number) => void;
 };
 
 const QuizSubmitCard = (props: Props) => {
-  const { submission, activeStep, totalSteps, handleStepChange } = props;
+  const { submission } = props;
 
   const [isLoading, setIsLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -34,8 +32,13 @@ const QuizSubmitCard = (props: Props) => {
     ...submission,
   };
 
-  const { control, handleSubmit, watch } = useForm<Partial<Submission>>({
+  const {
+    control,
+    handleSubmit,
+    formState: { isValid },
+  } = useForm<Partial<Submission>>({
     defaultValues,
+    mode: "onChange",
   });
 
   const onSubmit = async (data: Submission) => {
@@ -48,51 +51,56 @@ const QuizSubmitCard = (props: Props) => {
     });
   };
   return (
-    <StepperCard
-      title={"Your report is ready!"}
-      activeStep={activeStep}
-      setActiveStep={handleStepChange}
-      totalSteps={totalSteps}
-      hideProgressBar
-      rightAction={
-        <LoadingButton
-          loading={isMutating}
-          disabled={!watch("email") || isMutating || !!submission.submittedDate}
-          type="submit"
-          variant="contained"
-          startIcon={<Send />}
-          form={"send-report-form"}
-        >
-          Send report
-        </LoadingButton>
-      }
-      cardProps={{
-        sx(theme) {
-          return {
-            [theme.breakpoints.up("sm")]: {
-              width: "70%",
-            },
-            width: "100%",
-          };
+    <Card
+      sx={(theme) => ({
+        [theme.breakpoints.up("sm")]: {
+          width: "70%",
+          margin: 0,
         },
-      }}
+        width: "100%",
+        marginX: 2,
+      })}
     >
-      <form id={"send-report-form"} onSubmit={handleSubmit(onSubmit)}>
-        <Stack spacing={2}>
-          <Typography gutterBottom>
-            Enter your email address to see how you did and get a customized
-            report of your answers.
-          </Typography>
-          <EmailAddressController
-            control={control}
-            name="email"
-            label="Email"
-            required={true}
-            fullWidth
-          />
-        </Stack>
-      </form>
-    </StepperCard>
+      <CardHeader title={"Your report is ready!"} />
+      <CardContent>
+        <form id={"send-report-form"} onSubmit={handleSubmit(onSubmit)}>
+          <Stack spacing={2}>
+            <Typography gutterBottom>
+              Enter your email address to see how you did and get a customized
+              report of your answers.
+            </Typography>
+            <EmailAddressController
+              control={control}
+              name="email"
+              label="Email"
+              required
+              helperText="Please enter your email address"
+              autoComplete="email"
+              autoFocus
+              fullWidth
+            />
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "flex-end",
+              }}
+            >
+              <LoadingButton
+                loading={isMutating}
+                disabled={!isValid || isMutating || !!submission.submittedDate}
+                type="submit"
+                variant="contained"
+                startIcon={<Send />}
+                form={"send-report-form"}
+                color="primary"
+              >
+                Send report
+              </LoadingButton>
+            </Box>
+          </Stack>
+        </form>
+      </CardContent>
+    </Card>
   );
 };
 

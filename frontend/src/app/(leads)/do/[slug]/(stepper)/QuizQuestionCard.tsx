@@ -17,27 +17,12 @@ const QuizQuestionCard = (props: Props) => {
   const { quiz, submission, activeStep, totalSteps, handleStepChange } = props;
   const { questions = [] } = quiz;
 
-  // const [progressValue, setProgressValue] = useState(
-  //   ((submission?.answers || []).filter((a) => !!a.questionOptionId)?.length /
-  //     questions.length) *
-  //     100
-  // );
-
-  // useEffect(() => {
-  //   setProgressValue(
-  //     ((submission?.answers || []).filter((a) => !!a.questionOptionId)?.length /
-  //       questions.length) *
-  //       100
-  //   );
-  // }, [submission, questions]);
-
   return (
     <StepperCard
       title={`Question ${activeStep}`}
       activeStep={activeStep}
       setActiveStep={handleStepChange}
       totalSteps={totalSteps}
-      // progressValue={progressValue}
       rightAction={
         <StepperNextButton
           activeStep={activeStep}

@@ -38,11 +38,7 @@ const QuestionStepper = (props: Props) => {
   return (
     <>
       {activeStep === 0 && (
-        <QuizIntroductionCard
-          quiz={quiz}
-          activeStep={activeStep}
-          handleStepChange={handleStepChange}
-        />
+        <QuizIntroductionCard quiz={quiz} handleStepChange={handleStepChange} />
       )}
 
       {activeStep > 0 && activeStep < totalSteps && (
@@ -55,15 +51,7 @@ const QuestionStepper = (props: Props) => {
         />
       )}
 
-      {activeStep === totalSteps && (
-        <QuizSubmitCard
-          submission={submission}
-          activeStep={activeStep}
-          setActiveStep={handleStepChange}
-          totalSteps={totalSteps}
-          handleStepChange={handleStepChange}
-        />
-      )}
+      {activeStep === totalSteps && <QuizSubmitCard submission={submission} />}
     </>
   );
 };
