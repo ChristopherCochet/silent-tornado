@@ -6,8 +6,8 @@ import Container from "@mui/material/Container";
 import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import QuizOverviewList from "./QuizOverviewList";
-import QuizSettingsCard from "./QuizSettingsCard";
+import QuizOverviewList from "./(home)/QuizOverviewList";
+import QuizSettingsCard from "./(home)/QuizSettingsCard";
 
 type Props = {
   quiz: Quiz;

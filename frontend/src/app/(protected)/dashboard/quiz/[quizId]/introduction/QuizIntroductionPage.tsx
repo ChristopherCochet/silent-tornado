@@ -7,7 +7,7 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import AddQuestionButton from "../question/AddQuestionButton";
-import EditQuizIntroductionCard from "./EditQuizIntroductionCard";
+import QuizIntroductionCard from "./QuizIntroductionCard";
 
 type Props = {
   quiz: Quiz;
@@ -32,12 +32,11 @@ const QuizIntroductionPage = (props: Props) => {
       <PageHeading title="Introduction" />
       <Container maxWidth="lg" disableGutters>
         <Stack spacing={1}>
-          <EditQuizIntroductionCard
+          <QuizIntroductionCard
             quiz={quiz}
             activeStep={0}
             setActiveStep={handleSetActiveStep}
             totalSteps={totalSteps}
-            companyLogo={""}
           />
           <Box
             sx={{

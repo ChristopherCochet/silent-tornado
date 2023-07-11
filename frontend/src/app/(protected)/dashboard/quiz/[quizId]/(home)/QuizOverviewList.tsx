@@ -6,8 +6,8 @@ import Box from "@mui/material/Box";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
+import AddQuestionButton from "../question/AddQuestionButton";
 import QuizOverviewCard from "./QuizOverviewCard";
-import AddQuestionButton from "./question/AddQuestionButton";
 
 type Props = {
   quiz: Quiz;
