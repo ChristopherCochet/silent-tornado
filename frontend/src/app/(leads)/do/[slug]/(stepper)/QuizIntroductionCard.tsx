@@ -31,7 +31,7 @@ const QuizIntroductionCard = (props: Props) => {
       <CardHeader title={quiz.title} />
       <CardContent>
         <Stack spacing={2} alignItems="center">
-          {!!quiz?.companyLogoUrl && (
+          {!!quiz?.companyLogoUrl && quiz?.showCompanyLogo && (
             <Box
               sx={{
                 ...config.image.sizes.logo,

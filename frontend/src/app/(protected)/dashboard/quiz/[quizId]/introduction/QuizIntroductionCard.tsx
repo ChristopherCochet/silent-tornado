@@ -2,15 +2,18 @@
 
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
+import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import Image from "next/image";
 import { useState, useTransition } from "react";
 import QuestionNavigator from "../(home)/QuestionNavigator";
 
@@ -64,8 +67,27 @@ const QuizIntroductionCard = (props: Props) => {
         />
       </CardActions>
       <CardContent>
-        <Stack spacing={2}>
-          <Typography>
+        <Stack spacing={2} alignItems="center">
+          {!!quiz?.companyLogoUrl && quiz?.showCompanyLogo && (
+            <Box
+              sx={{
+                ...config.image.sizes.logo,
+                position: "relative",
+                borderRadius: "50%",
+                overflow: "hidden",
+              }}
+            >
+              <Image
+                src={quiz?.companyLogoUrl!}
+                alt="Company logo"
+                fill
+                style={{
+                  objectFit: "cover",
+                }}
+              />
+            </Box>
+          )}
+          <Typography width="100%">
             This is the introduction page. You can fill in an introduction of
             the quiz here. This will be displayed to the user before they start
             the quiz.
@@ -77,6 +99,7 @@ const QuizIntroductionCard = (props: Props) => {
             label="Introduction"
             multiline
             minRows={4}
+            fullWidth
           />
         </Stack>
       </CardContent>
