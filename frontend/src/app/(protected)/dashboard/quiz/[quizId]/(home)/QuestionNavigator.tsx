@@ -2,19 +2,17 @@
 
 import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import StepperPreviousButton from "@/app/(components)/(stepper)/StepperPreviousButton";
-import { Quiz } from "@/interfaces/Quiz";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
 type QuestionNavigatorProps = {
-  quiz: Quiz;
   activeStep: number;
   setActiveStep: (step: number) => void;
   totalSteps: number;
 };
 
 const QuestionNavigator = (props: QuestionNavigatorProps) => {
-  const { quiz, activeStep, setActiveStep, totalSteps } = props;
+  const { activeStep, setActiveStep, totalSteps } = props;
 
   return (
     <Stack

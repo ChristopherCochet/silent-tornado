@@ -12,7 +12,7 @@ import CardContent from "@mui/material/CardContent";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState, useTransition } from "react";
-import QuestionNavigator from "../question/QuestionNavigator";
+import QuestionNavigator from "../(home)/QuestionNavigator";
 
 type Props = {
   quiz: Quiz;
@@ -58,7 +58,6 @@ const QuizIntroductionCard = (props: Props) => {
     <Card>
       <CardActions>
         <QuestionNavigator
-          quiz={quiz}
           activeStep={activeStep}
           setActiveStep={setActiveStep}
           totalSteps={totalSteps}

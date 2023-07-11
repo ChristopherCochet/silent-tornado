@@ -13,9 +13,10 @@ import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import Stack from "@mui/material/Stack";
 import { useLayoutEffect, useState, useTransition } from "react";
-import AddQuestionOptionButton from "../(questionOptions)/AddQuestionOptionButton";
-import EditQuestionOptionsList from "../(questionOptions)/EditQuestionOptionsList";
-import QuestionNavigator from "./QuestionNavigator";
+
+import QuestionNavigator from "../../(home)/QuestionNavigator";
+import AddQuestionOptionButton from "./(questionOptions)/AddQuestionOptionButton";
+import EditQuestionOptionsList from "./(questionOptions)/EditQuestionOptionsList";
 
 type Props = {
   quiz: Quiz;
@@ -67,7 +68,6 @@ const EditQuestionCard = (props: Props) => {
     <Card>
       <CardActions>
         <QuestionNavigator
-          quiz={quiz}
           activeStep={activeStep}
           setActiveStep={setActiveStep}
           totalSteps={totalSteps}
