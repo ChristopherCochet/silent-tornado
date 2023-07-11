@@ -1,4 +1,4 @@
-from .utils.logger import setup_logger, logger
+from .utils.logger import setup_logger
 from .config import settings
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware

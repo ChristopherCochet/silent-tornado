@@ -1,4 +1,5 @@
 from sqlalchemy.orm import Session
+from ..db.crud.company import get_company_by_user_id
 from ..helpers.generate_pdf import generate_pdf
 from ..db.crud.quiz import get_quiz_by_slug
 from ..db.models import Submission, Answer, Quiz
@@ -63,6 +64,8 @@ def compute_submission_score(db: Session, submission: Submission):
 
 def generate_tier_pdf(db: Session, submission: Submission):
     db_quiz = get_quiz_by_slug(db, slug=submission.quiz_slug)
+    db_company = get_company_by_user_id(db, user_id=db_quiz.user_id)
+
     tier = submission.tier
 
     if tier == "low":
@@ -72,5 +75,7 @@ def generate_tier_pdf(db: Session, submission: Submission):
     else:
         tier_text = db_quiz.high_score_text
 
-    output = generate_pdf(html_string=tier_text, output=f"tier_{submission.id}.pdf")
+    output = f"tier_{submission.id}.pdf"
+
+    generate_pdf(html_string=tier_text, output=output, company_logo=db_company.logo_url)
     return output
