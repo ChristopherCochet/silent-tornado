@@ -50,6 +50,7 @@ class Quiz(QuizBase):
     questions: list[Question] = []
     created_at: datetime
     updated_at: datetime
+    company_logo_url: str = None
 
     class Config:
         orm_mode = True

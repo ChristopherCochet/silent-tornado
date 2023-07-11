@@ -31,9 +31,9 @@ const QuizPage = (props: Props) => {
       />
       <Container maxWidth="lg" disableGutters>
         <Stack spacing={2}>
-          <QuizSettingsCard quiz={quiz} />
-          <Divider />
           <QuizOverviewList quiz={quiz} />
+          <Divider />
+          <QuizSettingsCard quiz={quiz} />
         </Stack>
       </Container>
     </Stack>

@@ -1,5 +1,7 @@
 from sqlalchemy.orm import Session
 from uuid import UUID, uuid4
+
+from ..crud.company import get_company_by_user_id
 from ..crud.question import delete_question
 from .. import models
 from ..schemas.quiz import QuizCreate, QuizUpdate
@@ -14,11 +16,21 @@ def get_quiz_by_id(db: Session, id: UUID, user_id: UUID):
     if db_quiz.user_id != db_user.id:
         raise Exception("You do not have permission to view this quiz")
 
+    db_company = get_company_by_user_id(db, user_id=db_user.id)
+    db_quiz.company_logo_url = db_company.logo_url
+
     return db_quiz
 
 
 def get_quiz_by_slug(db: Session, slug: str):
-    return db.query(models.Quiz).filter(models.Quiz.slug == slug).first()
+    db_quiz = db.query(models.Quiz).filter(models.Quiz.slug == slug).first()
+
+    # Retrieve the company logo
+    db_user = db.query(models.User).filter(models.User.id == db_quiz.user_id).first()
+    db_company = get_company_by_user_id(db, user_id=db_user.id)
+    db_quiz.company_logo_url = db_company.logo_url
+
+    return db_quiz
 
 
 def get_all_quizzes_by_user(
