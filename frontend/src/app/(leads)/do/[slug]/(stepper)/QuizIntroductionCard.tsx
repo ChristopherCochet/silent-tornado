@@ -1,0 +1,72 @@
+"use client";
+
+import { config } from "@/config";
+import { Quiz } from "@/interfaces/Quiz";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import CardHeader from "@mui/material/CardHeader";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import Image from "next/image";
+
+type Props = {
+  quiz: Quiz;
+  activeStep: number;
+  handleStepChange: (step: number) => void;
+};
+
+const QuizIntroductionCard = (props: Props) => {
+  const { quiz, activeStep, handleStepChange } = props;
+  return (
+    <Card
+      sx={(theme) => ({
+        [theme.breakpoints.up("sm")]: {
+          width: "70%",
+        },
+        width: "100%",
+      })}
+    >
+      <CardHeader title={quiz.title} />
+      <CardContent>
+        <Stack spacing={2} alignItems="center">
+          {!!quiz?.companyLogoUrl && (
+            <Box
+              sx={{
+                ...config.image.sizes.logo,
+                position: "relative",
+                borderRadius: "50%",
+                overflow: "hidden",
+              }}
+            >
+              <Image
+                src={quiz?.companyLogoUrl!}
+                alt="Company logo"
+                fill
+                style={{
+                  objectFit: "cover",
+                }}
+              />
+            </Box>
+          )}
+
+          <Typography>{quiz?.introduction}</Typography>
+          <Box>
+            <Button
+              size="large"
+              onClick={() => {
+                handleStepChange(activeStep + 1);
+              }}
+              variant="contained"
+            >
+              Take Quiz!
+            </Button>
+          </Box>
+        </Stack>
+      </CardContent>
+    </Card>
+  );
+};
+
+export default QuizIntroductionCard;
