@@ -21,6 +21,7 @@ import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
+import EditQuizButton from "../(home)/EditQuizButton";
 import QuestionsListItem from "./QuestionsListItem";
 
 export type QuizSidebarItem = "" | "submissions" | "tiers";
@@ -63,9 +64,17 @@ const QuizSidebar = (props: QuizSidebarProps) => {
         </Avatar>
         <Stack alignItems="center">
           <Typography variant="h6">Quiz</Typography>
-          <Typography variant="body2" textAlign="center">
+          <Typography
+            variant="body2"
+            textAlign="center"
+            gutterBottom
+            sx={{
+              mb: 1,
+            }}
+          >
             {quiz.title}
           </Typography>
+          <EditQuizButton quiz={quiz} />
         </Stack>
       </Stack>
       <Divider />

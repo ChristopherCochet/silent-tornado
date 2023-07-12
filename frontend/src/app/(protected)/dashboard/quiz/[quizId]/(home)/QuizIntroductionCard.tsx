@@ -1,6 +1,7 @@
 "use client";
 
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
+import { SwitchController } from "@/app/(components)/(input)/SwitchController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
@@ -67,7 +68,7 @@ const QuizIntroductionCard = (props: Props) => {
         />
       </CardActions>
       <CardContent>
-        <Stack spacing={2} alignItems="center">
+        <Stack spacing={2}>
           {!!quiz?.companyLogoUrl && quiz?.showCompanyLogo && (
             <Box
               sx={{
@@ -75,6 +76,7 @@ const QuizIntroductionCard = (props: Props) => {
                 position: "relative",
                 borderRadius: "50%",
                 overflow: "hidden",
+                alignSelf: "center",
               }}
             >
               <Image
@@ -100,6 +102,11 @@ const QuizIntroductionCard = (props: Props) => {
             multiline
             minRows={4}
             fullWidth
+          />
+          <SwitchController
+            control={control}
+            name="showCompanyLogo"
+            label="Show company logo"
           />
         </Stack>
       </CardContent>
