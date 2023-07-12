@@ -5,7 +5,6 @@ import Image from "next/image";
 import React, { useRef, useState } from "react";
 import { Crop } from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
-import { ConfirmationDialog } from "../ConfirmationDialog";
 import { ImageCropDialog } from "./ImageCropDialog";
 import ImagePickerOverlay from "./ImagePickerOverlay";
 import ImagePickerPlaceholder from "./ImagePickerPlaceholder";
@@ -170,10 +169,12 @@ interface ImagePickerProps {
   };
 }
 
+export type ImagePickerClasses = Partial<typeof classes>;
+export type ImagePickerPropsClasses = ImagePickerProps["classes"];
+
 /** Component to pick images. Can upload directly and return imageId or keep images local and return Blobs */
 export function ImagePicker(props: ImagePickerProps) {
   const [imageCropDialogOpen, setImageCropDialogOpen] = useState(false);
-  const [confirmDeleteImageOpen, setConfirmDeleteImageOpen] = useState(false);
   const [image, setImage] = useState<Blob | undefined>(undefined);
   const [isLoading, setIsLoading] = useState(false);
   // reference to the input
@@ -195,24 +196,6 @@ export function ImagePicker(props: ImagePickerProps) {
     title,
     color = "default",
   } = props;
-
-  const handleClickDeleteImage = (
-    event: React.MouseEvent<HTMLButtonElement, MouseEvent>
-  ) => {
-    event.stopPropagation();
-    setConfirmDeleteImageOpen(true);
-  };
-
-  const handleDeleteImage = async () => {
-    setConfirmDeleteImageOpen(false);
-    setImage(undefined);
-    // call the delete handler
-    if (onDelete) {
-      setIsLoading(true);
-      await onDelete();
-      setIsLoading(false);
-    }
-  };
 
   const handlePickImage = async (crop: Crop) => {
     setImageCropDialogOpen(false);
@@ -291,7 +274,9 @@ export function ImagePicker(props: ImagePickerProps) {
             propsClasses={propsClasses}
             title={title}
             onClick={onClick}
-            onDelete={handleClickDeleteImage}
+            onDelete={onDelete}
+            setImage={setImage}
+            setIsLoading={setIsLoading}
           />
         </>
       ) : (
@@ -317,15 +302,6 @@ export function ImagePicker(props: ImagePickerProps) {
         image={image}
         circular={circular}
         aspect={aspectRatio}
-      />
-      {/* Delete image confirmation dialog */}
-      <ConfirmationDialog
-        open={confirmDeleteImageOpen}
-        title={"Delete File"}
-        message={"Are you sure you want to delete this file?"}
-        onCancel={() => setConfirmDeleteImageOpen(false)}
-        onContinue={handleDeleteImage}
-        careful
       />
     </Root>
   );

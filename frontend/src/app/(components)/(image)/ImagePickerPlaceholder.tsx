@@ -7,6 +7,7 @@ import clsx from "clsx";
 import Image from "next/image";
 import "react-image-crop/dist/ReactCrop.css";
 import { AspectRatioBox } from "./AspectRatioBox";
+import { ImagePickerClasses, ImagePickerPropsClasses } from "./ImagePicker";
 
 type Props = {
   style?: React.CSSProperties;
@@ -14,8 +15,8 @@ type Props = {
   placeholderText?: string;
   color?: "default" | "primary" | "secondary";
   circular?: boolean;
-  classes?: any;
-  propsClasses?: any;
+  classes?: ImagePickerClasses;
+  propsClasses?: ImagePickerPropsClasses;
   disabled?: boolean;
   openFilePicker?: () => void;
   aspectRatio?: number;
@@ -53,9 +54,9 @@ const ImagePickerPlaceholder = (props: Props) => {
       <AspectRatioBox
         ratio={aspectRatio}
         className={clsx(
-          circular ? classes.placeholderCircle : classes.placeholderRect,
+          circular ? classes?.placeholderCircle : classes?.placeholderRect,
           propsClasses?.placeholder,
-          { [classes.placeholderDisabled]: disabled }
+          { [classes?.placeholderDisabled!]: disabled }
         )}
         onClick={openFilePicker}
         style={{
@@ -63,7 +64,7 @@ const ImagePickerPlaceholder = (props: Props) => {
         }}
       >
         <AddAPhotoIcon
-          className={classes.placeholderIcon}
+          className={classes?.placeholderIcon}
           sx={{
             color: getThemeColor(),
             mr: 1,
@@ -73,7 +74,7 @@ const ImagePickerPlaceholder = (props: Props) => {
           <Typography
             variant="h6"
             className={clsx(
-              classes.placeholderText,
+              classes?.placeholderText,
               propsClasses?.placeholderText
             )}
             sx={{
@@ -94,9 +95,9 @@ const ImagePickerPlaceholder = (props: Props) => {
       width={style?.width as number}
       height={style?.height as number}
       className={clsx(
-        circular ? classes.placeholderCircle : classes.placeholderRect,
+        circular ? classes?.placeholderCircle : classes?.placeholderRect,
         propsClasses?.placeholder,
-        { [classes.placeholderDisabled]: disabled }
+        { [classes?.placeholderDisabled!]: disabled }
       )}
       onClick={openFilePicker}
     />
