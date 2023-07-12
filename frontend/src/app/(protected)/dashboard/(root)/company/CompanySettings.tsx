@@ -76,6 +76,8 @@ const CompanySettings = (props: Props) => {
     mode: "onChange",
   });
 
+  console.log(company.logoUrl);
+
   return (
     <Stack spacing={1}>
       <PageHeading
@@ -180,7 +182,6 @@ const CompanySettings = (props: Props) => {
             <div>
               <StyledDesktopImagePicker
                 imageUrl={company?.logoUrl}
-                placeholderText={"Upload company logo"}
                 onPickImage={async (image, crop) => {
                   const { unit, ...rest } = crop;
 
@@ -205,6 +206,7 @@ const CompanySettings = (props: Props) => {
                 style={{
                   ...config.image.sizes.logo,
                 }}
+                circular
               />
               <FormHelperText
                 sx={{
