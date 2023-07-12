@@ -1,21 +1,31 @@
 "use client";
 import { PageHeading } from "@/app/(components)/PageHeading";
+import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
-import { User } from "@/interfaces/User";
+import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import QuizOverviewList from "./(home)/QuizOverviewList";
-import QuizSettingsCard from "./(home)/QuizSettingsCard";
+import QuizIntroductionCard from "./(home)/QuizIntroductionCard";
+import AddQuestionButton from "./question/AddQuestionButton";
 
 type Props = {
   quiz: Quiz;
-  me: User;
 };
 
 const QuizPage = (props: Props) => {
-  const { quiz, me } = props;
+  const { quiz } = props;
+
+  const router = useNavigation();
+  const totalSteps = (quiz?.questions || []).length + 1;
+
+  const handleSetActiveStep = () => {
+    if (!quiz.questions || quiz.questions.length === 0) {
+      return;
+    }
+
+    router.push(`/dashboard/quiz/${quiz.id}/question/${quiz.questions[0].id}`);
+  };
 
   return (
     <Stack spacing={1} alignItems="center">
@@ -31,9 +41,20 @@ const QuizPage = (props: Props) => {
       />
       <Container maxWidth="lg" disableGutters>
         <Stack spacing={2}>
-          <QuizOverviewList quiz={quiz} />
-          <Divider />
-          <QuizSettingsCard quiz={quiz} />
+          <QuizIntroductionCard
+            quiz={quiz}
+            activeStep={0}
+            setActiveStep={handleSetActiveStep}
+            totalSteps={totalSteps}
+          />
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "flex-end",
+            }}
+          >
+            <AddQuestionButton quiz={quiz} />
+          </Box>
         </Stack>
       </Container>
     </Stack>

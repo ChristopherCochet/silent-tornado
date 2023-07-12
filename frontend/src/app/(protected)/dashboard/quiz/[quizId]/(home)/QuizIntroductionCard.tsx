@@ -15,7 +15,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import Image from "next/image";
 import { useState, useTransition } from "react";
-import QuestionNavigator from "../(home)/QuestionNavigator";
+import QuestionNavigator from "./QuestionNavigator";
 
 type Props = {
   quiz: Quiz;

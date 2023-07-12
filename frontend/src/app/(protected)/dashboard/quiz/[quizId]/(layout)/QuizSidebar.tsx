@@ -1,6 +1,5 @@
 "use client";
 
-import { CircledNumberIcon } from "@/app/(components)/CircledNumberIcon";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import SubmissionIcon from "@mui/icons-material/Assessment";
@@ -24,7 +23,7 @@ import Typography from "@mui/material/Typography";
 import { useState } from "react";
 import QuestionsListItem from "./QuestionsListItem";
 
-export type QuizSidebarItem = "" | "introduction" | "submissions" | "tiers";
+export type QuizSidebarItem = "" | "submissions" | "tiers";
 
 type QuizSidebarProps = {
   selected?: QuizSidebarItem;
@@ -95,16 +94,6 @@ const QuizSidebar = (props: QuizSidebarProps) => {
         </ListItemButton>
         <Collapse in={open} timeout="auto" unmountOnExit>
           <List component="div" disablePadding dense>
-            <ListItemButton
-              sx={{ pl: 4 }}
-              selected={router.pathName === `${urlPrefix}/introduction`}
-              onClick={() => router.push(`${urlPrefix}/introduction`)}
-            >
-              <ListItemIcon>
-                <CircledNumberIcon />
-              </ListItemIcon>
-              <ListItemText primary="Introduction" />
-            </ListItemButton>
             {(quiz?.questions ?? []).map((question, index) => {
               return (
                 <QuestionsListItem

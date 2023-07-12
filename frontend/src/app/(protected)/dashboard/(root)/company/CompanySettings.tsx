@@ -9,9 +9,9 @@ import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Company } from "@/interfaces/Company";
 import {
-	deleteCompanyLogo,
-	updateCompany,
-	uploadCompanyLogo,
+  deleteCompanyLogo,
+  updateCompany,
+  uploadCompanyLogo,
 } from "@/services/company.client";
 import styled from "@emotion/styled";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
@@ -28,204 +28,197 @@ import { useState, useTransition } from "react";
 const PREFIX = "CompanySettings";
 
 const classes = {
-	placeholder: `${PREFIX}-placeholder`,
+  placeholder: `${PREFIX}-placeholder`,
 };
 
 const StyledDesktopImagePicker = styled(ImagePicker)(() => ({
-	[`& .${classes.placeholder}`]: {
-		...config.image.sizes.logo,
-	},
+  [`& .${classes.placeholder}`]: {
+    ...config.image.sizes.logo,
+  },
 }));
 
 type Props = {
-	company: Company;
+  company: Company;
 };
 
 const CompanySettings = (props: Props) => {
-	const { company } = props;
+  const { company } = props;
 
-	const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-	const [isLoading, setIsLoading] = useState(false);
-	const [isPending, startTransition] = useTransition();
-	const router = useNavigation();
+  const [isLoading, setIsLoading] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  const router = useNavigation();
 
-	const aspectRatio =
-		config.image.sizes.logo.width / config.image.sizes.logo.height;
+  const aspectRatio =
+    config.image.sizes.logo.width / config.image.sizes.logo.height;
 
-	const defaultValues = {
-		...company,
-	};
+  const defaultValues = {
+    ...company,
+  };
 
-	const onSave = async (data) => {
-		try {
-			await updateCompany(data);
-			showSuccessSnackbar("Company settings updated");
-			startTransition(() => {
-				router.refresh();
-			});
-		} catch (error) {
-			console.log(error);
-			showErrorSnackbar("Failed to update company settings");
-		}
-	};
+  const onSave = async (data) => {
+    try {
+      await updateCompany(data);
+      showSuccessSnackbar("Company settings updated");
+      startTransition(() => {
+        router.refresh();
+      });
+    } catch (error) {
+      console.log(error);
+      showErrorSnackbar("Failed to update company settings");
+    }
+  };
 
-	const { control } = useAutosaveForm({
-		defaultValues,
-		onSave,
-		mode: "onChange",
-	});
+  const { control } = useAutosaveForm({
+    defaultValues,
+    onSave,
+    mode: "onChange",
+  });
 
-	return (
-		<Stack spacing={1}>
-			<PageHeading
-				title="Company settings"
-				description="Update your company details here."
-			/>
-			<Box>
-				<Button
-					startIcon={<ChevronLeft />}
-					color="inherit"
-					onClick={() => router.push("/dashboard")}
-				>
-					Home
-				</Button>
-			</Box>
-			<Card>
-				<CardHeader title="Company details" />
-				<CardContent>
-					<Stack spacing={2}>
-						<TextFieldController
-							control={control}
-							name="name"
-							label="Company name"
-							required
-							helperText="The name of your company"
-						/>
-						<TextFieldController
-							control={control}
-							name="website"
-							label="Company website"
-							helperText="The website of your company"
-							controllerProps={{
-								rules: {
-									validate: {
-										url: (value) => {
-											if (value === "") {
-												return true;
-											}
+  return (
+    <Stack spacing={1}>
+      <PageHeading
+        title="Company settings"
+        description="Update your company details here."
+      />
+      <Box>
+        <Button
+          startIcon={<ChevronLeft />}
+          color="inherit"
+          onClick={() => router.push("/dashboard")}
+        >
+          Home
+        </Button>
+      </Box>
+      <Card>
+        <CardHeader title="Company details" />
+        <CardContent>
+          <Stack spacing={2}>
+            <TextFieldController
+              control={control}
+              name="name"
+              label="Company name"
+              required
+              helperText="The name of your company"
+            />
+            <TextFieldController
+              control={control}
+              name="website"
+              label="Company website"
+              helperText="The website of your company"
+              controllerProps={{
+                rules: {
+                  validate: {
+                    url: (value) => {
+                      if (value === "") {
+                        return true;
+                      }
 
-											if (
-												value &&
-												!value?.startsWith("http://") &&
-												!value?.startsWith("https://")
-											) {
-												return "Url should start with http:// or https://";
-											}
-											const urlRegex = new RegExp(
-												/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/
-											);
+                      if (
+                        value &&
+                        !value?.startsWith("http://") &&
+                        !value?.startsWith("https://")
+                      ) {
+                        return "Url should start with http:// or https://";
+                      }
+                      const urlRegex = new RegExp(
+                        /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/
+                      );
 
-											if (
-												value &&
-												!urlRegex.test(value)
-											) {
-												return "Invalid url";
-											}
+                      if (value && !urlRegex.test(value)) {
+                        return "Invalid url";
+                      }
 
-											return true;
-										},
-									},
-								},
-							}}
-						/>
+                      return true;
+                    },
+                  },
+                },
+              }}
+            />
 
-						{company.quizzesCap === 0 && (
-							<Alert severity="warning" variant="outlined">
-								You have reached your limit of quizzes. Please
-								delete some quizzes to create more.
-							</Alert>
-						)}
-						<NumberFieldController
-							control={control}
-							name="quizzesCap"
-							label="Quiz cap"
-							helperText="Number of quizzes left to create"
-							disabled
-							InputLabelProps={{
-								disabled: false,
-							}}
-							FormHelperTextProps={{
-								disabled: false,
-							}}
-						/>
-						{company.submissionsCap === 0 && (
-							<Alert severity="warning" variant="outlined">
-								You have reached your limit of submissions for
-								this month. You can either wait for the next
-								month or delete some submissions so that your
-								leads can submit more.
-							</Alert>
-						)}
-						<NumberFieldController
-							control={control}
-							name="submissionsCap"
-							label="Submission cap"
-							helperText="Number of submissions left for this month"
-							disabled
-							InputLabelProps={{
-								disabled: false,
-							}}
-							FormHelperTextProps={{
-								disabled: false,
-							}}
-						/>
+            {company.quizzesCap === 0 && (
+              <Alert severity="warning" variant="outlined">
+                You have reached your limit of quizzes. Please delete some
+                quizzes to create more.
+              </Alert>
+            )}
+            <NumberFieldController
+              control={control}
+              name="quizzesCap"
+              label="Quiz cap"
+              helperText="Number of quizzes left to create"
+              disabled
+              InputLabelProps={{
+                disabled: false,
+              }}
+              FormHelperTextProps={{
+                disabled: false,
+              }}
+            />
+            {company.submissionsCap === 0 && (
+              <Alert severity="warning" variant="outlined">
+                You have reached your limit of submissions for this month. You
+                can either wait for the next month or delete some submissions so
+                that your leads can submit more.
+              </Alert>
+            )}
+            <NumberFieldController
+              control={control}
+              name="submissionsCap"
+              label="Submission cap"
+              helperText="Number of submissions left for this month"
+              disabled
+              InputLabelProps={{
+                disabled: false,
+              }}
+              FormHelperTextProps={{
+                disabled: false,
+              }}
+            />
 
-						<div>
-							<StyledDesktopImagePicker
-								imageUrl={company?.logoUrl}
-								placeholderText={"Upload company logo"}
-								onPickImage={async (image, crop) => {
-									const { unit, ...rest } = crop;
+            <div>
+              <StyledDesktopImagePicker
+                imageUrl={company?.logoUrl}
+                placeholderText={"Upload company logo"}
+                onPickImage={async (image, crop) => {
+                  const { unit, ...rest } = crop;
 
-									const formData = new FormData();
-									formData.append(
-										"crop",
-										JSON.stringify(rest)
-									);
-									formData.append("logo", image, "image.png");
-									await uploadCompanyLogo(formData);
-									startTransition(() => {
-										router.refresh();
-									});
-								}}
-								onDelete={async () => {
-									await deleteCompanyLogo();
-									startTransition(() => {
-										router.refresh();
-									});
-								}}
-								classes={{
-									placeholder: classes.placeholder,
-								}}
-								aspectRatio={aspectRatio}
-								style={{
-									...config.image.sizes.logo,
-								}}
-							/>
-							<FormHelperText
-								sx={{
-									marginX: "14px",
-								}}
-							>
-								The logo of your company
-							</FormHelperText>
-						</div>
-					</Stack>
-				</CardContent>
-			</Card>
-		</Stack>
-	);
+                  const formData = new FormData();
+                  formData.append("crop", JSON.stringify(rest));
+                  formData.append("logo", image, "image.png");
+                  await uploadCompanyLogo(formData);
+                  startTransition(() => {
+                    router.refresh();
+                  });
+                }}
+                onDelete={async () => {
+                  await deleteCompanyLogo();
+                  startTransition(() => {
+                    router.refresh();
+                  });
+                }}
+                classes={{
+                  placeholder: classes.placeholder,
+                }}
+                aspectRatio={aspectRatio}
+                style={{
+                  ...config.image.sizes.logo,
+                }}
+              />
+              <FormHelperText
+                sx={{
+                  marginX: "14px",
+                }}
+              >
+                The logo of your company
+              </FormHelperText>
+            </div>
+          </Stack>
+        </CardContent>
+      </Card>
+    </Stack>
+  );
 };
 
 export default CompanySettings;

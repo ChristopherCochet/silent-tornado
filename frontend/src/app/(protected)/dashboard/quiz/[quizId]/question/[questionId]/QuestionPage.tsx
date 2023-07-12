@@ -7,6 +7,7 @@ import { Quiz } from "@/interfaces/Quiz";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import AddQuestionButton from "../AddQuestionButton";
 import EditQuestionCard from "./EditQuestionCard";
 
@@ -28,7 +29,7 @@ const QuestionPage = (props: Props) => {
     }
 
     if (newStep === 0) {
-      router.push(`/dashboard/quiz/${quiz.id}/introduction`);
+      router.push(`/dashboard/quiz/${quiz.id}`);
       return;
     }
 
@@ -38,7 +39,16 @@ const QuestionPage = (props: Props) => {
 
   return (
     <Stack spacing={1} alignItems="center">
-      <PageHeading title={"Question " + (index + 1)} />
+      <PageHeading
+        title="Editor"
+        description={
+          <Typography color="text.secondary">
+            This is the editor page. You can update the quiz settings and
+            introduction, and add questions here. The stepper below is a preview
+            of the quiz.
+          </Typography>
+        }
+      />
       <Container maxWidth="lg" disableGutters>
         <Stack spacing={1}>
           <EditQuestionCard
