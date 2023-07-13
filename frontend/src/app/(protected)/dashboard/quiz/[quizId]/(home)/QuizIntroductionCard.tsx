@@ -13,7 +13,6 @@ import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
 import Image from "next/image";
 import { useTransition } from "react";
 import QuestionNavigator from "./QuestionNavigator";
@@ -86,21 +85,11 @@ const QuizIntroductionCard = (props: Props) => {
               />
             </Box>
           )}
-          <Typography>
-            This is the introduction page. You can fill in an introduction of
-            the quiz here. This will be displayed to the user before they start
-            the quiz.
-          </Typography>
-
-          <TextFieldController
-            control={control}
-            name="introduction"
-            label="Introduction"
-            multiline
-            minRows={4}
-            fullWidth
-          />
-          <Box>
+          <Box
+            sx={{
+              alignSelf: "center",
+            }}
+          >
             <SwitchController
               control={control}
               name="showCompanyLogo"
@@ -108,6 +97,15 @@ const QuizIntroductionCard = (props: Props) => {
               disabled={!quiz.companyLogoUrl}
             />
           </Box>
+          <TextFieldController
+            control={control}
+            name="introduction"
+            label="Introduction"
+            multiline
+            minRows={4}
+            fullWidth
+            helperText="This text will be shown to the user before the quiz starts"
+          />
         </Stack>
       </CardContent>
     </Card>
