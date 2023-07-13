@@ -35,8 +35,7 @@ const QuizIntroductionCard = (props: Props) => {
               sx={{
                 ...config.image.sizes.logo,
                 position: "relative",
-                borderRadius: "50%",
-                overflow: "hidden",
+                borderRadius: (theme) => `${theme.shape.borderRadius}px`,
               }}
             >
               <Image

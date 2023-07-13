@@ -40,7 +40,7 @@ const Root = styled("div")(({ theme }) => {
       maxHeight: "100%",
       width: "100%",
       height: "100%",
-      borderRadius: "4px",
+      borderRadius: `${theme.shape.borderRadius}px`,
       minWidth: "48px",
       minHeight: "48px",
     },
@@ -69,7 +69,7 @@ const Root = styled("div")(({ theme }) => {
       justifyContent: "center",
       alignItems: "center",
       width: "100%",
-      borderRadius: "4px",
+      borderRadius: `${theme.shape.borderRadius}px`,
       cursor: "pointer",
       border: "2px dashed",
       "&:hover": { backgroundColor: theme.palette.action.hover },
@@ -99,6 +99,7 @@ const Root = styled("div")(({ theme }) => {
       height: "100%",
       color: "white",
       zIndex: 100,
+      borderRadius: `${theme.shape.borderRadius}px`,
     },
     [`& .${classes.overlayCircle}`]: {
       background: "rgba(0, 0, 0, 0.2)",
@@ -115,6 +116,7 @@ const Root = styled("div")(({ theme }) => {
       height: "50%",
       color: "white",
       zIndex: 100,
+      borderRadius: "50%",
     },
     [`& .${classes.loadingOverlay}`]: {
       position: "absolute",

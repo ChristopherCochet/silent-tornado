@@ -206,7 +206,6 @@ const CompanySettings = (props: Props) => {
                 style={{
                   ...config.image.sizes.logo,
                 }}
-                circular
               />
               <FormHelperText
                 sx={{

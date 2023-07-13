@@ -94,6 +94,7 @@ const EditQuizButton = (props: Props) => {
       <Button
         variant="outlined"
         size="small"
+        color="secondary"
         onClick={() => setEditQuizDialogOpen(true)}
         startIcon={<Edit />}
         {...rest}

@@ -15,7 +15,7 @@ import CardContent from "@mui/material/CardContent";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import Image from "next/image";
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 import QuestionNavigator from "./QuestionNavigator";
 
 type Props = {
@@ -27,12 +27,9 @@ type Props = {
 
 const QuizIntroductionCard = (props: Props) => {
   const { quiz, activeStep = 0, setActiveStep, totalSteps } = props;
-  const [isLoading, setIsLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
   const router = useNavigation();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
-
-  const isMutating = isLoading || isPending;
 
   const defaultValues = {
     ...quiz,
@@ -42,9 +39,7 @@ const QuizIntroductionCard = (props: Props) => {
 
   const onSave = async (data: Partial<Quiz>) => {
     try {
-      setIsLoading(true);
       await updateQuiz(quiz.id, data);
-      setIsLoading(false);
       startTransition(() => {
         router.refresh();
         showSuccessSnackbar("Quiz updated successfully");
@@ -76,9 +71,9 @@ const QuizIntroductionCard = (props: Props) => {
               sx={{
                 ...config.image.sizes.logo,
                 position: "relative",
-                borderRadius: "50%",
-                overflow: "hidden",
+                borderRadius: (theme) => `${theme.shape.borderRadius}px`,
                 alignSelf: "center",
+                overflow: "hidden",
               }}
             >
               <Image
@@ -104,14 +99,13 @@ const QuizIntroductionCard = (props: Props) => {
             multiline
             minRows={4}
             fullWidth
-            disabled={isMutating}
           />
           <Box>
             <SwitchController
               control={control}
               name="showCompanyLogo"
               label="Show company logo"
-              disabled={!quiz.companyLogoUrl || isMutating}
+              disabled={!quiz.companyLogoUrl}
             />
           </Box>
         </Stack>
