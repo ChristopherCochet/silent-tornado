@@ -36,6 +36,8 @@ const QuizIntroductionCard = (props: Props) => {
 
   const defaultValues = {
     ...quiz,
+    // If there is no company logo, default to false
+    showCompanyLogo: quiz.companyLogoUrl ? quiz.showCompanyLogo : false,
   };
 
   const onSave = async (data: Partial<Quiz>) => {
@@ -89,7 +91,7 @@ const QuizIntroductionCard = (props: Props) => {
               />
             </Box>
           )}
-          <Typography width="100%">
+          <Typography>
             This is the introduction page. You can fill in an introduction of
             the quiz here. This will be displayed to the user before they start
             the quiz.
@@ -102,12 +104,16 @@ const QuizIntroductionCard = (props: Props) => {
             multiline
             minRows={4}
             fullWidth
+            disabled={isMutating}
           />
-          <SwitchController
-            control={control}
-            name="showCompanyLogo"
-            label="Show company logo"
-          />
+          <Box>
+            <SwitchController
+              control={control}
+              name="showCompanyLogo"
+              label="Show company logo"
+              disabled={!quiz.companyLogoUrl || isMutating}
+            />
+          </Box>
         </Stack>
       </CardContent>
     </Card>

@@ -4,7 +4,6 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import React, { useState } from "react";
 import {
   Crop,
@@ -107,16 +106,7 @@ export function ImageCropDialog(props: ImageCropDialogProps) {
           circularCrop={circular}
           onChange={(c) => setCrop(c)}
         >
-          <Image
-            src={imageUrl as string}
-            alt="crop image"
-            onLoad={onImageLoaded}
-            width={600}
-            height={450}
-            style={{
-              objectFit: "cover",
-            }}
-          />
+          <img src={imageUrl} onLoad={onImageLoaded} />
         </ReactCrop>
       </DialogContent>
       <DialogActions>
