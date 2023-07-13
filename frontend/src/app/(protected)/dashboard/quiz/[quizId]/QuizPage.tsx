@@ -7,6 +7,7 @@ import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import QuizIntroductionCard from "./(home)/QuizIntroductionCard";
+import ChangeQuizBackgroundButton from "./(layout)/ChangeQuizBackgroundButton";
 import AddQuestionButton from "./question/AddQuestionButton";
 
 type Props = {
@@ -32,11 +33,14 @@ const QuizPage = (props: Props) => {
       <PageHeading
         title="Editor"
         description={
-          <Typography color="text.secondary">
-            This is the editor page. You can update the quiz settings and
-            introduction, and add questions here. The stepper below is a preview
-            of the quiz.
-          </Typography>
+          <Stack spacing={1}>
+            <Typography color="text.secondary">
+              This is the editor page. You can update the quiz settings and
+              introduction, and add questions here. The stepper below is a
+              preview of the quiz.
+            </Typography>
+            <ChangeQuizBackgroundButton quiz={quiz} />
+          </Stack>
         }
       />
       <Container maxWidth="lg" disableGutters>
