@@ -23,7 +23,7 @@ import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import FormHelperText from "@mui/material/FormHelperText";
 import Stack from "@mui/material/Stack";
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 
 const PREFIX = "CompanySettings";
 
@@ -46,7 +46,6 @@ const CompanySettings = (props: Props) => {
 
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const [isLoading, setIsLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
   const router = useNavigation();
 
@@ -75,8 +74,6 @@ const CompanySettings = (props: Props) => {
     onSave,
     mode: "onChange",
   });
-
-  console.log(company.logoUrl);
 
   return (
     <Stack spacing={1}>

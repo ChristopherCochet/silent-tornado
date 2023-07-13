@@ -1,5 +1,6 @@
 "use client";
 
+import { theme } from "@/app/(utils)/(styles)/theme";
 import { Quiz } from "@/interfaces/Quiz";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -15,7 +16,7 @@ type Props = {
 const LeadsLayout = (props: Props) => {
   const { children, quiz } = props;
 
-  const match = useMediaQuery("(min-width: 600px)");
+  const match = useMediaQuery(theme.breakpoints.up("sm"));
   const showBackgroundImage = Boolean(match && quiz?.backgroundImageUrl);
   return (
     <Box

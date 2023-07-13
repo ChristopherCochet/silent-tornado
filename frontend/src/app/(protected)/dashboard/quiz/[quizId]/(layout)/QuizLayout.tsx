@@ -4,8 +4,11 @@ import {
   DrawerLayout,
   DrawerLayoutProps,
 } from "@/app/(components)/(layout)/DrawerLayout";
+import { theme } from "@/app/(utils)/(styles)/theme";
 import { Quiz } from "@/interfaces/Quiz";
 import { User } from "@/interfaces/User";
+import useMediaQuery from "@mui/material/useMediaQuery";
+import Image from "next/image";
 import QuizSidebar, { QuizSidebarItem } from "./QuizSidebar";
 
 export type QuizLayoutProps = Pick<
@@ -17,14 +20,31 @@ export type QuizLayoutProps = Pick<
 };
 
 const QuizLayout = (props: QuizLayoutProps) => {
-  const { quiz, me } = props;
+  const { quiz, me, children } = props;
+  const match = useMediaQuery(theme.breakpoints.up("sm"));
+  const showBackgroundImage = Boolean(match && quiz?.backgroundImageUrl);
+
   return (
     <DrawerLayout
       {...props}
       component={QuizSidebar}
       me={me}
       menuProps={{ quiz }}
-    />
+    >
+      {showBackgroundImage && quiz?.backgroundImageUrl && (
+        <Image
+          src={quiz?.backgroundImageUrl}
+          fill
+          style={{
+            objectFit: "cover",
+            zIndex: -1,
+          }}
+          alt="Background image"
+          quality={80}
+        />
+      )}
+      {children}
+    </DrawerLayout>
   );
 };
 
