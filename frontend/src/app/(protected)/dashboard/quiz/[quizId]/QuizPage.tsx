@@ -39,7 +39,9 @@ const QuizPage = (props: Props) => {
               introduction, and add questions here. The stepper below is a
               preview of the quiz.
             </Typography>
-            <ChangeQuizBackgroundButton quiz={quiz} />
+            <Box display="flex" justifyContent="flex-end">
+              <ChangeQuizBackgroundButton quiz={quiz} size="small" />
+            </Box>
           </Stack>
         }
       />

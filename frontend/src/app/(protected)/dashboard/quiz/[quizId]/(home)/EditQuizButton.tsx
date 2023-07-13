@@ -6,11 +6,7 @@ import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
-import {
-  deleteQuizBackground,
-  updateQuiz,
-  uploadQuizBackground,
-} from "@/services/quiz.client";
+import { updateQuiz } from "@/services/quiz.client";
 import styled from "@emotion/styled";
 import Edit from "@mui/icons-material/Edit";
 import LoadingButton from "@mui/lab/LoadingButton";
@@ -20,8 +16,6 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
-import FormHelperText from "@mui/material/FormHelperText";
-import Stack from "@mui/material/Stack";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 
@@ -50,9 +44,6 @@ const EditQuizButton = (props: Props) => {
   const router = useNavigation();
 
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
-
-  const aspectRatio =
-    config.image.sizes.thumbnail.width / config.image.sizes.thumbnail.height;
 
   const defaultValues = {
     ...quiz,
@@ -114,56 +105,17 @@ const EditQuizButton = (props: Props) => {
             You can edit the title and background image of your quiz here.
           </DialogContentText>
           <form onSubmit={handleSubmit(onSubmit)} id="edit-quiz-form">
-            <Stack spacing={1}>
-              <TextFieldController
-                control={control}
-                name="title"
-                label="Title"
-                required
-                helperText="This is the title of your quiz"
-                sx={{
-                  mt: 1,
-                }}
-                fullWidth
-              />
-
-              <div>
-                <StyledDesktopImagePicker
-                  imageUrl={quiz?.backgroundImageUrl}
-                  placeholderText={"Upload background image"}
-                  onPickImage={async (image, crop) => {
-                    const formData = new FormData();
-                    const { unit, ...rest } = crop;
-                    formData.append("crop", JSON.stringify(rest));
-                    formData.append("background_image", image, "image.png");
-                    await uploadQuizBackground(quiz.id, formData);
-                    startTransition(() => {
-                      router.refresh();
-                    });
-                  }}
-                  onDelete={async () => {
-                    await deleteQuizBackground(quiz.id);
-                    startTransition(() => {
-                      router.refresh();
-                    });
-                  }}
-                  classes={{
-                    placeholder: classes.placeholder,
-                  }}
-                  aspectRatio={aspectRatio}
-                  style={{
-                    ...config.image.sizes.thumbnail,
-                  }}
-                />
-                <FormHelperText
-                  sx={{
-                    marginX: "14px",
-                  }}
-                >
-                  This is the background image of your quiz.
-                </FormHelperText>
-              </div>
-            </Stack>
+            <TextFieldController
+              control={control}
+              name="title"
+              label="Title"
+              required
+              helperText="This is the title of your quiz"
+              sx={{
+                mt: 1,
+              }}
+              fullWidth
+            />
           </form>
         </DialogContent>
         <DialogActions>

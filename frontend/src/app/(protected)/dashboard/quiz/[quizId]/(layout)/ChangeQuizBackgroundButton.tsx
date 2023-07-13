@@ -1,38 +1,119 @@
 "use client";
 
+import { ImageCropDialog } from "@/app/(components)/(image)/ImageCropDialog";
+import { config } from "@/config";
+import { useNavigation } from "@/hooks/navigation";
+import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
+import { uploadQuizBackground } from "@/services/quiz.client";
 import { AddAPhoto } from "@mui/icons-material";
-import Button from "@mui/material/Button";
+import LoadingButton from "@mui/lab/LoadingButton";
+import Box from "@mui/material/Box";
+import { ButtonProps } from "@mui/material/Button";
+import { useState, useTransition } from "react";
+import { Crop } from "react-image-crop";
 
-type Props = {
+type Props = ButtonProps & {
   quiz: Quiz;
 };
 
 const ChangeQuizBackgroundButton = (props: Props) => {
   const { quiz } = props;
 
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    // Do something with the selected file
-    console.log(file);
+  const aspectRatio =
+    config.image.sizes.thumbnail.width / config.image.sizes.thumbnail.height;
+  const [image, setImage] = useState<Blob | undefined>(undefined);
+  const [imageCropDialogOpen, setImageCropDialogOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isPending, startTransition] = useTransition();
+
+  const isMutating = isLoading || isPending;
+
+  const router = useNavigation();
+  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+
+  const handleChangeImage = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = event.target.files || [];
+
+    if (props.disabled || files?.length <= 0) {
+      return; // no files were selected or the picker is disabled
+    }
+    // store the image
+    setImage(event.target.files?.[0]);
+    // open the image cropping dialog
+    setImageCropDialogOpen(true);
+  };
+
+  const handleCancelChangeImage = () => {
+    setImageCropDialogOpen(false);
+    setImage(undefined);
+  };
+
+  const handlePickImage = async (crop: Crop) => {
+    setImageCropDialogOpen(false);
+    if (!image) {
+      showErrorSnackbar("Failed to update quiz background");
+      return;
+    }
+
+    const formData = new FormData();
+    const { unit, ...rest } = crop;
+    formData.append("crop", JSON.stringify(rest));
+    formData.append("background_image", image, "image.png");
+    try {
+      setIsLoading(true);
+      await uploadQuizBackground(quiz.id, formData);
+      setIsLoading(false);
+      startTransition(() => {
+        router.refresh();
+        showSuccessSnackbar("Quiz background updated successfully");
+      });
+    } catch (error) {
+      showErrorSnackbar("Failed to update quiz background");
+    } finally {
+      setImage(undefined);
+      setIsLoading(false);
+    }
   };
 
   return (
-    <div>
-      <input
-        accept="image/*"
-        id="contained-button-file"
-        multiple
-        type="file"
-        style={{ display: "none" }}
-        onChange={handleFileChange}
+    <Box
+      sx={{
+        position: "relative",
+        overflow: "hidden",
+        display: "block",
+      }}
+    >
+      <div>
+        <input
+          accept="image/*"
+          id="contained-button-file"
+          multiple
+          type="file"
+          style={{ display: "none" }}
+          onChange={handleChangeImage}
+        />
+        <label htmlFor="contained-button-file">
+          <LoadingButton
+            variant="outlined"
+            component="span"
+            startIcon={<AddAPhoto />}
+            loading={isMutating}
+          >
+            Change background
+          </LoadingButton>
+        </label>
+      </div>
+      {/* image crop dialog */}
+      <ImageCropDialog
+        open={imageCropDialogOpen}
+        onClose={handlePickImage}
+        onCancel={handleCancelChangeImage}
+        image={image}
+        circular={false}
+        aspect={aspectRatio}
       />
-      <label htmlFor="contained-button-file">
-        <Button variant="outlined" component="span" startIcon={<AddAPhoto />}>
-          Change background
-        </Button>
-      </label>
-    </div>
+    </Box>
   );
 };
 
