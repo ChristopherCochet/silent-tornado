@@ -9,72 +9,55 @@ import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 
 interface ConfirmationDialogProps {
-	open?: boolean;
-	title?: string;
-	message: string;
-	cancelButtonText?: string;
-	continueButtonText?: string;
-	onCancel?: () => void;
-	onContinue?: () => void;
-	onClick?: (event) => void;
-	careful?: boolean;
-	waiting?: boolean;
+  open?: boolean;
+  title?: string;
+  message: string;
+  cancelButtonText?: string;
+  continueButtonText?: string;
+  onCancel?: () => void;
+  onContinue?: () => void;
+  onClick?: (event) => void;
+  careful?: boolean;
+  waiting?: boolean;
 }
 
 export function ConfirmationDialog(props: ConfirmationDialogProps) {
-	const {
-		open = true,
-		careful = false,
-		title,
-		message,
-		cancelButtonText = "Cancel",
-		continueButtonText = "Continue",
-		onCancel,
-		onContinue,
-		onClick,
-		waiting = false,
-	} = props;
+  const {
+    open = true,
+    careful = false,
+    title,
+    message,
+    cancelButtonText = "Cancel",
+    continueButtonText = "Continue",
+    onCancel,
+    onContinue,
+    onClick,
+    waiting = false,
+  } = props;
 
-	return (
-		<Dialog open={open} onClose={onCancel} onClick={onClick}>
-			{title && <DialogTitle>{title}</DialogTitle>}
-			<DialogContent>
-				<DialogContentText>{message}</DialogContentText>
-			</DialogContent>
-			{!careful && (
-				<DialogActions>
-					{onCancel && (
-						<Button onClick={onCancel}>{cancelButtonText}</Button>
-					)}
+  return (
+    <Dialog open={open} onClose={onCancel} onClick={onClick}>
+      {title && <DialogTitle>{title}</DialogTitle>}
+      <DialogContent>
+        <DialogContentText>{message}</DialogContentText>
+      </DialogContent>
+      <DialogActions>
+        {onCancel && (
+          <Button onClick={onCancel} color="inherit">
+            {cancelButtonText}
+          </Button>
+        )}
 
-					<LoadingButton
-						color="primary"
-						onClick={onContinue}
-						disabled={waiting}
-						loading={waiting}
-					>
-						{continueButtonText}
-					</LoadingButton>
-				</DialogActions>
-			)}
-			{careful && (
-				<DialogActions>
-					<LoadingButton
-						onClick={onContinue}
-						color="error"
-						disabled={waiting}
-						loading={waiting}
-					>
-						{continueButtonText}
-					</LoadingButton>
-
-					{onCancel && (
-						<Button onClick={onCancel} variant="outlined">
-							{cancelButtonText}
-						</Button>
-					)}
-				</DialogActions>
-			)}
-		</Dialog>
-	);
+        <LoadingButton
+          color={careful ? "error" : "primary"}
+          variant={careful ? "outlined" : "contained"}
+          onClick={onContinue}
+          disabled={waiting}
+          loading={waiting}
+        >
+          {continueButtonText}
+        </LoadingButton>
+      </DialogActions>
+    </Dialog>
+  );
 }

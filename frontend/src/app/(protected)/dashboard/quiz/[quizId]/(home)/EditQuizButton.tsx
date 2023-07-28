@@ -102,7 +102,7 @@ const EditQuizButton = (props: Props) => {
         <DialogTitle>Edit Quiz</DialogTitle>
         <DialogContent>
           <DialogContentText>
-            You can edit the title and background image of your quiz here.
+            You can edit the title of your quiz here.
           </DialogContentText>
           <form onSubmit={handleSubmit(onSubmit)} id="edit-quiz-form">
             <TextFieldController

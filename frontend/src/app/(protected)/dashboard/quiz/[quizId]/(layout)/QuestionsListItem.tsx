@@ -12,96 +12,95 @@ import ListItemText from "@mui/material/ListItemText";
 import { useState, useTransition } from "react";
 
 type Props = {
-	question: Question;
-	index: number;
-	urlPrefix: string;
+  question: Question;
+  index: number;
+  urlPrefix: string;
 };
 
 const QuestionsListItem = (props: Props) => {
-	const { question, index, urlPrefix } = props;
+  const { question, index, urlPrefix } = props;
 
-	const router = useNavigation();
-	const [hovered, setHovered] = useState(false);
-	const [isLoading, setIsLoading] = useState(false);
-	const [isPending, startTransition] = useTransition();
-	const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  const router = useNavigation();
+  const [hovered, setHovered] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
 
-	const isMutating = isLoading || isPending;
+  const isMutating = isLoading || isPending;
 
-	const isSelected =
-		router.pathName === urlPrefix + `/question/${question.id}`;
+  const isSelected = router.pathName === urlPrefix + `/question/${question.id}`;
 
-	const handleDelete = async () => {
-		setIsLoading(true);
-		await deleteQuestion(question.id);
-		setIsLoading(false);
-		startTransition(() => {
-			router.refresh();
-			if (isSelected) {
-				router.push(urlPrefix + `/question/${question.id}`);
-			}
-		});
-	};
+  const handleDelete = async () => {
+    setIsLoading(true);
+    await deleteQuestion(question.id);
+    setIsLoading(false);
+    startTransition(() => {
+      router.refresh();
+      if (isSelected) {
+        router.push(urlPrefix + `/question/${question.id}`);
+      }
+    });
+  };
 
-	const handleMouseEnter = () => {
-		setHovered(true);
-	};
+  const handleMouseEnter = () => {
+    setHovered(true);
+  };
 
-	const handleMouseLeave = () => {
-		setHovered(false);
-	};
+  const handleMouseLeave = () => {
+    setHovered(false);
+  };
 
-	const handleContinueDelete = async () => {
-		await handleDelete();
+  const handleContinueDelete = async () => {
+    await handleDelete();
 
-		setOpenDeleteDialog(false);
-	};
+    setOpenDeleteDialog(false);
+  };
 
-	const handleCancelDelete = () => {
-		setOpenDeleteDialog(false);
-	};
+  const handleCancelDelete = () => {
+    setOpenDeleteDialog(false);
+  };
 
-	return (
-		<ListItemButton
-			sx={{ pl: 4 }}
-			onClick={() => router.push(urlPrefix + `/question/${question.id}`)}
-			selected={isSelected}
-			autoFocus={isSelected}
-			onMouseEnter={handleMouseEnter}
-			onMouseLeave={handleMouseLeave}
-		>
-			<ListItemIcon>
-				<CircledNumberIcon
-					index={index + 1}
-					color={isSelected ? "primary" : "disabled"}
-				/>
-			</ListItemIcon>
-			<ListItemText primary={`Question ${index + 1}`} />
-			<ListItemSecondaryAction>
-				<IconButton
-					sx={{
-						visibility: hovered ? "visible" : "hidden",
-					}}
-					size="small"
-					onClick={(event) => {
-						event.stopPropagation();
-						setOpenDeleteDialog(true);
-					}}
-				>
-					<DeleteIcon fontSize="small" />
-				</IconButton>
-				<ConfirmationDialog
-					open={openDeleteDialog}
-					title="Delete Question"
-					message="Are you sure you want to delete this question?"
-					onContinue={handleContinueDelete}
-					onCancel={handleCancelDelete}
-					careful
-					waiting={isMutating}
-				/>
-			</ListItemSecondaryAction>
-		</ListItemButton>
-	);
+  return (
+    <ListItemButton
+      sx={{ pl: 4 }}
+      onClick={() => router.push(urlPrefix + `/question/${question.id}`)}
+      selected={isSelected}
+      autoFocus={isSelected}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
+      <ListItemIcon>
+        <CircledNumberIcon
+          index={index + 1}
+          color={isSelected ? "primary" : "disabled"}
+        />
+      </ListItemIcon>
+      <ListItemText primary={`Question ${index + 1}`} />
+      <ListItemSecondaryAction>
+        <IconButton
+          sx={{
+            visibility: hovered ? "visible" : "hidden",
+          }}
+          size="small"
+          onClick={(event) => {
+            event.stopPropagation();
+            setOpenDeleteDialog(true);
+          }}
+        >
+          <DeleteIcon fontSize="small" />
+        </IconButton>
+        <ConfirmationDialog
+          open={openDeleteDialog}
+          title={`Delete Question ${index + 1}`}
+          message="Are you sure you want to delete this question?"
+          onContinue={handleContinueDelete}
+          onCancel={handleCancelDelete}
+          waiting={isMutating}
+          careful
+        />
+      </ListItemSecondaryAction>
+    </ListItemButton>
+  );
 };
 
 export default QuestionsListItem;

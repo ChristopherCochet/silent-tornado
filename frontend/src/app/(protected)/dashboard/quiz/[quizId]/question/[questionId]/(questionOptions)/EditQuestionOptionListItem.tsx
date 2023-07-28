@@ -83,7 +83,6 @@ const EditQuestionOptionListItem = (props: Props) => {
               label="Option text"
               required
               fullWidth
-              disabled={isMutating}
             />
             <SelectController
               control={control}
@@ -94,7 +93,6 @@ const EditQuestionOptionListItem = (props: Props) => {
                 minWidth: "100px",
                 mr: 2,
               }}
-              disabled={isMutating}
             >
               {Array.from({ length: 6 }, (_, i) => (
                 <MenuItem key={i} value={i}>
@@ -103,10 +101,7 @@ const EditQuestionOptionListItem = (props: Props) => {
               ))}
             </SelectController>
             <Box>
-              <DeleteQuestionOptionButton
-                option={option}
-                disabled={isMutating}
-              />
+              <DeleteQuestionOptionButton option={option} />
             </Box>
           </Stack>
         </ListItem>
