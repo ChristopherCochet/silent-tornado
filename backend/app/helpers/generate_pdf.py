@@ -1,4 +1,4 @@
-from weasyprint import HTML, CSS
+from weasyprint import CSS, HTML
 
 
 def generate_pdf(

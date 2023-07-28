@@ -1,9 +1,10 @@
 from datetime import datetime
-from humps import camelize
-from .company import Company
-from .quiz import Quiz
-from pydantic import BaseModel
 from uuid import UUID
+
+from humps import camelize
+from pydantic import BaseModel
+
+from .company import Company
 
 
 class UserBase(BaseModel):

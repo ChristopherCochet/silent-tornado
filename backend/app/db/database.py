@@ -1,14 +1,17 @@
-from sqlalchemy import Column, DateTime, create_engine, func
-from sqlalchemy.orm import sessionmaker, Session
-from sqlalchemy.engine import Engine
-from google.cloud.sql.connector import Connector, IPTypes
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.pool import QueuePool
-from dotenv import load_dotenv
 import os
+
+from dotenv import load_dotenv
+from google.cloud.sql.connector import Connector, IPTypes
+from sqlalchemy import Column, DateTime, create_engine, func
+from sqlalchemy.engine import Engine
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.pool import QueuePool
+
 from ..config import Environment, settings
 
 load_dotenv()
+
 
 # When using local development, use the service account credentials
 if settings.ENVIRONMENT == Environment.DEVELOPMENT.value:
@@ -28,12 +31,12 @@ def connect_with_connector() -> Engine:
     # Cloud Secret Manager (https://cloud.google.com/secret-manager) to help
     # keep secrets safe.
 
-    instance_connection_name = os.environ["INSTANCE_CONNECTION_NAME"]
-    db_user = os.environ["DB_USER"]
-    db_pass = os.environ["DB_PASSWORD"]
-    db_name = os.environ["DB_NAME"]
+    instance_connection_name = settings.INSTANCE_CONNECTION_NAME
+    db_user = settings.DB_USER
+    db_pass = settings.DB_PASSWORD
+    db_name = settings.DB_NAME
 
-    ip_type = IPTypes.PRIVATE if os.environ.get("DB_PRIVATE_IP") else IPTypes.PUBLIC
+    ip_type = IPTypes.PRIVATE if settings.DB_PRIVATE_IP else IPTypes.PUBLIC
 
     # initialize Cloud SQL Python Connector object
     connector = Connector()

@@ -1,22 +1,21 @@
-from ..db.crud.question_option import (
-    create_question_option,
-)
+from uuid import UUID
+
+from fastapi import Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from ..db import database
 from ..db.crud.question import (
     create_question,
     delete_question,
     get_question_by_id,
     update_question,
 )
-from ..dependencies.security import get_current_user
-from ..db import database
-from ..db.schemas.question import QuestionCreate, QuestionUpdate, Question
+from ..db.crud.question_option import create_question_option
+from ..db.schemas.question import Question, QuestionCreate, QuestionUpdate
 from ..db.schemas.question_option import QuestionOptionCreate
 from ..db.schemas.user import User
-from sqlalchemy.orm import Session
-from fastapi import Depends, HTTPException
+from ..dependencies.security import get_current_user
 from ..utils.router import APIRouter
-from uuid import UUID
-
 
 router = APIRouter()
 

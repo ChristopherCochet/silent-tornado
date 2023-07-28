@@ -1,16 +1,10 @@
 import uuid
-from sqlalchemy import (
-    Column,
-    String,
-    Boolean,
-    ForeignKey,
-    DateTime,
-    Index,
-    Integer,
-)
-from sqlalchemy.orm import relationship
-from .database import Base, engine
+
+from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Index, Integer, String
 from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import relationship
+
+from .database import Base
 
 
 class User(Base):

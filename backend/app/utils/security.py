@@ -1,7 +1,9 @@
-from datetime import timedelta, datetime
-from ..config import settings
-from jose import jwt
 import uuid
+from datetime import datetime, timedelta
+
+from jose import jwt
+
+from ..config import settings
 
 
 def generate_jwt(

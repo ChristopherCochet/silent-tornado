@@ -1,6 +1,8 @@
 import io
-from PIL import Image
+
 from fastapi import UploadFile
+from PIL import Image
+
 from ..db.schemas.image import Crop
 
 

@@ -24,6 +24,11 @@ weasyprint = "^58.1"
 pyhumps = "^3.8.0"
 alembic = "^1.11.1"
 
+[tool.isort]
+profile = "black"
+
+[tool.pylint.'MESSAGES CONTROL']
+extension-pkg-whitelist = "pydantic"
 
 [build-system]
 requires = ["poetry-core"]

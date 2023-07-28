@@ -1,13 +1,13 @@
-from sqlalchemy.orm import Session
-from ..db.crud.company import get_company_by_user_id
-from ..helpers.generate_pdf import generate_pdf
-from ..db.crud.quiz import get_quiz_by_slug
-from ..db.models import Submission, Answer, Quiz
-from ..db.crud.question_option import (
-    get_question_option_by_id,
-)
-from ..db.crud.answer import get_answers_by_submission_id
 import math
+
+from sqlalchemy.orm import Session
+
+from ..db.crud.answer import get_answers_by_submission_id
+from ..db.crud.company import get_company_by_user_id
+from ..db.crud.question_option import get_question_option_by_id
+from ..db.crud.quiz import get_quiz_by_slug
+from ..db.models import Answer, Quiz, Submission
+from ..helpers.generate_pdf import generate_pdf
 from ..utils.logger import logger
 
 

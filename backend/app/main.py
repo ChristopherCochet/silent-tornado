@@ -1,18 +1,19 @@
-from .utils.logger import setup_logger
-from .config import settings
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from .config import settings
+from .db import database, models
 from .routers import (
-    user,
-    quiz,
+    answer,
     auth,
     company,
     question,
     question_option,
-    answer,
+    quiz,
     submission,
+    user,
 )
-from .db import models, database
+from .utils.logger import setup_logger
 
 models.Base.metadata.create_all(bind=database.engine)
 

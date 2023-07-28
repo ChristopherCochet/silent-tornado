@@ -1,14 +1,11 @@
 {
-  "python.formatting.provider": "none",
+  "python.formatting.provider": "black",
+  "isort.args": ["--profile", "black"],
   "python.analysis.typeCheckingMode": "off",
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnSaveMode": "file",
   "editor.formatOnSave": true,
   "editor.detectIndentation": true,
   "editor.codeActionsOnSave": {
     "source.organizeImports": true
-  },
-  "[python]": {
-    "editor.defaultFormatter": "ms-python.black-formatter"
   }
 }

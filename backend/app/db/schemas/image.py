@@ -1,5 +1,6 @@
-from pydantic import BaseModel, Field
 import json
+
+from pydantic import BaseModel, Field
 
 
 class Crop(BaseModel):

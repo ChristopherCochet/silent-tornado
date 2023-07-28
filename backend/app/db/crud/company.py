@@ -1,8 +1,10 @@
-from sqlalchemy.orm import Session
 from uuid import UUID
+
+from sqlalchemy.orm import Session
+
+from ...utils.logger import logger
 from .. import models
 from ..schemas.company import CompanyCreate, CompanyUpdate
-from ...utils.logger import logger
 
 
 def get_company_by_user_id(db: Session, user_id: UUID = None):

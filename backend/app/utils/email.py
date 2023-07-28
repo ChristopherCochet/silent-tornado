@@ -1,8 +1,6 @@
 from sendgrid import SendGridAPIClient
-from sendgrid.helpers.mail import (
-    Mail,
-    Attachment,
-)
+from sendgrid.helpers.mail import Attachment, Mail
+
 from ..config import settings
 from .logger import logger
 

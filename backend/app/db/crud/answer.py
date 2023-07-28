@@ -1,9 +1,10 @@
-from sqlalchemy.orm import Session
 from uuid import UUID
 
+from sqlalchemy.orm import Session
+
+from ...utils.logger import logger
 from .. import models
 from ..schemas.answer import AnswerCreate, AnswerUpdate
-from ...utils.logger import logger
 
 
 def get_answer_by_id(db: Session, id: UUID):

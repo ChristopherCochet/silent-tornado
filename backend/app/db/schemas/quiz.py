@@ -1,8 +1,10 @@
 from datetime import datetime
 from uuid import UUID
-from pydantic import BaseModel
-from .question import Question
+
 from humps import camelize
+from pydantic import BaseModel
+
+from .question import Question
 
 
 class QuizBase(BaseModel):

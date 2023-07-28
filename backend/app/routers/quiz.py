@@ -1,7 +1,9 @@
-from ..helpers.image import crop_image
-from ..db.schemas.image import Crop
-from ..helpers.file import delete_uploaded_file, upload_file
-from ..dependencies.security import get_current_user
+from uuid import UUID
+
+from fastapi import Body, Depends, File, HTTPException, UploadFile
+from sqlalchemy.orm import Session
+
+from ..db import database
 from ..db.crud.quiz import (
     create_quiz,
     delete_quiz,
@@ -10,14 +12,13 @@ from ..db.crud.quiz import (
     get_quiz_by_slug,
     update_quiz,
 )
-from ..db import database
-from ..db.schemas.quiz import QuizUpdate, QuizCreate, Quiz
+from ..db.schemas.image import Crop
+from ..db.schemas.quiz import Quiz, QuizCreate, QuizUpdate
 from ..db.schemas.user import User
-from sqlalchemy.orm import Session
-from fastapi import Body, Depends, File, HTTPException, UploadFile, Path
-from uuid import UUID
+from ..dependencies.security import get_current_user
+from ..helpers.file import delete_uploaded_file, upload_file
+from ..helpers.image import crop_image
 from ..utils.router import APIRouter
-
 
 router = APIRouter()
 

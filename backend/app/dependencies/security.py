@@ -1,10 +1,10 @@
+from fastapi import Depends, Request
+from sqlalchemy.orm import Session
+
+from ..config import settings
+from ..db import database
 from ..db.crud.user import get_user_by_id
 from ..utils.security import decode_access_token
-from ..config import settings
-from sqlalchemy.orm import Session
-from fastapi import Request, Depends
-
-from ..db import database
 
 
 async def get_auth_token(request: Request):

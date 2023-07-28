@@ -1,22 +1,23 @@
 from datetime import timedelta
 from typing import Annotated
+
+from fastapi import Depends, HTTPException, Response
 from sqlalchemy.orm import Session
-from ..db.crud.company import create_company
-from ..db.crud.user import create_user, get_user_by_email
-from ..dependencies.security import get_current_user
-from ..db.schemas.user import UserCreate, UserRegister, User
-from ..db.schemas.company import CompanyCreate
-from ..utils.email import send_mail
+
 from ..config import Environment, settings
 from ..db import database
+from ..db.crud.company import create_company
+from ..db.crud.user import create_user, get_user_by_email
+from ..db.schemas.company import CompanyCreate
+from ..db.schemas.user import User, UserCreate, UserRegister
+from ..dependencies.security import get_current_user
+from ..utils.email import send_mail
+from ..utils.router import APIRouter
 from ..utils.security import (
     create_access_token,
     create_invite_token,
     decode_invite_token,
 )
-from fastapi import HTTPException, Depends, Response
-from ..utils.router import APIRouter
-
 
 router = APIRouter()
 

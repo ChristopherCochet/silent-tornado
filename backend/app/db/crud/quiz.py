@@ -1,11 +1,12 @@
-from sqlalchemy.orm import Session
 from uuid import UUID, uuid4
 
+from sqlalchemy.orm import Session
+
+from ...utils.logger import logger
+from .. import models
 from ..crud.company import get_company_by_user_id
 from ..crud.question import delete_question
-from .. import models
 from ..schemas.quiz import QuizCreate, QuizUpdate
-from ...utils.logger import logger
 
 
 def get_quiz_by_id(db: Session, id: UUID, user_id: UUID):

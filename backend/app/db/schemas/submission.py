@@ -1,9 +1,11 @@
-from humps import camelize
-from .answer import Answer
-from pydantic import BaseModel
 from datetime import datetime
-from uuid import UUID
 from enum import Enum
+from uuid import UUID
+
+from humps import camelize
+from pydantic import BaseModel
+
+from .answer import Answer
 
 
 # Create enum for tier

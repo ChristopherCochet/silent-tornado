@@ -1,8 +1,10 @@
-from sqlalchemy.orm import Session
 import uuid
+
+from sqlalchemy.orm import Session
+
+from ...utils.logger import logger
 from .. import models
 from ..schemas.user import UserCreate, UserUpdate
-from ...utils.logger import logger
 
 
 def get_user_by_email(db: Session, email: str):

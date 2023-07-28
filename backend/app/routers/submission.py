@@ -1,32 +1,32 @@
 import os
+from datetime import datetime
+from uuid import UUID
 
-from ..db.crud.user import get_user_by_id
-from ..db.crud.company import get_company_by_user_id
-from ..helpers.file import encode_file_to_base64
-from ..utils.email import send_mail, Attachment
-from ..db.schemas.answer import AnswerCreate
-from ..helpers.submission import compute_submission_score, generate_tier_pdf
+from fastapi import Depends, HTTPException, Query
+from sqlalchemy.orm import Session
+
+from ..config import settings
+from ..db import database
 from ..db.crud.answer import create_answer
+from ..db.crud.company import get_company_by_user_id
 from ..db.crud.quiz import get_all_quizzes_by_user, get_quiz_by_id, get_quiz_by_slug
-from ..dependencies.security import get_current_user
 from ..db.crud.submission import (
     create_submission,
     delete_submission,
-    get_submission_by_id,
     get_all_submissions_by_quiz_slug,
     get_all_submissions_this_month,
+    get_submission_by_id,
     update_submission,
 )
-from ..db import database
-from ..db.schemas.submission import SubmissionUpdate, SubmissionCreate, Submission
+from ..db.crud.user import get_user_by_id
+from ..db.schemas.answer import AnswerCreate
+from ..db.schemas.submission import Submission, SubmissionCreate, SubmissionUpdate
 from ..db.schemas.user import User
-from sqlalchemy.orm import Session
-from fastapi import Depends, HTTPException, Query
-from datetime import datetime
-from uuid import UUID
-from ..config import settings
+from ..dependencies.security import get_current_user
+from ..helpers.file import encode_file_to_base64
+from ..helpers.submission import compute_submission_score, generate_tier_pdf
+from ..utils.email import Attachment, send_mail
 from ..utils.router import APIRouter
-
 
 router = APIRouter()
 

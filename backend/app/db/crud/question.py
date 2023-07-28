@@ -1,8 +1,10 @@
+from uuid import UUID
+
 from sqlalchemy.orm import Session
+
+from ...utils.logger import logger
 from .. import models
 from ..schemas.question import QuestionCreate, QuestionUpdate
-from uuid import UUID
-from ...utils.logger import logger
 
 
 def get_question_by_id(db: Session, id: UUID):

@@ -1,20 +1,16 @@
-from ..db.crud.submission import get_all_submissions_this_month
-from ..db.schemas.image import Crop
-from ..helpers.image import crop_image
-from ..dependencies.security import get_current_user
-from fastapi import Body, Depends, Form, HTTPException, File, UploadFile
+from fastapi import Body, Depends, File, HTTPException, UploadFile
 from sqlalchemy.orm import Session
-from ..db import database
-from ..db.schemas.company import Company, CompanyUpdate
-from ..db.schemas.user import User
-from ..db.crud.company import (
-    get_company_by_user_id,
-    update_company,
-)
-from uuid import UUID
-from ..helpers.file import delete_uploaded_file, upload_file
-from ..utils.router import APIRouter
 
+from ..db import database
+from ..db.crud.company import get_company_by_user_id, update_company
+from ..db.crud.submission import get_all_submissions_this_month
+from ..db.schemas.company import Company, CompanyUpdate
+from ..db.schemas.image import Crop
+from ..db.schemas.user import User
+from ..dependencies.security import get_current_user
+from ..helpers.file import delete_uploaded_file, upload_file
+from ..helpers.image import crop_image
+from ..utils.router import APIRouter
 
 router = APIRouter()
 
