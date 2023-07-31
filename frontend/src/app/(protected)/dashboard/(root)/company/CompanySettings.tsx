@@ -23,6 +23,7 @@ import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import FormHelperText from "@mui/material/FormHelperText";
 import Stack from "@mui/material/Stack";
+import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
 
 const PREFIX = "CompanySettings";
@@ -52,22 +53,49 @@ const CompanySettings = (props: Props) => {
   const aspectRatio =
     config.image.sizes.logo.width / config.image.sizes.logo.height;
 
+  const { mutate: updateCompanyMutate } = useMutation({
+    mutationFn: async (data: Partial<Company>) => await updateCompany(data),
+    onSuccess: () => {
+      startTransition(() => {
+        router.refresh();
+        showSuccessSnackbar("Company updated successfully");
+      });
+    },
+    onError: () => {
+      showErrorSnackbar("Something went wrong, please try again later");
+    },
+  });
+  const { mutate: uploadCompanyLogoMutate } = useMutation({
+    mutationFn: async (data: FormData) => await uploadCompanyLogo(data),
+    onSuccess: () => {
+      startTransition(() => {
+        router.refresh();
+        showSuccessSnackbar("Company logo updated successfully");
+      });
+    },
+    onError: () => {
+      showErrorSnackbar("Something went wrong, please try again later");
+    },
+  });
+
+  const { mutate: deleteCompanyLogoMutate } = useMutation({
+    mutationFn: async () => await deleteCompanyLogo(),
+    onSuccess: () => {
+      startTransition(() => {
+        router.refresh();
+        showSuccessSnackbar("Company logo deleted successfully");
+      });
+    },
+    onError: () => {
+      showErrorSnackbar("Something went wrong, please try again later");
+    },
+  });
+
   const defaultValues = {
     ...company,
   };
 
-  const onSave = async (data) => {
-    try {
-      await updateCompany(data);
-      showSuccessSnackbar("Company settings updated");
-      startTransition(() => {
-        router.refresh();
-      });
-    } catch (error) {
-      console.log(error);
-      showErrorSnackbar("Failed to update company settings");
-    }
-  };
+  const onSave = (data: Partial<Company>) => updateCompanyMutate(data);
 
   const { control } = useAutosaveForm({
     defaultValues,
@@ -185,16 +213,10 @@ const CompanySettings = (props: Props) => {
                   const formData = new FormData();
                   formData.append("crop", JSON.stringify(rest));
                   formData.append("logo", image, "image.png");
-                  await uploadCompanyLogo(formData);
-                  startTransition(() => {
-                    router.refresh();
-                  });
+                  uploadCompanyLogoMutate(formData);
                 }}
                 onDelete={async () => {
-                  await deleteCompanyLogo();
-                  startTransition(() => {
-                    router.refresh();
-                  });
+                  deleteCompanyLogoMutate();
                 }}
                 classes={{
                   placeholder: classes.placeholder,
