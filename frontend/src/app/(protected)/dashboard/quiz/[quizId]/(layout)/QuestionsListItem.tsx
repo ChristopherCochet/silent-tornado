@@ -1,6 +1,7 @@
 import { CircledNumberIcon } from "@/app/(components)/CircledNumberIcon";
 import { ConfirmationDialog } from "@/app/(components)/ConfirmationDialog";
 import { useNavigation } from "@/hooks/navigation";
+import { useSnackbar } from "@/hooks/snackbar";
 import { Question } from "@/interfaces/Question";
 import { deleteQuestion } from "@/services/question.client";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -9,6 +10,7 @@ import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemSecondaryAction from "@mui/material/ListItemSecondaryAction";
 import ListItemText from "@mui/material/ListItemText";
+import { useMutation } from "@tanstack/react-query";
 import { useState, useTransition } from "react";
 
 type Props = {
@@ -22,23 +24,31 @@ const QuestionsListItem = (props: Props) => {
 
   const router = useNavigation();
   const [hovered, setHovered] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
+  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+
+  const { mutate, isLoading } = useMutation({
+    mutationFn: async () => await deleteQuestion(question.id),
+    onSuccess: () => {
+      showSuccessSnackbar("Question deleted successfully");
+      router.push(urlPrefix);
+      startTransition(() => {
+        router.refresh();
+      });
+    },
+    onError: () => {
+      showErrorSnackbar("Something went wrong, please try again later");
+    },
+    onSettled: () => {
+      setOpenDeleteDialog(false);
+    },
+  });
 
   const isMutating = isLoading || isPending;
 
   const isSelected = router.pathName === urlPrefix + `/question/${question.id}`;
-
-  const handleDelete = async () => {
-    setIsLoading(true);
-    await deleteQuestion(question.id);
-    setIsLoading(false);
-    router.push(urlPrefix);
-    startTransition(() => {
-      router.refresh();
-    });
-  };
 
   const handleMouseEnter = () => {
     setHovered(true);
@@ -49,9 +59,7 @@ const QuestionsListItem = (props: Props) => {
   };
 
   const handleContinueDelete = async () => {
-    await handleDelete();
-
-    setOpenDeleteDialog(false);
+    mutate();
   };
 
   const handleCancelDelete = () => {

@@ -14,6 +14,7 @@ import CardContent from "@mui/material/CardContent";
 import Stack from "@mui/material/Stack";
 import { useLayoutEffect, useState, useTransition } from "react";
 
+import { useMutation } from "@tanstack/react-query";
 import QuestionNavigator from "../../(home)/QuestionNavigator";
 import AddQuestionOptionButton from "./(questionOptions)/AddQuestionOptionButton";
 import EditQuestionOptionsList from "./(questionOptions)/EditQuestionOptionsList";
@@ -32,25 +33,30 @@ const EditQuestionCard = (props: Props) => {
     question?.options || []
   );
 
+  const router = useNavigation();
   const [isPending, startTransition] = useTransition();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const router = useNavigation();
+  const { mutate } = useMutation({
+    mutationFn: async (data: Partial<Question>) =>
+      await updateQuestion(question?.id, data),
+    onSuccess: () => {
+      startTransition(() => {
+        router.refresh();
+        showSuccessSnackbar("Question updated successfully");
+      });
+    },
+    onError: () => {
+      showErrorSnackbar("Failed to update question");
+    },
+  });
 
   const defaultValues = {
     ...question,
   };
 
   const onSave = async (data: Partial<Question>) => {
-    try {
-      await updateQuestion(question?.id, data);
-      showSuccessSnackbar("Question updated successfully");
-      startTransition(() => {
-        router.refresh();
-      });
-    } catch (error) {
-      showErrorSnackbar("Failed to update question");
-    }
+    mutate(data);
   };
 
   const { control, reset } = useAutosaveForm({

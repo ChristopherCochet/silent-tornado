@@ -6,8 +6,9 @@ import { Quiz } from "@/interfaces/Quiz";
 import { addQuestion } from "@/services/question.client";
 import Add from "@mui/icons-material/Add";
 import LoadingButton, { LoadingButtonProps } from "@mui/lab/LoadingButton";
+import { useMutation } from "@tanstack/react-query";
 
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 
 type Props = LoadingButtonProps & {
   quiz: Quiz;
@@ -15,18 +16,12 @@ type Props = LoadingButtonProps & {
 
 const AddQuestionButton = (props: Props) => {
   const { quiz, ...rest } = props;
-  const [isLoading, setIsLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
-
-  const isMutating = isLoading || isPending;
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const router = useNavigation();
-
-  const handleClick = async () => {
-    try {
-      setIsLoading(true);
-      const question = await addQuestion({ quizId: quiz.id });
+  const { mutate, isLoading } = useMutation({
+    mutationFn: async (quizId: string) => await addQuestion({ quizId }),
+    onSuccess: (question) => {
       startTransition(() => {
         if (!question) {
           throw new Error("Failed to add question");
@@ -35,12 +30,18 @@ const AddQuestionButton = (props: Props) => {
         showSuccessSnackbar("Question added successfully");
         router.push(`/dashboard/quiz/${quiz.id}/question/${question.id}`);
       });
-    } catch (error) {
-      setIsLoading(false);
+    },
+    onError: () => {
       showErrorSnackbar("Something went wrong, please try again later");
-    } finally {
-      setIsLoading(false);
-    }
+    },
+  });
+
+  const isMutating = isLoading || isPending;
+
+  const router = useNavigation();
+
+  const handleClick = () => {
+    mutate(quiz.id);
   };
 
   return (
