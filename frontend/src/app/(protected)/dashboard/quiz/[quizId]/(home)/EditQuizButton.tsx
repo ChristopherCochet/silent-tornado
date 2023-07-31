@@ -16,6 +16,7 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
+import { useMutation } from "@tanstack/react-query";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 
@@ -45,20 +46,25 @@ const EditQuizButton = (props: Props) => {
 
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
+  const { mutate } = useMutation({
+    mutationFn: async (data: Partial<Quiz>) => await updateQuiz(quiz.id, data),
+    onSuccess: () => {
+      startTransition(() => {
+        router.refresh();
+        showSuccessSnackbar("Quiz updated successfully");
+      });
+    },
+    onError: () => {
+      showErrorSnackbar("Something went wrong, please try again later");
+    },
+  });
+
   const defaultValues = {
     ...quiz,
   };
 
   const onSubmit = async (data: Partial<Quiz>) => {
-    try {
-      await updateQuiz(quiz.id, data);
-      showSuccessSnackbar("Quiz updated successfully");
-      startTransition(() => {
-        router.refresh();
-      });
-    } catch (error) {
-      showErrorSnackbar("Failed to update quiz");
-    }
+    mutate(data);
   };
 
   const {

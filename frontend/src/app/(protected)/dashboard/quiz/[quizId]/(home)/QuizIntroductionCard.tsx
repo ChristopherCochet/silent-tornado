@@ -15,6 +15,7 @@ import CardContent from "@mui/material/CardContent";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 import NextLink from "next/link";
 import { useTransition } from "react";
@@ -29,9 +30,22 @@ type Props = {
 
 const QuizIntroductionCard = (props: Props) => {
   const { quiz, activeStep = 0, setActiveStep, totalSteps } = props;
-  const [isPending, startTransition] = useTransition();
+  const [_, startTransition] = useTransition();
   const router = useNavigation();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+
+  const { mutate } = useMutation({
+    mutationFn: async (data: Partial<Quiz>) => await updateQuiz(quiz.id, data),
+    onSuccess: () => {
+      startTransition(() => {
+        router.refresh();
+        showSuccessSnackbar("Quiz updated successfully");
+      });
+    },
+    onError: () => {
+      showErrorSnackbar("Something went wrong, please try again later");
+    },
+  });
 
   const defaultValues = {
     ...quiz,
@@ -40,15 +54,7 @@ const QuizIntroductionCard = (props: Props) => {
   };
 
   const onSave = async (data: Partial<Quiz>) => {
-    try {
-      await updateQuiz(quiz.id, data);
-      startTransition(() => {
-        router.refresh();
-        showSuccessSnackbar("Quiz updated successfully");
-      });
-    } catch (error) {
-      showErrorSnackbar("Failed to update quiz");
-    }
+    mutate(data);
   };
 
   const { control } = useAutosaveForm({

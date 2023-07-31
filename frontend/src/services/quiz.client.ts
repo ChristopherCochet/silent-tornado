@@ -9,93 +9,70 @@ export interface CreateQuizInput {
 export interface UpdateQuizInput extends Partial<CreateQuizInput> {}
 
 export const createQuiz = async (input: CreateQuizInput): Promise<Quiz> => {
-  try {
-    const response = await clientSideFetch({
-      url: `/quiz`,
-      options: {
-        method: "POST",
-        withCredentials: true,
-        data: JSON.stringify(input),
-      },
-    });
+  const response = await clientSideFetch({
+    url: `/quiz`,
+    options: {
+      method: "POST",
+      withCredentials: true,
+      data: JSON.stringify(input),
+    },
+  });
 
-    return (await response.data) as Quiz;
-  } catch (error) {
-    console.error(error);
-    throw new Error("Error creating quiz");
-  }
+  return (await response.data) as Quiz;
 };
 
 export const updateQuiz = async (
   quizId: string,
   data: UpdateQuizInput
 ): Promise<Quiz> => {
-  try {
-    const response = await clientSideFetch({
-      url: `/quiz/${quizId}`,
-      options: {
-        method: "PUT",
-        withCredentials: true,
-        data: JSON.stringify(data),
-      },
-    });
+  const response = await clientSideFetch({
+    url: `/quiz/${quizId}`,
+    options: {
+      method: "PUT",
+      withCredentials: true,
+      data: JSON.stringify(data),
+    },
+  });
 
-    return (await response.data) as Quiz;
-  } catch (error) {
-    console.error(error);
-    throw new Error("Error updating quiz");
-  }
+  return (await response.data) as Quiz;
 };
 
-export const deleteQuiz = async (quizId: string): Promise<void> => {
-  try {
-    await clientSideFetch({
-      url: `/quiz/${quizId}`,
-      options: {
-        method: "DELETE",
-        withCredentials: true,
-      },
-    });
-  } catch (error) {
-    console.error(error);
-  }
+export const deleteQuiz = async (quizId: string): Promise<any> => {
+  const response = await clientSideFetch({
+    url: `/quiz/${quizId}`,
+    options: {
+      method: "DELETE",
+      withCredentials: true,
+    },
+  });
+  return response.data;
 };
 
 export const uploadQuizBackground = async (
   quizId: string,
   formData: any
 ): Promise<Quiz> => {
-  try {
-    const response = await clientSideFetch({
-      url: `/quiz/${quizId}/background-image`,
-      options: {
-        data: formData,
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-        method: "POST",
-        withCredentials: true,
+  const response = await clientSideFetch({
+    url: `/quiz/${quizId}/background-image`,
+    options: {
+      data: formData,
+      headers: {
+        "Content-Type": "multipart/form-data",
       },
-    });
-    return (await response.data) as Quiz;
-  } catch (error) {
-    console.error(error);
-    throw new Error("Error uploading quiz background");
-  }
+      method: "POST",
+      withCredentials: true,
+    },
+  });
+  return (await response.data) as Quiz;
 };
 
 export const deleteQuizBackground = async (quizId: string): Promise<Quiz> => {
-  try {
-    const response = await clientSideFetch({
-      url: `/quiz/${quizId}/background-image`,
-      options: {
-        method: "DELETE",
-        withCredentials: true,
-      },
-    });
-    return (await response.data) as Quiz;
-  } catch (error) {
-    console.error(error);
-    throw new Error("Error deleting quiz background");
-  }
+  const response = await clientSideFetch({
+    url: `/quiz/${quizId}/background-image`,
+    options: {
+      method: "DELETE",
+      withCredentials: true,
+    },
+  });
+  return (await response.data) as Quiz;
 };

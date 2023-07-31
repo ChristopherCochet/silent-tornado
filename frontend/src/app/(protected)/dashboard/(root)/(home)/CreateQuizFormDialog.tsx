@@ -12,97 +12,105 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import Stack from "@mui/material/Stack";
-import { useState, useTransition } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 
 interface CreateQuizFormDialogProps {
-	open: boolean;
-	onClose: () => void;
+  open: boolean;
+  onClose: () => void;
 }
 
 export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
-	const { open, onClose } = props;
+  const { open, onClose } = props;
 
-	const router = useNavigation();
-	const [isLoading, setIsLoading] = useState(false);
-	const [isPending, startTransition] = useTransition();
-	const isMutating = isLoading || isPending;
-	const { showSuccessSnackbar } = useSnackbar();
+  const router = useNavigation();
+  const [isPending, startTransition] = useTransition();
+  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-	const defaultValues: CreateQuizInput = {
-		title: "",
-	};
+  const { mutate, isLoading } = useMutation({
+    mutationFn: async (data: CreateQuizInput) => await createQuiz(data),
+    onSuccess: (quiz) => {
+      onClose();
+      showSuccessSnackbar("Quiz created successfully");
+      startTransition(() => {
+        router.refresh();
+      });
+      router.push(`/dashboard/quiz/${quiz.id}`);
+    },
+    onError: () => {
+      showErrorSnackbar("Something went wrong, please try again later");
+    },
+  });
 
-	const {
-		control,
-		handleSubmit,
-		reset,
-		formState: { isValid },
-	} = useForm<CreateQuizInput>({
-		defaultValues,
-		mode: "onChange",
-	});
+  const isMutating = isLoading || isPending;
 
-	const onSubmit = async (input: CreateQuizInput) => {
-		setIsLoading(true);
-		const quiz = await createQuiz(input);
-		setIsLoading(false);
-		showSuccessSnackbar("Quiz created successfully");
-		startTransition(() => {
-			router.refresh();
-		});
-		router.push(`/dashboard/quiz/${quiz.id}`);
-	};
+  const defaultValues: CreateQuizInput = {
+    title: "",
+  };
 
-	const onEnter = () => {
-		// unfortunately, the timeout is needed due to a limitation of
-		// react-hook-form and MUI dialogs
-		setTimeout(() => {
-			reset(defaultValues);
-		}, 100);
-	};
+  const {
+    control,
+    handleSubmit,
+    reset,
+    formState: { isValid },
+  } = useForm<CreateQuizInput>({
+    defaultValues,
+    mode: "onChange",
+  });
 
-	return (
-		<Dialog
-			open={open}
-			onClose={onClose}
-			TransitionProps={{ onEnter }}
-			fullWidth
-			maxWidth="sm"
-		>
-			<form onSubmit={handleSubmit(onSubmit)}>
-				<DialogTitle>Create Quiz</DialogTitle>
-				<DialogContent>
-					<DialogContentText>
-						Please enter the title of the quiz.
-					</DialogContentText>
-					<Stack spacing={1} mt={2}>
-						<TextFieldController
-							name="title"
-							label="Title"
-							variant="outlined"
-							placeholder="My new quiz"
-							control={control}
-							required
-							fullWidth
-							helperText="The title of the quiz"
-						/>
-					</Stack>
-				</DialogContent>
-				<DialogActions>
-					<Button onClick={onClose} color="inherit">
-						Cancel
-					</Button>
-					<LoadingButton
-						onClick={onClose}
-						type="submit"
-						disabled={isMutating || !isValid}
-						loading={isMutating}
-					>
-						Create
-					</LoadingButton>
-				</DialogActions>
-			</form>
-		</Dialog>
-	);
+  const onSubmit = (input: CreateQuizInput) => {
+    mutate(input);
+  };
+
+  const onEnter = () => {
+    // unfortunately, the timeout is needed due to a limitation of
+    // react-hook-form and MUI dialogs
+    setTimeout(() => {
+      reset(defaultValues);
+    }, 100);
+  };
+
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      TransitionProps={{ onEnter }}
+      fullWidth
+      maxWidth="sm"
+    >
+      <form onSubmit={handleSubmit(onSubmit)}>
+        <DialogTitle>Create Quiz</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            Please enter the title of the quiz.
+          </DialogContentText>
+          <Stack spacing={1} mt={2}>
+            <TextFieldController
+              name="title"
+              label="Title"
+              variant="outlined"
+              placeholder="My new quiz"
+              control={control}
+              required
+              fullWidth
+              helperText="The title of the quiz"
+            />
+          </Stack>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={onClose} color="inherit">
+            Cancel
+          </Button>
+          <LoadingButton
+            type="submit"
+            disabled={isMutating || !isValid}
+            loading={isMutating}
+          >
+            Create
+          </LoadingButton>
+        </DialogActions>
+      </form>
+    </Dialog>
+  );
 }

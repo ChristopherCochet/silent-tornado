@@ -99,7 +99,13 @@ const QuizSidebar = (props: QuizSidebarProps) => {
             <BorderColorOutlinedIcon />
           </ListItemIcon>
           <ListItemText primary="Editor" />
-          {open ? <ExpandLess /> : <ExpandMore />}
+          {!!(quiz.questions || []).length ? (
+            open ? (
+              <ExpandLess />
+            ) : (
+              <ExpandMore />
+            )
+          ) : null}
         </ListItemButton>
         <Collapse in={open} timeout="auto" unmountOnExit>
           <List component="div" disablePadding dense>

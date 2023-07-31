@@ -9,6 +9,7 @@ import { uploadQuizBackground } from "@/services/quiz.client";
 import { AddAPhoto } from "@mui/icons-material";
 import LoadingButton, { LoadingButtonProps } from "@mui/lab/LoadingButton";
 import Box from "@mui/material/Box";
+import { useMutation } from "@tanstack/react-query";
 import { useState, useTransition } from "react";
 import { Crop } from "react-image-crop";
 
@@ -23,13 +24,28 @@ const ChangeQuizBackgroundButton = (props: Props) => {
     config.image.sizes.thumbnail.width / config.image.sizes.thumbnail.height;
   const [image, setImage] = useState<Blob | undefined>(undefined);
   const [imageCropDialogOpen, setImageCropDialogOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
-
-  const isMutating = isLoading || isPending;
-
   const router = useNavigation();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+
+  const { mutate, isLoading } = useMutation({
+    mutationFn: async (formData: FormData) =>
+      await uploadQuizBackground(quiz.id, formData),
+    onSuccess: () => {
+      startTransition(() => {
+        router.refresh();
+        showSuccessSnackbar("Quiz background updated successfully");
+      });
+    },
+    onError: () => {
+      showErrorSnackbar("Something went wrong, please try again later");
+    },
+    onSettled: () => {
+      setImage(undefined);
+    },
+  });
+
+  const isMutating = isLoading || isPending;
 
   const handleChangeImage = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files || [];
@@ -59,20 +75,7 @@ const ChangeQuizBackgroundButton = (props: Props) => {
     const { unit, ...rest } = crop;
     formData.append("crop", JSON.stringify(rest));
     formData.append("background_image", image, "image.png");
-    try {
-      setIsLoading(true);
-      await uploadQuizBackground(quiz.id, formData);
-      setIsLoading(false);
-      startTransition(() => {
-        router.refresh();
-        showSuccessSnackbar("Quiz background updated successfully");
-      });
-    } catch (error) {
-      showErrorSnackbar("Failed to update quiz background");
-    } finally {
-      setImage(undefined);
-      setIsLoading(false);
-    }
+    mutate(formData);
   };
 
   return (
