@@ -43,6 +43,9 @@ def delete_question(db: Session, id: UUID):
     )
     for db_question_option in db_question_options:
         db.delete(db_question_option)
+    db_answers = db.query(models.Answer).filter(models.Answer.question_id == id)
+    for db_answer in db_answers:
+        db.delete(db_answer)
     db.commit()
     logger.info(f"Question {db_question.id} deleted successfully")
     return db_question

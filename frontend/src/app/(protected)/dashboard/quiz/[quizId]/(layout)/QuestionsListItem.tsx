@@ -34,11 +34,9 @@ const QuestionsListItem = (props: Props) => {
     setIsLoading(true);
     await deleteQuestion(question.id);
     setIsLoading(false);
+    router.push(urlPrefix);
     startTransition(() => {
       router.refresh();
-      if (isSelected) {
-        router.push(urlPrefix + `/question/${question.id}`);
-      }
     });
   };
 
