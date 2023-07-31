@@ -1,9 +1,9 @@
 import { User } from "@/interfaces/User";
-import enhancedFetch from "@/utils/enhancedFetch";
+import serverSideFetch from "@/utils/serverSideFetch";
 
 export const getMe = async (): Promise<User | undefined> => {
   try {
-    const response = await enhancedFetch({
+    const response = await serverSideFetch({
       url: "/me",
       isProtected: true,
     });

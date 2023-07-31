@@ -1,11 +1,11 @@
 import { Submission } from "@/interfaces/Submission";
-import enhancedFetch from "@/utils/enhancedFetch";
+import serverSideFetch from "@/utils/serverSideFetch";
 
 export const getSubmissionsByQuizId = async (
   quizId: string
 ): Promise<Submission[]> => {
   try {
-    const response = await enhancedFetch({
+    const response = await serverSideFetch({
       url: `/submission?quizId=${quizId}`,
       isProtected: true,
     });
@@ -22,7 +22,7 @@ export const getSubmissionById = async (
   submissionId: string
 ): Promise<Submission | undefined> => {
   try {
-    const response = await enhancedFetch({
+    const response = await serverSideFetch({
       url: `/submission/${submissionId}`,
       isProtected: true,
     });

@@ -1,23 +1,21 @@
 "use client";
 import { Submission } from "@/interfaces/Submission";
+import clientSideFetch from "@/utils/clientSideFetch";
 
 export const createSubmissionForQuiz = async (
   quizSlug: string
 ): Promise<Submission> => {
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission`,
-      {
+    const response = await clientSideFetch({
+      url: `/submission`,
+      options: {
         method: "POST",
-        body: JSON.stringify({
+        data: JSON.stringify({
           quizSlug,
         }),
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    );
-    const submission = (await response.json()) as Submission;
+      },
+    });
+    const submission = (await response.data) as Submission;
     return submission;
   } catch (error) {
     console.error(error);
@@ -29,11 +27,10 @@ export const getSubmissionById = async (
   submissionId: string
 ): Promise<Submission> => {
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission/${submissionId}`,
-      { next: { revalidate: 10 } }
-    );
-    const submission = (await response.json()) as Submission;
+    const response = await clientSideFetch({
+      url: `/submission/${submissionId}`,
+    });
+    const submission = (await response.data) as Submission;
     return submission;
   } catch (error) {
     console.error(error);
@@ -46,17 +43,14 @@ export const submitQuiz = async (
   data: Partial<Submission>
 ): Promise<Submission> => {
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission/${submissionId}`,
-      {
-        body: JSON.stringify(data),
+    const response = await clientSideFetch({
+      url: `/submission/${submissionId}`,
+      options: {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    );
-    const submission = (await response.json()) as Submission;
+        data: JSON.stringify(data),
+      },
+    });
+    const submission = (await response.data) as Submission;
     return submission;
   } catch (error) {
     console.error(error);
@@ -66,18 +60,12 @@ export const submitQuiz = async (
 
 export const deleteSubmission = async (submissionId: string): Promise<null> => {
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/submission/${submissionId}`,
-      {
-        method: "DELETE",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    );
+    const response = await clientSideFetch({
+      url: `/submission/${submissionId}`,
+      options: { method: "DELETE", withCredentials: true },
+    });
 
-    if (!response.ok) {
+    if (response.status !== 200) {
       throw new Error("Error deleting submission");
     }
 

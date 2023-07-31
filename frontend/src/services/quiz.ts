@@ -1,11 +1,11 @@
 import { Quiz } from "@/interfaces/Quiz";
-import enhancedFetch from "@/utils/enhancedFetch";
+import serverSideFetch from "@/utils/serverSideFetch";
 
 export const getQuizById = async (
   quizId: string
 ): Promise<Quiz | undefined> => {
   try {
-    const response = await enhancedFetch({
+    const response = await serverSideFetch({
       url: `/quiz/${quizId}`,
       isProtected: true,
     });
@@ -19,10 +19,8 @@ export const getQuizById = async (
 
 export const getQuizBySlug = async (slug: string): Promise<Quiz> => {
   try {
-    const response = await fetch(`/quiz/slug/${slug}`, {
-      next: { revalidate: 10 },
-    });
-    const quiz = (await response.json()) as Quiz;
+    const response = await serverSideFetch({ url: `/quiz/slug/${slug}` });
+    const quiz = (await response.data) as Quiz;
     return quiz;
   } catch (error) {
     console.error(error);
@@ -32,7 +30,7 @@ export const getQuizBySlug = async (slug: string): Promise<Quiz> => {
 
 export const getAllQuizzes = async (): Promise<Quiz[]> => {
   try {
-    const response = await enhancedFetch({
+    const response = await serverSideFetch({
       url: "/quiz",
       isProtected: true,
     });

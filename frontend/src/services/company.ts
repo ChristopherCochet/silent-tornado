@@ -1,9 +1,9 @@
 import { Company } from "@/interfaces/Company";
-import enhancedFetch from "@/utils/enhancedFetch";
+import serverSideFetch from "@/utils/serverSideFetch";
 
 export const getCompany = async (): Promise<Company | undefined> => {
   try {
-    const response = await enhancedFetch({
+    const response = await serverSideFetch({
       url: "/company",
       isProtected: true,
     });

@@ -1,7 +1,7 @@
 import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
 import { cookies } from "next/headers";
 
-const enhancedFetch = async ({
+const serverSideFetch = async ({
   url,
   options,
   isProtected,
@@ -19,14 +19,17 @@ const enhancedFetch = async ({
 
   return axios.get(process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE + url, {
     ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(isProtected && {
+        Cookie: `${auth_token.name}=${auth_token.value}`,
+      }),
+      ...options?.headers,
+    },
     ...(isProtected && {
       withCredentials: true,
-      headers: {
-        ...options?.headers,
-        Cookie: `${auth_token.name}=${auth_token.value}`,
-      },
     }),
   });
 };
 
-export default enhancedFetch;
+export default serverSideFetch;
