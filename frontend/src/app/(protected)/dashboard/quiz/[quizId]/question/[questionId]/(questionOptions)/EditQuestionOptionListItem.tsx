@@ -13,7 +13,8 @@ import Box from "@mui/material/Box";
 import ListItem from "@mui/material/ListItem";
 import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
-import { useState, useTransition } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useTransition } from "react";
 import DeleteQuestionOptionButton from "./DeleteQuestionOptionButton";
 
 type Props = {
@@ -24,23 +25,27 @@ type Props = {
 const EditQuestionOptionListItem = (props: Props) => {
   const { option, index } = props;
 
-  const [isLoading, setIsLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
+  const { mutate, isLoading } = useMutation({
+    mutationFn: (data: Partial<QuestionOption>) =>
+      updateQuestionOption(option.id, data),
+    onSuccess: () => {
+      startTransition(() => {
+        router.refresh();
+        showSuccessSnackbar("Option updated successfully");
+      });
+    },
+    onError: () => {
+      showErrorSnackbar("Failed to update option");
+    },
+  });
 
   const isMutating = isLoading || isPending;
   const router = useNavigation();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
   const onSave = async (data: Partial<QuestionOption>) => {
-    try {
-      await updateQuestionOption(option.id, data);
-      showSuccessSnackbar("Option updated successfully");
-      startTransition(() => {
-        router.refresh();
-      });
-    } catch (error) {
-      showErrorSnackbar("Failed to update option");
-    }
+    mutate(data);
   };
 
   const { control } = useAutosaveForm<Partial<QuestionOption>>({

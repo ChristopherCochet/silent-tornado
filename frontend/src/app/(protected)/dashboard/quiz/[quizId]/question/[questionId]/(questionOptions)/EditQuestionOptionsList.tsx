@@ -5,10 +5,12 @@ import { QuestionOption } from "@/interfaces/QuestionOption";
 import { moveQuestionOptionToIndex } from "@/services/questionOptions.client";
 import {
   DragDropContext,
+  DropResult,
   Droppable,
   OnDragEndResponder,
 } from "@hello-pangea/dnd";
 import List from "@mui/material/List";
+import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
 import EditQuestionOptionListItem from "./EditQuestionOptionListItem";
 
@@ -20,10 +22,32 @@ type EditQuestionOptionsListProps = {
 const EditQuestionOptionsList = (props: EditQuestionOptionsListProps) => {
   const { options, setOptions } = props;
 
-  const [isPending, startTransition] = useTransition();
+  const [_, startTransition] = useTransition();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
   const router = useNavigation();
+
+  const { mutate } = useMutation({
+    mutationFn: async (data: DropResult) => {
+      if (!data.destination) {
+        return;
+      }
+
+      if (data.destination.index === data.source.index) {
+        return;
+      }
+      await moveQuestionOptionToIndex(data.draggableId, data.destination.index);
+    },
+    onSuccess: () => {
+      showSuccessSnackbar(`Option moved to position successfully`);
+      startTransition(() => {
+        router.refresh();
+      });
+    },
+    onError: () => {
+      showErrorSnackbar(`Failed to move option to position`);
+    },
+  });
 
   const reorderOptions = (
     list: QuestionOption[],
@@ -37,36 +61,24 @@ const EditQuestionOptionsList = (props: EditQuestionOptionsListProps) => {
     return result;
   };
 
-  const onDragEnd: OnDragEndResponder = async (result) => {
-    if (!result.destination) {
+  const onDragEnd: OnDragEndResponder = async (data) => {
+    if (!data.destination) {
       return;
     }
 
-    if (result.destination.index === result.source.index) {
+    if (data.destination.index === data.source.index) {
       return;
     }
 
     // Reordering for optimistic response
     const newOptions = reorderOptions(
       options,
-      result.source.index,
-      result.destination.index
+      data.source.index,
+      data.destination.index
     );
 
     setOptions(newOptions);
-
-    try {
-      await moveQuestionOptionToIndex(
-        result.draggableId,
-        result.destination.index
-      );
-      startTransition(() => {
-        router.refresh();
-        showSuccessSnackbar(`Option moved to position successfully`);
-      });
-    } catch (error) {
-      showErrorSnackbar(`Failed to move option to position`);
-    }
+    mutate(data);
   };
 
   return (

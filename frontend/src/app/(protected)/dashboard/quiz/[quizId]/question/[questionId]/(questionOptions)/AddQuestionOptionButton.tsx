@@ -1,48 +1,59 @@
 "use client";
 
 import { useNavigation } from "@/hooks/navigation";
+import { useSnackbar } from "@/hooks/snackbar";
 import { Question } from "@/interfaces/Question";
 import { addQuestionOption } from "@/services/questionOptions.client";
 import Add from "@mui/icons-material/Add";
 import LoadingButton from "@mui/lab/LoadingButton";
+import { useMutation } from "@tanstack/react-query";
 
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 
 type Props = {
-	question: Question;
+  question: Question;
 };
 
 const AddQuestionOptionButton = (props: Props) => {
-	const { question } = props;
+  const { question } = props;
 
-	const [isLoading, setIsLoading] = useState(false);
-	const [isPending, startTransition] = useTransition();
+  const [isPending, startTransition] = useTransition();
 
-	const isMutating = isLoading || isPending;
+  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-	const router = useNavigation();
+  const { mutate, isLoading } = useMutation({
+    mutationFn: async () => await addQuestionOption(question?.id),
+    onSuccess: () => {
+      startTransition(() => {
+        router.refresh();
+        showSuccessSnackbar("Option added successfully");
+      });
+    },
+    onError: () => {
+      showErrorSnackbar("Failed to add option");
+    },
+  });
 
-	const handleClick = async () => {
-		setIsLoading(true);
-		await addQuestionOption(question?.id);
-		setIsLoading(false);
-		startTransition(() => {
-			router.refresh();
-		});
-	};
+  const isMutating = isLoading || isPending;
 
-	return (
-		<div>
-			<LoadingButton
-				startIcon={<Add />}
-				onClick={handleClick}
-				disabled={isMutating}
-				loading={isMutating}
-			>
-				Add Option
-			</LoadingButton>
-		</div>
-	);
+  const router = useNavigation();
+
+  const handleClick = () => {
+    mutate();
+  };
+
+  return (
+    <div>
+      <LoadingButton
+        startIcon={<Add />}
+        onClick={handleClick}
+        disabled={isMutating}
+        loading={isMutating}
+      >
+        Add Option
+      </LoadingButton>
+    </div>
+  );
 };
 
 export default AddQuestionOptionButton;

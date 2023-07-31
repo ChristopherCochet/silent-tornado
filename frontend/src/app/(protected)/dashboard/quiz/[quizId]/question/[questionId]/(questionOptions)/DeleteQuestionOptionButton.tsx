@@ -6,7 +6,8 @@ import { QuestionOption } from "@/interfaces/QuestionOption";
 import { deleteQuestionOption } from "@/services/questionOptions.client";
 import Delete from "@mui/icons-material/Delete";
 import IconButton, { IconButtonProps } from "@mui/material/IconButton";
-import { useState, useTransition } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useTransition } from "react";
 
 type Props = IconButtonProps & {
   option: QuestionOption;
@@ -15,24 +16,26 @@ type Props = IconButtonProps & {
 const DeleteQuestionOptionButton = (props: Props) => {
   const { option } = props;
   const router = useNavigation();
-  const [isLoading, setIsLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
-  const isMutating = isLoading || isPending;
 
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
-  const handleClickDelete = async () => {
-    try {
-      setIsLoading(true);
-      await deleteQuestionOption(option.id);
-      setIsLoading(false);
+  const { mutate, isLoading } = useMutation({
+    mutationFn: async () => await deleteQuestionOption(option.id),
+    onSuccess: () => {
       startTransition(() => {
         router.refresh();
         showSuccessSnackbar("Option deleted successfully");
       });
-    } catch (error) {
-      setIsLoading(false);
+    },
+    onError: () => {
       showErrorSnackbar("Failed to delete option");
-    }
+    },
+  });
+
+  const isMutating = isLoading || isPending;
+
+  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const handleClickDelete = async () => {
+    mutate();
   };
   return (
     <IconButton onClick={handleClickDelete} disabled={isMutating}>
