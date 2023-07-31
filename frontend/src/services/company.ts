@@ -1,18 +1,16 @@
 import { Company } from "@/interfaces/Company";
-import protectedFetch from "@/utils/protectedFetch";
+import enhancedFetch from "@/utils/enhancedFetch";
 
 export const getCompany = async (): Promise<Company | undefined> => {
-	try {
-		const response = await protectedFetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/company`,
-			{
-				cache: "no-store",
-			}
-		);
-		const company = (await response.json()) as Company;
-		return company;
-	} catch (error) {
-		console.error(error);
-		return undefined;
-	}
+  try {
+    const response = await enhancedFetch({
+      url: "/company",
+      isProtected: true,
+    });
+    const company = (await response.data) as Company;
+    return company;
+  } catch (error) {
+    console.error(error);
+    return undefined;
+  }
 };

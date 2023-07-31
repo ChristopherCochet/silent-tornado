@@ -1,20 +1,36 @@
 "use client";
 
-import { ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryStreamedHydration } from "@tanstack/react-query-next-experimental";
+import { ReactNode, useState } from "react";
 import SnackbarSetup from "./(snackbar)/SnackbarSetup";
 import { MuiSetup } from "./(styles)/MuiSetup";
 
 type Props = {
-	children: ReactNode;
+  children: ReactNode;
 };
 
 const Providers = (props: Props) => {
-	const { children } = props;
-	return (
-		<MuiSetup>
-			<SnackbarSetup>{children}</SnackbarSetup>
-		</MuiSetup>
-	);
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 2 * 1000,
+          },
+        },
+      })
+  );
+  const { children } = props;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ReactQueryStreamedHydration>
+        <MuiSetup>
+          <SnackbarSetup>{children}</SnackbarSetup>
+        </MuiSetup>
+      </ReactQueryStreamedHydration>
+    </QueryClientProvider>
+  );
 };
 
 export default Providers;

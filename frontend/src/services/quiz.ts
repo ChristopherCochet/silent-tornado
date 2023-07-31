@@ -1,51 +1,45 @@
 import { Quiz } from "@/interfaces/Quiz";
-import protectedFetch from "@/utils/protectedFetch";
+import enhancedFetch from "@/utils/enhancedFetch";
 
 export const getQuizById = async (
-	quizId: string
+  quizId: string
 ): Promise<Quiz | undefined> => {
-	try {
-		const response = await protectedFetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/${quizId}`,
-			{
-				cache: "no-store",
-			}
-		);
-		if (!response.ok) return undefined;
-		const quiz = (await response.json()) as Quiz;
-		return quiz;
-	} catch (error) {
-		console.error(error);
-		return undefined;
-	}
+  try {
+    const response = await enhancedFetch({
+      url: `/quiz/${quizId}`,
+      isProtected: true,
+    });
+    const quiz = (await response.data) as Quiz;
+    return quiz;
+  } catch (error) {
+    console.error(error);
+    return undefined;
+  }
 };
 
 export const getQuizBySlug = async (slug: string): Promise<Quiz> => {
-	try {
-		const response = await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz/slug/${slug}`,
-			{ next: { revalidate: 10 } }
-		);
-		const quiz = (await response.json()) as Quiz;
-		return quiz;
-	} catch (error) {
-		console.error(error);
-		throw new Error("Error fetching quiz");
-	}
+  try {
+    const response = await fetch(`/quiz/slug/${slug}`, {
+      next: { revalidate: 10 },
+    });
+    const quiz = (await response.json()) as Quiz;
+    return quiz;
+  } catch (error) {
+    console.error(error);
+    throw new Error("Error fetching quiz");
+  }
 };
 
 export const getAllQuizzes = async (): Promise<Quiz[]> => {
-	try {
-		const response = await protectedFetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/quiz`,
-			{
-				cache: "no-store",
-			}
-		);
-		const quizzes = (await response.json()) as Quiz[];
-		return quizzes || [];
-	} catch (error) {
-		console.error(error);
-		throw new Error("Error fetching quizzes");
-	}
+  try {
+    const response = await enhancedFetch({
+      url: "/quiz",
+      isProtected: true,
+    });
+    const quizzes = (await response.data) as Quiz[];
+    return quizzes || [];
+  } catch (error) {
+    console.error(error);
+    throw new Error("Error fetching quizzes");
+  }
 };
