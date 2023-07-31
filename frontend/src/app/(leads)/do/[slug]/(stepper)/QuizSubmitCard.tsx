@@ -2,6 +2,7 @@
 
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
 import { useNavigation } from "@/hooks/navigation";
+import { useSnackbar } from "@/hooks/snackbar";
 import { Submission } from "@/interfaces/Submission";
 import { submitQuiz } from "@/services/submission.client";
 import Send from "@mui/icons-material/Send";
@@ -12,7 +13,8 @@ import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { useState, useTransition } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 
 type Props = {
@@ -22,9 +24,25 @@ type Props = {
 const QuizSubmitCard = (props: Props) => {
   const { submission } = props;
 
-  const [isLoading, setIsLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
   const router = useNavigation();
+  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+
+  const { mutate, isLoading } = useMutation({
+    mutationFn: async (data: Submission) => {
+      await submitQuiz(submission.id, data);
+    },
+    onSuccess: () => {
+      startTransition(() => {
+        router.refresh();
+        showSuccessSnackbar("Your quiz has been submitted!");
+      });
+      router.hardReload();
+    },
+    onError: () => {
+      showErrorSnackbar("There was an error submitting your quiz.");
+    },
+  });
 
   const isMutating = isLoading || isPending;
 
@@ -42,13 +60,7 @@ const QuizSubmitCard = (props: Props) => {
   });
 
   const onSubmit = async (data: Submission) => {
-    setIsLoading(true);
-    await submitQuiz(submission.id, data);
-    setIsLoading(false);
-    startTransition(() => {
-      router.refresh();
-      router.hardReload();
-    });
+    mutate(data);
   };
   return (
     <Card

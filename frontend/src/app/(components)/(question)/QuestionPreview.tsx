@@ -12,6 +12,7 @@ import ListItemSecondaryAction from "@mui/material/ListItemSecondaryAction";
 import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState, useTransition } from "react";
 
 type Props = {
@@ -34,22 +35,29 @@ const QuestionPreview = (props: Props) => {
 
   const { showErrorSnackbar } = useSnackbar();
 
+  const { mutate } = useMutation({
+    mutationFn: async (data: Partial<Answer>) => {
+      await updateAnswer(data);
+    },
+    onSuccess: (_, variables) => {
+      setAnswer({ ...answer, questionOptionId: variables.questionOptionId });
+      startTransition(() => router.refresh());
+    },
+    onError: () => {
+      showErrorSnackbar("Failed to update answer");
+    },
+  });
+
   const handleChange = async (questionOptionId: string) => {
     if (readOnly) return;
-    try {
-      await updateAnswer({
-        id: (submission?.answers || []).find(
-          (answer) => answer.questionId === question.id
-        )?.id,
-        submissionId: submission.id,
-        questionId: question.id,
-        questionOptionId,
-      });
-      setAnswer({ ...answer, questionOptionId });
-      startTransition(() => router.refresh());
-    } catch (error) {
-      showErrorSnackbar("Failed to update answer");
-    }
+    mutate({
+      id: (submission?.answers || []).find(
+        (answer) => answer.questionId === question.id
+      )?.id,
+      submissionId: submission.id,
+      questionId: question.id,
+      questionOptionId,
+    });
   };
 
   useEffect(() => {
