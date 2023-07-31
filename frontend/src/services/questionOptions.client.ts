@@ -1,22 +1,19 @@
 import { QuestionOption } from "@/interfaces/QuestionOption";
+import clientSideFetch from "@/utils/clientSideFetch";
 
 export const addQuestionOption = async (
   questionId: string
 ): Promise<QuestionOption> => {
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/questionOption`,
-      {
+    const response = await clientSideFetch({
+      url: `/questionOption`,
+      options: {
         method: "POST",
-        body: JSON.stringify({ questionId }),
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        credentials: "include",
-      }
-    );
-    const questionOption = (await response.json()) as QuestionOption;
+        data: JSON.stringify({ questionId }),
+        withCredentials: true,
+      },
+    });
+    const questionOption = (await response.data) as QuestionOption;
     return questionOption;
   } catch (error) {
     console.log(error);
@@ -29,18 +26,16 @@ export const updateQuestionOption = async (
   data: Partial<QuestionOption>
 ): Promise<QuestionOption> => {
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/questionOption/${questionOptionId}`,
-      {
+    const response = await clientSideFetch({
+      url: `/questionOption/${questionOptionId}`,
+      options: {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-        credentials: "include",
-      }
-    );
-    const questionOption = (await response.json()) as QuestionOption;
+
+        data: JSON.stringify(data),
+        withCredentials: true,
+      },
+    });
+    const questionOption = (await response.data) as QuestionOption;
     return questionOption;
   } catch (error) {
     console.log(error);
@@ -52,13 +47,13 @@ export const deleteQuestionOption = async (
   questionOptionId: string
 ): Promise<void> => {
   try {
-    await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/questionOption/${questionOptionId}`,
-      {
+    await clientSideFetch({
+      url: `/questionOption/${questionOptionId}`,
+      options: {
         method: "DELETE",
-        credentials: "include",
-      }
-    );
+        withCredentials: true,
+      },
+    });
   } catch (error) {
     console.log(error);
     throw new Error("Error deleting option");
@@ -70,18 +65,16 @@ export const moveQuestionOptionToIndex = async (
   position: number
 ): Promise<QuestionOption> => {
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/questionOption/${questionOptionId}/moveToPosition`,
-      {
+    const response = await clientSideFetch({
+      url: `/questionOption/${questionOptionId}/moveToPosition`,
+      options: {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ position }),
-        credentials: "include",
-      }
-    );
-    const questionOption = (await response.json()) as QuestionOption;
+
+        data: JSON.stringify({ position }),
+        withCredentials: true,
+      },
+    });
+    const questionOption = (await response.data) as QuestionOption;
     return questionOption;
   } catch (error) {
     console.log(error);

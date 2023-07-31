@@ -1,22 +1,20 @@
 import { Answer } from "@/interfaces/Answer";
+import clientSideFetch from "@/utils/clientSideFetch";
 
 export const updateAnswer = async (data: Partial<Answer>) => {
-	try {
-		const response = await fetch(
-			`${process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE}/answer/${data?.id}`,
-			{
-				method: "PUT",
-				body: JSON.stringify(data),
-				headers: {
-					"Content-Type": "application/json",
-				},
-			}
-		);
-		const answer = (await response.json()) as Answer;
+  try {
+    const response = await clientSideFetch({
+      url: `/answer/${data?.id}`,
+      options: {
+        method: "PUT",
+        data: JSON.stringify(data),
+      },
+    });
+    const answer = (await response.data) as Answer;
 
-		return answer;
-	} catch (error) {
-		console.error(error);
-		throw new Error("Error updating answer");
-	}
+    return answer;
+  } catch (error) {
+    console.error(error);
+    throw new Error("Error updating answer");
+  }
 };
