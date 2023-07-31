@@ -1,7 +1,7 @@
 [tool.poetry]
-name = "backend"
-version = "0.1.0"
-description = "FastAPI backend for quizmaster app."
+name = "leadspotr"
+version = "0.2.0"
+description = "Leadspotr is a marketing tool that allows companies to attract leads by providing them with a tool to build multiple choice quizzes that send a custom report by email. Each quiz gets its own landing page that companies can customize."
 authors = ["Anon <>"]
 license = "MIT"
 readme = "README.md"

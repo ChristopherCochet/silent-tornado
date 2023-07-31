@@ -71,14 +71,14 @@ def create(
 @router.get("/", response_model=list[Submission])
 def get_all_by_quiz_id(
     quiz_id: UUID = Query(..., alias="quizId"),
-    db: Session = Depends(database.get_db),
+    session: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
-    db_quiz = get_quiz_by_id(db, id=quiz_id, user_id=current_user.id)
-    if db_quiz.user_id != current_user.id:
-        raise HTTPException(status_code=403, detail="Forbidden")
 
-    return get_all_submissions_by_quiz_slug(db, quiz_slug=db_quiz.slug)
+    db_quiz = get_quiz_by_id(session, id=quiz_id, user_id=current_user.id)
+
+
+    return get_all_submissions_by_quiz_slug(session, quiz_slug=db_quiz.slug)
 
 
 @router.get("/{id}", response_model=Submission)

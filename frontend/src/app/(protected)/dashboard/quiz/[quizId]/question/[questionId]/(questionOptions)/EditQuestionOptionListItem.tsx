@@ -34,12 +34,12 @@ const EditQuestionOptionListItem = (props: Props) => {
   const onSave = async (data: Partial<QuestionOption>) => {
     try {
       await updateQuestionOption(option.id, data);
-      showSuccessSnackbar("Question option updated successfully");
+      showSuccessSnackbar("Option updated successfully");
       startTransition(() => {
         router.refresh();
       });
     } catch (error) {
-      showErrorSnackbar("Failed to update question option");
+      showErrorSnackbar("Failed to update option");
     }
   };
 
