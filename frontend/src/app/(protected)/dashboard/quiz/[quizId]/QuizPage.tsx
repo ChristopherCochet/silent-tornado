@@ -8,6 +8,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import QuizIntroductionCard from "./(home)/QuizIntroductionCard";
 import ChangeQuizBackgroundButton from "./(layout)/ChangeQuizBackgroundButton";
+import DeleteQuizBackgroundButton from "./(layout)/DeleteQuizBackgroundButton";
 import AddQuestionButton from "./question/AddQuestionButton";
 
 type Props = {
@@ -40,7 +41,11 @@ const QuizPage = (props: Props) => {
               preview of the quiz.
             </Typography>
             <Box display="flex" justifyContent="flex-end">
-              <ChangeQuizBackgroundButton quiz={quiz} size="small" />
+              {quiz.backgroundImageUrl ? (
+                <DeleteQuizBackgroundButton quiz={quiz} size="small" />
+              ) : (
+                <ChangeQuizBackgroundButton quiz={quiz} size="small" />
+              )}
             </Box>
           </Stack>
         }

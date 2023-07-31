@@ -12,8 +12,11 @@ import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
+import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
 import Image from "next/image";
+import NextLink from "next/link";
 import { useTransition } from "react";
 import QuestionNavigator from "./QuestionNavigator";
 
@@ -85,18 +88,33 @@ const QuizIntroductionCard = (props: Props) => {
               />
             </Box>
           )}
+
           <Box
             sx={{
               alignSelf: "center",
             }}
           >
-            <SwitchController
-              control={control}
-              name="showCompanyLogo"
-              label="Show company logo"
-              disabled={!quiz.companyLogoUrl}
-            />
+            {quiz?.companyLogoUrl ? (
+              <SwitchController
+                control={control}
+                name="showCompanyLogo"
+                label="Show company logo"
+                disabled={!quiz.companyLogoUrl}
+              />
+            ) : (
+              <Typography variant="body2" color="text.secondary">
+                Show your company logo here? Upload it in the{" "}
+                <Link
+                  href="/dashboard/company"
+                  underline="hover"
+                  component={NextLink}
+                >
+                  settings.
+                </Link>
+              </Typography>
+            )}
           </Box>
+
           <TextFieldController
             control={control}
             name="introduction"
