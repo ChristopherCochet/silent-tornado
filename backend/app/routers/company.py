@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from ..db import database
 from ..db.crud.company import get_company_by_user_id, update_company
-from ..db.crud.submission import get_all_submissions_this_month
+from ..db.crud.submission import get_all_submissions_this_month_count
 from ..db.schemas.company import Company, CompanyUpdate
 from ..db.schemas.image import Crop
 from ..db.schemas.user import User
@@ -26,12 +26,10 @@ def get_company_by_user(
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
 
-    submissions_this_month = get_all_submissions_this_month(
+    submissions_this_month_count = get_all_submissions_this_month_count(
         db=db, user_id=current_user.id
     )
-    db_company.submissions_cap = db_company.submissions_cap - len(
-        submissions_this_month
-    )
+    db_company.submissions_cap = db_company.submissions_cap - submissions_this_month_count
 
     if db_company.submissions_cap < 0:
         db_company.submissions_cap = 0

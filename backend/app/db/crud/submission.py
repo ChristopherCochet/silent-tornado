@@ -65,23 +65,21 @@ def delete_submission(db: Session, id: uuid.UUID):
     return False
 
 
-def get_all_submissions_this_month(db: Session, user_id: uuid.UUID):
+def get_all_submissions_this_month_count(db: Session, user_id: uuid.UUID) -> int:
     quizzes = get_all_quizzes_by_user(db, user_id=user_id)
 
     def is_this_month(date):
         now = datetime.now()
-        current_month = now.month
-        current_year = now.year
         month = func.extract("month", date)
         year = func.extract("year", date)
-        return and_(month == current_month, year == current_year)
+        return and_(month == now.month, year == now.year)
 
     return (
-        db.query(models.Submission)
+        db.query(func.count(models.Submission.id))
         .filter(
             models.Submission.quiz_slug.in_([quiz.slug for quiz in quizzes]),
             is_this_month(models.Submission.created_at),
             models.Submission.submitted_date != None,
         )
-        .all()
+        .scalar()
     )

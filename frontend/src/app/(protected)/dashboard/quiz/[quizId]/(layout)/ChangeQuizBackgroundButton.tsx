@@ -7,13 +7,12 @@ import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
 import { uploadQuizBackground } from "@/services/quiz.client";
 import { AddAPhoto } from "@mui/icons-material";
-import LoadingButton from "@mui/lab/LoadingButton";
+import LoadingButton, { LoadingButtonProps } from "@mui/lab/LoadingButton";
 import Box from "@mui/material/Box";
-import { ButtonProps } from "@mui/material/Button";
 import { useState, useTransition } from "react";
 import { Crop } from "react-image-crop";
 
-type Props = ButtonProps & {
+type Props = LoadingButtonProps & {
   quiz: Quiz;
 };
 
@@ -99,6 +98,7 @@ const ChangeQuizBackgroundButton = (props: Props) => {
             component="span"
             startIcon={<AddAPhoto />}
             loading={isMutating}
+            color="inherit"
           >
             Change background
           </LoadingButton>

@@ -14,7 +14,7 @@ from ..db.crud.submission import (
     create_submission,
     delete_submission,
     get_all_submissions_by_quiz_slug,
-    get_all_submissions_this_month,
+    get_all_submissions_this_month_count,
     get_submission_by_id,
     update_submission,
 )
@@ -46,9 +46,9 @@ def create(
     # Check if company submission cap is reached for this month
     db_user = get_user_by_id(db, id=db_quiz.user_id)
     db_company = get_company_by_user_id(db, user_id=db_user.id)
-    submissions_this_month = get_all_submissions_this_month(db=db, user_id=db_user.id)
+    submissions_this_month_count = get_all_submissions_this_month_count(db=db, user_id=db_user.id)
 
-    if len(submissions_this_month) >= db_company.submissions_cap:
+    if submissions_this_month_count >= db_company.submissions_cap:
         raise HTTPException(status_code=403, detail="Submission cap reached")
 
     db_submission = create_submission(
