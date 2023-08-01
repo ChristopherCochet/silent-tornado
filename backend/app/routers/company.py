@@ -22,6 +22,9 @@ def get_company_by_user(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ):
+    if current_user is None:
+        return None
+
     db_company = get_company_by_user_id(db, user_id=current_user.id)
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
