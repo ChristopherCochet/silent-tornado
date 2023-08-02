@@ -37,7 +37,7 @@ router.prefix = "/submission"
 def create(
     create_submission_input: SubmissionCreate,
     db: Session = Depends(database.get_db),
-):
+) -> Submission:
     db_quiz = get_quiz_by_slug(db, slug=create_submission_input.quiz_slug)
 
     if db_quiz is None:
@@ -73,7 +73,7 @@ def get_all_by_quiz_id(
     quiz_id: UUID = Query(..., alias="quizId"),
     session: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> list[Submission]:
 
     db_quiz = get_quiz_by_id(session, id=quiz_id, user_id=current_user.id)
 
@@ -85,7 +85,7 @@ def get_all_by_quiz_id(
 def get(
     id: UUID,
     db: Session = Depends(database.get_db),
-):
+) -> Submission:
     db_submission = get_submission_by_id(db, id=id)
     if db_submission is None:
         raise HTTPException(status_code=404, detail="Submission not found")
@@ -97,7 +97,7 @@ def submit(
     id: str,
     update_submission_input: SubmissionUpdate,
     db: Session = Depends(database.get_db),
-):
+) -> Submission:
     db_submission = get_submission_by_id(db, id=id)
     if db_submission is None:
         raise HTTPException(status_code=404, detail="Submission not found")
@@ -146,7 +146,7 @@ def delete(
     id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> dict:
     db_submission = get_submission_by_id(db, id=id)
 
     if db_submission is None:

@@ -30,7 +30,7 @@ router.prefix = "/questionOption"
 def get(
     id: UUID,
     db: Session = Depends(database.get_db),
-):
+) -> QuestionOption:
     db_question_option = get_question_option_by_id(db, id=id)
     if db_question_option is None:
         raise HTTPException(status_code=404, detail="Question option not found")
@@ -42,7 +42,7 @@ def create(
     question_option_create_input: QuestionOptionCreate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> QuestionOption:
     db_question_option = create_question_option(
         db=db, question_option_create_input=question_option_create_input
     )
@@ -56,7 +56,7 @@ def update(
     question_option_update_input: QuestionOptionUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> QuestionOption:
     db_question_option = get_question_option_by_id(db, id=id)
     if db_question_option is None:
         raise HTTPException(status_code=404, detail="Question option not found")
@@ -74,7 +74,7 @@ def move_to(
     question_option_update_input: QuestionOptionPositionUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> QuestionOption:
     db_question_option = get_question_option_by_id(db, id=id)
     if db_question_option is None:
         raise HTTPException(status_code=404, detail="Question option not found")
@@ -91,7 +91,7 @@ def delete(
     id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> dict:
     db_question_option = get_question_option_by_id(db, id=id)
     if db_question_option is None:
         raise HTTPException(status_code=404, detail="Question option not found")

@@ -7,7 +7,7 @@ from ..config import settings
 from ..utils.logger import logger
 
 
-def encode_file_to_base64(file_path: str):
+def encode_file_to_base64(file_path: str) -> str:
     """
     Encodes a file to base64 string.
     """
@@ -19,7 +19,7 @@ def encode_file_to_base64(file_path: str):
     return encoded_file
 
 
-def upload_file(file_data: bytes, content_type: str, folder_name: str):
+def upload_file(file_data: bytes, content_type: str, folder_name: str) -> str:
     """
     Uploads a file to a given Cloud Storage bucket and returns the public url
     to the new object.
@@ -35,20 +35,14 @@ def upload_file(file_data: bytes, content_type: str, folder_name: str):
     blob = bucket.blob(filename)
 
     blob.upload_from_string(data=file_data, content_type=content_type)
-    logger.info(f"Uploaded {filename} to {bucketname} bucket")
+    logger.info("Uploaded %s to %s bucket", filename, bucketname)
 
-    # Generate signed url requires expiration time so we set it to 100 years
-    # url = blob.generate_signed_url(
-    #     version="v2",
-    #     expiration=timedelta(days=365 * 100),
-    #     method="GET",
-    # )
     url = blob.public_url
 
     return url
 
 
-def delete_uploaded_file(file_url: str):
+def delete_uploaded_file(file_url: str) -> None:
     """
     Deletes a file from a given Cloud Storage bucket.
     """
@@ -66,4 +60,4 @@ def delete_uploaded_file(file_url: str):
     generation_match_precondition = blob.generation
 
     blob.delete(if_generation_match=generation_match_precondition)
-    logger.info(f"Deleted {filename} from {bucketname} bucket")
+    logger.info("Deleted %s from %s bucket", filename, bucketname)

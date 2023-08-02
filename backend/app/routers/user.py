@@ -17,7 +17,7 @@ def get(
     id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> User:
     if current_user.id != id:
         raise HTTPException(status_code=403, detail="Forbidden")
     db_user = get_user_by_id(db, id=id)
@@ -32,7 +32,7 @@ def update(
     user_update_data: UserUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> User:
     if current_user.id != id:
         raise HTTPException(status_code=403, detail="Forbidden")
 
@@ -47,7 +47,7 @@ def update(
 @router.get("/me", response_model=User | None)
 def get_me(
     current_user: User = Depends(get_current_user),
-):
+) -> User | None:
     if current_user is None:
         return None
     return current_user

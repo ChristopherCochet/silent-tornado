@@ -26,7 +26,7 @@ router.prefix = "/question"
 def get(
     id: UUID,
     db: Session = Depends(database.get_db),
-):
+) -> Question:
     db_question = get_question_by_id(db, id=id)
     if db_question is None:
         raise HTTPException(status_code=404, detail="Question not found")
@@ -38,7 +38,7 @@ def create(
     question_create_input: QuestionCreate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> Question:
     db_question = create_question(db=db, question_create_input=question_create_input)
 
     for i in range(4):
@@ -59,7 +59,7 @@ def update(
     question_update_input: QuestionUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> Question:
     db_question = get_question_by_id(db, id=id)
     if db_question is None:
         raise HTTPException(status_code=404, detail="Question not found")
@@ -72,7 +72,7 @@ def delete(
     id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> Question:
     db_question = get_question_by_id(db, id=id)
     if db_question is None:
         raise HTTPException(status_code=404, detail="Question not found")

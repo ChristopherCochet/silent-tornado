@@ -21,7 +21,7 @@ router.prefix = "/company"
 def get_company_by_user(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> Company:
     if current_user is None:
         return None
 
@@ -45,7 +45,7 @@ def update(
     company: CompanyUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> Company:
     db_company = get_company_by_user_id(db, user_id=current_user.id)
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
@@ -61,7 +61,7 @@ def upload_logo(
     logo: UploadFile = File(...),
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> Company:
     db_company = get_company_by_user_id(db, user_id=current_user.id)
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
@@ -90,7 +90,7 @@ def upload_logo(
 def delete_logo(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> Company:
     db_company = get_company_by_user_id(db, user_id=current_user.id)
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")

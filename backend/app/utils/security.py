@@ -11,7 +11,7 @@ def generate_jwt(
     algorithm: str = settings.ALGORITHM,
     secret_key: str = settings.ACCESS_TOKEN_SECRET_KEY,
     expires_delta: timedelta = timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS),
-):
+) -> str:
     for key, value in data.items():
         if isinstance(value, uuid.UUID):
             data[key] = str(value)
@@ -28,7 +28,7 @@ def decode_jwt(
     token: str,
     algorithm: str = settings.ALGORITHM,
     secret_key: str = settings.ACCESS_TOKEN_SECRET_KEY,
-):
+) -> dict:
     try:
         payload = jwt.decode(token, secret_key, algorithms=[algorithm])
         return payload
@@ -36,15 +36,15 @@ def decode_jwt(
         return None
 
 
-def create_access_token(data: dict):
+def create_access_token(data: dict) -> str:
     return generate_jwt(data)
 
 
-def decode_access_token(token: str):
+def decode_access_token(token: str) -> dict:
     return decode_jwt(token)
 
 
-def create_invite_token(data: dict):
+def create_invite_token(data: dict) -> str:
     return generate_jwt(
         data,
         algorithm=settings.ALGORITHM,
@@ -53,7 +53,7 @@ def create_invite_token(data: dict):
     )
 
 
-def decode_invite_token(token: str):
+def decode_invite_token(token: str) -> dict:
     return decode_jwt(
         token, algorithm=settings.ALGORITHM, secret_key=settings.INVITE_TOKEN_SECRET_KEY
     )

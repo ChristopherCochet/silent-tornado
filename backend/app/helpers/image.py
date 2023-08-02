@@ -6,7 +6,7 @@ from PIL import Image
 from ..db.schemas.image import Crop
 
 
-def crop_image(image: UploadFile, crop: Crop):
+def crop_image(image: UploadFile, crop: Crop) -> bytes:
     """Crop image by crop box.
 
     Args:

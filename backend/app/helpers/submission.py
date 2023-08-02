@@ -11,37 +11,34 @@ from ..helpers.generate_pdf import generate_pdf
 from ..utils.logger import logger
 
 
-def normalize_score(total_score: int, number_of_questions: int, max_answer_score: int):
+def normalize_score(total_score: int, number_of_questions: int, max_answer_score: int) -> int:
     return math.floor((total_score / (number_of_questions * max_answer_score)) * 100)
 
 
-def compute_total_points(db: Session, db_answers: list[Answer]):
-    points = 0
-    for db_answer in db_answers:
-        db_answer_option = db_answer.question_option_id
-        if db_answer_option is None:
-            continue
-        points = points + get_question_option_by_id(db=db, id=db_answer_option).score
-
-    return points
+def compute_total_points(db: Session, db_answers: list[Answer]) -> int:
+    return sum(
+        get_question_option_by_id(db=db, id=db_answer.question_option_id).score
+        for db_answer in db_answers
+        if db_answer.question_option_id is not None
+    )
 
 
-def get_tier(score: int, quiz: Quiz):
-    if score < quiz.low_medium_cutoff:
-        return "low"
-    elif score < quiz.medium_high_cutoff:
-        return "medium"
-    else:
-        return "high"
+def get_tier(score: int, quiz: Quiz) -> str:
+    tier_map = {
+        score < quiz.low_medium_cutoff: "low",
+        score < quiz.medium_high_cutoff: "medium",
+    }
+
+    return tier_map.get(True, "high")
 
 
-def compute_submission_score(db: Session, submission: Submission):
+def compute_submission_score(db: Session, submission: Submission) -> Submission:
     db_answers = get_answers_by_submission_id(db, submission_id=submission.id)
 
     points = compute_total_points(db=db, db_answers=db_answers)
     submission.points = points
 
-    logger.info(f"The total points for submission {submission.id} is {points}")
+    logger.info("The total points for submission %s is %s", submission.id, points)
 
     score = normalize_score(
         total_score=points,
@@ -49,7 +46,7 @@ def compute_submission_score(db: Session, submission: Submission):
         max_answer_score=5,
     )
 
-    logger.info(f"The score percentage for submission {submission.id} is {score}%")
+    logger.info("The normalized score for submission %s is %s", submission.id, score)
 
     submission.score = score
 
@@ -62,18 +59,16 @@ def compute_submission_score(db: Session, submission: Submission):
     return submission
 
 
-def generate_tier_pdf(db: Session, submission: Submission):
+def generate_tier_pdf(db: Session, submission: Submission) -> str:
     db_quiz = get_quiz_by_slug(db, slug=submission.quiz_slug)
     db_company = get_company_by_user_id(db, user_id=db_quiz.user_id)
 
-    tier = submission.tier
-
-    if tier == "low":
-        tier_text = db_quiz.low_score_text
-    elif tier == "medium":
-        tier_text = db_quiz.medium_score_text
-    else:
-        tier_text = db_quiz.high_score_text
+    tier_text_map = {
+        "low": db_quiz.low_score_text,
+        "medium": db_quiz.medium_score_text,
+        "high": db_quiz.high_score_text,
+    }
+    tier_text = tier_text_map.get(submission.tier, db_quiz.high_score_text)
 
     output = f"tier_{submission.id}.pdf"
 

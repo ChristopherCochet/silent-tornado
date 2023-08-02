@@ -81,8 +81,8 @@ const SubmissionPreviewInfoList = (props: Props) => {
             <ListItemText
               primary="Tier"
               secondary={
-                submission?.tier.charAt(0).toUpperCase() +
-                submission?.tier.slice(1)
+                submission?.tier?.charAt(0).toUpperCase() +
+                submission?.tier?.slice(1)
               }
             />
           </ListItem>

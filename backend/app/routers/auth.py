@@ -29,7 +29,7 @@ def request_login(
     current_user: Annotated[User, Depends(get_current_user)],
     email: str,
     db: Session = Depends(database.get_db),
-):
+) -> dict:
     if current_user is not None:
         raise HTTPException(status_code=400, detail="Already logged in")
 
@@ -55,14 +55,14 @@ def request_login(
             template_id=settings.SENDGRID_LOGIN_TEMPLATE_ID,
             recipients=[email],
         )
-    except Exception as e:
+    except:
         raise HTTPException(status_code=500, detail="Something went wrong")
 
     return {"message": "Email successfully sent"}
 
 
 @router.get("/passwordless/verify-login")
-def verify_token(token: str, response: Response):
+def verify_token(token: str, response: Response) -> dict:
     token_info = decode_invite_token(token)
 
     if token_info is None:
@@ -89,7 +89,7 @@ def verify_token(token: str, response: Response):
 def logout(
     response: Response,
     current_user: User = Depends(get_current_user),
-):
+) -> dict:
     if current_user is None:
         raise HTTPException(status_code=400, detail="Not logged in")
     # Delete token
@@ -104,7 +104,7 @@ def logout(
 @router.post("/register")
 def register_user(
     registration_data: UserRegister, db: Session = Depends(database.get_db)
-):
+) -> dict:
     db_user = get_user_by_email(db, email=registration_data.email)
     if db_user is not None:
         raise HTTPException(status_code=409, detail="Email already registered")
@@ -137,7 +137,7 @@ def register_user(
             template_id=settings.SENDGRID_SIGNUP_TEMPLATE_ID,
             recipients=[registration_data.email],
         )
-    except Exception as e:
+    except:
         raise HTTPException(status_code=500, detail="Something went wrong")
 
     return {"status": 200, "message": "User created"}

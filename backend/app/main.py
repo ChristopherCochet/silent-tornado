@@ -35,7 +35,7 @@ setup_logger()
 
 
 @app.get("/")
-async def health_check():
+async def health_check() -> str:
     return "Server is running"
 
 

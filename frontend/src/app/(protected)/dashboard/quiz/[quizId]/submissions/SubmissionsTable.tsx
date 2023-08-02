@@ -87,7 +87,7 @@ const SubmissionsTable = (props: Props) => {
       flex: 1,
       valueFormatter: (params) => {
         const tier = params.value as string;
-        return tier.charAt(0).toUpperCase() + tier.slice(1);
+        return tier?.charAt(0).toUpperCase() + tier?.slice(1);
       },
     },
     {

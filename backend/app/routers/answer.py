@@ -19,7 +19,7 @@ router.prefix = "/answer"
 def get(
     id: UUID,
     db: Session = Depends(database.get_db),
-):
+) -> Answer:
     db_answer = get_answer_by_id(db, id=id)
     if db_answer is None:
         raise HTTPException(status_code=404, detail="Answer not found")
@@ -32,7 +32,7 @@ def update(
     answer: AnswerUpdate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> Answer:
     db_answer = get_answer_by_id(db, id=id)
     if db_answer is None:
         raise HTTPException(status_code=404, detail="Answer not found")
@@ -49,7 +49,7 @@ def delete(
     id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-):
+) -> dict:
     db_answer = get_answer_by_id(db, id=id)
     if db_answer is None:
         raise HTTPException(status_code=404, detail="Answer not found")
