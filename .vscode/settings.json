@@ -2,6 +2,11 @@
   "python.formatting.provider": "black",
   "isort.args": ["--profile", "black"],
   "python.analysis.typeCheckingMode": "off",
+  "python.linting.pylintArgs": [
+    "--disable=C0111",
+    "--disable=C0103",
+    "--disable=W0622"
+  ],
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true,
   "editor.detectIndentation": true,
