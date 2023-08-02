@@ -103,7 +103,7 @@ const ChangeQuizBackgroundButton = (props: Props) => {
             loading={isMutating}
             color="inherit"
           >
-            Change background
+            {quiz.backgroundImageUrl ? "Change background" : "Add background"}
           </LoadingButton>
         </label>
       </div>
