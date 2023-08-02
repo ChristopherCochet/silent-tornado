@@ -5,16 +5,20 @@ from sqlalchemy.orm import Session
 from ...utils.logger import logger
 from .. import models
 from ..crud.question import get_question_by_id
-from ..schemas.question_option import QuestionOptionCreate, QuestionOptionUpdate
+from ..schemas.question_option import (
+    QuestionOption,
+    QuestionOptionCreate,
+    QuestionOptionUpdate,
+)
 
 
-def get_question_option_by_id(db: Session, id: uuid.UUID):
+def get_question_option_by_id(db: Session, id: uuid.UUID) -> QuestionOption:
     return (
         db.query(models.QuestionOption).filter(models.QuestionOption.id == id).first()
     )
 
 
-def get_question_option_by_question_id(db: Session, question_id: uuid.UUID):
+def get_question_option_by_question_id(db: Session, question_id: uuid.UUID) -> list[QuestionOption]:
     return (
         db.query(models.QuestionOption)
         .filter(models.QuestionOption.question_id == question_id)
@@ -25,7 +29,7 @@ def get_question_option_by_question_id(db: Session, question_id: uuid.UUID):
 
 def create_question_option(
     db: Session, question_option_create_input: QuestionOptionCreate
-):
+) -> QuestionOption:
     db_question = get_question_by_id(db, id=question_option_create_input.question_id)
     if db_question is None:
         return None
@@ -36,7 +40,7 @@ def create_question_option(
     db.add(db_question_option)
     db.commit()
     db.refresh(db_question_option)
-    logger.info(f"QuestionOption {db_question_option.id} created successfully")
+    logger.info("QuestionOption %s created successfully", db_question_option.id)
     return db_question_option
 
 
@@ -44,13 +48,13 @@ def update_question_option(
     db: Session,
     id: uuid.UUID,
     question_option_update_input: QuestionOptionUpdate,
-):
+) -> QuestionOption:
     db_question_option = get_question_option_by_id(db, id=id)
     for key, value in question_option_update_input.dict(exclude_unset=True).items():
         setattr(db_question_option, key, value)
     db.commit()
     db.refresh(db_question_option)
-    logger.info(f"QuestionOption {db_question_option.id} updated successfully")
+    logger.info("QuestionOption %s updated successfully", db_question_option.id)
     return db_question_option
 
 
@@ -58,7 +62,7 @@ def update_question_option_position(
     db: Session,
     id: uuid.UUID,
     new_position: int,
-):
+) -> QuestionOption:
     db_question_option = get_question_option_by_id(db, id=id)
     current_position = db_question_option.position
     if current_position == new_position:
@@ -91,13 +95,11 @@ def update_question_option_position(
     db_question_option.position = new_position
     db.commit()
     db.refresh(db_question_option)
-    logger.info(
-        f"QuestionOption {db_question_option.id} moved to position {db_question_option.position} successfully"
-    )
+    logger.info("QuestionOption %s updated successfully", db_question_option.id)
     return db_question_option
 
 
-def delete_question_option(db: Session, id: uuid.UUID):
+def delete_question_option(db: Session, id: uuid.UUID) -> QuestionOption:
     db_question_option = get_question_option_by_id(db, id=id)
     db_question = get_question_by_id(db, id=db_question_option.question_id)
     if db_question is None:
@@ -117,5 +119,5 @@ def delete_question_option(db: Session, id: uuid.UUID):
 
     db.delete(db_question_option)
     db.commit()
-    logger.info(f"QuestionOption {db_question_option.id} deleted successfully")
+    logger.info("QuestionOption %s deleted successfully", db_question_option.id)
     return db_question_option

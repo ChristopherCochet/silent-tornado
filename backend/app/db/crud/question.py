@@ -4,19 +4,19 @@ from sqlalchemy.orm import Session
 
 from ...utils.logger import logger
 from .. import models
-from ..schemas.question import QuestionCreate, QuestionUpdate
+from ..schemas.question import Question, QuestionCreate, QuestionUpdate
 
 
-def get_question_by_id(db: Session, id: UUID):
+def get_question_by_id(db: Session, id: UUID) -> Question:
     return db.query(models.Question).filter(models.Question.id == id).first()
 
 
-def create_question(db: Session, question_create_input: QuestionCreate):
+def create_question(db: Session, question_create_input: QuestionCreate) -> Question:
     db_question = models.Question(**question_create_input.dict())
     db.add(db_question)
     db.commit()
     db.refresh(db_question)
-    logger.info(f"Question {db_question.id} created successfully")
+    logger.info("Question %s created successfully", db_question.id)
     return db_question
 
 
@@ -24,17 +24,18 @@ def update_question(
     db: Session,
     id: UUID,
     question_update_input: QuestionUpdate,
-):
+) -> Question:
     db_question = get_question_by_id(db, id=id)
     for attr, value in question_update_input.dict(exclude_unset=True).items():
         setattr(db_question, attr, value)
     db.commit()
     db.refresh(db_question)
-    logger.info(f"Question {db_question.id} updated successfully")
+    logger.info("Question %s updated successfully", db_question.id)
+
     return db_question
 
 
-def delete_question(db: Session, id: UUID):
+def delete_question(db: Session, id: UUID) -> Question:
     db_question = get_question_by_id(db, id=id)
     db.delete(db_question)
     # Delete all question options associated with the question
@@ -47,5 +48,5 @@ def delete_question(db: Session, id: UUID):
     for db_answer in db_answers:
         db.delete(db_answer)
     db.commit()
-    logger.info(f"Question {db_question.id} deleted successfully")
+    logger.info("Question %s deleted successfully", db_question.id)
     return db_question

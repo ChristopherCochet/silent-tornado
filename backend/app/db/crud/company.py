@@ -4,10 +4,10 @@ from sqlalchemy.orm import Session
 
 from ...utils.logger import logger
 from .. import models
-from ..schemas.company import CompanyCreate, CompanyUpdate
+from ..schemas.company import Company, CompanyCreate, CompanyUpdate
 
 
-def get_company_by_user_id(db: Session, user_id: UUID = None):
+def get_company_by_user_id(db: Session, user_id: UUID = None) -> Company:
     db_user = db.query(models.User).filter(models.User.id == user_id).first()
     db_company = (
         db.query(models.Company).filter(models.Company.id == db_user.company_id).first()
@@ -18,28 +18,28 @@ def get_company_by_user_id(db: Session, user_id: UUID = None):
     return db_company
 
 
-def create_company(db: Session, company: CompanyCreate):
+def create_company(db: Session, company: CompanyCreate) -> Company:
     db_company = models.Company(name=company.name)
     db.add(db_company)
     db.commit()
     db.refresh(db_company)
-    logger.info(f"Company {db_company.id} created successfully")
+    logger.info("Company %s created successfully", db_company.id)
     return db_company
 
 
-def update_company(db: Session, user_id: UUID, company: CompanyUpdate):
+def update_company(db: Session, user_id: UUID, company: CompanyUpdate) -> Company:
     db_company = get_company_by_user_id(db, user_id=user_id)
     for key, value in company.dict(exclude_unset=True).items():
         setattr(db_company, key, value)
     db.commit()
     db.refresh(db_company)
-    logger.info(f"Company {db_company.id} updated successfully")
+    logger.info("Company %s updated successfully", db_company.id)
     return db_company
 
 
-def delete_company(db: Session, user_id: UUID):
+def delete_company(db: Session, user_id: UUID) -> Company:
     db_company = get_company_by_user_id(db, user_id=user_id)
     db.delete(db_company)
     db.commit()
-    logger.info(f"Company {db_company.id} deleted successfully")
+    logger.info("Company %s deleted successfully", db_company.id)
     return db_company
