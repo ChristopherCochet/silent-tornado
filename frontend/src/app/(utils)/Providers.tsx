@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryStreamedHydration } from "@tanstack/react-query-next-experimental";
 import { ReactNode, useState } from "react";
 import SnackbarSetup from "./(snackbar)/SnackbarSetup";
-import { MuiSetup } from "./(styles)/MuiSetup";
+import ThemeRegistry from "./(styles)/MuiSetup";
 
 type Props = {
   children: ReactNode;
@@ -25,9 +25,9 @@ const Providers = (props: Props) => {
   return (
     <QueryClientProvider client={queryClient}>
       <ReactQueryStreamedHydration>
-        <MuiSetup>
+        <ThemeRegistry options={{ key: "mui" }}>
           <SnackbarSetup>{children}</SnackbarSetup>
-        </MuiSetup>
+        </ThemeRegistry>
       </ReactQueryStreamedHydration>
     </QueryClientProvider>
   );
