@@ -13,6 +13,7 @@ import CompanyCapContainer from "./CompanyCapContainer";
 import { CompanyProvider } from "./CompanyContext";
 import CompanyDetailsForm from "./CompanyDetailsForm";
 import CompanyLogoSettings from "./CompanyLogoSettings";
+import t from "./translations";
 
 type Props = {
   company: Company;
@@ -26,8 +27,8 @@ const CompanySettings = (props: Props) => {
   return (
     <Stack spacing={1}>
       <PageHeading
-        title="Company settings"
-        description="Update your company details here."
+        title={t.heading.title}
+        description={t.heading.description}
       />
       <Box>
         <Button
@@ -35,11 +36,11 @@ const CompanySettings = (props: Props) => {
           color="inherit"
           onClick={() => router.push("/dashboard")}
         >
-          Home
+          {t.common.home}
         </Button>
       </Box>
       <Card>
-        <CardHeader title="Company details" />
+        <CardHeader title={t.card.title} />
         <CardContent>
           <CompanyProvider company={company}>
             <Stack spacing={2}>

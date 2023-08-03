@@ -12,6 +12,7 @@ import FormHelperText from "@mui/material/FormHelperText";
 import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
 import { useCompanyContext } from "./CompanyContext";
+import t from "./translations";
 
 const PREFIX = "CompanySettings";
 
@@ -25,14 +26,12 @@ const StyledDesktopImagePicker = styled(ImagePicker)(() => ({
   },
 }));
 
-type Props = {};
-
-const CompanyLogoSettings = (props: Props) => {
+const CompanyLogoSettings = () => {
   const { company } = useCompanyContext();
 
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const [isPending, startTransition] = useTransition();
+  const [_, startTransition] = useTransition();
   const router = useNavigation();
 
   const aspectRatio =
@@ -43,11 +42,11 @@ const CompanyLogoSettings = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Company logo updated successfully");
+        showSuccessSnackbar(t.logoSettings.toast.update.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorSnackbar(t.logoSettings.toast.update.error);
     },
   });
 
@@ -56,11 +55,11 @@ const CompanyLogoSettings = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Company logo deleted successfully");
+        showSuccessSnackbar(t.logoSettings.toast.delete.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorSnackbar(t.logoSettings.toast.delete.error);
     },
   });
   return (
@@ -91,7 +90,7 @@ const CompanyLogoSettings = (props: Props) => {
           marginX: "14px",
         }}
       >
-        The logo of your company
+        {t.logoSettings.input.helperText}
       </FormHelperText>
     </div>
   );

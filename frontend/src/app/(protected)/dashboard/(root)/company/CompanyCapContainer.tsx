@@ -5,10 +5,9 @@ import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
 import { useForm } from "react-hook-form";
 import { useCompanyContext } from "./CompanyContext";
+import t from "./translations";
 
-type Props = {};
-
-const CompanyCapContainer = (props: Props) => {
+const CompanyCapContainer = () => {
   const { company } = useCompanyContext();
 
   const defaultValues = {
@@ -21,17 +20,16 @@ const CompanyCapContainer = (props: Props) => {
 
   return (
     <Stack spacing={2}>
-      {company.quizzesCap === 0 && (
+      {company?.quizzesCap === 0 && (
         <Alert severity="warning" variant="outlined">
-          You have reached your limit of quizzes. Please delete some quizzes to
-          create more.
+          {t.capContainer.quiz.alert}
         </Alert>
       )}
       <NumberFieldController
         control={control}
         name="quizzesCap"
-        label="Quiz cap"
-        helperText="Number of quizzes left to create"
+        label={t.capContainer.quiz.input.label}
+        helperText={t.capContainer.quiz.input.helperText}
         disabled
         InputLabelProps={{
           disabled: false,
@@ -40,18 +38,16 @@ const CompanyCapContainer = (props: Props) => {
           disabled: false,
         }}
       />
-      {company.submissionsCap === 0 && (
+      {company?.submissionsCap === 0 && (
         <Alert severity="warning" variant="outlined">
-          You have reached your limit of submissions for this month. You can
-          either wait for the next month or delete some submissions so that your
-          leads can submit more.
+          {t.capContainer.submission.alert}
         </Alert>
       )}
       <NumberFieldController
         control={control}
         name="submissionsCap"
-        label="Submission cap"
-        helperText="Number of submissions left for this month"
+        label={t.capContainer.submission.input.label}
+        helperText={t.capContainer.submission.input.helperText}
         disabled
         InputLabelProps={{
           disabled: false,

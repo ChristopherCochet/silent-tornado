@@ -10,14 +10,13 @@ import Stack from "@mui/material/Stack";
 import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
 import { useCompanyContext } from "./CompanyContext";
+import t from "./translations";
 
-type Props = {};
-
-const CompanyDetailsForm = (props: Props) => {
+const CompanyDetailsForm = () => {
   const { company } = useCompanyContext();
 
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
-  const [isPending, startTransition] = useTransition();
+  const [_, startTransition] = useTransition();
   const router = useNavigation();
 
   const { mutate: updateCompanyMutate } = useMutation({
@@ -25,11 +24,11 @@ const CompanyDetailsForm = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Company updated successfully");
+        showSuccessSnackbar(t.detailsForm.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorSnackbar(t.detailsForm.toast.error);
     },
   });
 
@@ -37,8 +36,7 @@ const CompanyDetailsForm = (props: Props) => {
     ...company,
   };
 
-  //   const onSave = (data: Partial<Company>) => updateCompanyMutate(data);
-  const onSave = (data: Partial<Company>) => console.log(data);
+  const onSave = (data: Partial<Company>) => updateCompanyMutate(data);
 
   const { control } = useAutosaveForm({
     defaultValues,
@@ -51,15 +49,15 @@ const CompanyDetailsForm = (props: Props) => {
       <TextFieldController
         control={control}
         name="name"
-        label="Company name"
+        label={t.detailsForm.input.name.label}
         required
-        helperText="The name of your company"
+        helperText={t.detailsForm.input.name.helperText}
       />
       <UrlFieldController
         control={control}
         name="website"
-        label="Company website"
-        helperText="The website of your company"
+        label={t.detailsForm.input.website.label}
+        helperText={t.detailsForm.input.website.helperText}
       />
     </Stack>
   );
