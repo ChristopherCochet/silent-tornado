@@ -1,4 +1,7 @@
 export default {
+  metadata: {
+    title: "Company settings",
+  },
   common: {
     home: "Home",
   },

@@ -16,6 +16,7 @@ import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
 import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
+import t from "./translations";
 
 type Props = {
   user: User;
@@ -24,7 +25,7 @@ type Props = {
 const UserSettings = (props: Props) => {
   const { user } = props;
 
-  const [isPending, startTransition] = useTransition();
+  const [_, startTransition] = useTransition();
   const router = useNavigation();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
@@ -33,11 +34,11 @@ const UserSettings = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("User updated successfully");
+        showSuccessSnackbar(t.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorSnackbar(t.toast.error);
     },
   });
 
@@ -54,9 +55,8 @@ const UserSettings = (props: Props) => {
   return (
     <Stack spacing={1}>
       <PageHeading
-        title="User settings"
-        description="Update your personal details here.
-					Note that you cannot change your email address."
+        title={t.heading.title}
+        description={t.heading.description}
       />
       <Box>
         <Button
@@ -64,27 +64,27 @@ const UserSettings = (props: Props) => {
           color="inherit"
           onClick={() => router.push("/dashboard")}
         >
-          Home
+          {t.common.home}
         </Button>
       </Box>
       <Card>
-        <CardHeader title="Personal details" />
+        <CardHeader title={t.card.title} />
         <CardContent>
           <Stack spacing={2}>
             <TextFieldController
               fullWidth
               name="name"
               control={control}
-              label="Full name"
-              helperText="Your full name"
+              label={t.input.name.label}
+              helperText={t.input.name.helperText}
             />
             <TextFieldController
               fullWidth
               name="email"
               control={control}
-              label="Email"
+              label={t.input.email.label}
               disabled
-              helperText="Your email address"
+              helperText={t.input.email.helperText}
             />
           </Stack>
         </CardContent>
