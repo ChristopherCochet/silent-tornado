@@ -12,6 +12,7 @@ import {
   centerCrop,
   makeAspectCrop,
 } from "react-image-crop";
+import t from "./translations";
 
 const ReactCrop = dynamic(() =>
   import("react-image-crop").then((mod) => mod.default)
@@ -99,7 +100,7 @@ export function ImageCropDialog(props: ImageCropDialogProps) {
 
   return (
     <Dialog open={open} onClose={onCancel} TransitionProps={{ onEnter }}>
-      <DialogTitle>{"Crop image"}</DialogTitle>
+      <DialogTitle>{t.image.cropDialog.title}</DialogTitle>
       <DialogContent>
         <ReactCrop
           aspect={aspect}
@@ -119,7 +120,7 @@ export function ImageCropDialog(props: ImageCropDialogProps) {
             }}
             color="inherit"
           >
-            {"Cancel"}
+            {t.common.cancel}
           </Button>
         )}
         {onClose && (
@@ -136,7 +137,7 @@ export function ImageCropDialog(props: ImageCropDialogProps) {
               });
             }}
           >
-            {"OK"}
+            {t.common.ok}
           </Button>
         )}
       </DialogActions>

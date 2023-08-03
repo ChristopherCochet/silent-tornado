@@ -14,6 +14,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState, useTransition } from "react";
+import t from "./translations";
 
 type Props = {
   question: Question;
@@ -44,7 +45,7 @@ const QuestionPreview = (props: Props) => {
       startTransition(() => router.refresh());
     },
     onError: () => {
-      showErrorSnackbar("Failed to update answer");
+      showErrorSnackbar(t.question.toast.error);
     },
   });
 
@@ -71,7 +72,7 @@ const QuestionPreview = (props: Props) => {
   return (
     <Stack spacing={1}>
       <Typography variant="subtitle1">
-        {question?.text || "Question text placeholder"}
+        {question?.text || t.question.text.placeholder}
       </Typography>
       <List>
         {(question?.options || []).map((option) => {
@@ -114,11 +115,11 @@ const QuestionPreview = (props: Props) => {
                   textAlign: "center",
                 }}
               >
-                {option?.text || "Placeholder"}
+                {option?.text || t.question.option.placeholder}
               </ListItemText>
               {readOnly && answer?.questionOptionId === option.id && (
                 <ListItemSecondaryAction>
-                  {option?.score || 0} points
+                  {option?.score || 0} {t.question.option.points}
                 </ListItemSecondaryAction>
               )}
             </ListItemButton>

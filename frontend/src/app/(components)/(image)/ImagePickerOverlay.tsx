@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { useState } from "react";
 import { ConfirmationDialog } from "../ConfirmationDialog";
 import { ImagePickerClasses, ImagePickerPropsClasses } from "./ImagePicker";
+import t from "./translations";
 
 type Props = {
   circular?: boolean;
@@ -87,8 +88,8 @@ const ImagePickerOverlay = (props: Props) => {
         {/* Delete image confirmation dialog */}
         <ConfirmationDialog
           open={confirmDeleteImageOpen}
-          title={"Delete File"}
-          message={"Are you sure you want to delete this file?"}
+          title={t.image.deleteDialog.title}
+          message={t.image.deleteDialog.message}
           onCancel={() => setConfirmDeleteImageOpen(false)}
           onContinue={handleDeleteImage}
           careful
