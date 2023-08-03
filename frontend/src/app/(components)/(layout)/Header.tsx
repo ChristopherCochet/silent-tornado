@@ -12,6 +12,7 @@ import styled from "@mui/material/styles/styled";
 import Link from "next/link";
 import { ColoredAppBar } from "./ColoredAppBar";
 import { HeaderMenu } from "./HeaderMenu";
+import t from "./translations";
 
 export interface HeaderProps {
   onDrawerOpen?: () => void;
@@ -90,7 +91,7 @@ export function Header(props: HeaderProps) {
                     color: appBarContrastColor,
                   }}
                 >
-                  LeadSpotr
+                  {t.brand.title}
                 </Typography>
               </Box>
             </Grid>

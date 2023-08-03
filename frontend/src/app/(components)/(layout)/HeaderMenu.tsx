@@ -1,12 +1,8 @@
 "use client";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
 import { User } from "@/interfaces/User";
-import { logout } from "@/services/auth.client";
 import DomainIcon from "@mui/icons-material/Domain";
-import ExitToAppIcon from "@mui/icons-material/ExitToApp";
 import PersonIcon from "@mui/icons-material/Person";
-import Avatar from "@mui/material/Avatar";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import ListItem from "@mui/material/ListItem";
@@ -14,35 +10,24 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import { useState, useTransition } from "react";
-import { ConfirmationDialog } from "../ConfirmationDialog";
+import { useState } from "react";
+import LogoutMenuItem from "./LogoutMenuItem";
+import NameAvatar from "./NameAvatar";
+import t from "./translations";
 
 export interface HeaderMenuProps {
   me?: User;
-}
-
-function stringAvatar(name: string) {
-  if (name.split(" ").length < 2) {
-    return {
-      children: `${name[0]}`,
-    };
-  }
-
-  return {
-    children: `${name?.split(" ")[0][0]}${name?.split(" ")[1][0]}`,
-  };
 }
 
 export function HeaderMenu(props: HeaderMenuProps) {
   const { me } = props;
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const isMenuOpen = Boolean(anchorEl);
-  const [isPending, startTransition] = useTransition();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
-  const [confirmLogoutDialogOpen, setConfirmLogoutDialogOpen] = useState(false);
   const router = useNavigation();
 
-  const handleMenuOpen = (event) => {
+  const handleMenuOpen = (
+    event: React.MouseEvent<HTMLButtonElement, MouseEvent>
+  ) => {
     setAnchorEl(event.currentTarget);
   };
 
@@ -53,19 +38,6 @@ export function HeaderMenu(props: HeaderMenuProps) {
   if (!me) {
     return null;
   }
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-      showSuccessSnackbar("Logged out successfully");
-      startTransition(() => {
-        router.refresh();
-      });
-    } catch (error) {
-      showErrorSnackbar("Failed to logout");
-    }
-    setConfirmLogoutDialogOpen(false);
-  };
 
   return (
     <>
@@ -79,12 +51,7 @@ export function HeaderMenu(props: HeaderMenuProps) {
         onClick={handleMenuOpen}
         size="large"
       >
-        <Avatar
-          sx={{
-            bgcolor: "secondary.main",
-          }}
-          {...stringAvatar(me?.name)}
-        />
+        <NameAvatar name={me?.name} />
       </IconButton>
       <Menu
         anchorEl={anchorEl}
@@ -99,12 +66,7 @@ export function HeaderMenu(props: HeaderMenuProps) {
       >
         <ListItem>
           <ListItemIcon>
-            <Avatar
-              sx={{
-                bgcolor: "secondary.main",
-              }}
-              {...stringAvatar(me?.name)}
-            />
+            <NameAvatar name={me?.name} />
           </ListItemIcon>
           <ListItemText
             primary={me?.name}
@@ -123,7 +85,7 @@ export function HeaderMenu(props: HeaderMenuProps) {
           <ListItemIcon>
             <PersonIcon />
           </ListItemIcon>
-          <ListItemText primary={"Personal settings"} />
+          <ListItemText primary={t.menu.personalSettings} />
         </MenuItem>
         {me?.company && (
           <MenuItem
@@ -135,32 +97,13 @@ export function HeaderMenu(props: HeaderMenuProps) {
             <ListItemIcon>
               <DomainIcon />
             </ListItemIcon>
-            <ListItemText primary={"Company settings"} />
+            <ListItemText primary={t.menu.companySettings} />
           </MenuItem>
         )}
         <Divider />
 
-        <MenuItem
-          onClick={() => {
-            setConfirmLogoutDialogOpen(true);
-            setAnchorEl(null);
-          }}
-        >
-          <ListItemIcon>
-            <ExitToAppIcon />
-          </ListItemIcon>
-          <ListItemText primary={"Logout"} />
-        </MenuItem>
+        <LogoutMenuItem onMenuClose={handleMenuClose} />
       </Menu>
-
-      <ConfirmationDialog
-        open={confirmLogoutDialogOpen}
-        title={"Confirm logout"}
-        message={"Are you sure you want to logout?"}
-        onCancel={() => setConfirmLogoutDialogOpen(false)}
-        onContinue={handleLogout}
-        careful
-      />
     </>
   );
 }
