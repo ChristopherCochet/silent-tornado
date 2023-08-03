@@ -1,13 +1,13 @@
 "use client";
 
 import { CreateQuizFormDialog } from "@/app/(protected)/dashboard/(root)/(home)/CreateQuizFormDialog";
-import Add from "@mui/icons-material/Add";
+import Create from "@mui/icons-material/Add";
 import Button, { type ButtonProps } from "@mui/material/Button";
 import { useState } from "react";
 
 type Props = ButtonProps & {};
 
-const AddQuizButton = (props: Props) => {
+const CreateQuizButton = (props: Props) => {
   const { ...buttonProps } = props;
 
   const [formDialogOpen, setFormDialogOpen] = useState(false);
@@ -15,7 +15,7 @@ const AddQuizButton = (props: Props) => {
   return (
     <div>
       <Button
-        startIcon={<Add />}
+        startIcon={<Create />}
         variant="contained"
         onClick={() => setFormDialogOpen(true)}
         {...buttonProps}
@@ -30,4 +30,4 @@ const AddQuizButton = (props: Props) => {
   );
 };
 
-export default AddQuizButton;
+export default CreateQuizButton;

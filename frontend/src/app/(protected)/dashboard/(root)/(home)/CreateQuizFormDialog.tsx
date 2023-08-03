@@ -15,6 +15,7 @@ import Stack from "@mui/material/Stack";
 import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
+import t from "./translations";
 
 interface CreateQuizFormDialogProps {
   open: boolean;
@@ -32,14 +33,14 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
     mutationFn: async (data: CreateQuizInput) => await createQuiz(data),
     onSuccess: (quiz) => {
       onClose();
-      showSuccessSnackbar("Quiz created successfully");
+      showSuccessSnackbar(t.createQuizDialog.toast.success);
       startTransition(() => {
         router.refresh();
       });
       router.push(`/dashboard/quiz/${quiz.id}`);
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorSnackbar(t.createQuizDialog.toast.error);
     },
   });
 
@@ -80,34 +81,31 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
       maxWidth="sm"
     >
       <form onSubmit={handleSubmit(onSubmit)}>
-        <DialogTitle>Create Quiz</DialogTitle>
+        <DialogTitle>{t.createQuizDialog.title}</DialogTitle>
         <DialogContent>
-          <DialogContentText>
-            Please enter the title of the quiz.
-          </DialogContentText>
+          <DialogContentText>{t.createQuizDialog.message}</DialogContentText>
           <Stack spacing={1} mt={2}>
             <TextFieldController
               name="title"
-              label="Title"
+              label={t.createQuizDialog.input.title.label}
               variant="outlined"
-              placeholder="My new quiz"
               control={control}
               required
               fullWidth
-              helperText="The title of the quiz"
+              helperText={t.createQuizDialog.input.title.helperText}
             />
           </Stack>
         </DialogContent>
         <DialogActions>
           <Button onClick={onClose} color="inherit">
-            Cancel
+            {t.common.cancel}
           </Button>
           <LoadingButton
             type="submit"
             disabled={isMutating || !isValid}
             loading={isMutating}
           >
-            Create
+            {t.common.create}
           </LoadingButton>
         </DialogActions>
       </form>

@@ -2,18 +2,20 @@
 import { ConfirmationDialog } from "@/app/(components)/ConfirmationDialog";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
+import { Quiz } from "@/interfaces/Quiz";
 import { deleteQuiz } from "@/services/quiz.client";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Button from "@mui/material/Button";
 import { useMutation } from "@tanstack/react-query";
 import { useState, useTransition } from "react";
+import t from "./translations";
 
 type Props = {
-  quizId: string;
+  quiz: Quiz;
 };
 
 const DeleteQuizButton = (props: Props) => {
-  const { quizId } = props;
+  const { quiz } = props;
   const [deleteQuizDialogOpen, setDeleteQuizDialogOpen] = useState(false);
 
   const [isPending, startTransition] = useTransition();
@@ -22,16 +24,16 @@ const DeleteQuizButton = (props: Props) => {
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
   const { mutate, isLoading } = useMutation({
-    mutationFn: async () => await deleteQuiz(quizId),
+    mutationFn: async () => await deleteQuiz(quiz.id),
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
         setDeleteQuizDialogOpen(false);
-        showSuccessSnackbar("Quiz updated successfully");
+        showSuccessSnackbar(t.deleteQuizDialog.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorSnackbar(t.deleteQuizDialog.toast.error);
     },
   });
 
@@ -47,11 +49,11 @@ const DeleteQuizButton = (props: Props) => {
         startIcon={<DeleteIcon />}
         onClick={() => setDeleteQuizDialogOpen(true)}
       >
-        Delete
+        {t.common.delete}
       </Button>
       <ConfirmationDialog
-        title="Delete Quiz"
-        message="Are you sure you want to delete this quiz?"
+        title={t.deleteQuizDialog.title}
+        message={t.deleteQuizDialog.message}
         open={deleteQuizDialogOpen}
         onCancel={() => setDeleteQuizDialogOpen(false)}
         onContinue={() => handleDelete()}
