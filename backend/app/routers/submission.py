@@ -25,7 +25,7 @@ from ..db.schemas.user import User
 from ..dependencies.security import get_current_user
 from ..helpers.file import encode_file_to_base64
 from ..helpers.submission import compute_submission_score, generate_tier_pdf
-from ..utils.email import Attachment, send_mail
+from ..utils.email import SendGridAttachmentWrapper, email_client
 from ..utils.router import APIRouter
 
 router = APIRouter()
@@ -46,7 +46,9 @@ def create(
     # Check if company submission cap is reached for this month
     db_user = get_user_by_id(db, id=db_quiz.user_id)
     db_company = get_company_by_user_id(db, user_id=db_user.id)
-    submissions_this_month_count = get_all_submissions_this_month_count(db=db, user_id=db_user.id)
+    submissions_this_month_count = get_all_submissions_this_month_count(
+        db=db, user_id=db_user.id
+    )
 
     if submissions_this_month_count >= db_company.submissions_cap:
         raise HTTPException(status_code=403, detail="Submission cap reached")
@@ -74,9 +76,7 @@ def get_all_by_quiz_id(
     session: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ) -> list[Submission]:
-
     db_quiz = get_quiz_by_id(session, id=quiz_id, user_id=current_user.id)
-
 
     return get_all_submissions_by_quiz_slug(session, quiz_slug=db_quiz.slug)
 
@@ -116,7 +116,7 @@ def submit(
     file_path = generate_tier_pdf(db, submission=db_submission)
 
     encoded_attachment = encode_file_to_base64(file_path)
-    attachment = Attachment(
+    attachment = SendGridAttachmentWrapper(
         file_content=encoded_attachment,
         file_name=file_path,
         file_type="application/pdf",
@@ -126,11 +126,11 @@ def submit(
     data = {"attachment_link": f"data:application/pdf;base64,{encoded_attachment}"}
 
     # Send email with PDF
-    send_mail(
-        data=data,
-        subject="Your quiz results!",
-        template_id=settings.SENDGRID_TIER_PDF_TEMPLATE_ID,
+    email_client.send_mail(
         recipients=[db_submission.email],
+        subject="Your quiz results!",
+        data=data,
+        template_id=settings.SENDGRID_TIER_PDF_TEMPLATE_ID,
         attachments=[attachment],
     )
 

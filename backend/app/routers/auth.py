@@ -11,7 +11,7 @@ from ..db.crud.user import create_user, get_user_by_email
 from ..db.schemas.company import CompanyCreate
 from ..db.schemas.user import User, UserCreate, UserRegister
 from ..dependencies.security import get_current_user
-from ..utils.email import send_mail
+from ..utils.email import email_client
 from ..utils.router import APIRouter
 from ..utils.security import (
     create_access_token,
@@ -49,11 +49,11 @@ def request_login(
     }
 
     try:
-        send_mail(
-            data,
-            subject=f"Thanks for logging in, {user.name}!",
-            template_id=settings.SENDGRID_LOGIN_TEMPLATE_ID,
+        email_client.send_mail(
             recipients=[email],
+            subject=f"Thanks for logging in, {user.name}!",
+            data=data,
+            template_id=settings.SENDGRID_LOGIN_TEMPLATE_ID,
         )
     except:
         raise HTTPException(status_code=500, detail="Something went wrong")
@@ -131,11 +131,11 @@ def register_user(
         "verificationUrl": f"{settings.FRONTEND_URL}/auth/verify-login/{token}",
     }
     try:
-        send_mail(
-            data,
-            subject=f"Thanks for logging in, {db_user.name}!",
-            template_id=settings.SENDGRID_SIGNUP_TEMPLATE_ID,
+        email_client.send_mail(
             recipients=[registration_data.email],
+            subject=f"Thanks for logging in, {db_user.name}!",
+            data=data,
+            template_id=settings.SENDGRID_SIGNUP_TEMPLATE_ID,
         )
     except:
         raise HTTPException(status_code=500, detail="Something went wrong")

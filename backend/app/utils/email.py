@@ -1,37 +1,161 @@
+from abc import ABC, abstractmethod
+from typing import Dict, List
+
 from sendgrid import SendGridAPIClient
-from sendgrid.helpers.mail import Attachment, Mail
+from sendgrid.helpers.mail import Attachment as SendgridAttachment
+from sendgrid.helpers.mail import Mail
 
 from ..config import settings
 from .logger import logger
 
 
-def send_mail(
-    data,
-    recipients: list[str],
-    subject: str,
-    template_id: str = None,
-    attachments: list[Attachment] = None,
-):
-    """Send an email to a list of recipients using Sendgrid. Update the config.py file with your sender email and Sendgrid API key."""
-    if not recipients or not data:
-        raise Exception("Recipients and data cannot be empty")
+class Attachment(ABC):
+    """
+    Abstract class for email attachment
+    """
 
-    mail = Mail(
-        from_email=settings.NO_REPLY_EMAIL,
-        to_emails=recipients,
-        subject=subject,
-    )
+    @abstractmethod
+    def get_content(self) -> str:
+        pass
 
-    mail.template_id = template_id
-    mail.dynamic_template_data = data
+    @abstractmethod
+    def get_filename(self) -> str:
+        pass
 
-    if attachments:
+    @abstractmethod
+    def get_file_type(self) -> str:
+        pass
+
+    @abstractmethod
+    def get_disposition(self) -> str:
+        pass
+
+
+class SendGridAttachmentWrapper(Attachment):
+    """
+    Wrapper class for SendGrid attachment
+    """
+
+    def __init__(self, file_content, file_name, file_type, disposition):
+        self.attachment = SendgridAttachment(
+            file_content=file_content,
+            file_name=file_name,
+            file_type=file_type,
+            disposition=disposition,
+        )
+
+    def get_content(self) -> str:
+        return self.attachment.file_content.get()
+
+    def get_filename(self) -> str:
+        return self.attachment.file_name.get()
+
+    def get_file_type(self) -> str:
+        return self.attachment.file_type.get()
+
+    def get_disposition(self) -> str:
+        return self.attachment.disposition.get()
+
+
+class EmailSender(ABC):
+    """
+    Abstract class for email sender
+    """
+
+    @abstractmethod
+    def send_email(
+        self,
+        from_address: str,
+        to_addresses: List[str],
+        subject: str,
+        data: Dict,
+        template_id: str = None,
+        attachments: List[Attachment] = None,
+    ):
+        """
+        Send email using the configured email sender
+        """
+
+
+class SendGridClient(EmailSender):
+    """
+    SendGrid email sender client implementation using SendGrid API
+    """
+
+    def __init__(self):
+        self.client = SendGridAPIClient(settings.SENDGRID_API_KEY)
+
+    def send_email(
+        self,
+        from_address: str,
+        to_addresses: List[str],
+        subject: str,
+        data: Dict,
+        template_id: str = None,
+        attachments: List[Attachment] = None,
+    ):
+        mail = self.setup_email(
+            from_address, to_addresses, subject, data, template_id, attachments
+        )
+        self.client.send(mail)
+
+    def setup_email(
+        self,
+        from_address: str,
+        to_addresses: List[str],
+        subject: str,
+        data: Dict,
+        template_id: str,
+        attachments: List[Attachment],
+    ):
+        if not to_addresses or not data:
+            raise ValueError("Recipients and data cannot be empty")
+
+        mail = Mail(
+            from_email=from_address,
+            to_emails=to_addresses,
+            subject=subject,
+        )
+
+        mail.template_id = template_id
+        mail.dynamic_template_data = data
+
+        if attachments:
+            self.add_attachments(mail, attachments)
+
+        return mail
+
+    def add_attachments(self, mail, attachments: List[Attachment]):
         for attachment in attachments:
-            logger.info("Adding attachment: %s", attachment.file_name.get())
-            mail.attachment = attachment
+            logger.info("Adding attachment: %s", attachment.get_filename())
+            mail.attachment = SendgridAttachment(
+                file_content=attachment.get_content(),
+                file_name=attachment.get_filename(),
+                file_type=attachment.get_file_type(),
+                disposition=attachment.get_disposition(),
+            )
 
-    try:
-        sg = SendGridAPIClient(settings.SENDGRID_API_KEY)
-        sg.send(mail)
-    except Exception as e:
-        raise e
+
+class EmailClient:
+    """
+    Email client to send emails using the configured email sender
+    """
+
+    def __init__(self, sender: EmailSender):
+        self.sender = sender
+
+    def send_mail(
+        self,
+        recipients: List[str],
+        subject: str,
+        data: Dict,
+        template_id: str = None,
+        attachments: List[Attachment] = None,
+    ):
+        self.sender.send_email(
+            settings.NO_REPLY_EMAIL, recipients, subject, data, template_id, attachments
+        )
+
+
+sendgrid_client = SendGridClient()
+email_client = EmailClient(sendgrid_client)

@@ -12,5 +12,8 @@
   "editor.detectIndentation": true,
   "editor.codeActionsOnSave": {
     "source.organizeImports": true
+  },
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter"
   }
 }
