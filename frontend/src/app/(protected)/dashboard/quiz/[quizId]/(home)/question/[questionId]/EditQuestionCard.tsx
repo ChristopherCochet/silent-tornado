@@ -15,7 +15,7 @@ import Stack from "@mui/material/Stack";
 import { useLayoutEffect, useState, useTransition } from "react";
 
 import { useMutation } from "@tanstack/react-query";
-import QuestionNavigator from "../../(home)/QuestionNavigator";
+import QuestionNavigator from "../../QuestionNavigator";
 import AddQuestionOptionButton from "./(questionOptions)/AddQuestionOptionButton";
 import EditQuestionOptionsList from "./(questionOptions)/EditQuestionOptionsList";
 
@@ -88,6 +88,7 @@ const EditQuestionCard = (props: Props) => {
             multiline
             minRows={3}
           />
+
           <EditQuestionOptionsList options={options} setOptions={setOptions} />
           <AddQuestionOptionButton question={question} />
         </Stack>

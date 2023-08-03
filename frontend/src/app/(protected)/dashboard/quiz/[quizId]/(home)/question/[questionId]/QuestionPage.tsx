@@ -8,7 +8,7 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import AddQuestionButton from "../AddQuestionButton";
+import AddQuestionButton from "../../AddQuestionButton";
 import EditQuestionCard from "./EditQuestionCard";
 
 type Props = {

@@ -85,8 +85,7 @@ const EditQuestionOptionListItem = (props: Props) => {
             <TextFieldController
               control={control}
               name="text"
-              label="Option text"
-              required
+              label="Answer option"
               fullWidth
             />
             <SelectController

@@ -2,9 +2,10 @@ import { getQuizById } from "@/services/quiz";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import QuizPage from "./QuizPage";
+import t from "./translations";
 
 export const metadata: Metadata = {
-  title: "Quiz Home",
+  title: t.metadata.title,
 };
 
 export default async function QuizHomePage({ params }) {

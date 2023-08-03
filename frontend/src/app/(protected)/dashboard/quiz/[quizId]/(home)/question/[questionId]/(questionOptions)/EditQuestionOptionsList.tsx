@@ -10,6 +10,7 @@ import {
   OnDragEndResponder,
 } from "@hello-pangea/dnd";
 import List from "@mui/material/List";
+import Stack from "@mui/material/Stack";
 import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
 import EditQuestionOptionListItem from "./EditQuestionOptionListItem";
@@ -82,22 +83,24 @@ const EditQuestionOptionsList = (props: EditQuestionOptionsListProps) => {
   };
 
   return (
-    <DragDropContext onDragEnd={onDragEnd}>
-      <Droppable droppableId="options">
-        {(provided) => (
-          <List {...provided.droppableProps} ref={provided.innerRef}>
-            {options.map((option, index) => (
-              <EditQuestionOptionListItem
-                key={option.id}
-                option={option}
-                index={index}
-              />
-            ))}
-            {provided.placeholder}
-          </List>
-        )}
-      </Droppable>
-    </DragDropContext>
+    <Stack>
+      <DragDropContext onDragEnd={onDragEnd}>
+        <Droppable droppableId="options">
+          {(provided) => (
+            <List {...provided.droppableProps} ref={provided.innerRef}>
+              {options.map((option, index) => (
+                <EditQuestionOptionListItem
+                  key={option.id}
+                  option={option}
+                  index={index}
+                />
+              ))}
+              {provided.placeholder}
+            </List>
+          )}
+        </Droppable>
+      </DragDropContext>
+    </Stack>
   );
 };
 

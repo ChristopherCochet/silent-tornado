@@ -6,10 +6,12 @@ import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import QuizIntroductionCard from "./(home)/QuizIntroductionCard";
-import ChangeQuizBackgroundButton from "./(layout)/ChangeQuizBackgroundButton";
-import DeleteQuizBackgroundButton from "./(layout)/DeleteQuizBackgroundButton";
-import AddQuestionButton from "./question/AddQuestionButton";
+
+import AddQuestionButton from "./AddQuestionButton";
+import ChangeQuizBackgroundButton from "./ChangeQuizBackgroundButton";
+import DeleteQuizBackgroundButton from "./DeleteQuizBackgroundButton";
+import QuizIntroductionCard from "./QuizIntroductionCard";
+import t from "./translations";
 
 type Props = {
   quiz: Quiz;
@@ -32,13 +34,11 @@ const QuizPage = (props: Props) => {
   return (
     <Stack spacing={1} alignItems="center">
       <PageHeading
-        title="Editor"
+        title={t.heading.title}
         description={
           <Stack spacing={1}>
             <Typography color="text.secondary">
-              This is the editor page. You can update the quiz settings and
-              introduction, and add questions here. The stepper below is a
-              preview of the quiz.
+              {t.heading.description}
             </Typography>
             <Box display="flex" justifyContent="flex-end">
               <Stack direction="row" spacing={1}>
