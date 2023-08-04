@@ -18,4 +18,31 @@ export default {
       error: "Question update failed",
     },
   },
+  addAnswerOption: {
+    title: "Add answer option",
+    toast: {
+      success: "Answer option added successfully",
+      error: "Something went wrong, please try again",
+    },
+  },
+  editAnswerOption: {
+    input: {
+      text: {
+        label: "Answer option",
+      },
+      score: {
+        label: "Score",
+      },
+    },
+    toast: {
+      success: "Answer option updated successfully",
+      error: "Something went wrong, please try again",
+    },
+  },
+  deleteAnswerOption: {
+    toast: {
+      success: "Answer option deleted successfully",
+      error: "Something went wrong, please try again",
+    },
+  },
 } as const;

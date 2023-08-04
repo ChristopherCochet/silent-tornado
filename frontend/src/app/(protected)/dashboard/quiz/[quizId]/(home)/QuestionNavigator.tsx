@@ -26,6 +26,7 @@ const QuestionNavigator = (props: QuestionNavigatorProps) => {
         activeStep={activeStep}
         setActiveStep={setActiveStep}
         totalSteps={totalSteps}
+        color="secondary"
       />
 
       <Typography variant="h6">
@@ -42,6 +43,7 @@ const QuestionNavigator = (props: QuestionNavigatorProps) => {
         sx={{
           ml: 3,
         }}
+        color="secondary"
       />
     </Stack>
   );

@@ -7,8 +7,8 @@ import { addQuestionOption } from "@/services/questionOptions.client";
 import Add from "@mui/icons-material/Add";
 import LoadingButton from "@mui/lab/LoadingButton";
 import { useMutation } from "@tanstack/react-query";
-
 import { useTransition } from "react";
+import t from "../translations";
 
 type Props = {
   question: Question;
@@ -21,16 +21,16 @@ const AddQuestionOptionButton = (props: Props) => {
 
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const { mutate, isLoading } = useMutation({
+  const { mutateAsync, isLoading } = useMutation({
     mutationFn: async () => await addQuestionOption(question?.id),
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Option added successfully");
+        showSuccessSnackbar(t.addAnswerOption.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Failed to add option");
+      showErrorSnackbar(t.addAnswerOption.toast.error);
     },
   });
 
@@ -38,8 +38,8 @@ const AddQuestionOptionButton = (props: Props) => {
 
   const router = useNavigation();
 
-  const handleClick = () => {
-    mutate();
+  const handleClick = async () => {
+    await mutateAsync();
   };
 
   return (
@@ -49,8 +49,9 @@ const AddQuestionOptionButton = (props: Props) => {
         onClick={handleClick}
         disabled={isMutating}
         loading={isMutating}
+        variant="outlined"
       >
-        Add Option
+        {t.addAnswerOption.title}
       </LoadingButton>
     </div>
   );

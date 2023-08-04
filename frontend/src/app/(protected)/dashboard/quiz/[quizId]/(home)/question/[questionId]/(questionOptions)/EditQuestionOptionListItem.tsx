@@ -15,6 +15,7 @@ import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
+import t from "../translations";
 import DeleteQuestionOptionButton from "./DeleteQuestionOptionButton";
 
 type Props = {
@@ -32,11 +33,11 @@ const EditQuestionOptionListItem = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Option updated successfully");
+        showSuccessSnackbar(t.editAnswerOption.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Failed to update option");
+      showErrorSnackbar(t.editAnswerOption.toast.error);
     },
   });
 
@@ -85,13 +86,13 @@ const EditQuestionOptionListItem = (props: Props) => {
             <TextFieldController
               control={control}
               name="text"
-              label="Answer option"
+              label={t.editAnswerOption.input.text.label}
               fullWidth
             />
             <SelectController
               control={control}
               name="score"
-              label="Score"
+              label={t.editAnswerOption.input.score.label}
               type="number"
               sx={{
                 minWidth: "100px",

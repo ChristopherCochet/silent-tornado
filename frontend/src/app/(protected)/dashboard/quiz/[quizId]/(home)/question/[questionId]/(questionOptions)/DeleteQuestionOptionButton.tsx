@@ -8,6 +8,7 @@ import Delete from "@mui/icons-material/Delete";
 import IconButton, { IconButtonProps } from "@mui/material/IconButton";
 import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
+import t from "../translations";
 
 type Props = IconButtonProps & {
   option: QuestionOption;
@@ -23,11 +24,11 @@ const DeleteQuestionOptionButton = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Option deleted successfully");
+        showSuccessSnackbar(t.deleteAnswerOption.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Failed to delete option");
+      showErrorSnackbar(t.deleteAnswerOption.toast.error);
     },
   });
 
