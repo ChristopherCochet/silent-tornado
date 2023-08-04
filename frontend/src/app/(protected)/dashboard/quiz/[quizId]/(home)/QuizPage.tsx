@@ -1,17 +1,11 @@
 "use client";
-import { PageHeading } from "@/app/(components)/PageHeading";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
 
 import AddQuestionButton from "./AddQuestionButton";
-import ChangeQuizBackgroundButton from "./ChangeQuizBackgroundButton";
-import DeleteQuizBackgroundButton from "./DeleteQuizBackgroundButton";
 import QuizIntroductionCard from "./QuizIntroductionCard";
-import t from "./translations";
 
 type Props = {
   quiz: Quiz;
@@ -32,43 +26,21 @@ const QuizPage = (props: Props) => {
   };
 
   return (
-    <Stack spacing={1} alignItems="center">
-      <PageHeading
-        title={t.heading.title}
-        description={
-          <Stack spacing={1}>
-            <Typography color="text.secondary">
-              {t.heading.description}
-            </Typography>
-            <Box display="flex" justifyContent="flex-end">
-              <Stack direction="row" spacing={1}>
-                <ChangeQuizBackgroundButton quiz={quiz} size="small" />
-                {quiz?.backgroundImageUrl ? (
-                  <DeleteQuizBackgroundButton quiz={quiz} size="small" />
-                ) : null}
-              </Stack>
-            </Box>
-          </Stack>
-        }
+    <Stack spacing={1}>
+      <QuizIntroductionCard
+        quiz={quiz}
+        activeStep={0}
+        setActiveStep={handleSetActiveStep}
+        totalSteps={totalSteps}
       />
-      <Container maxWidth="lg" disableGutters>
-        <Stack spacing={1}>
-          <QuizIntroductionCard
-            quiz={quiz}
-            activeStep={0}
-            setActiveStep={handleSetActiveStep}
-            totalSteps={totalSteps}
-          />
-          <Box
-            sx={{
-              display: "flex",
-              justifyContent: "flex-end",
-            }}
-          >
-            <AddQuestionButton quiz={quiz} />
-          </Box>
-        </Stack>
-      </Container>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "flex-end",
+        }}
+      >
+        <AddQuestionButton quiz={quiz} />
+      </Box>
     </Stack>
   );
 };
