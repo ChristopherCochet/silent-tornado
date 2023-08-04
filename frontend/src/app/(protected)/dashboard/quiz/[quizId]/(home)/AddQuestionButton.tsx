@@ -2,20 +2,21 @@
 
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
-import { Quiz } from "@/interfaces/Quiz";
 import { addQuestion } from "@/services/question.client";
 import Add from "@mui/icons-material/Add";
 import LoadingButton, { LoadingButtonProps } from "@mui/lab/LoadingButton";
 import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
+import { useQuizContext } from "../QuizContext";
 import t from "./translations";
 
-type Props = LoadingButtonProps & {
-  quiz: Quiz;
-};
+type Props = LoadingButtonProps & {};
 
 const AddQuestionButton = (props: Props) => {
-  const { quiz, ...rest } = props;
+  const { ...rest } = props;
+
+  const { quiz } = useQuizContext();
+
   const [isPending, startTransition] = useTransition();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 

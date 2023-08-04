@@ -31,20 +31,6 @@ export default {
       error: "Something went wrong, please try again later",
     },
   },
-  editQuizDialog: {
-    title: "Edit Quiz",
-    message: "You can edit the title of your quiz here.",
-    input: {
-      title: {
-        label: "Title",
-        helperText: "This is the title of your quiz",
-      },
-    },
-    toast: {
-      success: "Quiz updated successfully",
-      error: "Something went wrong, please try again later",
-    },
-  },
   addQuizBackground: {
     title: "Add background",
   },

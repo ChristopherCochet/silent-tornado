@@ -6,21 +6,19 @@ import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Question } from "@/interfaces/Question";
 import { QuestionOption } from "@/interfaces/QuestionOption";
-import { Quiz } from "@/interfaces/Quiz";
 import { updateQuestion } from "@/services/question.client";
 import Card from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import Stack from "@mui/material/Stack";
-import { useLayoutEffect, useState, useTransition } from "react";
-
 import { useMutation } from "@tanstack/react-query";
+import { useLayoutEffect, useState, useTransition } from "react";
 import QuestionNavigator from "../../QuestionNavigator";
 import AddQuestionOptionButton from "./(questionOptions)/AddQuestionOptionButton";
 import EditQuestionOptionsList from "./(questionOptions)/EditQuestionOptionsList";
+import t from "./translations";
 
 type Props = {
-  quiz: Quiz;
   question: Question;
   activeStep: number;
   setActiveStep: (step: number) => void;
@@ -28,13 +26,13 @@ type Props = {
 };
 
 const EditQuestionCard = (props: Props) => {
-  const { quiz, question, activeStep, setActiveStep, totalSteps } = props;
+  const { question, activeStep, setActiveStep, totalSteps } = props;
   const [options, setOptions] = useState<QuestionOption[]>(
     question?.options || []
   );
 
   const router = useNavigation();
-  const [isPending, startTransition] = useTransition();
+  const [_, startTransition] = useTransition();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
   const { mutate } = useMutation({
@@ -43,11 +41,11 @@ const EditQuestionCard = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Question updated successfully");
+        showSuccessSnackbar(t.editQuestion.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Failed to update question");
+      showErrorSnackbar(t.editQuestion.toast.error);
     },
   });
 
@@ -84,7 +82,7 @@ const EditQuestionCard = (props: Props) => {
           <TextFieldController
             control={control}
             name="text"
-            label="Question text"
+            label={t.editQuestion.input.text.label}
             multiline
             minRows={3}
           />

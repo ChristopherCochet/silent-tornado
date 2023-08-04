@@ -37,7 +37,6 @@ const QuestionPage = (props: Props) => {
   return (
     <Stack spacing={1}>
       <EditQuestionCard
-        quiz={quiz}
         question={question}
         activeStep={index + 1}
         setActiveStep={handleSetActiveStep}
@@ -49,7 +48,7 @@ const QuestionPage = (props: Props) => {
           justifyContent: "flex-end",
         }}
       >
-        <AddQuestionButton quiz={quiz} />
+        <AddQuestionButton />
       </Box>
     </Stack>
   );

@@ -19,18 +19,14 @@ import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 import NextLink from "next/link";
 import { useTransition } from "react";
+import { useQuizContext } from "../QuizContext";
 import QuestionNavigator from "./QuestionNavigator";
 import t from "./translations";
 
-type Props = {
-  quiz: Quiz;
-  activeStep: number;
-  setActiveStep: (step: number) => void;
-  totalSteps: number;
-};
+type Props = {};
 
-const QuizIntroductionCard = (props: Props) => {
-  const { quiz, activeStep = 0, setActiveStep, totalSteps } = props;
+const QuizIntroductionCard = () => {
+  const { quiz } = useQuizContext();
   const [_, startTransition] = useTransition();
   const router = useNavigation();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
@@ -64,12 +60,22 @@ const QuizIntroductionCard = (props: Props) => {
     mode: "onChange",
   });
 
+  const handleSetActiveStep = () => {
+    if (!quiz.questions || quiz.questions.length === 0) {
+      return;
+    }
+
+    router.push(`/dashboard/quiz/${quiz.id}/question/${quiz.questions[0].id}`);
+  };
+
+  const totalSteps = (quiz?.questions || []).length + 1;
+
   return (
     <Card>
       <CardActions>
         <QuestionNavigator
-          activeStep={activeStep}
-          setActiveStep={setActiveStep}
+          activeStep={0}
+          setActiveStep={handleSetActiveStep}
           totalSteps={totalSteps}
         />
       </CardActions>

@@ -21,7 +21,7 @@ import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useState } from "react";
-import EditQuizButton from "../(home)/EditQuizButton";
+import EditQuizButton from "./EditQuizButton";
 import QuestionsListItem from "./QuestionsListItem";
 
 export type QuizSidebarItem = "" | "submissions" | "tiers";

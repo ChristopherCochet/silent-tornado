@@ -2,20 +2,18 @@
 import { ConfirmationDialog } from "@/app/(components)/ConfirmationDialog";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
-import { Quiz } from "@/interfaces/Quiz";
 import { deleteQuizBackground } from "@/services/quiz.client";
 import RemoveFromQueueIcon from "@mui/icons-material/RemoveFromQueue";
 import LoadingButton, { LoadingButtonProps } from "@mui/lab/LoadingButton";
 import { useMutation } from "@tanstack/react-query";
 import { useState, useTransition } from "react";
+import { useQuizContext } from "../QuizContext";
 import t from "./translations";
 
-type Props = LoadingButtonProps & {
-  quiz: Quiz;
-};
+type Props = LoadingButtonProps & {};
 
 const DeleteQuizBackgroundButton = (props: Props) => {
-  const { quiz } = props;
+  const { quiz } = useQuizContext();
 
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const [isPending, startTransition] = useTransition();
