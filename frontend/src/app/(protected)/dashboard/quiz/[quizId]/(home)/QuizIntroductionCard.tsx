@@ -20,6 +20,7 @@ import Image from "next/image";
 import NextLink from "next/link";
 import { useTransition } from "react";
 import QuestionNavigator from "./QuestionNavigator";
+import t from "./translations";
 
 type Props = {
   quiz: Quiz;
@@ -39,11 +40,11 @@ const QuizIntroductionCard = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Quiz updated successfully");
+        showSuccessSnackbar(t.introduction.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorSnackbar(t.introduction.toast.error);
     },
   });
 
@@ -104,18 +105,18 @@ const QuizIntroductionCard = (props: Props) => {
               <SwitchController
                 control={control}
                 name="showCompanyLogo"
-                label="Show company logo"
+                label={t.introduction.input.showCompanyLogo.label}
                 disabled={!quiz.companyLogoUrl}
               />
             ) : (
               <Typography variant="body2" color="text.secondary">
-                Show your company logo here? Upload it in the{" "}
+                {t.introduction.input.showCompanyLogo.noLogoTextHead}{" "}
                 <Link
                   href="/dashboard/company"
                   underline="hover"
                   component={NextLink}
                 >
-                  settings.
+                  {t.introduction.input.showCompanyLogo.noLogoTextTail}
                 </Link>
               </Typography>
             )}
@@ -124,11 +125,11 @@ const QuizIntroductionCard = (props: Props) => {
           <TextFieldController
             control={control}
             name="introduction"
-            label="Introduction"
+            label={t.introduction.input.text.label}
             multiline
             minRows={4}
             fullWidth
-            helperText="This text will be shown to the user before the quiz starts"
+            helperText={t.introduction.input.text.helperText}
           />
         </Stack>
       </CardContent>

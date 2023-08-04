@@ -1,13 +1,10 @@
 "use client";
 
-import { ImagePicker } from "@/app/(components)/(image)/ImagePicker";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
-import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
-import styled from "@emotion/styled";
 import Edit from "@mui/icons-material/Edit";
 import LoadingButton from "@mui/lab/LoadingButton";
 import Button, { ButtonProps } from "@mui/material/Button";
@@ -19,18 +16,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 import { useMutation } from "@tanstack/react-query";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
-
-const PREFIX = "QuizSettings";
-
-const classes = {
-  placeholder: `${PREFIX}-placeholder`,
-};
-
-const StyledDesktopImagePicker = styled(ImagePicker)(() => ({
-  [`& .${classes.placeholder}`]: {
-    ...config.image.sizes.thumbnail,
-  },
-}));
+import t from "./translations";
 
 type Props = Omit<ButtonProps, "onClick" | "startIcon"> & {
   quiz: Quiz;
@@ -46,25 +32,28 @@ const EditQuizButton = (props: Props) => {
 
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const { mutate } = useMutation({
+  const { mutateAsync, isLoading } = useMutation({
     mutationFn: async (data: Partial<Quiz>) => await updateQuiz(quiz.id, data),
     onSuccess: () => {
+      showSuccessSnackbar(t.editQuizDialog.toast.success);
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Quiz updated successfully");
       });
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorSnackbar(t.editQuizDialog.toast.error);
     },
   });
+
+  const isMutating = isPending || isLoading;
 
   const defaultValues = {
     ...quiz,
   };
 
   const onSubmit = async (data: Partial<Quiz>) => {
-    mutate(data);
+    await mutateAsync(data);
+    setEditQuizDialogOpen(false);
   };
 
   const {
@@ -96,7 +85,7 @@ const EditQuizButton = (props: Props) => {
         startIcon={<Edit />}
         {...rest}
       >
-        Edit
+        {t.common.edit}
       </Button>
       <Dialog
         open={editQuizDialogOpen}
@@ -105,18 +94,16 @@ const EditQuizButton = (props: Props) => {
         fullWidth
         maxWidth="sm"
       >
-        <DialogTitle>Edit Quiz</DialogTitle>
+        <DialogTitle>{t.editQuizDialog.title}</DialogTitle>
         <DialogContent>
-          <DialogContentText>
-            You can edit the title of your quiz here.
-          </DialogContentText>
+          <DialogContentText>{t.editQuizDialog.message}</DialogContentText>
           <form onSubmit={handleSubmit(onSubmit)} id="edit-quiz-form">
             <TextFieldController
               control={control}
               name="title"
-              label="Title"
+              label={t.editQuizDialog.input.title.label}
               required
-              helperText="This is the title of your quiz"
+              helperText={t.editQuizDialog.input.title.helperText}
               sx={{
                 mt: 1,
               }}
@@ -126,15 +113,15 @@ const EditQuizButton = (props: Props) => {
         </DialogContent>
         <DialogActions>
           <Button color="inherit" onClick={() => setEditQuizDialogOpen(false)}>
-            Cancel
+            {t.common.cancel}
           </Button>
           <LoadingButton
             type="submit"
-            onClick={() => setEditQuizDialogOpen(false)}
             form={"edit-quiz-form"}
-            disabled={!isValid || !isDirty || isPending}
+            disabled={!isValid || !isDirty || isMutating}
+            loading={isMutating}
           >
-            Submit
+            {t.common.save}
           </LoadingButton>
         </DialogActions>
       </Dialog>

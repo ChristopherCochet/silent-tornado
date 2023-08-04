@@ -4,6 +4,7 @@ import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
 import StepperPreviousButton from "@/app/(components)/(stepper)/StepperPreviousButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import t from "./translations";
 
 type QuestionNavigatorProps = {
   activeStep: number;
@@ -28,7 +29,9 @@ const QuestionNavigator = (props: QuestionNavigatorProps) => {
       />
 
       <Typography variant="h6">
-        {!activeStep ? "Introduction" : `Question ${activeStep}`}
+        {!activeStep
+          ? t.introduction.title
+          : `${t.question.title} ${activeStep}`}
       </Typography>
 
       <StepperNextButton
