@@ -1,23 +1,18 @@
 "use client";
 
 import { PageHeading } from "@/app/(components)/PageHeading";
-import { Quiz } from "@/interfaces/Quiz";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import { QuizTierCard } from "./QuizTierCard";
 
-type Props = {
-  quiz: Quiz;
-};
+type Props = {};
 
-export const QuizTiersPage = (props: Props) => {
-  const { quiz } = props;
-
+export const QuizTiersPage = () => {
   return (
     <Stack spacing={1} alignItems="center">
       <PageHeading title="Tiers" description="Update your tier options here" />
       <Container maxWidth="lg" disableGutters>
-        <QuizTierCard quiz={quiz} />
+        <QuizTierCard />
       </Container>
     </Stack>
   );

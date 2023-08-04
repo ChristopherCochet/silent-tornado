@@ -7,24 +7,11 @@ import {
   deleteCompanyLogo,
   uploadCompanyLogo,
 } from "@/services/company.client";
-import styled from "@emotion/styled";
 import FormHelperText from "@mui/material/FormHelperText";
 import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
 import { useCompanyContext } from "./CompanyContext";
 import t from "./translations";
-
-const PREFIX = "CompanySettings";
-
-const classes = {
-  placeholder: `${PREFIX}-placeholder`,
-};
-
-const StyledDesktopImagePicker = styled(ImagePicker)(() => ({
-  [`& .${classes.placeholder}`]: {
-    ...config.image.sizes.logo,
-  },
-}));
 
 const CompanyLogoSettings = () => {
   const { company } = useCompanyContext();
@@ -34,8 +21,10 @@ const CompanyLogoSettings = () => {
   const [_, startTransition] = useTransition();
   const router = useNavigation();
 
-  const aspectRatio =
-    config.image.sizes.logo.width / config.image.sizes.logo.height;
+  const width = config.image.sizes.logo.width;
+  const height = config.image.sizes.logo.height;
+
+  const aspectRatio = width / height;
 
   const { mutateAsync: uploadCompanyLogoMutate } = useMutation({
     mutationFn: async (data: FormData) => await uploadCompanyLogo(data),
@@ -64,7 +53,7 @@ const CompanyLogoSettings = () => {
   });
   return (
     <div>
-      <StyledDesktopImagePicker
+      <ImagePicker
         imageUrl={company?.logoUrl}
         onPickImage={async (image, crop) => {
           const { unit, ...rest } = crop;
@@ -77,12 +66,10 @@ const CompanyLogoSettings = () => {
         onDelete={async () => {
           await deleteCompanyLogoMutate();
         }}
-        classes={{
-          placeholder: classes.placeholder,
-        }}
         aspectRatio={aspectRatio}
-        style={{
-          ...config.image.sizes.logo,
+        size={{
+          width,
+          height,
         }}
       />
       <FormHelperText

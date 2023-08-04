@@ -1,136 +1,11 @@
+import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
-import styled from "@mui/material/styles/styled";
-import clsx from "clsx";
 import Image from "next/image";
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Crop } from "react-image-crop";
-import "react-image-crop/dist/ReactCrop.css";
 import { ImageCropDialog } from "./ImageCropDialog";
 import ImagePickerOverlay from "./ImagePickerOverlay";
 import ImagePickerPlaceholder from "./ImagePickerPlaceholder";
-
-const PREFIX = "ImagePicker";
-
-const classes = {
-  wrapper: `${PREFIX}-wrapper`,
-  image: `${PREFIX}-image`,
-  imageCircle: `${PREFIX}-imageCircle`,
-  placeholderCircle: `${PREFIX}-placeholderCircle`,
-  placeholderRect: `${PREFIX}-placeholderRect`,
-  placeholderIcon: `${PREFIX}-placeholderIcon`,
-  placeholderText: `${PREFIX}-placeholderText`,
-  placeholderDisabled: `${PREFIX}-placeholderDisabled`,
-  actionIcon: `${PREFIX}-actionIcon`,
-  overlay: `${PREFIX}-overlay`,
-  overlayCircle: `${PREFIX}-overlayCircle`,
-  loadingOverlay: `${PREFIX}-loadingOverlay`,
-  title: `${PREFIX}-title`,
-};
-
-const Root = styled("div")(({ theme }) => {
-  return {
-    [`&.${classes.wrapper}`]: {
-      position: "relative",
-      overflow: "hidden",
-      display: "block",
-    },
-    [`& .${classes.image}`]: {
-      display: "block", // removes the bottom space below image
-      maxWidth: "100%",
-      maxHeight: "100%",
-      width: "100%",
-      height: "100%",
-      borderRadius: `${theme.shape.borderRadius}px`,
-      minWidth: "48px",
-      minHeight: "48px",
-    },
-    [`& .${classes.imageCircle}`]: {
-      borderRadius: "50%",
-      display: "block", // removes the bottom space below image
-      maxWidth: "100%",
-      maxHeight: "100%",
-      width: "100%",
-      height: "100%",
-      minWidth: "48px",
-      minHeight: "48px",
-    },
-    [`& .${classes.placeholderCircle}`]: {
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      width: "100%",
-      borderRadius: "50%",
-      cursor: "pointer",
-      border: "2px dashed",
-      "&:hover": { backgroundColor: theme.palette.action.hover },
-    },
-    [`& .${classes.placeholderRect}`]: {
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      width: "100%",
-      borderRadius: `${theme.shape.borderRadius}px`,
-      cursor: "pointer",
-      border: "2px dashed",
-      "&:hover": { backgroundColor: theme.palette.action.hover },
-    },
-    [`& .${classes.placeholderIcon}`]: {
-      fontSize: "48px",
-    },
-    [`& .${classes.placeholderText}`]: {
-      marginLeft: 2,
-    },
-    [`& .${classes.placeholderDisabled}`]: {
-      cursor: "default",
-      "&:hover": { backgroundColor: "transparent" },
-    },
-    [`& .${classes.actionIcon}`]: {
-      color: "white",
-      zIndex: 10,
-    },
-    [`& .${classes.overlay}`]: {
-      background: "rgba(0, 0, 0, 0.2)",
-      position: "absolute",
-      bottom: 0,
-      left: 0,
-      padding: 0,
-      margin: 0,
-      width: "100%",
-      height: "100%",
-      color: "white",
-      zIndex: 100,
-      borderRadius: `${theme.shape.borderRadius}px`,
-    },
-    [`& .${classes.overlayCircle}`]: {
-      background: "rgba(0, 0, 0, 0.2)",
-      borderBottomLeftRadius: "100% 200%",
-      borderBottomRightRadius: "100% 200%",
-      borderBottomColor: "transparent",
-      borderLeftColor: "transparent",
-      position: "absolute",
-      bottom: 0,
-      left: 0,
-      padding: 0,
-      margin: 0,
-      width: "100%",
-      height: "50%",
-      color: "white",
-      zIndex: 100,
-      borderRadius: "50%",
-    },
-    [`& .${classes.loadingOverlay}`]: {
-      position: "absolute",
-      bottom: 0,
-      left: 0,
-      width: "100%",
-      height: "100%",
-    },
-
-    [`& .${classes.title}`]: {
-      paddingLeft: 1,
-    },
-  };
-});
 
 interface ImagePickerProps {
   /** called when the image changes. Provides the loaded image as a Blob. */
@@ -155,24 +30,12 @@ interface ImagePickerProps {
   circular?: boolean;
   /** optional fixed aspect ratio */
   aspectRatio?: number;
-  /** class applied to the wrapper div */
-  className?: string;
-  /** style applied to the wrapper div */
-  style?: React.CSSProperties;
-  classes?: {
-    // extra class applied to the image placeholder
-    placeholder?: string;
-    // extra class applied to the placeholder text
-    placeholderText?: string;
-    // extra class applied to the image
-    image?: string;
-    // extra class applied to the image overlay
-    imageOverlay?: string;
+
+  size: {
+    width: number;
+    height: number;
   };
 }
-
-export type ImagePickerClasses = Partial<typeof classes>;
-export type ImagePickerPropsClasses = ImagePickerProps["classes"];
 
 /** Component to pick images. Can upload directly and return imageId or keep images local and return Blobs */
 export function ImagePicker(props: ImagePickerProps) {
@@ -191,12 +54,10 @@ export function ImagePicker(props: ImagePickerProps) {
     imageUrl,
     placeholderImageUrl = "",
     placeholderText = "",
-    className,
-    style,
-    classes: propsClasses,
     aspectRatio,
     title,
     color = "default",
+    size,
   } = props;
 
   const handlePickImage = async (crop: Crop) => {
@@ -234,17 +95,20 @@ export function ImagePicker(props: ImagePickerProps) {
   };
 
   if (isLoading) {
-    return (
-      <Skeleton
-        variant={circular ? "circular" : "rounded"}
-        width={style?.width}
-        height={style?.height}
-      />
-    );
+    return <Skeleton variant={circular ? "circular" : "rounded"} {...size} />;
   }
 
   return (
-    <Root className={clsx(classes.wrapper, className)} style={style}>
+    <Box
+      component="div"
+      sx={{
+        width: size.width,
+        height: size.height,
+        position: "relative",
+        overflow: "hidden",
+        display: "block",
+      }}
+    >
       {/* Image input */}
       <input
         hidden
@@ -256,24 +120,29 @@ export function ImagePicker(props: ImagePickerProps) {
       {/* Either show image (selected or placeholder) or an upload icon */}
       {imageUrl ? (
         <>
-          <Image
-            onClick={onClick}
-            alt="Image"
-            src={imageUrl}
-            className={clsx(
-              {
-                [classes.image]: !circular,
-                [classes.imageCircle]: circular,
-              },
-              propsClasses?.image
-            )}
-            width={style?.width as number}
-            height={style?.height as number}
-          />
+          <Box
+            sx={(theme) => ({
+              display: "block", // removes the bottom space below image
+              maxWidth: "100%",
+              maxHeight: "100%",
+              width: "100%",
+              height: "100%",
+              borderRadius: circular ? "50%" : `${theme.shape.borderRadius}px`,
+              minWidth: "48px",
+              minHeight: "48px",
+              overflow: "hidden",
+            })}
+          >
+            <Image
+              onClick={onClick}
+              alt="Image"
+              src={imageUrl}
+              width={size.width}
+              height={size.height}
+            />
+          </Box>
           <ImagePickerOverlay
             circular={circular}
-            classes={classes}
-            propsClasses={propsClasses}
             title={title}
             onClick={onClick}
             onDelete={onDelete}
@@ -283,13 +152,11 @@ export function ImagePicker(props: ImagePickerProps) {
         </>
       ) : (
         <ImagePickerPlaceholder
-          style={style}
+          size={size}
           placeholderImageUrl={placeholderImageUrl}
           placeholderText={placeholderText}
           color={color}
           circular={circular}
-          classes={classes}
-          propsClasses={propsClasses}
           disabled={disabled}
           openFilePicker={openFilePicker}
           aspectRatio={aspectRatio}
@@ -305,6 +172,6 @@ export function ImagePicker(props: ImagePickerProps) {
         circular={circular}
         aspect={aspectRatio}
       />
-    </Root>
+    </Box>
   );
 }

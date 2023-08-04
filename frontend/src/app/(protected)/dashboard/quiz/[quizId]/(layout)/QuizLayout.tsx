@@ -9,6 +9,7 @@ import { Quiz } from "@/interfaces/Quiz";
 import { User } from "@/interfaces/User";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import Image from "next/image";
+import { QuizProvider } from "../QuizContext";
 import QuizSidebar, { QuizSidebarItem } from "./QuizSidebar";
 
 export type QuizLayoutProps = Pick<
@@ -43,7 +44,7 @@ const QuizLayout = (props: QuizLayoutProps) => {
           quality={80}
         />
       )}
-      {children}
+      <QuizProvider quiz={quiz}>{children}</QuizProvider>
     </DrawerLayout>
   );
 };

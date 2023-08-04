@@ -2,18 +2,14 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";
 import Typography from "@mui/material/Typography";
-import clsx from "clsx";
 import { useState } from "react";
 import { ConfirmationDialog } from "../ConfirmationDialog";
-import { ImagePickerClasses, ImagePickerPropsClasses } from "./ImagePicker";
 import t from "./translations";
 
 type Props = {
   circular?: boolean;
   title?: string;
   disabled?: boolean;
-  classes?: ImagePickerClasses;
-  propsClasses?: ImagePickerPropsClasses;
   onClick?: () => void;
   onDelete?: () => Promise<void>;
   setImage: (image: File | undefined) => void;
@@ -25,8 +21,6 @@ const ImagePickerOverlay = (props: Props) => {
     circular,
     title,
     disabled,
-    classes,
-    propsClasses,
     onClick,
     setImage,
     setIsLoading,
@@ -60,17 +54,31 @@ const ImagePickerOverlay = (props: Props) => {
       justifyContent={
         circular ? "flex-end" : title ? "space-between" : "flex-end"
       }
-      alignItems={circular ? "center" : "center"}
-      className={clsx(
-        classes?.overlay,
-        circular && classes?.overlayCircle,
-        propsClasses?.imageOverlay
-      )}
+      alignItems="center"
+      sx={(theme) => ({
+        background: "rgba(0, 0, 0, 0.2)",
+        position: "absolute",
+        bottom: 0,
+        left: 0,
+        padding: 0,
+        margin: 0,
+        width: "100%",
+        height: circular ? "50%" : "100%",
+        color: "white",
+        zIndex: 100,
+        borderRadius: circular ? "50%" : `${theme.shape.borderRadius}px`,
+        ...(circular && {
+          borderBottomLeftRadius: "100% 200%",
+          borderBottomRightRadius: "100% 200%",
+          borderBottomColor: "transparent",
+          borderLeftColor: "transparent",
+        }),
+      })}
       onClick={onClick}
     >
       {title && (
         <Grid item>
-          <Typography variant="h6" className={classes?.title}>
+          <Typography variant="h6" sx={{ paddingLeft: 1 }}>
             {title}
           </Typography>
         </Grid>

@@ -16,6 +16,7 @@ import { useMutation } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useTransition } from "react";
+import { useQuizContext } from "../QuizContext";
 
 const LexicalController = dynamic(
   () =>
@@ -27,10 +28,8 @@ const LexicalController = dynamic(
   }
 ) as React.FC<LexicalControllerProps>;
 
-type Props = { quiz: Quiz };
-
-export const QuizTierCard = (props: Props) => {
-  const { quiz } = props;
+export const QuizTierCard = () => {
+  const { quiz } = useQuizContext();
 
   const [_, startTransition] = useTransition();
   const router = useNavigation();
