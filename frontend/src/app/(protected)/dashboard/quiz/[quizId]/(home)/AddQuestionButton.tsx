@@ -7,8 +7,8 @@ import { addQuestion } from "@/services/question.client";
 import Add from "@mui/icons-material/Add";
 import LoadingButton, { LoadingButtonProps } from "@mui/lab/LoadingButton";
 import { useMutation } from "@tanstack/react-query";
-
 import { useTransition } from "react";
+import t from "./translations";
 
 type Props = LoadingButtonProps & {
   quiz: Quiz;
@@ -23,16 +23,13 @@ const AddQuestionButton = (props: Props) => {
     mutationFn: async (quizId: string) => await addQuestion({ quizId }),
     onSuccess: (question) => {
       startTransition(() => {
-        if (!question) {
-          throw new Error("Failed to add question");
-        }
         router.refresh();
-        showSuccessSnackbar("Question added successfully");
+        showSuccessSnackbar(t.addQuestion.toast.success);
         router.push(`/dashboard/quiz/${quiz.id}/question/${question.id}`);
       });
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorSnackbar(t.addQuestion.toast.error);
     },
   });
 
@@ -56,7 +53,7 @@ const AddQuestionButton = (props: Props) => {
         loading={isMutating}
         {...rest}
       >
-        Add Question
+        {t.addQuestion.title}
       </LoadingButton>
     </div>
   );

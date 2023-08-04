@@ -8,6 +8,7 @@ import RemoveFromQueueIcon from "@mui/icons-material/RemoveFromQueue";
 import LoadingButton, { LoadingButtonProps } from "@mui/lab/LoadingButton";
 import { useMutation } from "@tanstack/react-query";
 import { useState, useTransition } from "react";
+import t from "./translations";
 
 type Props = LoadingButtonProps & {
   quiz: Quiz;
@@ -28,11 +29,11 @@ const DeleteQuizBackgroundButton = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Quiz background removed");
+        showSuccessSnackbar(t.deleteQuizBackground.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Failed to remove quiz background");
+      showErrorSnackbar(t.deleteQuizBackground.toast.error);
     },
   });
 
@@ -60,12 +61,12 @@ const DeleteQuizBackgroundButton = (props: Props) => {
         onClick={handleClickOpenDeleteDialog}
         loading={isMutating}
       >
-        Remove background
+        {t.deleteQuizBackground.title}
       </LoadingButton>
       <ConfirmationDialog
         open={openDeleteDialog}
-        title="Remove background"
-        message="Are you sure you want to remove the background?"
+        title={t.deleteQuizBackground.title}
+        message={t.deleteQuizBackground.message}
         onCancel={handleCloseDeleteDialog}
         onContinue={handleConfirmDelete}
         careful

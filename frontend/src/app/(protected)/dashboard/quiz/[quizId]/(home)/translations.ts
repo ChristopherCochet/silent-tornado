@@ -45,6 +45,31 @@ export default {
       error: "Something went wrong, please try again later",
     },
   },
+  addQuizBackground: {
+    title: "Add background",
+  },
+  changeQuizBackground: {
+    title: "Change background",
+    toast: {
+      success: "Background updated successfully",
+      error: "Something went wrong, please try again later",
+    },
+  },
+  deleteQuizBackground: {
+    title: "Delete background",
+    message: "Are you sure you want to delete this background?",
+    toast: {
+      success: "Background deleted successfully",
+      error: "Something went wrong, please try again later",
+    },
+  },
+  addQuestion: {
+    title: "Add Question",
+    toast: {
+      success: "Question added successfully",
+      error: "Something went wrong, please try again later",
+    },
+  },
   question: {
     title: "Question",
   },

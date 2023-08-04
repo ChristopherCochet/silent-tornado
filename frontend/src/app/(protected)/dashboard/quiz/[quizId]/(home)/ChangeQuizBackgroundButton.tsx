@@ -12,6 +12,7 @@ import Box from "@mui/material/Box";
 import { useMutation } from "@tanstack/react-query";
 import { useState, useTransition } from "react";
 import { Crop } from "react-image-crop";
+import t from "./translations";
 
 type Props = LoadingButtonProps & {
   quiz: Quiz;
@@ -34,11 +35,11 @@ const ChangeQuizBackgroundButton = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Quiz background updated successfully");
+        showSuccessSnackbar(t.changeQuizBackground.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorSnackbar(t.changeQuizBackground.toast.error);
     },
     onSettled: () => {
       setImage(undefined);
@@ -67,7 +68,7 @@ const ChangeQuizBackgroundButton = (props: Props) => {
   const handlePickImage = async (crop: Crop) => {
     setImageCropDialogOpen(false);
     if (!image) {
-      showErrorSnackbar("Failed to update quiz background");
+      showErrorSnackbar(t.changeQuizBackground.toast.error);
       return;
     }
 
@@ -103,7 +104,9 @@ const ChangeQuizBackgroundButton = (props: Props) => {
             loading={isMutating}
             color="inherit"
           >
-            {quiz.backgroundImageUrl ? "Change background" : "Add background"}
+            {quiz.backgroundImageUrl
+              ? t.changeQuizBackground.title
+              : t.addQuizBackground.title}
           </LoadingButton>
         </label>
       </div>
