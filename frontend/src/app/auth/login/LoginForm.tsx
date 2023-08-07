@@ -14,6 +14,7 @@ import { AxiosError } from "axios";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import t from "../translations";
 import LoginFormSuccess from "./LoginFormSuccess";
 
 export default function LoginForm() {
@@ -38,14 +39,12 @@ export default function LoginForm() {
     },
     onError: (error, variables) => {
       if (error.response?.status === 404) {
-        showErrorSnackbar(
-          "No account found with this email. Please sign up first!"
-        );
+        showErrorSnackbar(t.login.toast.error.noAccountFound);
         router.push(
           "/auth/signup?email=" + encodeURIComponent(variables.email)
         );
       } else {
-        showErrorSnackbar("Something went wrong, please try again later");
+        showErrorSnackbar(t.login.toast.error.generic);
       }
     },
   });
@@ -84,7 +83,7 @@ export default function LoginForm() {
             }}
           >
             <Typography component="h1" variant="h5">
-              Sign in to your account
+              {t.login.text.title}
             </Typography>
             <Typography
               variant="body2"
@@ -95,8 +94,7 @@ export default function LoginForm() {
                 color: "text.secondary",
               }}
             >
-              Welcome to Leadspotr! Fill in your email and sign in! We&lsquo;ll
-              send a magic link to your email shortly.
+              {t.login.text.description}
             </Typography>
 
             <Box
@@ -112,8 +110,8 @@ export default function LoginForm() {
                 required
                 fullWidth
                 id="email"
-                label="Email Address"
-                helperText="Please enter your email address"
+                label={t.login.input.email.label}
+                helperText={t.login.input.email.helperText}
                 autoComplete="email"
                 autoFocus
                 disabled={isSuccess}
@@ -127,13 +125,13 @@ export default function LoginForm() {
                 size="large"
                 disabled={isSuccess}
               >
-                Sign In
+                {t.login.button}
               </LoadingButton>
             </Box>
             <Box>
               <Typography variant="body2" color="text.secondary">
-                Don&lsquo;t have an account?{" "}
-                <Link href="/auth/signup">Sign Up</Link>
+                {t.login.noAccount.text}{" "}
+                <Link href="/auth/signup">{t.login.noAccount.link}</Link>
               </Typography>
             </Box>
           </Box>

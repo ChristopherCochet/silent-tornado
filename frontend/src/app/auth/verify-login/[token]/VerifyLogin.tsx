@@ -12,6 +12,7 @@ import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useEffect, useState, useTransition } from "react";
+import t from "../../translations";
 
 type Props = {
   token: string;
@@ -37,9 +38,9 @@ const VerifyLogin = (props: Props) => {
       },
       onError: (error) => {
         if (error.response?.status === 401) {
-          setError("Invalid token! Please try logging in again.");
+          setError(t.verifyLogin.error.invalidToken);
         } else {
-          setError("Something went wrong! Please try logging in again.");
+          setError(t.verifyLogin.error.generic);
         }
       },
     }
@@ -84,9 +85,7 @@ const VerifyLogin = (props: Props) => {
                     marginBottom: 2,
                   }}
                 >
-                  {isSuccess
-                    ? "Success! Redirecting to dashboard..."
-                    : "Loading..."}
+                  {isSuccess ? t.verifyLogin.success : t.verifyLogin.loading}
                 </Typography>
                 <CircularProgress size={48} />
               </Grid>
@@ -112,7 +111,7 @@ const VerifyLogin = (props: Props) => {
                   startIcon={<ChevronLeft />}
                   onClick={() => router.push("/auth/login")}
                 >
-                  Back to login page
+                  {t.verifyLogin.backToLogin}
                 </Button>
               </Grid>
             )}

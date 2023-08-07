@@ -46,6 +46,9 @@ async def get(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ) -> Quiz:
+    if current_user is None:
+        return None
+
     db_quiz = get_quiz_by_id(db, id=id, user_id=current_user.id)
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")

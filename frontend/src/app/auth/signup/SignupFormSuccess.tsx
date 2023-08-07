@@ -3,6 +3,7 @@
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
+import t from "../translations";
 
 const SignUpFormSuccess = () => {
   return (
@@ -16,7 +17,7 @@ const SignUpFormSuccess = () => {
       }}
     >
       <Typography component="h1" variant="h5">
-        Signup successfull!
+        {t.signup.success.title}
       </Typography>
       <Typography
         sx={{
@@ -26,12 +27,14 @@ const SignUpFormSuccess = () => {
         }}
         variant="subtitle1"
       >
-        We have sent a magic link to your email! Please check your inbox.
+        {t.signup.success.description}
       </Typography>
       <Box sx={{ mt: 2 }}>
         <Typography variant="body2" color="text.secondary">
-          Didn&lsquo;t receive an email?{" "}
-          <Link href="/auth/login">Back to login!</Link>
+          {t.signup.success.noEmailReceived.title}{" "}
+          <Link href="/auth/login">
+            {t.signup.success.noEmailReceived.link}
+          </Link>
         </Typography>
       </Box>
     </Box>

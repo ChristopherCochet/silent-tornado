@@ -16,6 +16,7 @@ import { AxiosError } from "axios";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import t from "../translations";
 import SignUpFormSuccess from "./SignupFormSuccess";
 
 export default function SignupForm() {
@@ -34,16 +35,15 @@ export default function SignupForm() {
     },
     onError: (error, variables) => {
       if (error.response?.status === 409) {
-        showErrorSnackbar(
-          "An account already exists with this email. Please sign in!"
-        );
+        showErrorSnackbar(t.signup.toast.error.accountAlreadyExists);
         router.push("/auth/login?email=" + encodeURIComponent(variables.email));
       } else {
-        showErrorSnackbar("Something went wrong, please try again later");
+        showErrorSnackbar(t.signup.toast.error.generic);
       }
     },
   });
 
+  t;
   const {
     control,
     handleSubmit,
@@ -90,7 +90,7 @@ export default function SignupForm() {
             }}
           >
             <Typography component="h1" variant="h5">
-              Sign up for an account
+              {t.signup.text.title}
             </Typography>
             <Typography
               variant="body2"
@@ -101,8 +101,7 @@ export default function SignupForm() {
                 color: "text.secondary",
               }}
             >
-              Welcome to Leadspotr! Fill in your details and signup! We&lsquo;ll
-              send a magic link to your email for login.
+              {t.signup.text.description}
             </Typography>
 
             <Box
@@ -119,13 +118,13 @@ export default function SignupForm() {
                   required
                   fullWidth
                   id="email"
-                  label="Email Address"
+                  label={t.signup.input.email.label}
                   placeholder="name@example.com"
                   autoComplete="email"
                   type="email"
                   autoFocus
                   disabled={isSuccess}
-                  helperText="Please enter your email address"
+                  helperText={t.signup.input.email.helperText}
                 />
                 <TextFieldController
                   control={control}
@@ -133,10 +132,10 @@ export default function SignupForm() {
                   required
                   fullWidth
                   id="name"
-                  label="Full name"
+                  label={t.signup.input.fullName.label}
                   placeholder="John Doe"
                   disabled={isSuccess}
-                  helperText="Please enter your full name"
+                  helperText={t.signup.input.fullName.helperText}
                 />
                 <TextFieldController
                   control={control}
@@ -144,10 +143,10 @@ export default function SignupForm() {
                   required
                   fullWidth
                   id="companyName"
-                  label="Company name"
+                  label={t.signup.input.companyName.label}
                   placeholder="Acme Inc."
                   disabled={isSuccess}
-                  helperText="Please enter your company name"
+                  helperText={t.signup.input.companyName.helperText}
                 />
               </Stack>
 
@@ -159,12 +158,15 @@ export default function SignupForm() {
                 sx={{ mt: 1, mb: 2 }}
                 disabled={isSuccess || !isValid}
               >
-                Sign Up
+                {t.signup.button}
               </LoadingButton>
             </Box>
             <Box>
               <Typography variant="body2" color="text.secondary">
-                Already have an account? <Link href="/auth/login">Sign in</Link>
+                {t.signup.accountAlreadyExists.text}{" "}
+                <Link href="/auth/login">
+                  {t.signup.accountAlreadyExists.link}
+                </Link>
               </Typography>
             </Box>
           </Box>
