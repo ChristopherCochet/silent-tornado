@@ -16,6 +16,7 @@ import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
+import t from "../translations";
 
 type Props = {
   submission: Submission;
@@ -28,19 +29,19 @@ const QuizSubmitCard = (props: Props) => {
   const router = useNavigation();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const { mutate, isLoading } = useMutation({
+  const { mutateAsync, isLoading } = useMutation({
     mutationFn: async (data: Submission) => {
       await submitQuiz(submission.id, data);
     },
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Your quiz has been submitted!");
+        showSuccessSnackbar(t.stepper.quizSubmitCard.toast.success);
       });
       router.hardReload();
     },
     onError: () => {
-      showErrorSnackbar("There was an error submitting your quiz.");
+      showErrorSnackbar(t.stepper.quizSubmitCard.toast.error);
     },
   });
 
@@ -60,7 +61,7 @@ const QuizSubmitCard = (props: Props) => {
   });
 
   const onSubmit = async (data: Submission) => {
-    mutate(data);
+    await mutateAsync(data);
   };
   return (
     <Card
@@ -69,24 +70,22 @@ const QuizSubmitCard = (props: Props) => {
           width: "70%",
           margin: 0,
         },
-        width: "100%",
-        marginX: 2,
+        width: "95%",
       })}
     >
-      <CardHeader title={"Your report is ready!"} />
+      <CardHeader title={t.stepper.quizSubmitCard.title} />
       <CardContent>
         <form id={"send-report-form"} onSubmit={handleSubmit(onSubmit)}>
           <Stack spacing={2}>
             <Typography gutterBottom>
-              Enter your email address to see how you did and get a customized
-              report of your answers.
+              {t.stepper.quizSubmitCard.description}
             </Typography>
             <EmailAddressController
               control={control}
               name="email"
-              label="Email"
+              label={t.stepper.quizSubmitCard.input.email.label}
               required
-              helperText="Please enter your email address"
+              helperText={t.stepper.quizSubmitCard.input.email.helperText}
               autoComplete="email"
               autoFocus
               fullWidth
@@ -106,7 +105,7 @@ const QuizSubmitCard = (props: Props) => {
                 form={"send-report-form"}
                 color="primary"
               >
-                Send report
+                {t.stepper.quizSubmitCard.button}
               </LoadingButton>
             </Box>
           </Stack>

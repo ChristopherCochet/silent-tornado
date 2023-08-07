@@ -7,39 +7,38 @@ import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import t from "./translations";
 
 export default function NotFound() {
-	const router = useNavigation();
-	return (
-		<Container
-			sx={{
-				display: "flex",
-				flexDirection: "column",
-				alignItems: "center",
-				justifyContent: "center",
-				height: "100vh",
-			}}
-			disableGutters
-		>
-			<Stack spacing={2} alignItems="center">
-				<Stack alignItems="center">
-					<Typography variant="h4">404 Not Found!</Typography>
-					<Typography variant="h6">
-						The page you are looking for does not exist.
-					</Typography>
-				</Stack>
+  const router = useNavigation();
+  return (
+    <Container
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        height: "100vh",
+      }}
+      disableGutters
+    >
+      <Stack spacing={2} alignItems="center">
+        <Stack alignItems="center">
+          <Typography variant="h4">{t.error.notFound.title}</Typography>
+          <Typography variant="h6">{t.error.notFound.message}</Typography>
+        </Stack>
 
-				<Box>
-					<Button
-						variant="contained"
-						onClick={() => router.push("/dashboard")}
-						startIcon={<ChevronLeft />}
-						size="large"
-					>
-						Go back
-					</Button>
-				</Box>
-			</Stack>
-		</Container>
-	);
+        <Box>
+          <Button
+            variant="contained"
+            onClick={() => router.push("/dashboard")}
+            startIcon={<ChevronLeft />}
+            size="large"
+          >
+            {t.button.backToHome}
+          </Button>
+        </Box>
+      </Stack>
+    </Container>
+  );
 }

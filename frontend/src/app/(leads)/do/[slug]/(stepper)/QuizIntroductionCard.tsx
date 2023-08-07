@@ -10,6 +10,7 @@ import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import Image from "next/image";
+import t from "../translations";
 
 type Props = {
   quiz: Quiz;
@@ -24,7 +25,7 @@ const QuizIntroductionCard = (props: Props) => {
         [theme.breakpoints.up("sm")]: {
           width: "70%",
         },
-        width: "100%",
+        width: "95%",
       })}
     >
       <CardHeader title={quiz.title} />
@@ -36,6 +37,7 @@ const QuizIntroductionCard = (props: Props) => {
                 ...config.image.sizes.logo,
                 position: "relative",
                 borderRadius: (theme) => `${theme.shape.borderRadius}px`,
+                overflow: "hidden",
               }}
             >
               <Image
@@ -58,7 +60,7 @@ const QuizIntroductionCard = (props: Props) => {
               }}
               variant="contained"
             >
-              Take Quiz!
+              {t.stepper.quizIntroductionCard.button}
             </Button>
           </Box>
         </Stack>
