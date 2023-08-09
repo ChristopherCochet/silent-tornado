@@ -32,7 +32,9 @@ def get_company_by_user(
     submissions_this_month_count = get_all_submissions_this_month_count(
         db=db, user_id=current_user.id
     )
-    db_company.submissions_cap = db_company.submissions_cap - submissions_this_month_count
+    db_company.submissions_cap = (
+        db_company.submissions_cap - submissions_this_month_count
+    )
 
     if db_company.submissions_cap < 0:
         db_company.submissions_cap = 0

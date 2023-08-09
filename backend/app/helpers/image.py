@@ -6,6 +6,19 @@ from PIL import Image
 from ..db.schemas.image import Crop
 
 
+def get_image_format(image: UploadFile) -> str:
+    """Get image format.
+
+    Args:
+        image: Image to get format from.
+
+    Returns:
+        Image format.
+    """
+
+    return image.filename.split(".")[-1]
+
+
 def crop_image(image: UploadFile, crop: Crop) -> bytes:
     """Crop image by crop box.
 
@@ -31,6 +44,6 @@ def crop_image(image: UploadFile, crop: Crop) -> bytes:
 
     # Create a new file-like object from the cropped image data
     cropped_image_data = io.BytesIO()
-    cropped_image.save(cropped_image_data, format="JPEG")
+    cropped_image.save(cropped_image_data, format=get_image_format(image))
 
     return cropped_image_data.getvalue()
