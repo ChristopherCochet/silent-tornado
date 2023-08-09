@@ -14,7 +14,7 @@ def encode_file_to_base64(file_path: str) -> str:
     with open(file_path, "rb") as f:
         file = f.read()
         f.close()
-    encoded_file = base64.b64encode(file).decode()
+    encoded_file = base64.b64encode(file).decode("utf-8")
 
     return encoded_file
 

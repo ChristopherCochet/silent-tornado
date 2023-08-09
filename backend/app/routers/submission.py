@@ -123,7 +123,11 @@ def submit(
         disposition="attachment",
     )
 
-    data = {"attachment_link": f"data:application/pdf;base64,{encoded_attachment}"}
+    data = {
+        "attachment_base64": encoded_attachment,
+        "attachment_mime_type": "application/pdf",
+        "attachment_url": file_path,
+    }
 
     # Send email with PDF
     email_client.send_mail(
