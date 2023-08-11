@@ -39,7 +39,7 @@ class UserRegister(UserBase):
 
 class User(UserBase):
     id: UUID
-    company: Company
+    company: Company | None
     created_at: datetime
     updated_at: datetime
 
