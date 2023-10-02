@@ -45,11 +45,11 @@ class Settings(BaseSettings):
     INVITE_TOKEN_SECRET_KEY: str
     INVITE_TOKEN_EXPIRE_MINUTES: int
     # Sendgrid
-    SENDGRID_API_KEY: str
+    SENDGRID_API_KEY: str = None
     NO_REPLY_EMAIL: str
-    SENDGRID_SIGNUP_TEMPLATE_ID: str
-    SENDGRID_LOGIN_TEMPLATE_ID: str
-    SENDGRID_TIER_PDF_TEMPLATE_ID: str
+    SENDGRID_SIGNUP_TEMPLATE_ID: str = None
+    SENDGRID_LOGIN_TEMPLATE_ID: str = None
+    SENDGRID_TIER_PDF_TEMPLATE_ID: str = None
     # Database
     DB_USER: str
     DB_PASSWORD: str
@@ -58,8 +58,8 @@ class Settings(BaseSettings):
     DB_NAME: str
     DB_PRIVATE_IP: str = None
     # Google Cloud Storage
-    GOOGLE_STORAGE_BUCKET: str
-    GOOGLE_CLOUD_PROJECT: str
+    GOOGLE_STORAGE_BUCKET: str = None
+    GOOGLE_CLOUD_PROJECT: str = None
     MAX_FILE_SIZE: int
 
     class Config:
