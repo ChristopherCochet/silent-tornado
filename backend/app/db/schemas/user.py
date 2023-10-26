@@ -4,6 +4,7 @@ from uuid import UUID
 from humps import camelize
 from pydantic import BaseModel
 
+from ..models import RoleEnum
 from .company import Company
 
 
@@ -42,6 +43,7 @@ class User(UserBase):
     company: Company | None
     created_at: datetime
     updated_at: datetime
+    role: RoleEnum = RoleEnum.user
 
     class Config:
         orm_mode = True

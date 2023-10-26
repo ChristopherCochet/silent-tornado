@@ -1,10 +1,18 @@
 import uuid
+from enum import Enum, unique
 
 from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Index, Integer, String
+from sqlalchemy.dialects.postgresql import ENUM as pgEnum
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 
 from .database import Base
+
+
+@unique
+class RoleEnum(Enum):
+    user = "user"
+    admin = "admin"
 
 
 class User(Base):
@@ -14,6 +22,7 @@ class User(Base):
     name = Column(String)
     email = Column(String, unique=True, index=True)
     company_id = Column(UUID(as_uuid=True), ForeignKey("companies.id"))
+    role = Column(pgEnum(RoleEnum, name="role"), default=RoleEnum.user)
 
     company = relationship("Company", back_populates="users")
     quizzes = relationship("Quiz", back_populates="user", order_by="Quiz.created_at")

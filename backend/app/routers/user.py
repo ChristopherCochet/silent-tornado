@@ -50,4 +50,5 @@ def get_me(
 ) -> User | None:
     if current_user is None:
         return None
+
     return current_user
