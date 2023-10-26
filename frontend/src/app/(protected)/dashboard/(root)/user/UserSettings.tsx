@@ -15,6 +15,7 @@ import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
 import { useMutation } from "@tanstack/react-query";
+import Link from "next/link";
 import { useTransition } from "react";
 import t from "./translations";
 
@@ -62,7 +63,8 @@ const UserSettings = (props: Props) => {
         <Button
           startIcon={<ChevronLeft />}
           color="inherit"
-          onClick={() => router.push("/dashboard")}
+          LinkComponent={Link}
+          href="/dashboard"
         >
           {t.common.home}
         </Button>

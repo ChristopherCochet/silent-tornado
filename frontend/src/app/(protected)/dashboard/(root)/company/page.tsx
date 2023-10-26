@@ -1,4 +1,4 @@
-import { getCompany } from "@/services/company";
+import { getMe } from "@/services/auth";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CompanySettings from "./CompanySettings";
@@ -9,11 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default async function CompanyHomepage() {
-  const company = await getCompany();
+  const me = await getMe();
 
-  if (!company) {
+  if (!me?.company) {
     notFound();
   }
 
-  return <CompanySettings company={company} />;
+  return <CompanySettings company={me.company} />;
 }

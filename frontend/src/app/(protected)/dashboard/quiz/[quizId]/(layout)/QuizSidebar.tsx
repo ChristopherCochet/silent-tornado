@@ -3,16 +3,12 @@
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import SubmissionIcon from "@mui/icons-material/Assessment";
-import BorderColorOutlinedIcon from "@mui/icons-material/BorderColor";
 import CategoryIcon from "@mui/icons-material/Category";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import ExpandLess from "@mui/icons-material/ExpandLess";
-import ExpandMore from "@mui/icons-material/ExpandMore";
 import PsychologyAltIcon from "@mui/icons-material/PsychologyAlt";
 import QuizIcon from "@mui/icons-material/Quiz";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
-import Collapse from "@mui/material/Collapse";
 import Divider from "@mui/material/Divider";
 import List from "@mui/material/List";
 import ListItemButton from "@mui/material/ListItemButton";
@@ -20,9 +16,9 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { useState } from "react";
+import Link from "next/link";
 import EditQuizButton from "./EditQuizButton";
-import QuestionsListItem from "./QuestionsListItem";
+import QuestionsList from "./QuestionsList";
 
 export type QuizSidebarItem = "" | "submissions" | "tiers";
 
@@ -33,22 +29,9 @@ type QuizSidebarProps = {
 
 const QuizSidebar = (props: QuizSidebarProps) => {
   const { quiz } = props;
-  const router = useNavigation();
   const urlPrefix = `/dashboard/quiz/${quiz.id}`;
 
-  const [open, setOpen] = useState(true);
-
-  const isIntroductionStep =
-    router.searchParams.get("step") === null ||
-    router.searchParams.get("step") === "0";
-
-  const handleClick = () => {
-    if (router.pathName === urlPrefix && isIntroductionStep) {
-      setOpen(!open);
-      return;
-    }
-    router.push(urlPrefix);
-  };
+  const { pathName } = useNavigation();
 
   return (
     <>
@@ -80,7 +63,7 @@ const QuizSidebar = (props: QuizSidebarProps) => {
       <Divider />
 
       <List style={{ padding: 0 }}>
-        <ListItemButton onClick={() => router.push("/")}>
+        <ListItemButton href="/" LinkComponent={Link}>
           <ListItemIcon>
             <ChevronLeftIcon />
           </ListItemIcon>
@@ -91,41 +74,11 @@ const QuizSidebar = (props: QuizSidebarProps) => {
         </ListItemButton>
 
         <Divider />
+        <QuestionsList questions={quiz.questions || []} urlPrefix={urlPrefix} />
         <ListItemButton
-          selected={router.pathName === urlPrefix && isIntroductionStep}
-          onClick={handleClick}
-        >
-          <ListItemIcon>
-            <BorderColorOutlinedIcon />
-          </ListItemIcon>
-          <ListItemText primary="Editor" />
-          {!!(quiz.questions || []).length ? (
-            open ? (
-              <ExpandLess />
-            ) : (
-              <ExpandMore />
-            )
-          ) : null}
-        </ListItemButton>
-        <Collapse in={open} timeout="auto" unmountOnExit>
-          <List component="div" disablePadding dense>
-            {(quiz?.questions ?? []).map((question, index) => {
-              return (
-                <QuestionsListItem
-                  key={question.id}
-                  question={question}
-                  index={index}
-                  urlPrefix={urlPrefix}
-                />
-              );
-            })}
-          </List>
-        </Collapse>
-        <ListItemButton
-          selected={(router.pathName || "").startsWith(
-            `${urlPrefix}/submissions`
-          )}
-          onClick={() => router.push(`${urlPrefix}/submissions`)}
+          selected={(pathName || "").startsWith(`${urlPrefix}/submissions`)}
+          LinkComponent={Link}
+          href={`${urlPrefix}/submissions`}
         >
           <ListItemIcon>
             <SubmissionIcon />
@@ -133,8 +86,9 @@ const QuizSidebar = (props: QuizSidebarProps) => {
           <ListItemText primary="Submissions" />
         </ListItemButton>
         <ListItemButton
-          selected={router.pathName === `${urlPrefix}/tiers`}
-          onClick={() => router.push(`${urlPrefix}/tiers`)}
+          selected={pathName === `${urlPrefix}/tiers`}
+          LinkComponent={Link}
+          href={`${urlPrefix}/tiers`}
         >
           <ListItemIcon>
             <CategoryIcon />
@@ -155,7 +109,9 @@ const QuizSidebar = (props: QuizSidebarProps) => {
         <Divider />
         <ListItemButton
           key="do-quiz"
-          onClick={() => router.newTab(`/do/${quiz.slug}`)}
+          LinkComponent={Link}
+          href={`/do/${quiz.slug}`}
+          target=""
         >
           <ListItemIcon>
             <PsychologyAltIcon />

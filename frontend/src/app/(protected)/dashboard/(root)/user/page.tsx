@@ -1,5 +1,6 @@
 import { getMe } from "@/services/auth";
 import { Metadata } from "next";
+import { redirect } from "next/navigation";
 import UserSettings from "./UserSettings";
 import t from "./translations";
 
@@ -8,7 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default async function UserSettingsPage() {
-  const me = await getMe();
+  const user = await getMe();
 
-  return <UserSettings user={me!} />;
+  if (!user) {
+    redirect("/auth/login");
+  }
+
+  return <UserSettings user={user} />;
 }
