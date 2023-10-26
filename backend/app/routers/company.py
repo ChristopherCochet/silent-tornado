@@ -7,7 +7,7 @@ from ..db.crud.submission import get_all_submissions_this_month_count
 from ..db.schemas.company import Company, CompanyUpdate
 from ..db.schemas.image import Crop
 from ..db.schemas.user import User
-from ..dependencies.security import get_current_user
+from ..dependencies.authentication import get_current_user
 from ..helpers.file import delete_uploaded_file, upload_file
 from ..helpers.image import crop_image
 from ..utils.router import APIRouter

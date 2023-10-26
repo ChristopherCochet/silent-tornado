@@ -15,7 +15,7 @@ from ..db.crud.quiz import get_quiz_by_id
 from ..db.schemas.question import Question, QuestionCreate, QuestionUpdate
 from ..db.schemas.question_option import QuestionOptionCreate
 from ..db.schemas.user import User
-from ..dependencies.security import get_current_user
+from ..dependencies.authentication import get_current_user
 from ..utils.router import APIRouter
 
 router = APIRouter()

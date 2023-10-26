@@ -20,7 +20,7 @@ from ..db.schemas.question_option import (
     QuestionOptionUpdate,
 )
 from ..db.schemas.user import User
-from ..dependencies.security import get_current_user
+from ..dependencies.authentication import get_current_user
 from ..utils.router import APIRouter
 
 router = APIRouter()

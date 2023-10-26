@@ -1,4 +1,4 @@
-from fastapi import Depends, Request
+from fastapi import Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
 from ..config import settings
@@ -26,5 +26,5 @@ async def get_current_user(
     id = payload.get("id")
     user = get_user_by_id(db=db, id=id)
     if not user:
-        return None
+        raise HTTPException(status_code=401, detail="Unauthorized")
     return user
