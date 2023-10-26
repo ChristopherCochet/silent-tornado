@@ -27,7 +27,7 @@ const ChangeQuizBackgroundButton = (props: Props) => {
   const router = useNavigation();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async (formData: FormData) =>
       await uploadQuizBackground(quiz.id, formData),
     onSuccess: () => {

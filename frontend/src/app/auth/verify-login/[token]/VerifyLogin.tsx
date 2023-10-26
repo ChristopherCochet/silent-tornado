@@ -25,26 +25,28 @@ const VerifyLogin = (props: Props) => {
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState("");
 
-  const { mutate, isLoading, isSuccess } = useMutation<any, AxiosError, string>(
-    {
-      mutationFn: (token) => verifyLogin(token),
-      onSuccess: () => {
-        startTransition(() => {
-          router.refresh();
-        });
-        setTimeout(() => {
-          router.push("/dashboard");
-        }, 2000);
-      },
-      onError: (error) => {
-        if (error.response?.status === 401) {
-          setError(t.verifyLogin.error.invalidToken);
-        } else {
-          setError(t.verifyLogin.error.generic);
-        }
-      },
-    }
-  );
+  const {
+    mutate,
+    isPending: isLoading,
+    isSuccess,
+  } = useMutation<any, AxiosError, string>({
+    mutationFn: (token) => verifyLogin(token),
+    onSuccess: () => {
+      startTransition(() => {
+        router.refresh();
+      });
+      setTimeout(() => {
+        router.push("/dashboard");
+      }, 2000);
+    },
+    onError: (error) => {
+      if (error.response?.status === 401) {
+        setError(t.verifyLogin.error.invalidToken);
+      } else {
+        setError(t.verifyLogin.error.generic);
+      }
+    },
+  });
 
   const isMutating = isLoading || isPending;
 

@@ -29,7 +29,7 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
   const [isPending, startTransition] = useTransition();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async (data: CreateQuizInput) => await createQuiz(data),
     onSuccess: (quiz) => {
       onClose();

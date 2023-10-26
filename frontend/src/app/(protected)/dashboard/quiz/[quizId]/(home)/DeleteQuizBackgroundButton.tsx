@@ -20,7 +20,7 @@ const DeleteQuizBackgroundButton = (props: Props) => {
   const router = useNavigation();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async () => {
       await deleteQuizBackground(quiz.id);
     },

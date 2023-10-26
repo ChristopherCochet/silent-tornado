@@ -29,7 +29,7 @@ const QuestionsListItem = (props: Props) => {
 
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
 
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async () => await deleteQuestion(question.id),
     onSuccess: () => {
       showSuccessSnackbar("Question deleted successfully");

@@ -27,7 +27,7 @@ const EditQuestionOptionListItem = (props: Props) => {
   const { option, index } = props;
 
   const [isPending, startTransition] = useTransition();
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isPending: isLoading } = useMutation({
     mutationFn: (data: Partial<QuestionOption>) =>
       updateQuestionOption(option.id, data),
     onSuccess: () => {

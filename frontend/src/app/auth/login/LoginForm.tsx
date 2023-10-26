@@ -30,7 +30,11 @@ export default function LoginForm() {
   const [isSuccess, setIsSuccess] = useState(false);
   const { showErrorSnackbar } = useSnackbar();
 
-  const { mutate, isLoading } = useMutation<void, AxiosError, LoginInput>({
+  const { mutate, isPending: isLoading } = useMutation<
+    void,
+    AxiosError,
+    LoginInput
+  >({
     mutationFn: async (data) => {
       await login(data);
     },

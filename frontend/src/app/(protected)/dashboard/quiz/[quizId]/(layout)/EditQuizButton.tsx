@@ -32,7 +32,7 @@ const EditQuizButton = (props: Props) => {
 
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const { mutateAsync, isLoading } = useMutation({
+  const { mutateAsync, isPending: isLoading } = useMutation({
     mutationFn: async (data: Partial<Quiz>) => await updateQuiz(quiz.id, data),
     onSuccess: () => {
       showSuccessSnackbar(t.editQuizDialog.toast.success);

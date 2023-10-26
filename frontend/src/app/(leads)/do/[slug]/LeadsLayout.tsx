@@ -25,6 +25,7 @@ const LeadsLayout = (props: Props) => {
         backgroundColor: showBackgroundImage
           ? "transparent"
           : "background.default",
+        position: "static",
       }}
     >
       {showBackgroundImage && (

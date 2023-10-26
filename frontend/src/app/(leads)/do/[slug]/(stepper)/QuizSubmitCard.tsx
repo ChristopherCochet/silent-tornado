@@ -29,7 +29,7 @@ const QuizSubmitCard = (props: Props) => {
   const router = useNavigation();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const { mutateAsync, isLoading } = useMutation({
+  const { mutateAsync, isPending: isLoading } = useMutation({
     mutationFn: async (data: Submission) => {
       await submitQuiz(submission.id, data);
     },

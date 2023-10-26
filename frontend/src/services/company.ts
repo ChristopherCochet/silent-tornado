@@ -1,7 +1,8 @@
 import { Company } from "@/interfaces/Company";
 import serverSideFetch from "@/utils/serverSideFetch";
+import { cache } from "react";
 
-export const getCompany = async (): Promise<Company | undefined> => {
+export const getCompany = cache(async (): Promise<Company | undefined> => {
   try {
     const response = await serverSideFetch({
       url: "/company",
@@ -13,4 +14,4 @@ export const getCompany = async (): Promise<Company | undefined> => {
     console.error(error);
     return undefined;
   }
-};
+});

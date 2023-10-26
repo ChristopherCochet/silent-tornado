@@ -26,7 +26,11 @@ export default function SignupForm() {
 
   const { showErrorSnackbar } = useSnackbar();
 
-  const { mutate, isLoading } = useMutation<void, AxiosError, RegisterInput>({
+  const { mutate, isPending: isLoading } = useMutation<
+    void,
+    AxiosError,
+    RegisterInput
+  >({
     mutationFn: async (data) => {
       await register(data);
     },

@@ -11,6 +11,7 @@ from ..db.crud.question import (
     update_question,
 )
 from ..db.crud.question_option import create_question_option
+from ..db.crud.quiz import get_quiz_by_id
 from ..db.schemas.question import Question, QuestionCreate, QuestionUpdate
 from ..db.schemas.question_option import QuestionOptionCreate
 from ..db.schemas.user import User
@@ -39,6 +40,16 @@ def create(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ) -> Question:
+    if current_user is None:
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+    db_quiz = get_quiz_by_id(
+        db, id=question_create_input.quiz_id, user_id=current_user.id
+    )
+
+    if db_quiz is None:
+        raise HTTPException(status_code=404, detail="Quiz not found")
+
     db_question = create_question(db=db, question_create_input=question_create_input)
 
     for i in range(4):
@@ -60,6 +71,16 @@ def update(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ) -> Question:
+    if current_user is None:
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+    db_quiz = get_quiz_by_id(
+        db, id=question_update_input.quiz_id, user_id=current_user.id
+    )
+
+    if db_quiz is None:
+        raise HTTPException(status_code=404, detail="Quiz not found")
+
     db_question = get_question_by_id(db, id=id)
     if db_question is None:
         raise HTTPException(status_code=404, detail="Question not found")
@@ -72,9 +93,19 @@ def delete(
     id: UUID,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-) -> Question:
+):
+    if current_user is None:
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
     db_question = get_question_by_id(db, id=id)
+
     if db_question is None:
         raise HTTPException(status_code=404, detail="Question not found")
+
+    db_quiz = get_quiz_by_id(db, id=db_question.quiz_id, user_id=current_user.id)
+
+    if db_quiz is None:
+        raise HTTPException(status_code=404, detail="Quiz not found")
+
     delete_question(db, id=id)
     return {"status": 200, "message": "Question deleted"}

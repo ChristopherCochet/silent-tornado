@@ -19,7 +19,7 @@ const DeleteQuestionOptionButton = (props: Props) => {
   const router = useNavigation();
   const [isPending, startTransition] = useTransition();
 
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async () => await deleteQuestionOption(option.id),
     onSuccess: () => {
       startTransition(() => {

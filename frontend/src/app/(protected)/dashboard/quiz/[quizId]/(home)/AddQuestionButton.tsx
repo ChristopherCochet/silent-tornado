@@ -20,7 +20,7 @@ const AddQuestionButton = (props: Props) => {
   const [isPending, startTransition] = useTransition();
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async (quizId: string) => await addQuestion({ quizId }),
     onSuccess: (question) => {
       startTransition(() => {

@@ -39,7 +39,7 @@ const SubmissionsTable = (props: Props) => {
     useState(false);
   const [selectedRowID, setSelectedRowId] = useState<string | null>(null);
 
-  const { mutate, isLoading } = useMutation({
+  const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async (id: string) => {
       await deleteSubmission(id);
     },

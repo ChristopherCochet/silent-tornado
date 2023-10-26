@@ -37,6 +37,7 @@ export function DrawerLayout<MenuItemType>(
       sx={{
         display: "flex",
         flexDirection: "column",
+        position: "static",
         ...(noScrolling && {
           ...windowSize,
         }),
