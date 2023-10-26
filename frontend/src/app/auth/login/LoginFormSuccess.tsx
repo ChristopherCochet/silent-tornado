@@ -1,9 +1,7 @@
-"use client";
-
+import t from "@/app/auth/translations";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
-import t from "../translations";
 
 const LoginFormSuccess = () => {
   return (

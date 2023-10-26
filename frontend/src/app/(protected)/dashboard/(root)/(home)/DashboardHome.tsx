@@ -1,7 +1,7 @@
 "use client";
 
 import { PageHeading } from "@/app/(components)/PageHeading";
-import { Quiz } from "@/interfaces/Quiz";
+import { User } from "@/interfaces/User";
 import replacePlaceholders from "@/utils/replacePlaceholders";
 import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
@@ -11,15 +11,16 @@ import QuizContainer from "./QuizContainer";
 import t from "./translations";
 
 interface Props {
-  quizzes: Quiz[];
-  quizzesCap: number;
+  me: User;
 }
 
 export const DashboardHome = (props: Props) => {
-  const { quizzes, quizzesCap } = props;
+  const { me } = props;
 
-  const hasQuizzes = quizzes && quizzes.length > 0;
-  const quizzesCapExceeded = quizzesCap === 0 && quizzes.length >= quizzesCap;
+  const quizzesCap = me.company?.quizzesCap || 0;
+  const quizzes = me.quizzes || [];
+
+  const quizzesCapExceeded = quizzes.length >= quizzesCap;
 
   return (
     <Stack
@@ -48,7 +49,7 @@ export const DashboardHome = (props: Props) => {
         </Alert>
       )}
 
-      {hasQuizzes ? (
+      {!!quizzes.length ? (
         <Stack spacing={1}>
           <QuizContainer quizzes={quizzes} />
           {!quizzesCapExceeded && <CreateQuizButton size="large" />}

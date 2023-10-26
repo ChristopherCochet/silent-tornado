@@ -1,9 +1,12 @@
+import AuthWrapper from "../AuthWrapper";
 import SignupForm from "./SignupForm";
 
-type Props = {};
-
-const SignupPage = (props: Props) => {
-	return <SignupForm />;
+const SignupPage = () => {
+  return (
+    <AuthWrapper pathname="signup">
+      <SignupForm />
+    </AuthWrapper>
+  );
 };
 
 export default SignupPage;

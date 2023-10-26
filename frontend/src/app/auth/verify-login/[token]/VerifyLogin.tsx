@@ -1,5 +1,6 @@
 "use client";
 
+import t from "@/app/auth/translations";
 import { useNavigation } from "@/hooks/navigation";
 import { verifyLogin } from "@/services/auth.client";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
@@ -12,7 +13,6 @@ import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useEffect, useState, useTransition } from "react";
-import t from "../../translations";
 
 type Props = {
   token: string;

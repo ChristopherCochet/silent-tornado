@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from ..models import RoleEnum
 from .company import Company
+from .quiz import Quiz
 
 
 class UserBase(BaseModel):
@@ -41,6 +42,7 @@ class UserRegister(UserBase):
 class User(UserBase):
     id: UUID
     company: Company | None
+    quizzes: list[Quiz] = []
     created_at: datetime
     updated_at: datetime
     role: RoleEnum = RoleEnum.user

@@ -3,9 +3,9 @@ import { getQuizById } from "@/services/quiz";
 import { notFound } from "next/navigation";
 import QuizLayout from "./(layout)/QuizLayout";
 
-export default async function DashboardLayout({ children, params }) {
-  const quiz = await getQuizById(params.quizId);
+export default async function DashboardQuizLayout({ children, params }) {
   const me = await getMe();
+  const quiz = await getQuizById(params.quizId);
   if (!quiz) {
     notFound();
   }

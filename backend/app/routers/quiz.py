@@ -25,19 +25,15 @@ router = APIRouter()
 router.prefix = "/quiz"
 
 
-@router.get("/", response_model=list[Quiz])
-async def get_all_by_user(
+@router.post("/", response_model=Quiz)
+async def create(
+    quiz_create_input: QuizCreate,
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
-    skip: int = 0,
-    limit: int = 100,
-) -> list[Quiz]:
-    if current_user is None:
-        return []
-    db_quizzes = get_all_quizzes_by_user(
-        db, user_id=current_user.id, skip=skip, limit=limit
+) -> Quiz:
+    return create_quiz(
+        db=db, quiz_create_input=quiz_create_input, user_id=current_user.id
     )
-    return db_quizzes
 
 
 @router.get("/{id}", response_model=Quiz)
@@ -66,17 +62,6 @@ async def get_by_slug(
     return db_quiz
 
 
-@router.post("/", response_model=Quiz)
-async def create(
-    quiz_create_input: QuizCreate,
-    db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
-) -> Quiz:
-    return create_quiz(
-        db=db, quiz_create_input=quiz_create_input, user_id=current_user.id
-    )
-
-
 @router.put("/{id}", response_model=Quiz)
 async def update(
     id: UUID,
@@ -102,6 +87,9 @@ async def delete(
         raise HTTPException(status_code=404, detail="Quiz not found")
     delete_quiz(db, id, user_id=current_user.id)
     return {"status": 200, "message": f"Quiz {id} deleted successfully"}
+
+
+# Background image endpoints
 
 
 @router.post("/{id}/background-image")

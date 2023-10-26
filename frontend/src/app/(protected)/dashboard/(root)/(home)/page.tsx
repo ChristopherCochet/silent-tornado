@@ -1,6 +1,6 @@
-import { getCompany } from "@/services/company";
-import { getAllQuizzes } from "@/services/quiz";
+import { getMe } from "@/services/auth";
 import { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { DashboardHome } from "./DashboardHome";
 import t from "./translations";
 
@@ -9,9 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardHomepage() {
-  const quizzes = await getAllQuizzes();
-  const company = await getCompany();
-  const quizzesCap = company?.quizzesCap || 0;
+  const me = await getMe();
 
-  return <DashboardHome quizzes={quizzes} quizzesCap={quizzesCap} />;
+  if (!me) {
+    redirect("/auth/login");
+  }
+
+  return <DashboardHome me={me} />;
 }

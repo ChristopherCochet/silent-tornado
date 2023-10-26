@@ -1,5 +1,10 @@
-import LoginForm from "@/app/auth/login/LoginForm";
+import AuthWrapper from "../AuthWrapper";
+import LoginForm from "./LoginForm";
 
 export default function LoginPage() {
-	return <LoginForm />;
+  return (
+    <AuthWrapper pathname="login">
+      <LoginForm />
+    </AuthWrapper>
+  );
 }
