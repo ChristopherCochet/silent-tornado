@@ -74,16 +74,15 @@ def update(
     if current_user is None:
         raise HTTPException(status_code=401, detail="Unauthorized")
 
-    db_quiz = get_quiz_by_id(
-        db, id=question_update_input.quiz_id, user_id=current_user.id
-    )
+    db_question = get_question_by_id(db, id=id)
+    if db_question is None:
+        raise HTTPException(status_code=404, detail="Question not found")
+
+    db_quiz = get_quiz_by_id(db, id=db_question.quiz_id, user_id=current_user.id)
 
     if db_quiz is None:
         raise HTTPException(status_code=404, detail="Quiz not found")
 
-    db_question = get_question_by_id(db, id=id)
-    if db_question is None:
-        raise HTTPException(status_code=404, detail="Question not found")
     update_question(db, id=id, question_update_input=question_update_input)
     return db_question
 

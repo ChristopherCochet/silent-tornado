@@ -35,7 +35,7 @@ export const submitQuiz = async (
   const response = await clientSideFetch({
     url: `/submission/${submissionId}`,
     options: {
-      method: "PUT",
+      method: "POST",
       data: JSON.stringify(data),
     },
   });

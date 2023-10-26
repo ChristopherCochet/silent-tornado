@@ -19,6 +19,7 @@ from ..db.crud.submission import (
     update_submission,
 )
 from ..db.crud.user import get_user_by_id
+from ..db.models import Quiz
 from ..db.schemas.answer import AnswerCreate
 from ..db.schemas.submission import Submission, SubmissionCreate, SubmissionUpdate
 from ..db.schemas.user import User
@@ -33,6 +34,32 @@ router = APIRouter()
 router.prefix = "/submission"
 
 
+def has_reached_submission_limit(db: Session, user_id: UUID) -> bool:
+    db_user = get_user_by_id(db, id=user_id)
+    db_company = get_company_by_user_id(db, user_id=db_user.id)
+    submissions_this_month_count = get_all_submissions_this_month_count(
+        db=db, user_id=db_user.id
+    )
+
+    if submissions_this_month_count >= db_company.submissions_cap:
+        return True
+
+    return False
+
+
+def create_answer_for_submission(db: Session, quiz: Quiz, submission_id: UUID) -> None:
+    db_questions = quiz.questions
+
+    # Create answers for submission
+    for question in db_questions:
+        # Create answer create input dict with question id and submission id
+        answer_create_input = AnswerCreate(
+            question_id=question.id, submission_id=submission_id
+        )
+
+        create_answer(db=db, answer_create_input=answer_create_input)
+
+
 @router.post("/", response_model=Submission)
 def create(
     create_submission_input: SubmissionCreate,
@@ -44,28 +71,17 @@ def create(
         raise HTTPException(status_code=404, detail="Quiz not found")
 
     # Check if company submission cap is reached for this month
-    db_user = get_user_by_id(db, id=db_quiz.user_id)
-    db_company = get_company_by_user_id(db, user_id=db_user.id)
-    submissions_this_month_count = get_all_submissions_this_month_count(
-        db=db, user_id=db_user.id
-    )
-
-    if submissions_this_month_count >= db_company.submissions_cap:
-        raise HTTPException(status_code=403, detail="Submission cap reached")
+    if has_reached_submission_limit(db, user_id=db_quiz.user_id):
+        raise HTTPException(
+            status_code=403,
+            detail="You have reached your submission limit for this month",
+        )
 
     db_submission = create_submission(
         db=db, create_submission_input=create_submission_input
     )
-    db_questions = db_quiz.questions
 
-    # Create answers for submission
-    for question in db_questions:
-        # Create answer create input dict with question id and submission id
-        answer_create_input = AnswerCreate(
-            question_id=question.id, submission_id=db_submission.id
-        )
-
-        create_answer(db=db, answer_create_input=answer_create_input)
+    create_answer_for_submission(db, quiz=db_quiz, submission_id=db_submission.id)
 
     return db_submission
 
@@ -92,7 +108,7 @@ def get(
     return db_submission
 
 
-@router.put("/{id}", response_model=Submission)
+@router.post("/{id}", response_model=Submission)
 def submit(
     id: str,
     update_submission_input: SubmissionUpdate,
