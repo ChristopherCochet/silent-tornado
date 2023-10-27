@@ -110,7 +110,6 @@ const SignupForm = () => {
                 placeholder="name@example.com"
                 autoComplete="email"
                 type="email"
-                autoFocus
                 disabled={isSuccess}
                 helperText={t.signup.input.email.helperText}
               />

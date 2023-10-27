@@ -58,3 +58,17 @@ export const verifyLogin = async (token: string): Promise<any> => {
 
   return response.data;
 };
+
+export const githubLogin = async (): Promise<{
+  url: string;
+}> => {
+  const response = await clientSideFetch({
+    url: "/auth/github/request-login",
+    options: {
+      method: "GET",
+      withCredentials: true,
+    },
+  });
+
+  return response.data;
+};

@@ -34,11 +34,11 @@ export default function Tabs(props: TabsProps) {
     <>
       <MuiTabs value={value} onChange={handleChange} centered {...rest}>
         {tabs.map((tab, index) => (
-          <Tab key={index} label={tab.label} {...a11yProps(index)} />
+          <Tab key={`tab-${index}`} label={tab.label} {...a11yProps(index)} />
         ))}
       </MuiTabs>
       {tabs.map((tab, index) => (
-        <TabPanel key={index} value={value} index={index}>
+        <TabPanel key={`panel-${index}`} value={value} index={index}>
           {tab?.children}
         </TabPanel>
       ))}

@@ -100,7 +100,7 @@ const EditQuestionOptionListItem = (props: Props) => {
               }}
             >
               {Array.from({ length: 6 }, (_, i) => (
-                <MenuItem key={i} value={i}>
+                <MenuItem key={`option_${i}`} value={i}>
                   {i}
                 </MenuItem>
               ))}

@@ -5,6 +5,7 @@ import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
 import { LoginInput, login } from "@/services/auth.client";
 import LoadingButton from "@mui/lab/LoadingButton";
+import { Divider, Stack } from "@mui/material";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
@@ -13,10 +14,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import t from "../translations";
+import GithubLoginButton from "./GithubLoginButton";
 import LoginFormSuccess from "./LoginFormSuccess";
-type Props = {};
 
-const LoginForm = (props: Props) => {
+const LoginForm = () => {
   const router = useNavigation();
 
   const { control, handleSubmit } = useForm<Partial<LoginInput>>({
@@ -56,6 +57,7 @@ const LoginForm = (props: Props) => {
     if (!data) return;
     mutate(data);
   };
+
   return (
     <>
       {isSuccess ? (
@@ -85,12 +87,39 @@ const LoginForm = (props: Props) => {
             {t.login.text.description}
           </Typography>
 
-          <Box
-            component="form"
-            onSubmit={handleSubmit(onSubmit)}
-            sx={{ mt: 1 }}
-            width="100%"
+          <GithubLoginButton />
+
+          <Stack
+            direction="row"
+            alignItems="center"
+            sx={{
+              mt: 2,
+              width: "100%",
+            }}
+            spacing={2}
           >
+            <Divider
+              sx={{
+                flex: 1,
+              }}
+              key={"divider-left"}
+            />
+            <Typography
+              sx={{
+                width: "fit-content",
+              }}
+            >
+              OR
+            </Typography>
+            <Divider
+              sx={{
+                flex: 1,
+              }}
+              key={"divider-right"}
+            />
+          </Stack>
+
+          <Box component="form" onSubmit={handleSubmit(onSubmit)} width="100%">
             <EmailAddressController
               control={control}
               name="email"
@@ -101,7 +130,6 @@ const LoginForm = (props: Props) => {
               label={t.login.input.email.label}
               helperText={t.login.input.email.helperText}
               autoComplete="email"
-              autoFocus
               disabled={isSuccess}
             />
             <LoadingButton
