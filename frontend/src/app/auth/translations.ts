@@ -3,7 +3,7 @@ export default {
     text: {
       title: "Sign in to your account",
       description:
-        "Welcome to Leadspotr! Fill in your email and sign in! We‘ll send a magic link to your email shortly.",
+        "Welcome to Leadspotr! You can either sign in with your GitHub account or enter your email address to sign in.",
     },
     input: {
       email: {

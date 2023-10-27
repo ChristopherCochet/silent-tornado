@@ -19,6 +19,7 @@ import Typography from "@mui/material/Typography";
 import Link from "next/link";
 import EditQuizButton from "./EditQuizButton";
 import QuestionsList from "./QuestionsList";
+import t from "./translations";
 
 export type QuizSidebarItem = "" | "submissions" | "tiers";
 
@@ -69,7 +70,7 @@ const QuizSidebar = (props: QuizSidebarProps) => {
           </ListItemIcon>
           <ListItemText
             disableTypography
-            primary={<Typography variant="button">Home</Typography>}
+            primary={<Typography variant="button">{t.common.home}</Typography>}
           />
         </ListItemButton>
 
@@ -83,7 +84,7 @@ const QuizSidebar = (props: QuizSidebarProps) => {
           <ListItemIcon>
             <SubmissionIcon />
           </ListItemIcon>
-          <ListItemText primary="Submissions" />
+          <ListItemText primary={t.sidebar.submissions} />
         </ListItemButton>
         <ListItemButton
           selected={pathName === `${urlPrefix}/tiers`}
@@ -93,7 +94,7 @@ const QuizSidebar = (props: QuizSidebarProps) => {
           <ListItemIcon>
             <CategoryIcon />
           </ListItemIcon>
-          <ListItemText primary="Tiers" />
+          <ListItemText primary={t.sidebar.tiers} />
         </ListItemButton>
       </List>
       <Box sx={{ minHeight: 80, flexGrow: 1 }} />
@@ -107,16 +108,18 @@ const QuizSidebar = (props: QuizSidebarProps) => {
         }}
       >
         <Divider />
+
         <ListItemButton
           key="do-quiz"
           LinkComponent={Link}
           href={`/do/${quiz.slug}`}
-          target=""
+          target="_blank"
+          disabled={!(quiz.questions || []).length}
         >
           <ListItemIcon>
             <PsychologyAltIcon />
           </ListItemIcon>
-          <ListItemText primary="Do Quiz" />
+          <ListItemText primary={t.sidebar.doQuiz} />
         </ListItemButton>
       </Box>
     </>

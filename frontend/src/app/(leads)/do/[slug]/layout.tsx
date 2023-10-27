@@ -3,18 +3,18 @@ import { ReactNode } from "react";
 import LeadsLayout from "./LeadsLayout";
 
 interface LeadsPageLayoutProps {
-	children: ReactNode;
-	params: any;
+  children: ReactNode;
+  params: any;
 }
 
 const Layout = async (props: LeadsPageLayoutProps) => {
-	const { children, params } = props;
+  const { children, params } = props;
 
-	const { slug } = params;
+  const { slug } = params;
 
-	const quiz = await getQuizBySlug(slug);
+  const quiz = await getQuizBySlug(slug);
 
-	return <LeadsLayout quiz={quiz}>{children}</LeadsLayout>;
+  return <LeadsLayout quiz={quiz}>{children}</LeadsLayout>;
 };
 
 export default Layout;

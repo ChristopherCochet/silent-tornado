@@ -12,6 +12,7 @@ import ListItemSecondaryAction from "@mui/material/ListItemSecondaryAction";
 import ListItemText from "@mui/material/ListItemText";
 import { useMutation } from "@tanstack/react-query";
 import { useState, useTransition } from "react";
+import t from "./translations";
 
 type Props = {
   question: Question;
@@ -81,7 +82,7 @@ const QuestionsListItem = (props: Props) => {
           color={isSelected ? "primary" : "disabled"}
         />
       </ListItemIcon>
-      <ListItemText primary={`Question ${index + 1}`} />
+      <ListItemText primary={`${t.sidebar.question} ${index + 1}`} />
       <ListItemSecondaryAction>
         <IconButton
           sx={{

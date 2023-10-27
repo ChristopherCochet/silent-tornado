@@ -3,6 +3,7 @@ export default {
     title: "Quiz Home",
   },
   common: {
+    home: "Home",
     edit: "Edit",
     cancel: "Cancel",
     save: "Save",
@@ -30,6 +31,13 @@ export default {
       success: "Quiz updated successfully",
       error: "Something went wrong, please try again later",
     },
+  },
+  sidebar: {
+    editor: "Editor",
+    submissions: "Submissions",
+    tiers: "Tiers",
+    question: "Question",
+    doQuiz: "Do Quiz",
   },
   editQuizDialog: {
     title: "Edit Quiz",

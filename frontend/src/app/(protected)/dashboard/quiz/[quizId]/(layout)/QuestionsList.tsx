@@ -12,6 +12,7 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import { useState } from "react";
 import QuestionsListItem from "./QuestionsListItem";
+import t from "./translations";
 
 type Props = {
   questions: Question[];
@@ -46,7 +47,7 @@ const QuestionsList = (props: Props) => {
         <ListItemIcon>
           <BorderColorOutlinedIcon />
         </ListItemIcon>
-        <ListItemText primary="Editor" />
+        <ListItemText primary={t.sidebar.editor} />
         {!!questions.length ? open ? <ExpandLess /> : <ExpandMore /> : null}
       </ListItemButton>
       <Collapse in={open} timeout="auto" unmountOnExit>

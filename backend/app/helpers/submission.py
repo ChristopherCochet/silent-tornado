@@ -11,7 +11,9 @@ from ..helpers.generate_pdf import generate_pdf
 from ..utils.logger import logger
 
 
-def normalize_score(total_score: int, number_of_questions: int, max_answer_score: int) -> int:
+def normalize_score(
+    total_score: int, number_of_questions: int, max_answer_score: int
+) -> int:
     return math.floor((total_score / (number_of_questions * max_answer_score)) * 100)
 
 
@@ -70,7 +72,7 @@ def generate_tier_pdf(db: Session, submission: Submission) -> str:
     }
     tier_text = tier_text_map.get(submission.tier, db_quiz.high_score_text)
 
-    output = f"tier_{submission.id}.pdf"
+    output = f"Your Leadspotr Quiz Report.pdf"
 
     generate_pdf(html_string=tier_text, output=output, company_logo=db_company.logo_url)
     return output
