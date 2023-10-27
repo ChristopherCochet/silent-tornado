@@ -61,6 +61,9 @@ class Settings(BaseSettings):
     GOOGLE_STORAGE_BUCKET: str = None
     GOOGLE_CLOUD_PROJECT: str = None
     MAX_FILE_SIZE: int
+    # Github OAuth
+    GITHUB_CLIENT_ID: str = None
+    GITHUB_CLIENT_SECRET: str = None
 
     class Config:
         env_file = ".env"

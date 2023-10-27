@@ -25,7 +25,7 @@ from ..utils.router import APIRouter
 
 router = APIRouter()
 
-router.prefix = "/questionOption"
+router.prefix = "/question-option"
 
 
 @router.get("/{id}", response_model=QuestionOption)
@@ -87,7 +87,7 @@ def update(
     return db_question_option
 
 
-@router.put("/{id}/moveToPosition", response_model=QuestionOption)
+@router.put("/{id}/move-to-position", response_model=QuestionOption)
 def move_to(
     id: UUID,
     question_option_update_input: QuestionOptionPositionUpdate,

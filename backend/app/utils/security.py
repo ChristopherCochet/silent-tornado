@@ -1,9 +1,10 @@
 import uuid
 from datetime import datetime, timedelta
 
+from fastapi import Response
 from jose import jwt
 
-from ..config import settings
+from ..config import Environment, settings
 
 
 def generate_jwt(
@@ -56,4 +57,25 @@ def create_invite_token(data: dict) -> str:
 def decode_invite_token(token: str) -> dict:
     return decode_jwt(
         token, algorithm=settings.ALGORITHM, secret_key=settings.INVITE_TOKEN_SECRET_KEY
+    )
+
+
+def set_auth_cookie(response: Response, token: str) -> None:
+    response.set_cookie(
+        key=settings.AUTH_TOKEN_COOKIE_NAME,
+        value=token,
+        httponly=True,
+        domain=settings.DOMAIN,
+        secure=settings.ENVIRONMENT == Environment.PRODUCTION.value and True or False,
+        samesite=settings.ENVIRONMENT == Environment.PRODUCTION.value
+        and "None"
+        or None,
+        max_age=timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS).total_seconds(),
+    )
+
+
+def delete_auth_cookie(response: Response) -> None:
+    response.delete_cookie(
+        key=settings.AUTH_TOKEN_COOKIE_NAME,
+        domain=settings.DOMAIN,
     )

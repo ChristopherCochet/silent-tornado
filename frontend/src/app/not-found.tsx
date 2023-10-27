@@ -9,6 +9,8 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import t from "./translations";
 
+export const dynamic = "force-dynamic";
+
 export default function NotFound() {
   const router = useNavigation();
   return (

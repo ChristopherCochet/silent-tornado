@@ -1,3 +1,4 @@
+import requests
 from fastapi import Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
@@ -6,6 +7,43 @@ from ..db import database
 from ..db.crud.user import get_user_by_id
 from ..db.schemas.user import User
 from ..utils.security import decode_access_token
+
+# Github OAuth
+
+
+def get_github_access_token(code: str) -> str:
+    """This function retrieves the access token from Github"""
+    response = requests.post(
+        url="https://github.com/login/oauth/access_token",
+        data={
+            "client_id": settings.GITHUB_CLIENT_ID,
+            "client_secret": settings.GITHUB_CLIENT_SECRET,
+            "code": code,
+        },
+        headers={"Accept": "application/json"},
+        timeout=10,
+    )
+
+    response_json = response.json()
+    access_token = response_json["access_token"]
+
+    return access_token
+
+
+def get_github_user(access_token: str) -> dict:
+    """This function retrieves the user data from Github"""
+    response = requests.get(
+        url="https://api.github.com/user",
+        headers={
+            "Accept": "application/json",
+            "Authorization": f"Bearer {access_token}",
+        },
+        timeout=10,
+    )
+
+    github_user = response.json()
+
+    return github_user
 
 
 async def get_auth_token(request: Request) -> str:
@@ -26,5 +64,5 @@ async def get_current_user(
     id = payload.get("id")
     user = get_user_by_id(db=db, id=id)
     if not user:
-        raise HTTPException(status_code=401, detail="Unauthorized")
+        return None
     return user
