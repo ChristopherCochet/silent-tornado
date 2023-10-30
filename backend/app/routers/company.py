@@ -8,6 +8,7 @@ from ..db.schemas.company import Company, CompanyUpdate
 from ..db.schemas.image import Crop
 from ..db.schemas.user import User
 from ..dependencies.authentication import get_current_user
+from ..dependencies.authorization import PermissionChecker, PermissionEnum
 from ..helpers.file import delete_uploaded_file, upload_file
 from ..helpers.image import crop_image
 from ..utils.router import APIRouter
@@ -42,7 +43,13 @@ def get_company_by_user(
     return db_company
 
 
-@router.put("/", response_model=Company)
+@router.put(
+    "/",
+    response_model=Company,
+    dependencies=[
+        Depends(PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY]))
+    ],
+)
 def update(
     company: CompanyUpdate,
     db: Session = Depends(database.get_db),
@@ -57,7 +64,13 @@ def update(
     return db_company
 
 
-@router.post("/logo", response_model=Company)
+@router.post(
+    "/logo",
+    response_model=Company,
+    dependencies=[
+        Depends(PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY]))
+    ],
+)
 def upload_logo(
     crop: Crop = Body(...),
     logo: UploadFile = File(...),
@@ -88,7 +101,12 @@ def upload_logo(
     return db_company
 
 
-@router.delete("/logo")
+@router.delete(
+    "/logo",
+    dependencies=[
+        Depends(PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY]))
+    ],
+)
 def delete_logo(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
