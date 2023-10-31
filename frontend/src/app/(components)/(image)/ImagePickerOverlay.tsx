@@ -1,3 +1,5 @@
+"use client";
+
 import DeleteIcon from "@mui/icons-material/Delete";
 import Grid from "@mui/material/Grid";
 import IconButton from "@mui/material/IconButton";

@@ -1,47 +1,48 @@
+"use client";
 import { ChangeEvent } from "react";
 import {
-	Control,
-	Controller,
-	ControllerProps,
-	FieldPath,
-	FieldValues,
+  Control,
+  Controller,
+  ControllerProps,
+  FieldPath,
+  FieldValues,
 } from "react-hook-form";
 import { LabeledSwitch, LabeledSwitchProps } from "./LabeledSwitch";
 
 export type UnnamedLabeledSwitchProps = Pick<
-	LabeledSwitchProps,
-	Exclude<keyof LabeledSwitchProps, "name">
+  LabeledSwitchProps,
+  Exclude<keyof LabeledSwitchProps, "name">
 >;
 
 export type SwitchControllerProps<
-	TFieldValues extends FieldValues = FieldValues,
-	TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
 > = UnnamedLabeledSwitchProps & {
-	name: TName;
-	control: Control<TFieldValues>;
-	controllerProps?: Partial<ControllerProps<TFieldValues, TName>>;
+  name: TName;
+  control: Control<TFieldValues>;
+  controllerProps?: Partial<ControllerProps<TFieldValues, TName>>;
 };
 
 export function SwitchController<
-	TFieldValues extends FieldValues = FieldValues,
-	TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>
 >(props: SwitchControllerProps<TFieldValues, TName>) {
-	const { control, controllerProps, name, ...rest } = props;
+  const { control, controllerProps, name, ...rest } = props;
 
-	return (
-		<Controller
-			name={name as any}
-			control={control}
-			{...controllerProps}
-			render={({ field: { onChange, value } }) => (
-				<LabeledSwitch
-					checked={Boolean(value || false)}
-					onChange={(e: ChangeEvent<HTMLInputElement>) =>
-						onChange(e.target.checked as any)
-					}
-					{...rest}
-				/>
-			)}
-		/>
-	);
+  return (
+    <Controller
+      name={name as any}
+      control={control}
+      {...controllerProps}
+      render={({ field: { onChange, value } }) => (
+        <LabeledSwitch
+          checked={Boolean(value || false)}
+          onChange={(e: ChangeEvent<HTMLInputElement>) =>
+            onChange(e.target.checked as any)
+          }
+          {...rest}
+        />
+      )}
+    />
+  );
 }

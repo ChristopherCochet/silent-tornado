@@ -1,48 +1,48 @@
 "use client";
-import { PageHeading } from "@/app/(components)/PageHeading";
-import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
-import Link from "next/link";
 
-import DataTable from "@/app/(components)/(data-table)/DataTable";
+import { DataTableProps } from "@/app/(components)/(data-table)/DataTable";
 import { User } from "@/interfaces/User";
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
 import MailIcon from "@mui/icons-material/Mail";
+import Skeleton from "@mui/material/Skeleton";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { InviteCompanyUserDialog } from "./InviteCompanyUser";
-import t from "./translations";
+
+const DataTable = dynamic(
+  () =>
+    import("@/app/(components)/(data-table)/DataTable").then(
+      (mod) => mod.default
+    ),
+  {
+    loading: () => <Skeleton variant="rounded" height={500} />,
+  }
+) as React.FC<DataTableProps<User>>;
 
 type Props = {
   users: User[];
 };
 
-const CompanyUsers = (props: Props) => {
+const CompanyUsersTable = (props: Props) => {
   const { users } = props;
 
   const [inviteDialogOpen, setInviteDialogOpen] = useState(false);
 
   return (
-    <Stack spacing={1}>
-      <PageHeading
-        title={t.heading.title}
-        description={t.heading.description}
-      />
-      <Box>
-        <Button
-          startIcon={<ChevronLeft />}
-          color="inherit"
-          href="/"
-          LinkComponent={Link}
-        >
-          {t.common.home}
-        </Button>
-      </Box>
-
+    <Stack
+      spacing={1}
+      sx={{
+        pb: 4,
+      }}
+    >
       <DataTable
+        title="Company users"
         rows={users}
+        showToolbar
         columns={[
           {
             field: "name",
@@ -78,23 +78,31 @@ const CompanyUsers = (props: Props) => {
             },
           },
         ]}
+        footer={
+          <Box
+            sx={{
+              display: "flex",
+              width: "100%",
+              justifyContent: "flex-end",
+              py: 1,
+            }}
+          >
+            <Button
+              variant="contained"
+              startIcon={<MailIcon />}
+              onClick={() => setInviteDialogOpen(true)}
+            >
+              Invite new user
+            </Button>
+            <InviteCompanyUserDialog
+              open={inviteDialogOpen}
+              onClose={() => setInviteDialogOpen(false)}
+            />
+          </Box>
+        }
       />
-      <Box display="flex" justifyContent="flex-end">
-        <Button
-          variant="contained"
-          size="large"
-          startIcon={<MailIcon />}
-          onClick={() => setInviteDialogOpen(true)}
-        >
-          Invite new user
-        </Button>
-        <InviteCompanyUserDialog
-          open={inviteDialogOpen}
-          onClose={() => setInviteDialogOpen(false)}
-        />
-      </Box>
     </Stack>
   );
 };
 
-export default CompanyUsers;
+export default CompanyUsersTable;

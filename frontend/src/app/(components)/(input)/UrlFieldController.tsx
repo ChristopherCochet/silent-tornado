@@ -1,3 +1,5 @@
+"use client";
+
 import TextField, { type TextFieldProps } from "@mui/material/TextField";
 import merge from "lodash/merge";
 import {

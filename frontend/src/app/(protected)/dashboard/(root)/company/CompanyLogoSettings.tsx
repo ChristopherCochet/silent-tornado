@@ -1,5 +1,4 @@
 "use client";
-import { ImagePicker } from "@/app/(components)/(image)/ImagePicker";
 import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
@@ -12,6 +11,25 @@ import { useMutation } from "@tanstack/react-query";
 import { useTransition } from "react";
 import { useCompanyContext } from "./CompanyContext";
 import t from "./translations";
+
+import Skeleton from "@mui/material/Skeleton";
+import dynamic from "next/dynamic";
+
+const ImagePicker = dynamic(
+  () =>
+    import("@/app/(components)/(image)/ImagePicker").then(
+      (mod) => mod.ImagePicker
+    ),
+  {
+    loading: () => (
+      <Skeleton
+        variant="rounded"
+        height={config.image.sizes.logo.height}
+        width={config.image.sizes.logo.width}
+      />
+    ),
+  }
+);
 
 const CompanyLogoSettings = () => {
   const { company } = useCompanyContext();

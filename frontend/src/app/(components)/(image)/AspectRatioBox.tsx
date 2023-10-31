@@ -1,3 +1,5 @@
+"use client";
+
 import Box, { BoxProps } from "@mui/material/Box";
 import { useEffect, useRef, useState } from "react";
 

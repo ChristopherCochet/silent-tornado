@@ -9,6 +9,10 @@ export interface AcceptInviteInput {
   name: string;
 }
 
+export interface SendInviteInput {
+  email: string;
+}
+
 export const updateCompany = async (
   data: Partial<Company>
 ): Promise<Company> => {
@@ -53,12 +57,12 @@ export const deleteCompanyLogo = async (): Promise<Company> => {
   return (await response.data) as Company;
 };
 
-export const inviteUser = async (email: string): Promise<Company> => {
+export const inviteUser = async (data: SendInviteInput): Promise<Company> => {
   const response = await clientSideFetch({
     url: `/company/invite`,
     options: {
       data: JSON.stringify({
-        email,
+        ...data,
       }),
       method: "POST",
       withCredentials: true,

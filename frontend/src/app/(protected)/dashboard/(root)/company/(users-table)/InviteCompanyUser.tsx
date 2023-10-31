@@ -3,7 +3,7 @@
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
-import { inviteUser } from "@/services/company.client";
+import { SendInviteInput, inviteUser } from "@/services/company.client";
 import LoadingButton from "@mui/lab/LoadingButton";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
@@ -29,7 +29,7 @@ export function InviteCompanyUserDialog(props: InviteCompanyUserDialogProps) {
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
   const { mutate, isPending: isLoading } = useMutation({
-    mutationFn: async (data: { email: string }) => await inviteUser(data.email),
+    mutationFn: async (data: SendInviteInput) => await inviteUser(data),
     onSuccess: (quiz) => {
       onClose();
       //   showSuccessSnackbar(t.createQuizDialog.toast.success);
@@ -55,14 +55,12 @@ export function InviteCompanyUserDialog(props: InviteCompanyUserDialogProps) {
     handleSubmit,
     reset,
     formState: { isValid },
-  } = useForm<{
-    email: string;
-  }>({
+  } = useForm<Partial<SendInviteInput>>({
     defaultValues,
     mode: "onChange",
   });
 
-  const onSubmit = (input: { email: string }) => {
+  const onSubmit = (input: SendInviteInput) => {
     mutate(input);
   };
 
@@ -91,7 +89,6 @@ export function InviteCompanyUserDialog(props: InviteCompanyUserDialogProps) {
           <Stack spacing={1} mt={2}>
             <EmailAddressController
               name="email"
-              //   label={t.createQuizDialog.input.title.label}
               label={"Email"}
               variant="outlined"
               control={control}
