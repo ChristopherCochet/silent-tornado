@@ -13,7 +13,7 @@ import { useCompanyContext } from "./CompanyContext";
 import t from "./translations";
 
 const CompanyDetailsForm = () => {
-  const { company } = useCompanyContext();
+  const { company, readOnly } = useCompanyContext();
 
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
   const [_, startTransition] = useTransition();
@@ -52,12 +52,14 @@ const CompanyDetailsForm = () => {
         label={t.detailsForm.input.name.label}
         required
         helperText={t.detailsForm.input.name.helperText}
+        disabled={readOnly}
       />
       <UrlFieldController
         control={control}
         name="website"
         label={t.detailsForm.input.website.label}
         helperText={t.detailsForm.input.website.helperText}
+        disabled={readOnly}
       />
     </Stack>
   );

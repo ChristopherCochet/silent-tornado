@@ -4,6 +4,10 @@ import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 
 import { DataTableProps } from "@/app/(components)/(data-table)/DataTable";
+import {
+  Permission,
+  getPermission,
+} from "@/app/(utils)/(authorization)/Permission";
 import { User } from "@/interfaces/User";
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
@@ -25,10 +29,13 @@ const DataTable = dynamic(
 
 type Props = {
   users: User[];
+  me: User;
 };
 
 const CompanyUsersTable = (props: Props) => {
-  const { users } = props;
+  const { users, me } = props;
+
+  const hasPermission = getPermission(me, [Permission.inviteUser]);
 
   const [inviteDialogOpen, setInviteDialogOpen] = useState(false);
 
@@ -79,26 +86,28 @@ const CompanyUsersTable = (props: Props) => {
           },
         ]}
         footer={
-          <Box
-            sx={{
-              display: "flex",
-              width: "100%",
-              justifyContent: "flex-end",
-              py: 1,
-            }}
-          >
-            <Button
-              variant="contained"
-              startIcon={<MailIcon />}
-              onClick={() => setInviteDialogOpen(true)}
+          hasPermission ? (
+            <Box
+              sx={{
+                display: "flex",
+                width: "100%",
+                justifyContent: "flex-end",
+                py: 1,
+              }}
             >
-              Invite new user
-            </Button>
-            <InviteCompanyUserDialog
-              open={inviteDialogOpen}
-              onClose={() => setInviteDialogOpen(false)}
-            />
-          </Box>
+              <Button
+                variant="contained"
+                startIcon={<MailIcon />}
+                onClick={() => setInviteDialogOpen(true)}
+              >
+                Invite new user
+              </Button>
+              <InviteCompanyUserDialog
+                open={inviteDialogOpen}
+                onClose={() => setInviteDialogOpen(false)}
+              />
+            </Box>
+          ) : null
         }
       />
     </Stack>

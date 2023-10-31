@@ -20,8 +20,8 @@ export default async function CompanyHomepage() {
 
   return (
     <Stack spacing={2}>
-      <CompanySettings company={me.company} />
-      <CompanyUsersTable users={users || []} />
+      <CompanySettings me={me} />
+      <CompanyUsersTable users={users || []} me={me} />
     </Stack>
   );
 }

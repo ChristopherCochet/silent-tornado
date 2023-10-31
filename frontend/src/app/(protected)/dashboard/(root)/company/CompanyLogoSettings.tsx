@@ -12,8 +12,10 @@ import { useTransition } from "react";
 import { useCompanyContext } from "./CompanyContext";
 import t from "./translations";
 
+import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 
 const ImagePicker = dynamic(
   () =>
@@ -32,7 +34,7 @@ const ImagePicker = dynamic(
 );
 
 const CompanyLogoSettings = () => {
-  const { company } = useCompanyContext();
+  const { company, readOnly } = useCompanyContext();
 
   const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
 
@@ -71,32 +73,57 @@ const CompanyLogoSettings = () => {
   });
   return (
     <div>
-      <ImagePicker
-        imageUrl={company?.logoUrl}
-        onPickImage={async (image, crop) => {
-          const { unit, ...rest } = crop;
+      {readOnly ? (
+        company.logoUrl ? (
+          <Box
+            sx={{
+              ...config.image.sizes.logo,
+              position: "relative",
+              borderRadius: (theme) => `${theme.shape.borderRadius}px`,
+              overflow: "hidden",
+            }}
+          >
+            <Image
+              src={company?.logoUrl}
+              alt="Company logo"
+              fill
+              style={{
+                objectFit: "cover",
+              }}
+            />
+          </Box>
+        ) : null
+      ) : (
+        <>
+          <ImagePicker
+            imageUrl={company?.logoUrl}
+            onPickImage={async (image, crop) => {
+              const { unit, ...rest } = crop;
 
-          const formData = new FormData();
-          formData.append("crop", JSON.stringify(rest));
-          formData.append("logo", image, "image.png");
-          await uploadCompanyLogoMutate(formData);
-        }}
-        onDelete={async () => {
-          await deleteCompanyLogoMutate();
-        }}
-        aspectRatio={aspectRatio}
-        size={{
-          width,
-          height,
-        }}
-      />
-      <FormHelperText
-        sx={{
-          marginX: "14px",
-        }}
-      >
-        {t.logoSettings.input.helperText}
-      </FormHelperText>
+              const formData = new FormData();
+              formData.append("crop", JSON.stringify(rest));
+              formData.append("logo", image, "image.png");
+              await uploadCompanyLogoMutate(formData);
+            }}
+            onDelete={async () => {
+              await deleteCompanyLogoMutate();
+            }}
+            aspectRatio={aspectRatio}
+            size={{
+              width,
+              height,
+            }}
+            disabled={readOnly}
+          />
+          <FormHelperText
+            sx={{
+              marginX: "14px",
+            }}
+          >
+            {t.logoSettings.input.helperText}
+          </FormHelperText>
+        </>
+      )}
     </div>
   );
 };

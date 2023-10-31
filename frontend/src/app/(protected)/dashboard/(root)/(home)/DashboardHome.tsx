@@ -32,8 +32,7 @@ export const DashboardHome = (props: Props) => {
       <PageHeading
         title={t.heading.title}
         description={replacePlaceholders(t.heading.description, {
-          quizCount: quizzes.length.toString(),
-          quizCap: (quizzesCap + quizzes.length).toString(),
+          quizCap: quizzesCap.toString(),
         })}
       />
 

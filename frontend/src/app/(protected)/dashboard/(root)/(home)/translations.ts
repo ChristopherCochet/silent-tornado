@@ -11,7 +11,7 @@ export default {
   heading: {
     title: "Quizzes",
     description:
-      "The quizzes you have created are displayed here. You have created {quizCount} out of {quizCap} quizzes. If you exceed the limit, you will not be able to create more quizzes before you delete some.",
+      "The quizzes you have created are displayed here.  Your company can create up to {quizCap} more quizzes. If you exceed the limit, you will not be able to create more quizzes before you delete some.",
   },
   quizzesEmpty: {
     message: "Welcome to Leadspotr! Create your first quiz to get started.",

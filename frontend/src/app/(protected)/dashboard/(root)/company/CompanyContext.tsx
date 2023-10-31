@@ -4,6 +4,7 @@ import { createContext, useContext } from "react";
 
 type CompanyContextType = {
   company: Company;
+  readOnly?: boolean;
 };
 
 const CompanyContext = createContext<CompanyContextType | undefined>(undefined);
@@ -18,10 +19,11 @@ export const useCompanyContext = () => {
 
 export const CompanyProvider: React.FC<{
   company: Company;
+  readOnly?: boolean;
   children: React.ReactNode;
-}> = ({ company, children }) => {
+}> = ({ company, readOnly, children }) => {
   return (
-    <CompanyContext.Provider value={{ company }}>
+    <CompanyContext.Provider value={{ company, readOnly }}>
       {children}
     </CompanyContext.Provider>
   );

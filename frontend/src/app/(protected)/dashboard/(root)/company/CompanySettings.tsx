@@ -1,6 +1,9 @@
-"use client";
 import { PageHeading } from "@/app/(components)/PageHeading";
-import { Company } from "@/interfaces/Company";
+import {
+  Permission,
+  getPermission,
+} from "@/app/(utils)/(authorization)/Permission";
+import { User } from "@/interfaces/User";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -16,11 +19,15 @@ import CompanyLogoSettings from "./CompanyLogoSettings";
 import t from "./translations";
 
 type Props = {
-  company: Company;
+  me: User;
 };
 
 const CompanySettings = (props: Props) => {
-  const { company } = props;
+  const { me } = props;
+
+  const company = me?.company;
+
+  const hasPermission = getPermission(me, [Permission.updateCompany]);
 
   return (
     <Stack spacing={1}>
@@ -41,7 +48,7 @@ const CompanySettings = (props: Props) => {
       <Card>
         <CardHeader title={t.card.title} />
         <CardContent>
-          <CompanyProvider company={company}>
+          <CompanyProvider company={company} readOnly={!hasPermission}>
             <Stack spacing={2}>
               <CompanyDetailsForm />
               <CompanyCapContainer />
