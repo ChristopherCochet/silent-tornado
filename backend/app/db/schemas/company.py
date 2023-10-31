@@ -14,6 +14,7 @@ class CompanyBase(BaseModel):
     api_secret: str = None
     quizzes_cap: int = 5
     submissions_cap: int = 10
+    invite_code: str = None
 
 
 class CompanyCreate(BaseModel):
@@ -31,6 +32,7 @@ class CompanyUpdate(BaseModel):
     stripe_customer_id: str = None
     api_key: str = None
     api_secret: str = None
+    invite_code: str = None
 
     class Config:
         alias_generator = camelize

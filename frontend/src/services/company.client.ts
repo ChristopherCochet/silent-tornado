@@ -3,6 +3,12 @@
 import { Company } from "@/interfaces/Company";
 import clientSideFetch from "@/utils/clientSideFetch";
 
+export interface AcceptInviteInput {
+  inviteCode: string;
+  email: string;
+  name: string;
+}
+
 export const updateCompany = async (
   data: Partial<Company>
 ): Promise<Company> => {
@@ -45,4 +51,32 @@ export const deleteCompanyLogo = async (): Promise<Company> => {
     },
   });
   return (await response.data) as Company;
+};
+
+export const inviteUser = async (email: string): Promise<Company> => {
+  const response = await clientSideFetch({
+    url: `/company/invite`,
+    options: {
+      data: JSON.stringify({
+        email,
+      }),
+      method: "POST",
+      withCredentials: true,
+    },
+  });
+  return (await response.data) as Company;
+};
+
+export const acceptInvite = async (
+  data: AcceptInviteInput
+): Promise<Company> => {
+  const response = await clientSideFetch({
+    url: `/auth/accept-invite`,
+    options: {
+      data: JSON.stringify(data),
+      method: "POST",
+      withCredentials: true,
+    },
+  });
+  return await response.data;
 };

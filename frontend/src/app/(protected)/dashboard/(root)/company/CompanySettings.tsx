@@ -1,6 +1,5 @@
 "use client";
 import { PageHeading } from "@/app/(components)/PageHeading";
-import { useNavigation } from "@/hooks/navigation";
 import { Company } from "@/interfaces/Company";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import Box from "@mui/material/Box";
@@ -9,6 +8,7 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Stack from "@mui/material/Stack";
+import Link from "next/link";
 import CompanyCapContainer from "./CompanyCapContainer";
 import { CompanyProvider } from "./CompanyContext";
 import CompanyDetailsForm from "./CompanyDetailsForm";
@@ -22,8 +22,6 @@ type Props = {
 const CompanySettings = (props: Props) => {
   const { company } = props;
 
-  const router = useNavigation();
-
   return (
     <Stack spacing={1}>
       <PageHeading
@@ -34,7 +32,8 @@ const CompanySettings = (props: Props) => {
         <Button
           startIcon={<ChevronLeft />}
           color="inherit"
-          onClick={() => router.push("/dashboard")}
+          href="/"
+          LinkComponent={Link}
         >
           {t.common.home}
         </Button>

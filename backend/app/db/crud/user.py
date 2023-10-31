@@ -17,12 +17,18 @@ def get_all_users(db: Session, skip: int = 0, limit: int = 100) -> list[User]:
     )
 
 
+def get_users_by_company_id(db: Session, company_id: uuid.UUID) -> list[User]:
+    return db.query(models.User).filter(models.User.company_id == company_id).all()
+
+
 def get_user_by_id(db: Session, id: uuid.UUID) -> User:
     return db.query(models.User).filter(models.User.id == id).first()
 
 
 def create_user(db: Session, user: UserCreate) -> User:
-    db_user = models.User(email=user.email, name=user.name, company_id=user.company_id)
+    db_user = models.User(
+        email=user.email, name=user.name, company_id=user.company_id, active=user.active
+    )
     db.add(db_user)
     db.commit()
     db.refresh(db_user)

@@ -23,6 +23,8 @@ class User(Base):
     email = Column(String, unique=True, index=True)
     company_id = Column(UUID(as_uuid=True), ForeignKey("companies.id"))
     role = Column(pgEnum(RoleEnum, name="role"), default=RoleEnum.user)
+    hashed_password = Column(String, nullable=True)
+    active = Column(Boolean, default=True)
 
     company = relationship("Company", back_populates="users")
     quizzes = relationship("Quiz", back_populates="user", order_by="Quiz.created_at")
@@ -40,6 +42,7 @@ class Company(Base):
     api_secret = Column(String, nullable=True)
     quizzes_cap = Column(Integer, nullable=True, default=5)
     submissions_cap = Column(Integer, nullable=True, default=10)
+    invite_code = Column(String, nullable=True)
 
     users = relationship("User", back_populates="company")
 

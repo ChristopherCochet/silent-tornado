@@ -84,4 +84,46 @@ export default {
     },
     backToLogin: "Back to sign in",
   },
+  acceptInvite: {
+    text: {
+      title: "Sign up for an account",
+      description:
+        "Welcome to Leadspotr! You have been invited to a team. Fill in your details and signup! We‘ll send a magic link to your email for login.",
+    },
+    input: {
+      email: {
+        label: "Email address",
+        helperText: "Your email address",
+      },
+      fullName: {
+        label: "Full name",
+        helperText: "Please enter your full name",
+      },
+      token: {
+        label: "Invite code",
+        helperText: "Your invite code",
+      },
+    },
+    button: "Sign up",
+    toast: {
+      error: {
+        generic: "Something went wrong. Please try again later.",
+        accountAlreadyExists:
+          "An account already exists with this email. Please sign in!",
+      },
+    },
+    accountAlreadyExists: {
+      text: "Already have an account?",
+      link: "Sign in",
+    },
+    success: {
+      title: "Success!",
+      description:
+        "We've sent you a magic link to your email. Please check your inbox and follow the instructions to sign in.",
+      noEmailReceived: {
+        title: "Didn't receive an email?",
+        link: "Back to sign in",
+      },
+    },
+  },
 } as const;

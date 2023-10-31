@@ -12,6 +12,7 @@ from .quiz import Quiz
 class UserBase(BaseModel):
     email: str
     name: str
+    active: bool = False
 
 
 class UserCreate(UserBase):
@@ -25,6 +26,15 @@ class UserCreate(UserBase):
 class UserUpdate(BaseModel):
     name: str
     email: str = None
+    active: bool = None
+
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
+
+
+class UserInviteInput(BaseModel):
+    email: str
 
     class Config:
         alias_generator = camelize

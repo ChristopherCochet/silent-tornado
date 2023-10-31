@@ -45,7 +45,6 @@ const SignupForm = () => {
     },
   });
 
-  t;
   const {
     control,
     handleSubmit,
@@ -64,7 +63,6 @@ const SignupForm = () => {
   };
   return (
     <>
-      {" "}
       {isSuccess ? (
         <SignUpFormSuccess />
       ) : (

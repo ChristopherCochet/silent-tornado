@@ -1,15 +1,15 @@
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, Response
+from fastapi import Body, Depends, HTTPException, Response
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..db import database
-from ..db.crud.company import create_company
-from ..db.crud.user import create_user, get_user_by_email
+from ..db.crud.company import create_company, get_company_by_user_id
+from ..db.crud.user import create_user, get_user_by_email, update_user
 from ..db.schemas.company import CompanyCreate
-from ..db.schemas.user import User, UserCreate, UserRegister
+from ..db.schemas.user import User, UserCreate, UserRegister, UserUpdate
 from ..dependencies.authentication import (
     get_current_user,
     get_github_access_token,
@@ -207,3 +207,57 @@ def logout(
     delete_auth_cookie(response=response)
 
     return {"status": 200, "message": "User logged out"}
+
+
+# Accept invite
+@router.post(
+    "/accept-invite",
+)
+def accept_invite(
+    response: Response,
+    inviteCode: str = Body(...),
+    email: str = Body(...),
+    name: str = Body(...),
+    db: Session = Depends(database.get_db),
+):
+    db_user = get_user_by_email(db, email=email)
+
+    if db_user is None:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    if db_user.active:
+        raise HTTPException(status_code=400, detail="User already active")
+
+    db_company = get_company_by_user_id(db, user_id=db_user.id)
+    if db_company is None:
+        raise HTTPException(status_code=404, detail="Company not found")
+
+    if db_company.invite_code != inviteCode:
+        raise HTTPException(status_code=400, detail="Invalid invite code")
+
+    update_data = {"name": name, "active": True}
+
+    db_user = update_user(db, id=db_user.id, user=UserUpdate(**update_data))
+
+    token_info = {
+        "id": db_user.id,
+    }
+
+    token = create_invite_token(token_info)
+
+    data = {
+        "name": db_user.name,
+        "verificationUrl": f"{settings.FRONTEND_URL}/auth/verify-login/{token}",
+    }
+
+    try:
+        email_client.send_mail(
+            recipients=[email],
+            subject=f"Thanks for logging in, {db_user.name}!",
+            data=data,
+            template_id=settings.SENDGRID_LOGIN_TEMPLATE_ID,
+        )
+    except:
+        raise HTTPException(status_code=500, detail="Something went wrong")
+
+    return {"message": "User accepted invite", "status": 200}

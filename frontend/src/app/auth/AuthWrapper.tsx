@@ -3,7 +3,7 @@ import Paper from "@mui/material/Paper";
 import { PropsWithChildren } from "react";
 
 interface Props extends PropsWithChildren {
-  pathname: "signup" | "login" | "verify-login";
+  pathname: "signup" | "login" | "accept-invite";
 }
 
 export default function AuthWrapper(props: Props) {

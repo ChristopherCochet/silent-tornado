@@ -1,10 +1,11 @@
 from uuid import UUID
 
-from fastapi import Depends, HTTPException
+from fastapi import Body, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from ..db import database
-from ..db.crud.user import get_user_by_id, update_user
+from ..db.crud.company import get_company_by_user_id
+from ..db.crud.user import get_user_by_email, get_user_by_id, update_user
 from ..db.schemas.user import User, UserUpdate
 from ..dependencies.authentication import get_current_user
 from ..utils.router import APIRouter

@@ -1,17 +1,28 @@
+from urllib.parse import quote
+
 from fastapi import Body, Depends, File, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
+from ..config import settings
 from ..db import database
 from ..db.crud.company import get_company_by_user_id, update_company
 from ..db.crud.submission import get_all_submissions_this_month_count
+from ..db.crud.user import (
+    create_user,
+    get_user_by_email,
+    get_users_by_company_id,
+    update_user,
+)
+from ..db.models import RoleEnum
 from ..db.schemas.company import Company, CompanyUpdate
 from ..db.schemas.image import Crop
-from ..db.schemas.user import User
+from ..db.schemas.user import User, UserCreate, UserInviteInput, UserUpdate
 from ..dependencies.authentication import get_current_user
 from ..dependencies.authorization import PermissionChecker, PermissionEnum
 from ..helpers.file import delete_uploaded_file, upload_file
 from ..helpers.image import crop_image
 from ..utils.router import APIRouter
+from ..utils.string import random_string
 
 router = APIRouter()
 
@@ -41,6 +52,25 @@ def get_company_by_user(
         db_company.submissions_cap = 0
 
     return db_company
+
+
+@router.get(
+    "/users",
+    response_model=list[User],
+)
+def get_users_by_company(
+    db: Session = Depends(database.get_db),
+    current_user: User = Depends(get_current_user),
+) -> list[User]:
+    if current_user is None:
+        return None
+
+    db_company = get_company_by_user_id(db, user_id=current_user.id)
+    if db_company is None:
+        raise HTTPException(status_code=404, detail="Company not found")
+
+    db_users = get_users_by_company_id(db=db, company_id=db_company.id)
+    return db_users
 
 
 @router.put(
@@ -125,3 +155,43 @@ def delete_logo(
     )
 
     return db_company
+
+
+@router.post(
+    "/invite",
+    dependencies=[
+        Depends(PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY]))
+    ],
+)
+def invite_user(
+    input: UserInviteInput,
+    db: Session = Depends(database.get_db),
+    current_user: User = Depends(get_current_user),
+):
+    db_company = get_company_by_user_id(db, user_id=current_user.id)
+    if db_company is None:
+        raise HTTPException(status_code=404, detail="Company not found")
+
+    email = input.email
+
+    invited_user = get_user_by_email(db, email=email)
+
+    if invited_user is not None:
+        raise HTTPException(status_code=400, detail="User already exists")
+
+    if db_company.invite_code is None:
+        invite_code = random_string(length=8)
+
+        update_company_input = CompanyUpdate(invite_code=invite_code)
+        update_company(db=db, user_id=current_user.id, company=update_company_input)
+
+    create_invited_user = UserCreate(
+        email=email, company_id=db_company.id, name="", active=False, role=RoleEnum.user
+    )
+
+    # Create user
+    invited_user = create_user(db=db, user=create_invited_user)
+
+    invite_url = f"{settings.FRONTEND_URL}/auth/accept-invite?inviteCode={db_company.invite_code}&email={quote(email)}"
+
+    return {"message": f"Invite sent to user {invite_url}", "status": 200}
