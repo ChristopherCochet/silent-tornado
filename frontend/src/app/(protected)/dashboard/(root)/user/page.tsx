@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import UserSettings from "./UserSettings";
 import t from "./translations";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: t.metadata.title,
 };

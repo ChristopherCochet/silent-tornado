@@ -7,6 +7,8 @@ import CompanyUsersTable from "./(users-table)/CompanyUsersTable";
 import CompanySettings from "./CompanySettings";
 import t from "./translations";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: t.metadata.title,
 };

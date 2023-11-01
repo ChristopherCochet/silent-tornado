@@ -17,10 +17,8 @@ export const login = async (data: LoginInput): Promise<any> => {
     url: `/auth/passwordless/request-login?email=${encodeURIComponent(
       data.email
     )}`,
-    options: {
-      method: "POST",
-      withCredentials: true,
-    },
+    method: "POST",
+    withCredentials: true,
   });
   return response.data;
 };
@@ -28,10 +26,8 @@ export const login = async (data: LoginInput): Promise<any> => {
 export const logout = async (): Promise<any> => {
   const response = await clientSideFetch({
     url: `/auth/logout`,
-    options: {
-      method: "GET",
-      withCredentials: true,
-    },
+    method: "GET",
+    withCredentials: true,
   });
   return response.data;
 };
@@ -39,10 +35,8 @@ export const logout = async (): Promise<any> => {
 export const register = async (data: RegisterInput): Promise<any> => {
   const response = await clientSideFetch({
     url: `/auth/register`,
-    options: {
-      method: "POST",
-      data: JSON.stringify(data),
-    },
+    method: "POST",
+    data: JSON.stringify(data),
   });
   return response.data;
 };
@@ -50,10 +44,8 @@ export const register = async (data: RegisterInput): Promise<any> => {
 export const verifyLogin = async (token: string): Promise<any> => {
   const response = await clientSideFetch({
     url: `/auth/passwordless/verify-login?token=${token}`,
-    options: {
-      method: "GET",
-      withCredentials: true,
-    },
+    method: "GET",
+    withCredentials: true,
   });
 
   return response.data;
@@ -64,10 +56,8 @@ export const githubLogin = async (): Promise<{
 }> => {
   const response = await clientSideFetch({
     url: "/auth/github/request-login",
-    options: {
-      method: "GET",
-      withCredentials: true,
-    },
+    method: "GET",
+    withCredentials: true,
   });
 
   return response.data;

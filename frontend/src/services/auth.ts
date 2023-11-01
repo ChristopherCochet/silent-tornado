@@ -6,7 +6,6 @@ export const getMe = cache(async (): Promise<User | undefined> => {
   try {
     const response = await serverSideFetch({
       url: "/me",
-      isProtected: true,
     });
     const user = (await response.data) as User;
     return user;

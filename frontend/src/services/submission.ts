@@ -7,7 +7,6 @@ export const getSubmissionsByQuizId = cache(
     try {
       const response = await serverSideFetch({
         url: `/submission?quizId=${quizId}`,
-        isProtected: true,
       });
 
       const submissions = (await response.data) as Submission[];
@@ -24,7 +23,6 @@ export const getSubmissionById = cache(
     try {
       const response = await serverSideFetch({
         url: `/submission/${submissionId}`,
-        isProtected: true,
       });
       const submission = (await response.data) as Submission;
       return submission;

@@ -11,11 +11,9 @@ export interface UpdateQuizInput extends Partial<CreateQuizInput> {}
 export const createQuiz = async (input: CreateQuizInput): Promise<Quiz> => {
   const response = await clientSideFetch({
     url: `/quiz`,
-    options: {
-      method: "POST",
-      withCredentials: true,
-      data: JSON.stringify(input),
-    },
+    method: "POST",
+    withCredentials: true,
+    data: JSON.stringify(input),
   });
 
   return (await response.data) as Quiz;
@@ -27,11 +25,9 @@ export const updateQuiz = async (
 ): Promise<Quiz> => {
   const response = await clientSideFetch({
     url: `/quiz/${quizId}`,
-    options: {
-      method: "PUT",
-      withCredentials: true,
-      data: JSON.stringify(data),
-    },
+    method: "PUT",
+    withCredentials: true,
+    data: JSON.stringify(data),
   });
 
   return (await response.data) as Quiz;
@@ -40,10 +36,8 @@ export const updateQuiz = async (
 export const deleteQuiz = async (quizId: string): Promise<any> => {
   const response = await clientSideFetch({
     url: `/quiz/${quizId}`,
-    options: {
-      method: "DELETE",
-      withCredentials: true,
-    },
+    method: "DELETE",
+    withCredentials: true,
   });
   return response.data;
 };
@@ -54,14 +48,12 @@ export const uploadQuizBackground = async (
 ): Promise<Quiz> => {
   const response = await clientSideFetch({
     url: `/quiz/${quizId}/background-image`,
-    options: {
-      data: formData,
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-      method: "POST",
-      withCredentials: true,
+    data: formData,
+    headers: {
+      "Content-Type": "multipart/form-data",
     },
+    method: "POST",
+    withCredentials: true,
   });
   return (await response.data) as Quiz;
 };
@@ -69,10 +61,8 @@ export const uploadQuizBackground = async (
 export const deleteQuizBackground = async (quizId: string): Promise<Quiz> => {
   const response = await clientSideFetch({
     url: `/quiz/${quizId}/background-image`,
-    options: {
-      method: "DELETE",
-      withCredentials: true,
-    },
+    method: "DELETE",
+    withCredentials: true,
   });
   return (await response.data) as Quiz;
 };

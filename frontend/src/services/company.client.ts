@@ -18,13 +18,11 @@ export const updateCompany = async (
 ): Promise<Company> => {
   const response = await clientSideFetch({
     url: `/company`,
-    options: {
-      data: JSON.stringify({
-        ...data,
-      }),
-      method: "PUT",
-      withCredentials: true,
-    },
+    data: JSON.stringify({
+      ...data,
+    }),
+    method: "PUT",
+    withCredentials: true,
   });
   return (await response.data) as Company;
 };
@@ -34,13 +32,11 @@ export const uploadCompanyLogo = async (
 ): Promise<Company> => {
   const response = await clientSideFetch({
     url: `/company/logo`,
-    options: {
-      data: formData,
-      method: "POST",
-      withCredentials: true,
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
+    data: formData,
+    method: "POST",
+    withCredentials: true,
+    headers: {
+      "Content-Type": "multipart/form-data",
     },
   });
   return (await response.data) as Company;
@@ -49,10 +45,8 @@ export const uploadCompanyLogo = async (
 export const deleteCompanyLogo = async (): Promise<Company> => {
   const response = await clientSideFetch({
     url: `/company/logo`,
-    options: {
-      method: "DELETE",
-      withCredentials: true,
-    },
+    method: "DELETE",
+    withCredentials: true,
   });
   return (await response.data) as Company;
 };
@@ -60,13 +54,11 @@ export const deleteCompanyLogo = async (): Promise<Company> => {
 export const inviteUser = async (data: SendInviteInput): Promise<Company> => {
   const response = await clientSideFetch({
     url: `/company/invite`,
-    options: {
-      data: JSON.stringify({
-        ...data,
-      }),
-      method: "POST",
-      withCredentials: true,
-    },
+    data: JSON.stringify({
+      ...data,
+    }),
+    method: "POST",
+    withCredentials: true,
   });
   return (await response.data) as Company;
 };
@@ -76,11 +68,9 @@ export const acceptInvite = async (
 ): Promise<Company> => {
   const response = await clientSideFetch({
     url: `/auth/accept-invite`,
-    options: {
-      data: JSON.stringify(data),
-      method: "POST",
-      withCredentials: true,
-    },
+    data: JSON.stringify(data),
+    method: "POST",
+    withCredentials: true,
   });
   return await response.data;
 };

@@ -10,11 +10,9 @@ export const addQuestion = async (
 ): Promise<Question> => {
   const response = await clientSideFetch({
     url: `/question`,
-    options: {
-      method: "POST",
-      data: JSON.stringify(data),
-      withCredentials: true,
-    },
+    method: "POST",
+    data: JSON.stringify(data),
+    withCredentials: true,
   });
   const question = (await response.data) as Question;
   return question;
@@ -26,11 +24,9 @@ export const updateQuestion = async (
 ): Promise<Question> => {
   const response = await clientSideFetch({
     url: `/question/${questionId}`,
-    options: {
-      method: "PUT",
-      data: JSON.stringify(data),
-      withCredentials: true,
-    },
+    method: "PUT",
+    data: JSON.stringify(data),
+    withCredentials: true,
   });
   const question = (await response.data) as Question;
   return question;
@@ -39,10 +35,8 @@ export const updateQuestion = async (
 export const deleteQuestion = async (questionId: string): Promise<Question> => {
   const response = await clientSideFetch({
     url: `/question/${questionId}`,
-    options: {
-      method: "DELETE",
-      withCredentials: true,
-    },
+    method: "DELETE",
+    withCredentials: true,
   });
   const question = (await response.data) as Question;
   return question;

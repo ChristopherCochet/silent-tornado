@@ -7,7 +7,6 @@ export const getUsersByCompany = cache(
     try {
       const response = await serverSideFetch({
         url: `/company/users`,
-        isProtected: true,
       });
       const users = (await response.data) as User[];
       return users;

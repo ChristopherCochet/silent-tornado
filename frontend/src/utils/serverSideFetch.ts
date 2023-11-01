@@ -1,35 +1,25 @@
-import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
+import axios from "axios";
 import { cookies } from "next/headers";
 
-const serverSideFetch = async ({
-  url,
-  options,
-  isProtected,
-}: {
-  url: string;
-  options?: Partial<AxiosRequestConfig>;
-  isProtected?: boolean;
-}): Promise<AxiosResponse> => {
-  const auth_token = cookies().get("auth_token") || { name: "", value: "" };
+const serverSideFetch = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE,
+  headers: {
+    "Content-Type": "application/json",
+  },
+  withCredentials: true,
+});
 
-  if (!process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE)
-    throw new Error(
-      "Verify you have all your environment variables set up correctly. "
-    );
-
-  return axios.get(process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE + url, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(isProtected && {
-        Cookie: `${auth_token.name}=${auth_token.value}`,
-      }),
-      ...options?.headers,
-    },
-    ...(isProtected && {
-      withCredentials: true,
-    }),
-  });
-};
+serverSideFetch.interceptors.request.use(
+  async (config) => {
+    const token = cookies().get("auth_token");
+    if (token) {
+      config.headers["Cookie"] = `${token.name}=${token.value}`;
+    }
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
 
 export default serverSideFetch;

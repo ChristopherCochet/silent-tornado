@@ -7,7 +7,6 @@ export const getQuizById = cache(
     try {
       const response = await serverSideFetch({
         url: `/quiz/${quizId}`,
-        isProtected: true,
       });
       const quiz = (await response.data) as Quiz;
       return quiz;
@@ -33,7 +32,6 @@ export const getAllQuizzes = cache(async (): Promise<Quiz[]> => {
   try {
     const response = await serverSideFetch({
       url: "/quiz",
-      isProtected: true,
     });
     const quizzes = (await response.data) as Quiz[];
     return quizzes || [];
