@@ -17,6 +17,7 @@ class UserBase(BaseModel):
 
 class UserCreate(UserBase):
     company_id: UUID
+    hashed_password: str = None
 
     class Config:
         alias_generator = camelize
@@ -27,6 +28,15 @@ class UserUpdate(BaseModel):
     name: str
     email: str = None
     active: bool = None
+
+    class Config:
+        alias_generator = camelize
+        allow_population_by_field_name = True
+
+
+class UserLogin(BaseModel):
+    email: str
+    password: str
 
     class Config:
         alias_generator = camelize

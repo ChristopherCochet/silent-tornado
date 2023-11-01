@@ -29,6 +29,19 @@ backend_url = env_configs[environment]["backend_url"]
 frontend_url = env_configs[environment]["frontend_url"]
 
 
+class AuthProviders(Enum):
+    GITHUB = "github"
+    PASSWORDLESS = "passwordless"
+    WITH_USERNAME_PASSWORD = "with_username_password"
+
+
+auth_providers = {
+    AuthProviders.GITHUB.value,
+    AuthProviders.PASSWORDLESS.value,
+    AuthProviders.WITH_USERNAME_PASSWORD.value,
+}
+
+
 class Settings(BaseSettings):
     # General
     ENVIRONMENT: str = environment
@@ -38,6 +51,7 @@ class Settings(BaseSettings):
     DOCS_URL: str = "/docs"
     REDOC_URL: str = "/redoc"
     # Auth
+    AUTH_PROVIDERS: set = auth_providers
     AUTH_TOKEN_COOKIE_NAME: str
     ALGORITHM: str
     ACCESS_TOKEN_SECRET_KEY: str
