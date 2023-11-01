@@ -7,20 +7,16 @@ from ..config import settings
 from ..db import database
 from ..db.crud.company import get_company_by_user_id, update_company
 from ..db.crud.submission import get_all_submissions_this_month_count
-from ..db.crud.user import (
-    create_user,
-    get_user_by_email,
-    get_users_by_company_id,
-    update_user,
-)
+from ..db.crud.user import create_user, get_user_by_email, get_users_by_company_id
 from ..db.models import RoleEnum
 from ..db.schemas.company import Company, CompanyUpdate
 from ..db.schemas.image import Crop
-from ..db.schemas.user import User, UserCreate, UserInviteInput, UserUpdate
+from ..db.schemas.user import User, UserCreate, UserInviteInput
 from ..dependencies.authentication import get_current_user
 from ..dependencies.authorization import PermissionChecker, PermissionEnum
 from ..helpers.file import delete_uploaded_file, upload_file
 from ..helpers.image import crop_image
+from ..utils.email import email_client
 from ..utils.router import APIRouter
 from ..utils.string import random_string
 
@@ -194,4 +190,20 @@ def invite_user(
 
     invite_url = f"{settings.FRONTEND_URL}/auth/accept-invite?inviteCode={db_company.invite_code}&email={quote(email)}"
 
-    return {"message": f"Invite sent to user {invite_url}", "status": 200}
+    print(invite_url)
+
+    # data = {
+    #     "invite_url": invite_url,
+    # }
+
+    # try:
+    #     email_client.send_mail(
+    #         recipients=[email],
+    #         subject=f"Invite to join {db_company.name} on Leadspotr",
+    #         data=data,
+    #         template_id=settings.SENDGRID_INVITE_TEMPLATE_ID,
+    #     )
+    # except:
+    #     raise HTTPException(status_code=500, detail="Something went wrong")
+
+    return {"message": "Invite sent to user", "status": 200}

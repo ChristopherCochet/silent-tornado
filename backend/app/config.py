@@ -49,6 +49,7 @@ class Settings(BaseSettings):
     NO_REPLY_EMAIL: str
     SENDGRID_SIGNUP_TEMPLATE_ID: str = None
     SENDGRID_LOGIN_TEMPLATE_ID: str = None
+    SENDGRID_INVITE_TEMPLATE_ID: str = None
     SENDGRID_TIER_PDF_TEMPLATE_ID: str = None
     # Database
     DB_USER: str

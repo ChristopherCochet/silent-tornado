@@ -1,24 +1,37 @@
-# version: "3.9"
+version: "3.9"
 
-# services:
-#   backend:
-#     container_name: backend
-#     platform: linux/amd64
-#     build:
-#       context: ./backend
-#     volumes:
-#       - ./backend:/app
-#     ports:
-#       - 8000:8000
+services:
+  backend:
+    container_name: backend
+    platform: linux/amd64
+    hostname: api.leadspotr.local
+    domainname: leadspotr.local
+    build:
+      context: ./backend
+    volumes:
+      - ./backend:/app
+    ports:
+      - 8000:8000
+    command:
+      [
+        "poetry",
+        "run",
+        "uvicorn",
+        "main:app",
+        "--log-level",
+        "info",
+        "--host",
+        "api.leadspotr.local",
+        "--port",
+        "8000",
+      ]
 
-#   frontend:
-#     container_name: frontend
-#     platform: linux/amd64
-#     build:
-#       context: ./frontend
-#     volumes:
-#       - ./frontend:/app
-#     ports:
-#       - 3000:3000
-#     depends_on:
-#       - backend
+  frontend:
+    container_name: frontend
+    platform: linux/amd64
+    hostname: app.leadspotr.local
+    domainname: leadspotr.local
+    build:
+      context: ./frontend
+    ports:
+      - 3000:3000
