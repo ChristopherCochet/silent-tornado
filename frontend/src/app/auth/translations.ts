@@ -1,9 +1,9 @@
 export default {
   login: {
     text: {
-      title: "Sign in to your account",
+      title: "Log in to your account",
       description:
-        "Welcome to Leadspotr! You can either sign in with your GitHub account or enter your email address to sign in.",
+        "Welcome to Leadspotr! You can either log in with your GitHub account or enter your email address to log in.",
     },
     input: {
       email: {
@@ -15,7 +15,7 @@ export default {
         helperText: "Please enter your password",
       },
     },
-    button: "Sign in",
+    button: "Log in",
     toast: {
       error: {
         generic: "Something went wrong. Please try again later.",
@@ -31,10 +31,10 @@ export default {
     success: {
       title: "Success!",
       description:
-        "We've sent you a magic link to your email. Please check your inbox and follow the instructions to sign in.",
+        "We've sent you a magic link to your email. Please check your inbox and follow the instructions to log in.",
       noEmailReceived: {
         title: "Didn't receive an email?",
-        link: "Back to sign in",
+        link: "Back to log in",
       },
     },
   },
@@ -66,20 +66,20 @@ export default {
       error: {
         generic: "Something went wrong. Please try again later.",
         accountAlreadyExists:
-          "An account already exists with this email. Please sign in!",
+          "An account already exists with this email. Please log in!",
       },
     },
     accountAlreadyExists: {
       text: "Already have an account?",
-      link: "Sign in",
+      link: "Log in",
     },
     success: {
       title: "Success!",
       description:
-        "We've sent you a magic link to your email. Please check your inbox and follow the instructions to sign in.",
+        "We've sent you a magic link to your email. Please check your inbox and follow the instructions to log in.",
       noEmailReceived: {
         title: "Didn't receive an email?",
-        link: "Back to sign in",
+        link: "Back to log in",
       },
     },
   },
@@ -90,7 +90,7 @@ export default {
       generic: "Something went wrong. Please try again later.",
       invalidToken: "Invalid token! Please try logging in again.",
     },
-    backToLogin: "Back to sign in",
+    backToLogin: "Back to log in",
   },
   acceptInvite: {
     text: {
@@ -117,20 +117,20 @@ export default {
       error: {
         generic: "Something went wrong. Please try again later.",
         accountAlreadyExists:
-          "An account already exists with this email. Please sign in!",
+          "An account already exists with this email. Please log in!",
       },
     },
     accountAlreadyExists: {
       text: "Already have an account?",
-      link: "Sign in",
+      link: "Log in",
     },
     success: {
       title: "Success!",
       description:
-        "We've sent you a magic link to your email. Please check your inbox and follow the instructions to sign in.",
+        "We've sent you a magic link to your email. Please check your inbox and follow the instructions to log in.",
       noEmailReceived: {
         title: "Didn't receive an email?",
-        link: "Back to sign in",
+        link: "Back to log in",
       },
     },
   },

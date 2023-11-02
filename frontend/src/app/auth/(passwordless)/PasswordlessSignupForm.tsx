@@ -13,17 +13,27 @@ import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";
 import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
-import { useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useCallback } from "react";
 import { useForm } from "react-hook-form";
 import t from "../translations";
-import PasswordlessSignupFormSuccess from "./PasswordlessSignupFormSuccess";
 
 const PasswordlessSignupForm = () => {
   const router = useNavigation();
-
-  const [isSuccess, setIsSuccess] = useState(false);
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
 
   const { showErrorToast } = useToast();
+
+  const createQueryString = useCallback(
+    (name: string, value: string) => {
+      const params = new URLSearchParams(searchParams);
+      params.set(name, value);
+
+      return params.toString();
+    },
+    [searchParams]
+  );
 
   const { mutate, isPending: isLoading } = useMutation<
     void,
@@ -34,7 +44,7 @@ const PasswordlessSignupForm = () => {
       await passwordlessRegister(data);
     },
     onSuccess: () => {
-      setIsSuccess(true);
+      router.push(pathname + "?" + createQueryString("success", "true"));
     },
     onError: (error, variables) => {
       if (error.response?.status === 409) {
@@ -63,10 +73,6 @@ const PasswordlessSignupForm = () => {
     mutate(data);
   };
 
-  if (isSuccess) {
-    return <PasswordlessSignupFormSuccess />;
-  }
-
   return (
     <Box
       component="form"
@@ -86,7 +92,6 @@ const PasswordlessSignupForm = () => {
           placeholder="name@example.com"
           autoComplete="email"
           type="email"
-          disabled={isSuccess}
           helperText={t.signup.input.email.helperText}
         />
         <TextFieldController
@@ -97,7 +102,6 @@ const PasswordlessSignupForm = () => {
           id="name"
           label={t.signup.input.fullName.label}
           placeholder="John Doe"
-          disabled={isSuccess}
           helperText={t.signup.input.fullName.helperText}
         />
         <TextFieldController
@@ -108,7 +112,6 @@ const PasswordlessSignupForm = () => {
           id="companyName"
           label={t.signup.input.companyName.label}
           placeholder="Acme Inc."
-          disabled={isSuccess}
           helperText={t.signup.input.companyName.helperText}
         />
       </Stack>
@@ -119,7 +122,7 @@ const PasswordlessSignupForm = () => {
         variant="contained"
         loading={isLoading}
         sx={{ mt: 1, mb: 2 }}
-        disabled={isSuccess || !isValid}
+        disabled={!isValid}
       >
         {t.signup.button}
       </LoadingButton>

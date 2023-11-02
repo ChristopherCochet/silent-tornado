@@ -5,7 +5,6 @@ import { useNavigation } from "@/hooks/navigation";
 import { passwordlessVerifyLogin } from "@/services/auth.client";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
-import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
@@ -46,35 +45,32 @@ const PasswordlessVerifyLogin = (props: Props) => {
 
   return (
     <Box display="flex" justifyContent="center">
-      <Grid container direction="column" spacing={4} alignItems="center">
-        {isMutating && (
-          <Grid
-            item
+      {isMutating && (
+        <Box
+          sx={{
+            textAlign: "center",
+          }}
+        >
+          <Typography
+            variant="h6"
             sx={{
-              textAlign: "center",
+              marginBottom: 2,
             }}
           >
-            <Typography
-              variant="h6"
-              sx={{
-                marginBottom: 2,
-              }}
-            >
-              {isSuccess ? t.verifyLogin.success : t.verifyLogin.loading}
-            </Typography>
-            <CircularProgress size={48} />
-          </Grid>
-        )}
-        {isError && (
-          <VerifyLoginError
-            error={
-              error.response?.status === 401
-                ? t.verifyLogin.error.invalidToken
-                : t.verifyLogin.error.generic
-            }
-          />
-        )}
-      </Grid>
+            {isSuccess ? t.verifyLogin.success : t.verifyLogin.loading}
+          </Typography>
+          <CircularProgress size={48} />
+        </Box>
+      )}
+      {isError && (
+        <VerifyLoginError
+          error={
+            error.response?.status === 401
+              ? t.verifyLogin.error.invalidToken
+              : t.verifyLogin.error.generic
+          }
+        />
+      )}
     </Box>
   );
 };

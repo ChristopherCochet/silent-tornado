@@ -25,7 +25,7 @@ router = APIRouter()
 router.prefix = "/auth/passwordless"
 
 
-@router.post("/register")
+@router.post("/signup")
 def register_user(
     current_user: Annotated[User, Depends(get_current_user)],
     registration_data: UserRegister,

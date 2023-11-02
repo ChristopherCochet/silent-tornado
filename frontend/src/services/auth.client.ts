@@ -52,7 +52,7 @@ export const withEmailPasswordRegister = async (
   data: EmailPasswordRegisterInput
 ): Promise<any> => {
   const response = await clientSideFetch({
-    url: `/auth/with-email-password/register`,
+    url: `/auth/with-email-password/signup`,
     method: "POST",
     withCredentials: true,
     data: JSON.stringify(data),
@@ -64,7 +64,7 @@ export const passwordlessRegister = async (
   data: PasswordlessRegisterInput
 ): Promise<any> => {
   const response = await clientSideFetch({
-    url: `/auth/passwordless/register`,
+    url: `/auth/passwordless/signup`,
     method: "POST",
     data: JSON.stringify(data),
   });

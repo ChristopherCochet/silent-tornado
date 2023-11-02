@@ -23,7 +23,7 @@ router = APIRouter()
 router.prefix = "/auth/with-email-password"
 
 
-@router.post("/register")
+@router.post("/signup")
 def register_user(
     response: Response,
     current_user: Annotated[User, Depends(get_current_user)],

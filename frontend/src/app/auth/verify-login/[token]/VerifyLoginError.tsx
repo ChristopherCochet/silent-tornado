@@ -1,7 +1,7 @@
 import t from "@/app/auth/translations";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
+import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import Link from "next/link";
 
@@ -12,8 +12,7 @@ type Props = {
 const VerifyLoginError = (props: Props) => {
   const { error } = props;
   return (
-    <Grid
-      item
+    <Box
       sx={{
         textAlign: "center",
       }}
@@ -36,7 +35,7 @@ const VerifyLoginError = (props: Props) => {
       >
         {t.verifyLogin.backToLogin}
       </Button>
-    </Grid>
+    </Box>
   );
 };
 
