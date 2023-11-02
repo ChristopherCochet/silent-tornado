@@ -5,10 +5,9 @@ from .config import AuthProviders, settings
 from .db import database, models
 from .routers import (
     answer,
-    auth,
     auth_github,
     auth_passwordless,
-    auth_with_username_password,
+    auth_with_email_password,
     company,
     question,
     question_option,
@@ -47,10 +46,9 @@ if AuthProviders.PASSWORDLESS.value in auth_providers:
     app.include_router(auth_passwordless.router)
 if AuthProviders.GITHUB.value in auth_providers:
     app.include_router(auth_github.router)
-if AuthProviders.WITH_USERNAME_PASSWORD.value in auth_providers:
-    app.include_router(auth_with_username_password.router)
+if AuthProviders.WITH_EMAIL_PASSWORD.value in auth_providers:
+    app.include_router(auth_with_email_password.router)
 
-app.include_router(auth.router)
 app.include_router(user.router)
 app.include_router(company.router)
 app.include_router(quiz.router)

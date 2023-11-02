@@ -10,6 +10,10 @@ export default {
         label: "Email address",
         helperText: "Please enter your email address",
       },
+      password: {
+        label: "Password",
+        helperText: "Please enter your password",
+      },
     },
     button: "Sign in",
     toast: {
@@ -36,8 +40,7 @@ export default {
   signup: {
     text: {
       title: "Sign up for an account",
-      description:
-        "Welcome to Leadspotr! Fill in your details and signup! We‘ll send a magic link to your email for login.",
+      description: "Welcome to Leadspotr! Fill in your details and signup!",
     },
     input: {
       email: {
@@ -47,6 +50,10 @@ export default {
       fullName: {
         label: "Full name",
         helperText: "Please enter your full name",
+      },
+      password: {
+        label: "Password",
+        helperText: "Please enter your password",
       },
       companyName: {
         label: "Company name",

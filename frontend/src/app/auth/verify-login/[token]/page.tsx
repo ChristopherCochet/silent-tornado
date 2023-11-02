@@ -1,6 +1,7 @@
-import VerifyLogin from "./VerifyLogin";
+import PasswordlessVerifyLogin from "./VerifyLogin";
 
-export default async function VerifyToken({ params }) {
-	const { token } = params;
-	return <VerifyLogin token={token} />;
+export default async function VerifyLoginToken({ params }) {
+  const { token } = params;
+
+  return <PasswordlessVerifyLogin token={token} />;
 }

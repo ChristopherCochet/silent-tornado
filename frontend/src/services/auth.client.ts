@@ -2,17 +2,30 @@
 
 import clientSideFetch from "@/utils/clientSideFetch";
 
-export interface RegisterInput {
+export interface PasswordlessRegisterInput {
   email: string;
   name: string;
   companyName: string;
 }
 
-export interface LoginInput {
+export interface EmailPasswordRegisterInput {
+  email: string;
+  name: string;
+  companyName: string;
+}
+
+export interface PasswordlessLoginInput {
   email: string;
 }
 
-export const login = async (data: LoginInput): Promise<any> => {
+export interface EmailPasswordLoginInput {
+  email: string;
+  password: string;
+}
+
+export const passwordlessLogin = async (
+  data: PasswordlessLoginInput
+): Promise<any> => {
   const response = await clientSideFetch({
     url: `/auth/passwordless/request-login?email=${encodeURIComponent(
       data.email
@@ -23,25 +36,42 @@ export const login = async (data: LoginInput): Promise<any> => {
   return response.data;
 };
 
-export const logout = async (): Promise<any> => {
+export const withEmailPasswordLogin = async (
+  data: EmailPasswordLoginInput
+): Promise<any> => {
   const response = await clientSideFetch({
-    url: `/auth/logout`,
-    method: "GET",
+    url: `/auth/with-email-password/request-login`,
+    method: "POST",
+    data: JSON.stringify(data),
     withCredentials: true,
   });
   return response.data;
 };
 
-export const register = async (data: RegisterInput): Promise<any> => {
+export const withEmailPasswordRegister = async (
+  data: EmailPasswordRegisterInput
+): Promise<any> => {
   const response = await clientSideFetch({
-    url: `/auth/register`,
+    url: `/auth/with-email-password/register`,
+    method: "POST",
+    withCredentials: true,
+    data: JSON.stringify(data),
+  });
+  return response.data;
+};
+
+export const passwordlessRegister = async (
+  data: PasswordlessRegisterInput
+): Promise<any> => {
+  const response = await clientSideFetch({
+    url: `/auth/passwordless/register`,
     method: "POST",
     data: JSON.stringify(data),
   });
   return response.data;
 };
 
-export const verifyLogin = async (token: string): Promise<any> => {
+export const passwordlessVerifyLogin = async (token: string): Promise<any> => {
   const response = await clientSideFetch({
     url: `/auth/passwordless/verify-login?token=${token}`,
     method: "GET",

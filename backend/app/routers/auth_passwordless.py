@@ -7,6 +7,7 @@ from ..config import settings
 from ..db import database
 from ..db.crud.company import create_company
 from ..db.crud.user import create_user, get_user_by_email
+from ..db.models import RoleEnum
 from ..db.schemas.company import CompanyCreate
 from ..db.schemas.user import User, UserCreate, UserRegister
 from ..dependencies.authentication import get_current_user
@@ -45,6 +46,7 @@ def register_user(
         email=registration_data.email,
         name=registration_data.name,
         company_id=db_company.id,
+        role=RoleEnum.admin,
     )
 
     db_user = create_user(db=db, user=user_registration_data)

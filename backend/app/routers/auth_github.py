@@ -8,6 +8,7 @@ from ..config import settings
 from ..db import database
 from ..db.crud.company import create_company
 from ..db.crud.user import create_user, get_user_by_email
+from ..db.models import RoleEnum
 from ..db.schemas.company import CompanyCreate
 from ..db.schemas.user import User, UserCreate
 from ..dependencies.authentication import (
@@ -69,6 +70,7 @@ def verify_github_login(
             email=github_user["email"],
             name=user_name,
             company_id=db_company.id,
+            role=RoleEnum.admin,
         )
 
         db_user = create_user(db=db, user=user_registration_data)

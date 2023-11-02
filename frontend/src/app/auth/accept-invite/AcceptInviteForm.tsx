@@ -3,7 +3,7 @@ import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressC
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
 import { useSnackbar } from "@/hooks/snackbar";
-import { acceptInvite, AcceptInviteInput } from "@/services/company.client";
+import { acceptInvite, AcceptInviteInput } from "@/services/user.client";
 import LoadingButton from "@mui/lab/LoadingButton";
 import Box from "@mui/material/Box";
 import Stack from "@mui/material/Stack";

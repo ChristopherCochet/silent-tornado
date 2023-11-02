@@ -1,13 +1,17 @@
+"use client";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
+import { usePathname } from "next/navigation";
 import { PropsWithChildren } from "react";
 
-interface Props extends PropsWithChildren {
-  pathname: "signup" | "login" | "accept-invite";
-}
+export default function AuthWrapper(props: PropsWithChildren) {
+  const { children } = props;
 
-export default function AuthWrapper(props: Props) {
-  const { children, pathname } = props;
+  let pathname = usePathname();
+
+  // Auth pathnames are of the form /auth/[page]/[params], so we want to
+  // extract the [page] part.
+  pathname = pathname.split("/")[2] || "";
 
   return (
     <Grid container component="main" sx={{ height: "100vh" }}>
@@ -18,12 +22,15 @@ export default function AuthWrapper(props: Props) {
         component={Paper}
         elevation={6}
         square
-        sx={{
+        sx={(theme) => ({
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          justifyContent: "center",
-        }}
+          pt: 20,
+          [theme.breakpoints.down("md")]: {
+            pt: 2,
+          },
+        })}
       >
         {children}
       </Grid>

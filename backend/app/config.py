@@ -32,13 +32,13 @@ frontend_url = env_configs[environment]["frontend_url"]
 class AuthProviders(Enum):
     GITHUB = "github"
     PASSWORDLESS = "passwordless"
-    WITH_USERNAME_PASSWORD = "with_username_password"
+    WITH_EMAIL_PASSWORD = "with_email_password"
 
 
 auth_providers = {
     AuthProviders.GITHUB.value,
     AuthProviders.PASSWORDLESS.value,
-    AuthProviders.WITH_USERNAME_PASSWORD.value,
+    AuthProviders.WITH_EMAIL_PASSWORD.value,
 }
 
 

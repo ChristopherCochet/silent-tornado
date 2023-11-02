@@ -2,126 +2,81 @@
 
 import t from "@/app/auth/translations";
 import { useNavigation } from "@/hooks/navigation";
-import { verifyLogin } from "@/services/auth.client";
-import ChevronLeft from "@mui/icons-material/ChevronLeft";
+import { passwordlessVerifyLogin } from "@/services/auth.client";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import Grid from "@mui/material/Grid";
-import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useTransition } from "react";
+import VerifyLoginError from "./VerifyLoginError";
 
 type Props = {
   token: string;
 };
 
-const VerifyLogin = (props: Props) => {
+const PasswordlessVerifyLogin = (props: Props) => {
   const { token } = props;
   const router = useNavigation();
 
   const [isPending, startTransition] = useTransition();
-  const [error, setError] = useState("");
 
   const {
     mutate,
-    isPending: isLoading,
     isSuccess,
+    isIdle,
+    isPending: isLoading,
+    isError,
+    error,
   } = useMutation<any, AxiosError, string>({
-    mutationFn: (token) => verifyLogin(token),
+    mutationFn: (token) => passwordlessVerifyLogin(token),
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
       });
-      setTimeout(() => {
-        router.push("/dashboard");
-      }, 2000);
-    },
-    onError: (error) => {
-      if (error.response?.status === 401) {
-        setError(t.verifyLogin.error.invalidToken);
-      } else {
-        setError(t.verifyLogin.error.generic);
-      }
     },
   });
 
-  const isMutating = isLoading || isPending;
+  const isMutating = isPending || isIdle || isLoading;
 
   useEffect(() => {
     mutate(token);
   }, [token]);
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        minHeight: "100%",
-      }}
-    >
-      <Paper
-        sx={{
-          width: 500,
-          padding: (theme) => theme.spacing(8, 4, 6),
-          marginTop: (theme) => theme.spacing(3),
-        }}
-        elevation={0}
-      >
-        <Box display="flex" justifyContent="center">
-          <Grid container direction="column" spacing={4} alignItems="center">
-            {isMutating && (
-              <Grid
-                item
-                sx={{
-                  textAlign: "center",
-                }}
-              >
-                <Typography
-                  variant="h6"
-                  sx={{
-                    marginBottom: 2,
-                  }}
-                >
-                  {isSuccess ? t.verifyLogin.success : t.verifyLogin.loading}
-                </Typography>
-                <CircularProgress size={48} />
-              </Grid>
-            )}
-            {error && (
-              <Grid
-                item
-                sx={{
-                  textAlign: "center",
-                }}
-              >
-                <Typography
-                  variant="h6"
-                  sx={{
-                    marginBottom: 2,
-                  }}
-                >
-                  {error}
-                </Typography>
-                <Button
-                  color="error"
-                  variant="contained"
-                  startIcon={<ChevronLeft />}
-                  onClick={() => router.push("/auth/login")}
-                >
-                  {t.verifyLogin.backToLogin}
-                </Button>
-              </Grid>
-            )}
+    <Box display="flex" justifyContent="center">
+      <Grid container direction="column" spacing={4} alignItems="center">
+        {isMutating && (
+          <Grid
+            item
+            sx={{
+              textAlign: "center",
+            }}
+          >
+            <Typography
+              variant="h6"
+              sx={{
+                marginBottom: 2,
+              }}
+            >
+              {isSuccess ? t.verifyLogin.success : t.verifyLogin.loading}
+            </Typography>
+            <CircularProgress size={48} />
           </Grid>
-        </Box>
-      </Paper>
+        )}
+        {isError && (
+          <VerifyLoginError
+            error={
+              error.response?.status === 401
+                ? t.verifyLogin.error.invalidToken
+                : t.verifyLogin.error.generic
+            }
+          />
+        )}
+      </Grid>
     </Box>
   );
 };
 
-export default VerifyLogin;
+export default PasswordlessVerifyLogin;

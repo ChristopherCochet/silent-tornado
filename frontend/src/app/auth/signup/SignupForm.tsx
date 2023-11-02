@@ -1,162 +1,123 @@
 "use client";
 
-import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
-import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
-import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
-import { RegisterInput, register } from "@/services/auth.client";
-import LoadingButton from "@mui/lab/LoadingButton";
+import Tabs from "@/app/(components)/(tabs)/Tabs";
+import { config } from "@/config";
 import Box from "@mui/material/Box";
+import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { useMutation } from "@tanstack/react-query";
-import { AxiosError } from "axios";
 import Link from "next/link";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useSearchParams } from "next/navigation";
+import GithubLoginButton from "../(github)/GithubLoginButton";
+import PasswordlessSignupForm from "../(passwordless)/PasswordlessSignupForm";
+import EmailPasswordSignupForm from "../(with-email-password)/EmailPasswordSignupForm";
 import t from "../translations";
 import SignUpFormSuccess from "./SignupFormSuccess";
 
 const SignupForm = () => {
-  const router = useNavigation();
+  const searchParams = useSearchParams();
 
-  const [isSuccess, setIsSuccess] = useState(false);
+  const success = searchParams.get("success") === "true";
 
-  const { showErrorSnackbar } = useSnackbar();
+  const authProviders = config.authProviders;
 
-  const { mutate, isPending: isLoading } = useMutation<
-    void,
-    AxiosError,
-    RegisterInput
-  >({
-    mutationFn: async (data) => {
-      await register(data);
-    },
-    onSuccess: () => {
-      setIsSuccess(true);
-    },
-    onError: (error, variables) => {
-      if (error.response?.status === 409) {
-        showErrorSnackbar(t.signup.toast.error.accountAlreadyExists);
-        router.push("/auth/login?email=" + encodeURIComponent(variables.email));
-      } else {
-        showErrorSnackbar(t.signup.toast.error.generic);
-      }
-    },
-  });
+  const authProviderCount = Object.values(authProviders).filter(
+    (value) => value
+  ).length;
 
-  const {
-    control,
-    handleSubmit,
-    formState: { isValid },
-  } = useForm<Partial<RegisterInput>>({
-    mode: "onChange",
-    defaultValues: {
-      name: "",
-      email: router.searchParams.get("email")?.toString() || "",
-      companyName: "",
-    },
-  });
-
-  const onSubmit = async (data: RegisterInput) => {
-    mutate(data);
-  };
+  if (success) {
+    return <SignUpFormSuccess />;
+  }
   return (
-    <>
-      {isSuccess ? (
-        <SignUpFormSuccess />
-      ) : (
-        <Box
+    <Box
+      sx={{
+        my: 8,
+        mx: 4,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
+      <Typography component="h1" variant="h5">
+        {t.signup.text.title}
+      </Typography>
+      <Typography
+        variant="body2"
+        sx={{
+          textAlign: "center",
+          mt: 1,
+          width: "80%",
+          color: "text.secondary",
+        }}
+      >
+        {t.signup.text.description}
+      </Typography>
+
+      {authProviders.github && <GithubLoginButton />}
+      {authProviders.github && authProviderCount !== 1 && (
+        <Stack
+          direction="row"
+          alignItems="center"
           sx={{
-            my: 8,
-            mx: 4,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
+            mt: 3,
+            width: "100%",
           }}
+          spacing={2}
         >
-          <Typography component="h1" variant="h5">
-            {t.signup.text.title}
-          </Typography>
-          <Typography
-            variant="body2"
+          <Divider
             sx={{
-              textAlign: "center",
-              mt: 1,
-              width: "80%",
-              color: "text.secondary",
+              flex: 1,
+            }}
+          />
+          <Typography
+            sx={{
+              width: "fit-content",
             }}
           >
-            {t.signup.text.description}
+            OR
           </Typography>
-
-          <Box
-            component="form"
-            noValidate
-            onSubmit={handleSubmit(onSubmit)}
-            sx={{ mt: 2 }}
-            width="100%"
-          >
-            <Stack spacing={1.5}>
-              <EmailAddressController
-                control={control}
-                name="email"
-                required
-                fullWidth
-                id="email"
-                label={t.signup.input.email.label}
-                placeholder="name@example.com"
-                autoComplete="email"
-                type="email"
-                disabled={isSuccess}
-                helperText={t.signup.input.email.helperText}
-              />
-              <TextFieldController
-                control={control}
-                name="name"
-                required
-                fullWidth
-                id="name"
-                label={t.signup.input.fullName.label}
-                placeholder="John Doe"
-                disabled={isSuccess}
-                helperText={t.signup.input.fullName.helperText}
-              />
-              <TextFieldController
-                control={control}
-                name="companyName"
-                required
-                fullWidth
-                id="companyName"
-                label={t.signup.input.companyName.label}
-                placeholder="Acme Inc."
-                disabled={isSuccess}
-                helperText={t.signup.input.companyName.helperText}
-              />
-            </Stack>
-
-            <LoadingButton
-              type="submit"
-              fullWidth
-              variant="contained"
-              loading={isLoading}
-              sx={{ mt: 1, mb: 2 }}
-              disabled={isSuccess || !isValid}
-            >
-              {t.signup.button}
-            </LoadingButton>
-          </Box>
-          <Box>
-            <Typography variant="body2" color="text.secondary">
-              {t.signup.accountAlreadyExists.text}{" "}
-              <Link href="/auth/login">
-                {t.signup.accountAlreadyExists.link}
-              </Link>
-            </Typography>
-          </Box>
-        </Box>
+          <Divider
+            sx={{
+              flex: 1,
+            }}
+          />
+        </Stack>
       )}
-    </>
+
+      {authProviders.passwordless && authProviders.withEmailPassword && (
+        <Tabs
+          tabs={[
+            {
+              label: "Passwordless",
+              children: <PasswordlessSignupForm />,
+            },
+            {
+              label: "Email/Password",
+              children: <EmailPasswordSignupForm />,
+            },
+          ]}
+          sx={{
+            width: "100%",
+            mt: 3,
+          }}
+        />
+      )}
+
+      {authProviders.passwordless && !authProviders.withEmailPassword && (
+        <PasswordlessSignupForm />
+      )}
+
+      {authProviders.withEmailPassword && !authProviders.passwordless && (
+        <EmailPasswordSignupForm />
+      )}
+
+      <Box mt={2}>
+        <Typography variant="body2" color="text.secondary">
+          {t.signup.accountAlreadyExists.text}{" "}
+          <Link href="/auth/login">{t.signup.accountAlreadyExists.link}</Link>
+        </Typography>
+      </Box>
+    </Box>
   );
 };
 

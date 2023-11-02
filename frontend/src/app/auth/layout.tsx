@@ -1,5 +1,6 @@
 import { getMe } from "@/services/auth";
 import { redirect } from "next/navigation";
+import AuthWrapper from "./AuthWrapper";
 
 export const dynamic = "force-dynamic";
 
@@ -10,5 +11,5 @@ export default async function AuthLayout({ children }) {
     redirect("/dashboard");
   }
 
-  return <section>{children}</section>;
+  return <AuthWrapper>{children}</AuthWrapper>;
 }

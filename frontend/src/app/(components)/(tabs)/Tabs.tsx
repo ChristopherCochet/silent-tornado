@@ -38,7 +38,12 @@ export default function Tabs(props: TabsProps) {
         ))}
       </MuiTabs>
       {tabs.map((tab, index) => (
-        <TabPanel key={`panel-${index}`} value={value} index={index}>
+        <TabPanel
+          key={`panel-${index}`}
+          value={value}
+          index={index}
+          width={"100%"}
+        >
           {tab?.children}
         </TabPanel>
       ))}

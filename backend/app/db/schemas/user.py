@@ -53,6 +53,7 @@ class UserInviteInput(BaseModel):
 
 class UserRegister(UserBase):
     company_name: str
+    password: str = None
 
     class Config:
         alias_generator = camelize

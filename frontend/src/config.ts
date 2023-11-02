@@ -1,4 +1,9 @@
 export const config = {
+  authProviders: {
+    github: true,
+    passwordless: true,
+    withEmailPassword: true,
+  },
   image: {
     sizes: {
       logo: {

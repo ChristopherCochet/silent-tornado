@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from ..db import database
 from ..db.crud.company import create_company
 from ..db.crud.user import create_user, get_user_by_email
+from ..db.models import RoleEnum
 from ..db.schemas.company import CompanyCreate
 from ..db.schemas.user import User, UserCreate, UserLogin, UserRegister
 from ..dependencies.authentication import get_current_user
@@ -19,7 +20,7 @@ from ..utils.security import (
 
 router = APIRouter()
 
-router.prefix = "/auth/with-username-password"
+router.prefix = "/auth/with-email-password"
 
 
 @router.post("/register")
@@ -46,6 +47,7 @@ def register_user(
         email=registration_data.email,
         name=registration_data.name,
         company_id=db_company.id,
+        role=RoleEnum.admin,
         hashed_password=hashed_password,
     )
 

@@ -1,12 +1,7 @@
-import AuthWrapper from "../AuthWrapper";
 import SignupForm from "./SignupForm";
 
 const SignupPage = () => {
-  return (
-    <AuthWrapper pathname="signup">
-      <SignupForm />
-    </AuthWrapper>
-  );
+  return <SignupForm />;
 };
 
 export default SignupPage;

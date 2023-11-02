@@ -3,12 +3,6 @@
 import { Company } from "@/interfaces/Company";
 import clientSideFetch from "@/utils/clientSideFetch";
 
-export interface AcceptInviteInput {
-  inviteCode: string;
-  email: string;
-  name: string;
-}
-
 export interface SendInviteInput {
   email: string;
 }
@@ -61,16 +55,4 @@ export const inviteUser = async (data: SendInviteInput): Promise<Company> => {
     withCredentials: true,
   });
   return (await response.data) as Company;
-};
-
-export const acceptInvite = async (
-  data: AcceptInviteInput
-): Promise<Company> => {
-  const response = await clientSideFetch({
-    url: `/auth/accept-invite`,
-    data: JSON.stringify(data),
-    method: "POST",
-    withCredentials: true,
-  });
-  return await response.data;
 };

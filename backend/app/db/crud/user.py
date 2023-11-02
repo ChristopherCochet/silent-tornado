@@ -26,9 +26,7 @@ def get_user_by_id(db: Session, id: uuid.UUID) -> User:
 
 
 def create_user(db: Session, user: UserCreate) -> User:
-    db_user = models.User(
-        email=user.email, name=user.name, company_id=user.company_id, active=user.active
-    )
+    db_user = models.User(**user.dict(exclude_unset=True))
     db.add(db_user)
     db.commit()
     db.refresh(db_user)

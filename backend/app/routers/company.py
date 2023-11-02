@@ -188,22 +188,22 @@ def invite_user(
     # Create user
     invited_user = create_user(db=db, user=create_invited_user)
 
-    invite_url = f"{settings.FRONTEND_URL}/auth/accept-invite?inviteCode={db_company.invite_code}&email={quote(email)}"
+    confirm_invite_url = f"{settings.FRONTEND_URL}/auth/accept-invite?inviteCode={db_company.invite_code}&email={quote(email)}"
 
-    print(invite_url)
+    data = {
+        "name": current_user.name,
+        "organizationName": db_company.name,
+        "confirmInviteUrl": confirm_invite_url,
+    }
 
-    # data = {
-    #     "invite_url": invite_url,
-    # }
-
-    # try:
-    #     email_client.send_mail(
-    #         recipients=[email],
-    #         subject=f"Invite to join {db_company.name} on Leadspotr",
-    #         data=data,
-    #         template_id=settings.SENDGRID_INVITE_TEMPLATE_ID,
-    #     )
-    # except:
-    #     raise HTTPException(status_code=500, detail="Something went wrong")
+    try:
+        email_client.send_mail(
+            recipients=[email],
+            subject=f"Invite to join {db_company.name} on Leadspotr",
+            data=data,
+            template_id=settings.SENDGRID_INVITE_TEMPLATE_ID,
+        )
+    except:
+        raise HTTPException(status_code=500, detail="Something went wrong")
 
     return {"message": "Invite sent to user", "status": 200}
