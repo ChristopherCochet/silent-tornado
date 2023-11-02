@@ -18,6 +18,7 @@ class UserBase(BaseModel):
 class UserCreate(UserBase):
     company_id: UUID
     hashed_password: str = None
+    role: RoleEnum = RoleEnum.user
 
     class Config:
         alias_generator = camelize
