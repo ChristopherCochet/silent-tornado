@@ -1,7 +1,7 @@
 "use client";
 import { ConfirmationDialog } from "@/app/(components)/ConfirmationDialog";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { Quiz } from "@/interfaces/Quiz";
 import { deleteQuiz } from "@/services/quiz.client";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -21,7 +21,7 @@ const DeleteQuizButton = (props: Props) => {
   const [isPending, startTransition] = useTransition();
   const router = useNavigation();
 
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async () => await deleteQuiz(quiz.id),
@@ -29,11 +29,11 @@ const DeleteQuizButton = (props: Props) => {
       startTransition(() => {
         router.refresh();
         setDeleteQuizDialogOpen(false);
-        showSuccessSnackbar(t.deleteQuizDialog.toast.success);
+        showSuccessToast(t.deleteQuizDialog.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar(t.deleteQuizDialog.toast.error);
+      showErrorToast(t.deleteQuizDialog.toast.error);
     },
   });
 

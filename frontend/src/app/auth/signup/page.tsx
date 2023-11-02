@@ -1,7 +1,11 @@
+import { Metadata } from "next";
 import SignupForm from "./SignupForm";
 
-const SignupPage = () => {
-  return <SignupForm />;
+export const metadata: Metadata = {
+  title: "Signup",
+  description: "Signup for an account",
 };
 
-export default SignupPage;
+export default function SignupPage() {
+  return <SignupForm />;
+}

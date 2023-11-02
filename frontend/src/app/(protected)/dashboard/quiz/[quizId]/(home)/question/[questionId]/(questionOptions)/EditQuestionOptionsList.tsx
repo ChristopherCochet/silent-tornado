@@ -1,6 +1,6 @@
 "use client";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { moveQuestionOptionToIndex } from "@/services/questionOptions.client";
 import {
@@ -24,7 +24,7 @@ const EditQuestionOptionsList = (props: EditQuestionOptionsListProps) => {
   const { options, setOptions } = props;
 
   const [_, startTransition] = useTransition();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const router = useNavigation();
 
@@ -40,13 +40,13 @@ const EditQuestionOptionsList = (props: EditQuestionOptionsListProps) => {
       await moveQuestionOptionToIndex(data.draggableId, data.destination.index);
     },
     onSuccess: () => {
-      showSuccessSnackbar(`Option moved to position successfully`);
+      showSuccessToast(`Option moved to position successfully`);
       startTransition(() => {
         router.refresh();
       });
     },
     onError: () => {
-      showErrorSnackbar(`Failed to move option to position`);
+      showErrorToast(`Failed to move option to position`);
     },
   });
 

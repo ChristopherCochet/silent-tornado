@@ -2,7 +2,7 @@
 
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { Submission } from "@/interfaces/Submission";
 import { submitQuiz } from "@/services/submission.client";
 import Send from "@mui/icons-material/Send";
@@ -27,7 +27,7 @@ const QuizSubmitCard = (props: Props) => {
 
   const [isPending, startTransition] = useTransition();
   const router = useNavigation();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const { mutateAsync, isPending: isLoading } = useMutation({
     mutationFn: async (data: Submission) => {
@@ -36,12 +36,12 @@ const QuizSubmitCard = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar(t.stepper.quizSubmitCard.toast.success);
+        showSuccessToast(t.stepper.quizSubmitCard.toast.success);
       });
       router.hardReload();
     },
     onError: () => {
-      showErrorSnackbar(t.stepper.quizSubmitCard.toast.error);
+      showErrorToast(t.stepper.quizSubmitCard.toast.error);
     },
   });
 

@@ -3,7 +3,7 @@
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
 import { PasswordController } from "@/app/(components)/(input)/PasswordController";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import {
   EmailPasswordLoginInput,
   withEmailPasswordLogin,
@@ -28,7 +28,7 @@ const EmailPasswordLoginForm = () => {
     },
   });
 
-  const { showErrorSnackbar } = useSnackbar();
+  const { showErrorToast } = useToast();
 
   const { mutate, isPending: isLoading } = useMutation<
     void,
@@ -47,12 +47,11 @@ const EmailPasswordLoginForm = () => {
     },
     onError: (error, variables) => {
       if (error.response?.status === 404) {
-        showErrorSnackbar(t.login.toast.error.noAccountFound);
-        router.push(
-          "/auth/signup?email=" + encodeURIComponent(variables.email)
-        );
+        showErrorToast(t.login.toast.error.noAccountFound);
+      } else if (error.response?.status === 401) {
+        showErrorToast(t.login.toast.error.wrongPassword);
       } else {
-        showErrorSnackbar(t.login.toast.error.generic);
+        showErrorToast(t.login.toast.error.generic);
       }
     },
   });

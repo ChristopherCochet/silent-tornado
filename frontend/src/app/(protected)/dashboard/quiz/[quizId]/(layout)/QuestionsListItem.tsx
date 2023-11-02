@@ -1,7 +1,7 @@
 import { CircledNumberIcon } from "@/app/(components)/CircledNumberIcon";
 import { ConfirmationDialog } from "@/app/(components)/ConfirmationDialog";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { Question } from "@/interfaces/Question";
 import { deleteQuestion } from "@/services/question.client";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -26,21 +26,21 @@ const QuestionsListItem = (props: Props) => {
   const router = useNavigation();
   const [hovered, setHovered] = useState(false);
   const [isPending, startTransition] = useTransition();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
 
   const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async () => await deleteQuestion(question.id),
     onSuccess: () => {
-      showSuccessSnackbar("Question deleted successfully");
+      showSuccessToast("Question deleted successfully");
       router.push(urlPrefix);
       startTransition(() => {
         router.refresh();
       });
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorToast("Something went wrong, please try again later");
     },
     onSettled: () => {
       setOpenDeleteDialog(false);

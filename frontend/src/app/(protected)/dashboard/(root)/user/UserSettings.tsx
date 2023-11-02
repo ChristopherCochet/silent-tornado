@@ -4,7 +4,7 @@ import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { PageHeading } from "@/app/(components)/PageHeading";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { User } from "@/interfaces/User";
 import { updateMe } from "@/services/user.client";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
@@ -28,18 +28,18 @@ const UserSettings = (props: Props) => {
 
   const [_, startTransition] = useTransition();
   const router = useNavigation();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const { mutate } = useMutation({
     mutationFn: async (data: Partial<User>) => await updateMe(user.id, data),
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar(t.toast.success);
+        showSuccessToast(t.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar(t.toast.error);
+      showErrorToast(t.toast.error);
     },
   });
 

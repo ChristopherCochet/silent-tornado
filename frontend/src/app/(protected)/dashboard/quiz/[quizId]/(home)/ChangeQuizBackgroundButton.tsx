@@ -3,7 +3,7 @@
 import { ImageCropDialog } from "@/app/(components)/(image)/ImageCropDialog";
 import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { uploadQuizBackground } from "@/services/quiz.client";
 import { AddAPhoto } from "@mui/icons-material";
 import LoadingButton, { LoadingButtonProps } from "@mui/lab/LoadingButton";
@@ -25,7 +25,7 @@ const ChangeQuizBackgroundButton = (props: Props) => {
   const [imageCropDialogOpen, setImageCropDialogOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const router = useNavigation();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async (formData: FormData) =>
@@ -33,11 +33,11 @@ const ChangeQuizBackgroundButton = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar(t.changeQuizBackground.toast.success);
+        showSuccessToast(t.changeQuizBackground.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar(t.changeQuizBackground.toast.error);
+      showErrorToast(t.changeQuizBackground.toast.error);
     },
     onSettled: () => {
       setImage(undefined);
@@ -66,7 +66,7 @@ const ChangeQuizBackgroundButton = (props: Props) => {
   const handlePickImage = async (crop: Crop) => {
     setImageCropDialogOpen(false);
     if (!image) {
-      showErrorSnackbar(t.changeQuizBackground.toast.error);
+      showErrorToast(t.changeQuizBackground.toast.error);
       return;
     }
 

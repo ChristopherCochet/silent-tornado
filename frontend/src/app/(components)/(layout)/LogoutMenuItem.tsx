@@ -1,6 +1,6 @@
 "use client";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { logout } from "@/services/user.client";
 import ExitToAppIcon from "@mui/icons-material/ExitToApp";
 import ListItemIcon from "@mui/material/ListItemIcon";
@@ -18,20 +18,20 @@ type Props = {
 const LogoutMenuItem = (props: Props) => {
   const { onMenuClose } = props;
   const [_, startTransition] = useTransition();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
   const [confirmLogoutDialogOpen, setConfirmLogoutDialogOpen] = useState(false);
   const router = useNavigation();
 
   const { mutateAsync } = useMutation({
     mutationFn: logout,
     onSuccess: () => {
-      showSuccessSnackbar(t.menu.logout.dialog.toast.success);
+      showSuccessToast(t.menu.logout.dialog.toast.success);
       startTransition(() => {
         router.refresh();
       });
     },
     onError: () => {
-      showErrorSnackbar(t.menu.logout.dialog.toast.error);
+      showErrorToast(t.menu.logout.dialog.toast.error);
     },
     onSettled: () => {
       setConfirmLogoutDialogOpen(false);

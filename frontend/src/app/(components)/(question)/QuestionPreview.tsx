@@ -1,7 +1,7 @@
 "use client";
 
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { Answer } from "@/interfaces/Answer";
 import { Question } from "@/interfaces/Question";
 import { Submission } from "@/interfaces/Submission";
@@ -34,7 +34,7 @@ const QuestionPreview = (props: Props) => {
     )
   );
 
-  const { showErrorSnackbar } = useSnackbar();
+  const { showErrorToast } = useToast();
 
   const { mutate } = useMutation({
     mutationFn: async (data: Partial<Answer>) => {
@@ -45,7 +45,7 @@ const QuestionPreview = (props: Props) => {
       startTransition(() => router.refresh());
     },
     onError: () => {
-      showErrorSnackbar(t.question.toast.error);
+      showErrorToast(t.question.toast.error);
     },
   });
 

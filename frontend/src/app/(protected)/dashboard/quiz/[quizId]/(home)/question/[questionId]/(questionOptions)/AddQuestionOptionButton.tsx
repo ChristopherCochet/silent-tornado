@@ -1,7 +1,7 @@
 "use client";
 
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { Question } from "@/interfaces/Question";
 import { addQuestionOption } from "@/services/questionOptions.client";
 import Add from "@mui/icons-material/Add";
@@ -19,18 +19,18 @@ const AddQuestionOptionButton = (props: Props) => {
 
   const [isPending, startTransition] = useTransition();
 
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const { mutateAsync, isPending: isLoading } = useMutation({
     mutationFn: async () => await addQuestionOption(question?.id),
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar(t.addAnswerOption.toast.success);
+        showSuccessToast(t.addAnswerOption.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar(t.addAnswerOption.toast.error);
+      showErrorToast(t.addAnswerOption.toast.error);
     },
   });
 

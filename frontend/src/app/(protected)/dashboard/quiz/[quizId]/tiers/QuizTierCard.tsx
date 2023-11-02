@@ -4,7 +4,7 @@ import { LexicalControllerProps } from "@/app/(components)/(input)/LexicalContro
 import { SliderRangeController } from "@/app/(components)/(input)/SliderRangeController";
 import Tabs from "@/app/(components)/(tabs)/Tabs";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
 import Box from "@mui/material/Box";
@@ -34,7 +34,7 @@ export const QuizTierCard = () => {
   const [_, startTransition] = useTransition();
   const router = useNavigation();
 
-  const { showErrorSnackbar } = useSnackbar();
+  const { showErrorToast } = useToast();
 
   const { mutate } = useMutation({
     mutationFn: async (data: Partial<Quiz>) => await updateQuiz(quiz.id, data),
@@ -44,7 +44,7 @@ export const QuizTierCard = () => {
       });
     },
     onError: () => {
-      showErrorSnackbar("Something went wrong, please try again later");
+      showErrorToast("Something went wrong, please try again later");
     },
   });
 

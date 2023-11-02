@@ -3,7 +3,7 @@
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import {
   PasswordlessRegisterInput,
   passwordlessRegister,
@@ -23,7 +23,7 @@ const PasswordlessSignupForm = () => {
 
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const { showErrorSnackbar } = useSnackbar();
+  const { showErrorToast } = useToast();
 
   const { mutate, isPending: isLoading } = useMutation<
     void,
@@ -38,10 +38,10 @@ const PasswordlessSignupForm = () => {
     },
     onError: (error, variables) => {
       if (error.response?.status === 409) {
-        showErrorSnackbar(t.signup.toast.error.accountAlreadyExists);
+        showErrorToast(t.signup.toast.error.accountAlreadyExists);
         router.push("/auth/login?email=" + encodeURIComponent(variables.email));
       } else {
-        showErrorSnackbar(t.signup.toast.error.generic);
+        showErrorToast(t.signup.toast.error.generic);
       }
     },
   });

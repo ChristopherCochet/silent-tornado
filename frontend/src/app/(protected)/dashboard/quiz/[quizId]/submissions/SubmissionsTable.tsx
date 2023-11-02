@@ -2,7 +2,7 @@
 import { DataTableProps } from "@/app/(components)/(data-table)/DataTable";
 import { ConfirmationDialog } from "@/app/(components)/ConfirmationDialog";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { Submission } from "@/interfaces/Submission";
 import { deleteSubmission } from "@/services/submission.client";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -33,7 +33,7 @@ const SubmissionsTable = (props: Props) => {
 
   const quizId = router?.params?.quizId || "";
 
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
   const [isPending, startTransition] = useTransition();
   const [deleteSubmissionDialogOpen, setDeleteSubmissionDialogOpen] =
     useState(false);
@@ -46,11 +46,11 @@ const SubmissionsTable = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar("Submission succesfully deleted");
+        showSuccessToast("Submission succesfully deleted");
       });
     },
     onError: () => {
-      showErrorSnackbar("There was an error deleting the submission");
+      showErrorToast("There was an error deleting the submission");
     },
     onSettled: () => {
       setSelectedRowId(null);

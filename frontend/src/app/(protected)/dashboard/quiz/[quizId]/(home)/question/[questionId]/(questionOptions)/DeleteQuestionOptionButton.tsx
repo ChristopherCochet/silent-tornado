@@ -1,7 +1,7 @@
 "use client";
 
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { deleteQuestionOption } from "@/services/questionOptions.client";
 import Delete from "@mui/icons-material/Delete";
@@ -24,17 +24,17 @@ const DeleteQuestionOptionButton = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar(t.deleteAnswerOption.toast.success);
+        showSuccessToast(t.deleteAnswerOption.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar(t.deleteAnswerOption.toast.error);
+      showErrorToast(t.deleteAnswerOption.toast.error);
     },
   });
 
   const isMutating = isLoading || isPending;
 
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
   const handleClickDelete = async () => {
     mutate();
   };

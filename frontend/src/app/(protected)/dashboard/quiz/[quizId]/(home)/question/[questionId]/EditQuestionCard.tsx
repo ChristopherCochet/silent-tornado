@@ -3,7 +3,7 @@
 import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { Question } from "@/interfaces/Question";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { updateQuestion } from "@/services/question.client";
@@ -33,7 +33,7 @@ const EditQuestionCard = (props: Props) => {
 
   const router = useNavigation();
   const [_, startTransition] = useTransition();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const { mutate } = useMutation({
     mutationFn: async (data: Partial<Question>) =>
@@ -41,11 +41,11 @@ const EditQuestionCard = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar(t.editQuestion.toast.success);
+        showSuccessToast(t.editQuestion.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar(t.editQuestion.toast.error);
+      showErrorToast(t.editQuestion.toast.error);
     },
   });
 

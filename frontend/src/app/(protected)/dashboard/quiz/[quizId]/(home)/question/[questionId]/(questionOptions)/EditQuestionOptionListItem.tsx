@@ -4,7 +4,7 @@ import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { SelectController } from "@/app/(components)/(input)/SelectController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { QuestionOption } from "@/interfaces/QuestionOption";
 import { updateQuestionOption } from "@/services/questionOptions.client";
 import { Draggable } from "@hello-pangea/dnd";
@@ -33,17 +33,17 @@ const EditQuestionOptionListItem = (props: Props) => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar(t.editAnswerOption.toast.success);
+        showSuccessToast(t.editAnswerOption.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar(t.editAnswerOption.toast.error);
+      showErrorToast(t.editAnswerOption.toast.error);
     },
   });
 
   const isMutating = isLoading || isPending;
   const router = useNavigation();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const onSave = async (data: Partial<QuestionOption>) => {
     mutate(data);

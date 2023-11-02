@@ -3,7 +3,7 @@ import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { UrlFieldController } from "@/app/(components)/(input)/UrlFieldController";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { Company } from "@/interfaces/Company";
 import { updateCompany } from "@/services/company.client";
 import Stack from "@mui/material/Stack";
@@ -15,7 +15,7 @@ import t from "./translations";
 const CompanyDetailsForm = () => {
   const { company, readOnly } = useCompanyContext();
 
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
   const [_, startTransition] = useTransition();
   const router = useNavigation();
 
@@ -24,11 +24,11 @@ const CompanyDetailsForm = () => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar(t.detailsForm.toast.success);
+        showSuccessToast(t.detailsForm.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar(t.detailsForm.toast.error);
+      showErrorToast(t.detailsForm.toast.error);
     },
   });
 

@@ -21,6 +21,7 @@ export default {
         generic: "Something went wrong. Please try again later.",
         noAccountFound:
           "No account found with this email. Please sign up first!",
+        wrongPassword: "Wrong password. Please try again!",
       },
     },
     noAccount: {

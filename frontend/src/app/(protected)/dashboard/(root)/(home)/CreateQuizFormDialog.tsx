@@ -2,7 +2,7 @@
 
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { CreateQuizInput, createQuiz } from "@/services/quiz.client";
 import LoadingButton from "@mui/lab/LoadingButton";
 import Button from "@mui/material/Button";
@@ -27,20 +27,20 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
 
   const router = useNavigation();
   const [isPending, startTransition] = useTransition();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async (data: CreateQuizInput) => await createQuiz(data),
     onSuccess: (quiz) => {
       onClose();
-      showSuccessSnackbar(t.createQuizDialog.toast.success);
+      showSuccessToast(t.createQuizDialog.toast.success);
       startTransition(() => {
         router.refresh();
       });
       router.push(`/dashboard/quiz/${quiz.id}`);
     },
     onError: () => {
-      showErrorSnackbar(t.createQuizDialog.toast.error);
+      showErrorToast(t.createQuizDialog.toast.error);
     },
   });
 

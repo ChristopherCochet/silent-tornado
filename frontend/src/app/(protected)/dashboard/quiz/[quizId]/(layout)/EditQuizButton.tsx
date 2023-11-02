@@ -2,7 +2,7 @@
 
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
 import Edit from "@mui/icons-material/Edit";
@@ -30,18 +30,18 @@ const EditQuizButton = (props: Props) => {
   const [isPending, startTransition] = useTransition();
   const router = useNavigation();
 
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const { mutateAsync, isPending: isLoading } = useMutation({
     mutationFn: async (data: Partial<Quiz>) => await updateQuiz(quiz.id, data),
     onSuccess: () => {
-      showSuccessSnackbar(t.editQuizDialog.toast.success);
+      showSuccessToast(t.editQuizDialog.toast.success);
       startTransition(() => {
         router.refresh();
       });
     },
     onError: () => {
-      showErrorSnackbar(t.editQuizDialog.toast.error);
+      showErrorToast(t.editQuizDialog.toast.error);
     },
   });
 

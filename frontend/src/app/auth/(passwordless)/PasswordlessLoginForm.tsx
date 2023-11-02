@@ -2,7 +2,7 @@
 
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import {
   PasswordlessLoginInput,
   passwordlessLogin,
@@ -38,7 +38,7 @@ const PasswordlessLoginForm = () => {
     [searchParams]
   );
 
-  const { showErrorSnackbar } = useSnackbar();
+  const { showErrorToast } = useToast();
 
   const { mutate, isPending: isLoading } = useMutation<
     void,
@@ -53,12 +53,12 @@ const PasswordlessLoginForm = () => {
     },
     onError: (error, variables) => {
       if (error.response?.status === 404) {
-        showErrorSnackbar(t.login.toast.error.noAccountFound);
+        showErrorToast(t.login.toast.error.noAccountFound);
         router.push(
           "/auth/signup?email=" + encodeURIComponent(variables.email)
         );
       } else {
-        showErrorSnackbar(t.login.toast.error.generic);
+        showErrorToast(t.login.toast.error.generic);
       }
     },
   });

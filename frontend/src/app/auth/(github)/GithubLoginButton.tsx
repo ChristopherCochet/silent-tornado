@@ -1,6 +1,6 @@
 "use client";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { githubLogin } from "@/services/auth.client";
 import { GitHub } from "@mui/icons-material";
 import { LoadingButton } from "@mui/lab";
@@ -10,7 +10,7 @@ import { useState } from "react";
 
 const GithubLoginButton = () => {
   const router = useNavigation();
-  const { showErrorSnackbar } = useSnackbar();
+  const { showErrorToast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
 
   const { mutateAsync } = useMutation<void, AxiosError>({
@@ -23,7 +23,7 @@ const GithubLoginButton = () => {
     },
     onError: (error) => {
       console.log(error);
-      showErrorSnackbar("An error occurred while logging in with Github");
+      showErrorToast("An error occurred while logging in with Github");
     },
   });
 

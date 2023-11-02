@@ -5,7 +5,7 @@ import { SwitchController } from "@/app/(components)/(input)/SwitchController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { Quiz } from "@/interfaces/Quiz";
 import { updateQuiz } from "@/services/quiz.client";
 import Box from "@mui/material/Box";
@@ -29,18 +29,18 @@ const QuizIntroductionCard = () => {
   const { quiz } = useQuizContext();
   const [_, startTransition] = useTransition();
   const router = useNavigation();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const { mutate } = useMutation({
     mutationFn: async (data: Partial<Quiz>) => await updateQuiz(quiz.id, data),
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar(t.introduction.toast.success);
+        showSuccessToast(t.introduction.toast.success);
       });
     },
     onError: () => {
-      showErrorSnackbar(t.introduction.toast.error);
+      showErrorToast(t.introduction.toast.error);
     },
   });
 

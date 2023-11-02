@@ -1,6 +1,6 @@
 "use client";
 
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import Close from "@mui/icons-material/Close";
 import IconButton from "@mui/material/IconButton";
 import { styled } from "@mui/material/styles";
@@ -38,10 +38,10 @@ type Props = {
 };
 
 function SnackbarCloseButton({ snackbarKey }) {
-  const { closeSnackbar } = useSnackbar();
+  const { closeToast } = useToast();
   return (
     <IconButton
-      onClick={() => closeSnackbar(snackbarKey)}
+      onClick={() => closeToast(snackbarKey)}
       size="small"
       color="inherit"
     >
@@ -50,7 +50,7 @@ function SnackbarCloseButton({ snackbarKey }) {
   );
 }
 
-const SnackbarSetup = (props: Props) => {
+const ToastSetup = (props: Props) => {
   const { children } = props;
   return (
     <StyledSnackbarProvider
@@ -66,4 +66,4 @@ const SnackbarSetup = (props: Props) => {
   );
 };
 
-export default SnackbarSetup;
+export default ToastSetup;

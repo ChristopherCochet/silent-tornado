@@ -1,7 +1,7 @@
 "use client";
 import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import {
   deleteCompanyLogo,
   uploadCompanyLogo,
@@ -36,7 +36,7 @@ const ImagePicker = dynamic(
 const CompanyLogoSettings = () => {
   const { company, readOnly } = useCompanyContext();
 
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const [_, startTransition] = useTransition();
   const router = useNavigation();
@@ -51,11 +51,11 @@ const CompanyLogoSettings = () => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar(t.logoSettings.toast.update.success);
+        showSuccessToast(t.logoSettings.toast.update.success);
       });
     },
     onError: () => {
-      showErrorSnackbar(t.logoSettings.toast.update.error);
+      showErrorToast(t.logoSettings.toast.update.error);
     },
   });
 
@@ -64,11 +64,11 @@ const CompanyLogoSettings = () => {
     onSuccess: () => {
       startTransition(() => {
         router.refresh();
-        showSuccessSnackbar(t.logoSettings.toast.delete.success);
+        showSuccessToast(t.logoSettings.toast.delete.success);
       });
     },
     onError: () => {
-      showErrorSnackbar(t.logoSettings.toast.delete.error);
+      showErrorToast(t.logoSettings.toast.delete.error);
     },
   });
   return (

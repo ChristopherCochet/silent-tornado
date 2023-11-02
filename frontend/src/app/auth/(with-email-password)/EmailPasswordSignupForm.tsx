@@ -5,7 +5,7 @@ import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressC
 import { PasswordController } from "@/app/(components)/(input)/PasswordController";
 import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import {
   EmailPasswordRegisterInput,
   withEmailPasswordRegister,
@@ -24,7 +24,7 @@ const EmailPasswordSignupForm = () => {
 
   const [isPending, startTransition] = useTransition();
 
-  const { showErrorSnackbar } = useSnackbar();
+  const { showErrorToast } = useToast();
 
   const { mutate, isPending: isLoading } = useMutation<
     void,
@@ -43,10 +43,10 @@ const EmailPasswordSignupForm = () => {
     },
     onError: (error, variables) => {
       if (error.response?.status === 409) {
-        showErrorSnackbar(t.signup.toast.error.accountAlreadyExists);
+        showErrorToast(t.signup.toast.error.accountAlreadyExists);
         router.push("/auth/login?email=" + encodeURIComponent(variables.email));
       } else {
-        showErrorSnackbar(t.signup.toast.error.generic);
+        showErrorToast(t.signup.toast.error.generic);
       }
     },
   });

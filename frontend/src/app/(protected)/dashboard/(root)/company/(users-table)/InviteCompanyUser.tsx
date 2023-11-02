@@ -2,7 +2,7 @@
 
 import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
 import { useNavigation } from "@/hooks/navigation";
-import { useSnackbar } from "@/hooks/snackbar";
+import { useToast } from "@/hooks/toast";
 import { SendInviteInput, inviteUser } from "@/services/company.client";
 import LoadingButton from "@mui/lab/LoadingButton";
 import Button from "@mui/material/Button";
@@ -26,19 +26,19 @@ export function InviteCompanyUserDialog(props: InviteCompanyUserDialogProps) {
 
   const router = useNavigation();
   const [isPending, startTransition] = useTransition();
-  const { showSuccessSnackbar, showErrorSnackbar } = useSnackbar();
+  const { showSuccessToast, showErrorToast } = useToast();
 
   const { mutate, isPending: isLoading } = useMutation({
     mutationFn: async (data: SendInviteInput) => await inviteUser(data),
     onSuccess: (quiz) => {
       onClose();
-      //   showSuccessSnackbar(t.createQuizDialog.toast.success);
+      //   showSuccessToast(t.createQuizDialog.toast.success);
       startTransition(() => {
         router.refresh();
       });
     },
     onError: () => {
-      //   showErrorSnackbar(t.createQuizDialog.toast.error);
+      //   showErrorToast(t.createQuizDialog.toast.error);
     },
   });
 
