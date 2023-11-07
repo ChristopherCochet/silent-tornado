@@ -36,6 +36,15 @@ We highly recommend setting up a database for the backend. The backend is config
 
 The backend uses a email client to send emails. By default, we use a FakeEmailClient to json dump the emails to the console [email.py](./backend/app/utils/email.py). If you would like to use a real email client, we also have an example of a SendGrid client.
 
+### Authentication
+
+The app supports three types of authentication, passwordless (magic link), email-password and Github login. If you would like to use Github login, you need to follow the steps in the [Github OAuth documentation](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app). You will need to set the following environment variables:
+
+```
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+```
+
 ### Installing dependencies and running the app
 
 You can use docker-compose to run the app locally. The docker-compose file runs three containers: frontend, backend, and database. The database is a PostgreSQL database. The frontend and backend containers are built using the Dockerfiles in the frontend and backend folders. The frontend container uses the Next.js development server and the backend container uses uvicorn to run the FastAPI server.

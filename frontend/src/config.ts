@@ -18,7 +18,7 @@ const envConfigs = {
 export const config = {
   ...envConfigs[environment],
   features: {
-    fileUpload: true,
+    fileUpload: environment === "production",
   },
   authProviders: {
     github: true,
