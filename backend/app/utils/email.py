@@ -187,10 +187,7 @@ class EmailClient:
 
 
 fake_email_client = FakeEmailClient()
-email_client = EmailClient(fake_email_client)
-
-# If you want to use a real email client for local development, you can switch
-# to the Sendgrid client by uncommenting the following lines
-
-# sendgrid_client = SendGridClient()
-# email_client = EmailClient(sendgrid_client)
+sendgrid_client = SendGridClient()
+email_client = EmailClient(
+    sendgrid_client if settings.SENDGRID_API_KEY and settings.ENVIRONMENT == "production" else fake_email_client
+)

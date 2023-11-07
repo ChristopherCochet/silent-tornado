@@ -46,14 +46,15 @@ services:
     domainname: leadspotr.local
     build:
       context: ./frontend
-      target: dev
-    restart: always
+      dockerfile: dev.Dockerfile
     command: ["yarn", "dev", "--turbo", "-H", "app.leadspotr.local"]
+    restart: always
     environment:
       - APP_ENV=development
     volumes:
-      - ./frontend:/app
-      - /app/node_modules
-      - /app/.next
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
     ports:
       - 3000:3000
+    depends_on:
+      - backend
