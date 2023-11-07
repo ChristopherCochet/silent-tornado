@@ -1,8 +1,9 @@
+import { config } from "@/config";
 import axios from "axios";
 import { cookies } from "next/headers";
 
 const serverSideFetch = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_BACKEND_URL_CLIENT_SIDE,
+  baseURL: config.api,
   headers: {
     "Content-Type": "application/json",
   },
