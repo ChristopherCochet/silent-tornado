@@ -10,8 +10,6 @@ Leadspotr is a lead-generation marketing tool empowering companies to create eng
 
   - [Setting up hosts](#setting-up-hosts)
   - [Setting up database](#setting-up-database)
-    - [Local PostgreSQL database](#local-postgresql-database)
-    - [CloudSQL](#cloudsql)
   - [Setting up email client](#setting-up-email-client)
   - [Installing dependencies and running the app](#installing-dependencies-and-running-the-app)
 
@@ -32,41 +30,37 @@ To run the app locally, you will need to add the following lines to your hosts f
 
 ### Setting up database
 
-We highly recommend settings up a database for the backend. The backend is configured to use a PostgreSQL database. You can set up a PostgreSQL database locally or use a cloud service such as CloudSQL. The database connection string should be added to the environment variables in the backend folder.
-
-#### Local PostgreSQL database
-
-To create a local PostgreSQL database, you can follow the instructions here: https://www.docker.com/blog/how-to-use-the-postgres-docker-official-image/
-
-#### CloudSQL
-
-If you are using a Cloud SQL instance on Google Cloud, you can follow the instructions here: https://cloud.google.com/sql/docs/postgres/quickstart
-You need to create a service account and download the JSON key file. The JSON key file should be placed in the backend folder and the path to the file should be added to the environment variables in the backend folder.
+We highly recommend setting up a database for the backend. The backend is configured to use a PostgreSQL database. A database is created for you, when you run the docker-compose file.
 
 ### Setting up email client
 
-The backend uses SendGrid to send emails. You can create a free account on SendGrid and add the API key to the environment variables in the backend folder. Alternatively, on local development you can use the FakeEmailClient to json dump the emails to the console [email.py](./backend/app/utils/email.py).
-
-### Setting up file storage
-
-The backend uses Google Cloud Storage to store images. You can create a bucket on Google Cloud Storage and add the bucket name to the environment variables in the backend folder. You can follow the instructions here: https://cloud.google.com/storage/docs/creating-buckets
+The backend uses a email client to send emails. By default, we use a FakeEmailClient to json dump the emails to the console [email.py](./backend/app/utils/email.py). If you would like to use a real email client, we also have an example of a SendGrid client.
 
 ### Installing dependencies and running the app
 
-To run the frontend, navigate to the frontend folder and run the following commands:
+You can use docker-compose to run the app locally. The docker-compose file runs three containers: frontend, backend, and database. The database is a PostgreSQL database. The frontend and backend containers are built using the Dockerfiles in the frontend and backend folders. The frontend container uses the Next.js development server and the backend container uses uvicorn to run the FastAPI server.
+
+Run the following command to build the containers:
 
 ```
-yarn install
-yarn dev
+COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker compose build
 ```
 
-To run the backend, navigate to the backend folder and run the following commands:
+Run the following command to start the containers:
 
 ```
-poetry install
-poetry shell
-uvicorn main:app --reload
+docker compose up -d
 ```
+
+#### Running on Apple Silicon
+
+If you are using a machine with an Apple Silicon, you need to add the following argument to the start of the docker compose commands:
+
+```
+DOCKER_DEFAULT_PLATFORM=linux/amd64
+```
+
+There is a caveat adding this argument. This will force docker to use the amd64 architecture instead of the arm64 architecture. This causes Next.js to run significantly slower than on local development.
 
 ## License
 

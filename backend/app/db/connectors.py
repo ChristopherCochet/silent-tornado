@@ -26,7 +26,7 @@ def connect_to_cloud_sql() -> Engine:
     Uses the Cloud SQL Python Connector package.
     """
 
-    instance_connection_name = settings.INSTANCE_CONNECTION_NAME
+    instance_connection_name = settings.DB_HOST
     db_user = settings.DB_USER
     db_pass = settings.DB_PASSWORD
     db_name = settings.DB_NAME
@@ -61,7 +61,7 @@ def connect_to_local_db():  # pragma: no cover
     """
     Initializes a connection pool for a local Postgres instance.
     """
-    SQLALCHEMY_DATABASE_URL = settings.DATABASE_URL
+    SQLALCHEMY_DATABASE_URL = f"postgresql://{settings.DB_USER}:{settings.DB_PASSWORD}@{settings.DB_HOST}/{settings.DB_NAME}"
     engine = create_engine(SQLALCHEMY_DATABASE_URL)
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
     return engine, SessionLocal
