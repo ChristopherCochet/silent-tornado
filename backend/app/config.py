@@ -69,6 +69,7 @@ class Settings(BaseSettings):
     DB_USER: str
     DB_PASSWORD: str
     INSTANCE_CONNECTION_NAME: str
+    DATABASE_URL: str
     DB_PORT: int
     DB_NAME: str
     DB_PRIVATE_IP: str = None

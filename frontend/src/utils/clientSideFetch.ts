@@ -5,6 +5,7 @@ const clientSideFetch = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+  withCredentials: true,
 });
 
 export default clientSideFetch;

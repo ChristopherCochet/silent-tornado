@@ -1,7 +1,9 @@
 # Use an official Python runtime as a parent image
 FROM python:3.11.4-slim-bookworm
 
+# Prevent Python from writing pyc files to disk
 ENV PYTHONDONTWRITEBYTECODE 1
+# Prevent Python from buffering stdout and stderr
 ENV PYTHONUNBUFFERED 1
 
 # Set the working directory to /app
