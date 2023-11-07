@@ -89,68 +89,68 @@ def update(
 
     return db_company
 
-
-@router.post(
-    "/logo",
-    response_model=Company,
-    dependencies=[
-        Depends(PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY]))
-    ],
-)
-def upload_logo(
-    crop: Crop = Body(...),
-    logo: UploadFile = File(...),
-    db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
-) -> Company:
-    db_company = get_company_by_user_id(db, user_id=current_user.id)
-    if db_company is None:
-        raise HTTPException(status_code=404, detail="Company not found")
-
-    if db_company.logo_url is not None:
-        delete_uploaded_file(db_company.logo_url)
-        db_company.logo_url = None
-
-    file_data = crop_image(image=logo, crop=crop)
-
-    url = upload_file(
-        file_data=file_data,
-        content_type=logo.content_type,
-        folder_name="company-logos",
+if settings.FEATURES["upload_file"]:
+    @router.post(
+        "/logo",
+        response_model=Company,
+        dependencies=[
+            Depends(PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY]))
+        ],
     )
+    def upload_logo(
+        crop: Crop = Body(...),
+        logo: UploadFile = File(...),
+        db: Session = Depends(database.get_db),
+        current_user: User = Depends(get_current_user),
+    ) -> Company:
+        db_company = get_company_by_user_id(db, user_id=current_user.id)
+        if db_company is None:
+            raise HTTPException(status_code=404, detail="Company not found")
 
-    update_data = {"logo_url": url}
-    db_company = update_company(
-        db, user_id=current_user.id, company=CompanyUpdate(**update_data)
+        if db_company.logo_url is not None:
+            delete_uploaded_file(db_company.logo_url)
+            db_company.logo_url = None
+
+        file_data = crop_image(image=logo, crop=crop)
+
+        url = upload_file(
+            file_data=file_data,
+            content_type=logo.content_type,
+            folder_name="company-logos",
+        )
+
+        update_data = {"logo_url": url}
+        db_company = update_company(
+            db, user_id=current_user.id, company=CompanyUpdate(**update_data)
+        )
+
+        return db_company
+
+if settings.FEATURES["upload_file"]:
+    @router.delete(
+        "/logo",
+        dependencies=[
+            Depends(PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY]))
+        ],
     )
+    def delete_logo(
+        db: Session = Depends(database.get_db),
+        current_user: User = Depends(get_current_user),
+    ) -> Company:
+        db_company = get_company_by_user_id(db, user_id=current_user.id)
+        if db_company is None:
+            raise HTTPException(status_code=404, detail="Company not found")
 
-    return db_company
+        url = db_company.logo_url
+        delete_uploaded_file(url)
 
+        # Update the logo_url of the company to None using the update_company helper
+        update_data = {"logo_url": None}
+        db_company = update_company(
+            db, user_id=current_user.id, company=CompanyUpdate(**update_data)
+        )
 
-@router.delete(
-    "/logo",
-    dependencies=[
-        Depends(PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY]))
-    ],
-)
-def delete_logo(
-    db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
-) -> Company:
-    db_company = get_company_by_user_id(db, user_id=current_user.id)
-    if db_company is None:
-        raise HTTPException(status_code=404, detail="Company not found")
-
-    url = db_company.logo_url
-    delete_uploaded_file(url)
-
-    # Update the logo_url of the company to None using the update_company helper
-    update_data = {"logo_url": None}
-    db_company = update_company(
-        db, user_id=current_user.id, company=CompanyUpdate(**update_data)
-    )
-
-    return db_company
+        return db_company
 
 
 @router.post(

@@ -5,6 +5,7 @@ import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
+import { config } from "@/config";
 import { Quiz } from "@/interfaces/Quiz";
 import ChangeQuizBackgroundButton from "./ChangeQuizBackgroundButton";
 import DeleteQuizBackgroundButton from "./DeleteQuizBackgroundButton";
@@ -27,14 +28,16 @@ const QuizWrapper = (props: Props) => {
             <Typography color="text.secondary">
               {t.heading.description}
             </Typography>
-            <Box display="flex" justifyContent="flex-end">
-              <Stack direction="row" spacing={1}>
-                <ChangeQuizBackgroundButton size="small" />
-                {quiz?.backgroundImageUrl ? (
-                  <DeleteQuizBackgroundButton size="small" />
-                ) : null}
-              </Stack>
-            </Box>
+            {config.features.fileUpload && (
+              <Box display="flex" justifyContent="flex-end">
+                <Stack direction="row" spacing={1}>
+                  <ChangeQuizBackgroundButton size="small" />
+                  {quiz?.backgroundImageUrl ? (
+                    <DeleteQuizBackgroundButton size="small" />
+                  ) : null}
+                </Stack>
+              </Box>
+            )}
           </Stack>
         }
       />

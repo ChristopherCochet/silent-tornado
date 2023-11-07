@@ -1,14 +1,11 @@
+import os
 from logging.config import fileConfig
 
-from sqlalchemy import Engine, create_engine
-from sqlalchemy import pool
-from dotenv import load_dotenv
-from google.cloud.sql.connector import Connector, IPTypes
 from alembic import context
-import os
-from app.config import settings, Environment
+from app.config import Environment, settings
+from app.db.connectors import connect_to_cloud_sql, connect_to_local_db
 from app.db.models import Base
-
+from dotenv import load_dotenv
 
 load_dotenv()
 
@@ -40,32 +37,6 @@ target_metadata = Base.metadata
 # ... etc.
 
 
-def get_engine() -> Engine:
-    instance_connection_name = os.environ["INSTANCE_CONNECTION_NAME"]
-    db_user = os.environ["DB_USER"]
-    db_pass = os.environ["DB_PASSWORD"]
-    db_name = os.environ["DB_NAME"]
-
-    ip_type = IPTypes.PRIVATE if os.environ.get("DB_PRIVATE_IP") else IPTypes.PUBLIC
-
-    # initialize Cloud SQL Python Connector object
-    connector = Connector()
-
-    engine = create_engine(
-        "postgresql+pg8000://",
-        creator=lambda: connector.connect(
-            instance_connection_name,
-            "pg8000",
-            user=db_user,
-            password=db_pass,
-            db=db_name,
-            ip_type=ip_type,
-        ),
-    )
-
-    return engine
-
-
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode.
 
@@ -73,7 +44,11 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
-    connectable = get_engine()
+
+    if settings.ENVIRONMENT == Environment.PRODUCTION.value:
+        connectable, session = connect_to_cloud_sql()
+    else:
+        connectable, session = connect_to_local_db()
 
     with connectable.connect() as connection:
         context.configure(connection=connection, target_metadata=target_metadata)

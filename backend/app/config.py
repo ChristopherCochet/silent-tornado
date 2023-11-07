@@ -41,6 +41,10 @@ auth_providers = {
     AuthProviders.WITH_EMAIL_PASSWORD.value,
 }
 
+features = {
+    "upload_file" : environment == Environment.PRODUCTION.value,
+}
+
 
 class Settings(BaseSettings):
     # General
@@ -53,14 +57,14 @@ class Settings(BaseSettings):
     # Auth
     AUTH_PROVIDERS: set = auth_providers
     AUTH_TOKEN_COOKIE_NAME: str
-    ALGORITHM: str
+    ALGORITHM: str = "HS256"
     ACCESS_TOKEN_SECRET_KEY: str
-    ACCESS_TOKEN_EXPIRE_DAYS: int
+    ACCESS_TOKEN_EXPIRE_DAYS: int = 30
     INVITE_TOKEN_SECRET_KEY: str
-    INVITE_TOKEN_EXPIRE_MINUTES: int
+    INVITE_TOKEN_EXPIRE_MINUTES: int = 5
     # Sendgrid
     SENDGRID_API_KEY: str = None
-    NO_REPLY_EMAIL: str
+    NO_REPLY_EMAIL: str = None
     SENDGRID_SIGNUP_TEMPLATE_ID: str = None
     SENDGRID_LOGIN_TEMPLATE_ID: str = None
     SENDGRID_INVITE_TEMPLATE_ID: str = None
@@ -68,7 +72,7 @@ class Settings(BaseSettings):
     # Database
     DB_USER: str
     DB_PASSWORD: str
-    INSTANCE_CONNECTION_NAME: str
+    DB_HOST: str
     DB_PORT: int
     DB_NAME: str
     DB_PRIVATE_IP: str = None
@@ -79,6 +83,8 @@ class Settings(BaseSettings):
     # Github OAuth
     GITHUB_CLIENT_ID: str = None
     GITHUB_CLIENT_SECRET: str = None
+
+    FEATURES: dict[str, bool] = features
 
     class Config:
         env_file = ".env"

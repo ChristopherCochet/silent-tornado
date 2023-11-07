@@ -186,11 +186,11 @@ class EmailClient:
         )
 
 
-# If you want to use the fake email client for local development, you can switch
-# to the fake email client by uncommenting the following lines and commenting the lines below
+fake_email_client = FakeEmailClient()
+email_client = EmailClient(fake_email_client)
 
-# fake_email_client = FakeEmailClient()
-# email_client = EmailClient(fake_email_client)
+# If you want to use a real email client for local development, you can switch
+# to the Sendgrid client by uncommenting the following lines
 
-sendgrid_client = SendGridClient()
-email_client = EmailClient(sendgrid_client)
+# sendgrid_client = SendGridClient()
+# email_client = EmailClient(sendgrid_client)

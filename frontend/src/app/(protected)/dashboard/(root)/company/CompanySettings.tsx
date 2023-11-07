@@ -3,6 +3,7 @@ import {
   Permission,
   getPermission,
 } from "@/app/(utils)/(authorization)/Permission";
+import { config } from "@/config";
 import { User } from "@/interfaces/User";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import Box from "@mui/material/Box";
@@ -52,7 +53,7 @@ const CompanySettings = (props: Props) => {
             <Stack spacing={2}>
               <CompanyDetailsForm />
               <CompanyCapContainer />
-              <CompanyLogoSettings />
+              {config.features.fileUpload && <CompanyLogoSettings />}
             </Stack>
           </CompanyProvider>
         </CardContent>

@@ -37,6 +37,9 @@ def update(
     db: Session = Depends(database.get_db),
     current_user: User = Depends(get_current_user),
 ) -> User:
+    if current_user is None:
+        raise HTTPException(status_code=400, detail="Not logged in")
+
     if current_user.id != id:
         raise HTTPException(status_code=403, detail="Forbidden")
 
