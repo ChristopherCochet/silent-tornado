@@ -1,4 +1,5 @@
 from uuid import UUID
+from ..config import settings
 
 from fastapi import Body, Depends, File, HTTPException, UploadFile
 from sqlalchemy.orm import Session
@@ -91,58 +92,59 @@ async def delete(
 
 # Background image endpoints
 
+if settings.FEATURES["upload_file"]:
+    @router.post("/{id}/background-image")
+    def upload_background_image(
+        id: UUID,
+        crop: Crop = Body(...),
+        background_image: UploadFile = File(...),
+        db: Session = Depends(database.get_db),
+        current_user: User = Depends(get_current_user),
+    ) -> Quiz:
+        db_quiz = get_quiz_by_id(db, id=id, user_id=current_user.id)
+        if db_quiz is None:
+            raise HTTPException(status_code=404, detail="Quiz not found")
 
-@router.post("/{id}/background-image")
-def upload_background_image(
-    id: UUID,
-    crop: Crop = Body(...),
-    background_image: UploadFile = File(...),
-    db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
-) -> Quiz:
-    db_quiz = get_quiz_by_id(db, id=id, user_id=current_user.id)
-    if db_quiz is None:
-        raise HTTPException(status_code=404, detail="Quiz not found")
+        if db_quiz.background_image_url is not None:
+            delete_uploaded_file(db_quiz.background_image_url)
 
-    if db_quiz.background_image_url is not None:
-        delete_uploaded_file(db_quiz.background_image_url)
+        file_data = crop_image(image=background_image, crop=crop)
 
-    file_data = crop_image(image=background_image, crop=crop)
+        background_image_url = upload_file(
+            file_data=file_data,
+            content_type=background_image.content_type,
+            folder_name="quiz-backgrounds",
+        )
 
-    background_image_url = upload_file(
-        file_data=file_data,
-        content_type=background_image.content_type,
-        folder_name="quiz-backgrounds",
-    )
+        update_data = {"background_image_url": background_image_url}
+        db_quiz = update_quiz(
+            db,
+            id=id,
+            quiz_update_input=QuizUpdate(**update_data),
+            user_id=current_user.id,
+        )
 
-    update_data = {"background_image_url": background_image_url}
-    db_quiz = update_quiz(
-        db,
-        id=id,
-        quiz_update_input=QuizUpdate(**update_data),
-        user_id=current_user.id,
-    )
-
-    return db_quiz
+        return db_quiz
 
 
-@router.delete("/{id}/background-image")
-def delete_background_image(
-    id: UUID,
-    db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
-) -> Quiz:
-    db_quiz = get_quiz_by_id(db, id=id, user_id=current_user.id)
-    if db_quiz is None:
-        raise HTTPException(status_code=404, detail="Quiz not found")
+if settings.FEATURES["upload_file"]:
+    @router.delete("/{id}/background-image")
+    def delete_background_image(
+        id: UUID,
+        db: Session = Depends(database.get_db),
+        current_user: User = Depends(get_current_user),
+    ) -> Quiz:
+        db_quiz = get_quiz_by_id(db, id=id, user_id=current_user.id)
+        if db_quiz is None:
+            raise HTTPException(status_code=404, detail="Quiz not found")
 
-    url = db_quiz.background_image_url
-    delete_uploaded_file(url)
+        url = db_quiz.background_image_url
+        delete_uploaded_file(url)
 
-    # Update the background_image_url of the quiz to None
-    update_data = {"background_image_url": None}
-    db_quiz = update_quiz(
-        db, id=id, quiz_update_input=QuizUpdate(**update_data), user_id=current_user.id
-    )
+        # Update the background_image_url of the quiz to None
+        update_data = {"background_image_url": None}
+        db_quiz = update_quiz(
+            db, id=id, quiz_update_input=QuizUpdate(**update_data), user_id=current_user.id
+        )
 
-    return db_quiz
+        return db_quiz

@@ -17,6 +17,9 @@ const envConfigs = {
 
 export const config = {
   ...envConfigs[environment],
+  features: {
+    fileUpload: true,
+  },
   authProviders: {
     github: true,
     passwordless: true,

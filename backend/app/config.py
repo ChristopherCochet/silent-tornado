@@ -41,6 +41,10 @@ auth_providers = {
     AuthProviders.WITH_EMAIL_PASSWORD.value,
 }
 
+features = {
+    "upload_file" : True,
+}
+
 
 class Settings(BaseSettings):
     # General
@@ -80,6 +84,8 @@ class Settings(BaseSettings):
     # Github OAuth
     GITHUB_CLIENT_ID: str = None
     GITHUB_CLIENT_SECRET: str = None
+
+    FEATURES = features
 
     class Config:
         env_file = ".env"
