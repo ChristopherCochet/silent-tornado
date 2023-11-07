@@ -1,4 +1,4 @@
-FROM --platform=linux/amd64 node:lts-alpine AS base
+FROM node:lts-alpine AS base
 
 # Install dependencies only when needed
 FROM base AS deps

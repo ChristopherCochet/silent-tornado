@@ -2,10 +2,9 @@ import os
 
 from dotenv import load_dotenv
 from google.cloud.sql.connector import Connector, IPTypes
-from sqlalchemy import Column, DateTime, create_engine, func
+from sqlalchemy import create_engine
 from sqlalchemy.engine import Engine
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import QueuePool
 
 from ..config import Environment, settings
