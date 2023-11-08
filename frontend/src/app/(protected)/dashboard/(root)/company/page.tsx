@@ -3,8 +3,8 @@ import { getUsersByCompany } from "@/services/company";
 import Stack from "@mui/material/Stack";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import CompanyUsersTable from "./(users-table)/CompanyUsersTable";
 import CompanySettings from "./CompanySettings";
+import CompanyUsersTable from "./_users-table/CompanyUsersTable";
 import t from "./translations";
 
 export const dynamic = "force-dynamic";

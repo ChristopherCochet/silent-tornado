@@ -1,4 +1,4 @@
-import PasswordlessSignupFormSuccess from "../(passwordless)/PasswordlessSignupFormSuccess";
+import PasswordlessSignupFormSuccess from "../_passwordless/PasswordlessSignupFormSuccess";
 
 const SignUpFormSuccess = () => {
   return <PasswordlessSignupFormSuccess />;

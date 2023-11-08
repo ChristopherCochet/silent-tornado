@@ -8,9 +8,9 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import GithubLoginButton from "../(github)/GithubLoginButton";
-import PasswordlessLoginForm from "../(passwordless)/PasswordlessLoginForm";
-import EmailPasswordLoginForm from "../(with-email-password)/EmailPasswordLoginForm";
+import GithubLoginButton from "../_github/GithubLoginButton";
+import PasswordlessLoginForm from "../_passwordless/PasswordlessLoginForm";
+import EmailPasswordLoginForm from "../_with-email-password/EmailPasswordLoginForm";
 import t from "../translations";
 import LoginFormSuccess from "./LoginFormSuccess";
 

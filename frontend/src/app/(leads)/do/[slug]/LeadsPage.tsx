@@ -3,8 +3,8 @@
 import LoadingSpinner from "@/components/LoadingSpinner";
 import { Quiz } from "@/interfaces/Quiz";
 import Box from "@mui/material/Box";
-import QuestionStepper from "./(stepper)/QuestionStepper";
-import QuizCompletedCard from "./(stepper)/QuizCompletedCard";
+import QuestionStepper from "./_stepper/QuestionStepper";
+import QuizCompletedCard from "./_stepper/QuizCompletedCard";
 import useSubmission from "./useSubmission";
 
 interface LeadsPageProps {
