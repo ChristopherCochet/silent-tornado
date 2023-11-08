@@ -14,8 +14,8 @@ import Stack from "@mui/material/Stack";
 import { useMutation } from "@tanstack/react-query";
 import { useLayoutEffect, useState, useTransition } from "react";
 import QuestionNavigator from "../../QuestionNavigator";
-import AddQuestionOptionButton from "./(questionOptions)/AddQuestionOptionButton";
-import EditQuestionOptionsList from "./(questionOptions)/EditQuestionOptionsList";
+import AddQuestionOptionButton from "./_questionOptions/AddQuestionOptionButton";
+import EditQuestionOptionsList from "./_questionOptions/EditQuestionOptionsList";
 import t from "./translations";
 
 type Props = {
