@@ -14,8 +14,8 @@ from ..db.schemas.image import Crop
 from ..db.schemas.user import User, UserCreate, UserInviteInput
 from ..dependencies.authentication import get_current_user
 from ..dependencies.authorization import PermissionChecker, PermissionEnum
-from ..helpers.file import delete_uploaded_file, upload_file
-from ..helpers.image import crop_image
+from ..utils.file import delete_uploaded_file, upload_file
+from ..utils.image import crop_image
 from ..utils.email import email_client
 from ..utils.router import APIRouter
 from ..utils.string import random_string

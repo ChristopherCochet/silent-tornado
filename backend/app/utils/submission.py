@@ -7,7 +7,7 @@ from ..db.crud.company import get_company_by_user_id
 from ..db.crud.question_option import get_question_option_by_id
 from ..db.crud.quiz import get_quiz_by_slug
 from ..db.models import Answer, Quiz, Submission
-from ..helpers.generate_pdf import generate_pdf
+from ..utils.generate_pdf import generate_pdf
 from ..utils.logger import logger
 
 
