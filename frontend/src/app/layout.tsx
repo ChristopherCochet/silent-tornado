@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import "react-image-crop/dist/ReactCrop.css";
-import { mainFont } from "./(utils)/(styles)/fonts";
-import Providers from "./(utils)/Providers";
+import { mainFont } from "./(providers)/(styles)/fonts";
+import Providers from "./(providers)/Providers";
 
 export interface RootLayoutProps {
   children: ReactNode;

@@ -1,10 +1,7 @@
 import { PageHeading } from "@/app/(components)/PageHeading";
-import {
-  Permission,
-  getPermission,
-} from "@/app/(utils)/(authorization)/Permission";
 import { config } from "@/config";
 import { User } from "@/interfaces/User";
+import { Permission, getPermission } from "@/utils/permission";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";

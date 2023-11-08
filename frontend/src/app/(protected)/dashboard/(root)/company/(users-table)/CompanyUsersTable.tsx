@@ -4,11 +4,8 @@ import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 
 import { DataTableProps } from "@/app/(components)/(data-table)/DataTable";
-import {
-  Permission,
-  getPermission,
-} from "@/app/(utils)/(authorization)/Permission";
 import { User } from "@/interfaces/User";
+import { Permission, getPermission } from "@/utils/permission";
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
 import MailIcon from "@mui/icons-material/Mail";

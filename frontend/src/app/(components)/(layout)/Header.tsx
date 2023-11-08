@@ -1,5 +1,5 @@
 "use client";
-import { colors } from "@/app/(utils)/(styles)/theme";
+import { colors } from "@/app/(providers)/(styles)/theme";
 import { User } from "@/interfaces/User";
 import MenuIcon from "@mui/icons-material/Menu";
 import Box from "@mui/material/Box";

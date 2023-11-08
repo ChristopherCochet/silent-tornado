@@ -1,6 +1,6 @@
 "use client";
 
-import { theme } from "@/app/(utils)/(styles)/theme";
+import { theme } from "@/app/(providers)/(styles)/theme";
 import { Quiz } from "@/interfaces/Quiz";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
