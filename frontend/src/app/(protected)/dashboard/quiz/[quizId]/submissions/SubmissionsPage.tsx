@@ -1,4 +1,4 @@
-import { PageHeading } from "@/app/(components)/PageHeading";
+import { PageHeading } from "@/components/PageHeading";
 import { Submission } from "@/interfaces/Submission";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";

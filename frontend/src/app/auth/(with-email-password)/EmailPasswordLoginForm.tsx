@@ -1,7 +1,7 @@
 "use client";
 
-import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
-import { PasswordController } from "@/app/(components)/(input)/PasswordController";
+import { EmailAddressController } from "@/components/input/EmailAddressController";
+import { PasswordController } from "@/components/input/PasswordController";
 import { useNavigation } from "@/hooks/navigation";
 import { useToast } from "@/hooks/toast";
 import {

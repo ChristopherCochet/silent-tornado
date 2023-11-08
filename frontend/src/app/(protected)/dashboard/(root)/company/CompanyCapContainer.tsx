@@ -1,5 +1,5 @@
 "use client";
-import { NumberFieldController } from "@/app/(components)/(input)/NumberFieldController";
+import { NumberFieldController } from "@/components/input/NumberFieldController";
 import { Company } from "@/interfaces/Company";
 import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";

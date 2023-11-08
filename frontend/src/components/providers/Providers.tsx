@@ -2,8 +2,8 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactNode, useState } from "react";
-import ThemeRegistry from "./(styles)/MuiSetup";
-import SnackbarSetup from "./(toast)/ToastSetup";
+import ThemeRegistry from "./styles/MuiSetup";
+import SnackbarSetup from "./toast/ToastSetup";
 
 type Props = {
   children: ReactNode;

@@ -1,6 +1,6 @@
 "use client";
 
-import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import { TextFieldController } from "@/components/input/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
 import { useToast } from "@/hooks/toast";
 import { CreateQuizInput, createQuiz } from "@/services/quiz.client";

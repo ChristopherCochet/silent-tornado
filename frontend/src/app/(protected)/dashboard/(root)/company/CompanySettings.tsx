@@ -1,4 +1,4 @@
-import { PageHeading } from "@/app/(components)/PageHeading";
+import { PageHeading } from "@/components/PageHeading";
 import { config } from "@/config";
 import { User } from "@/interfaces/User";
 import { Permission, getPermission } from "@/utils/permission";

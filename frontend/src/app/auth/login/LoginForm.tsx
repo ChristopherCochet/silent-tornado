@@ -1,6 +1,6 @@
 "use client";
 
-import Tabs from "@/app/(components)/(tabs)/Tabs";
+import Tabs from "@/components/tabs/Tabs";
 import { config } from "@/config";
 import Box from "@mui/material/Box";
 import Divider from "@mui/material/Divider";

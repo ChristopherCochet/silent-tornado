@@ -1,6 +1,6 @@
 "use client";
 
-import { ImageCropDialog } from "@/app/(components)/(image)/ImageCropDialog";
+import { ImageCropDialog } from "@/components/image/ImageCropDialog";
 import { config } from "@/config";
 import { useNavigation } from "@/hooks/navigation";
 import { useToast } from "@/hooks/toast";

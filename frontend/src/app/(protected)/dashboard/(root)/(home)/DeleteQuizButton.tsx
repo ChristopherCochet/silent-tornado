@@ -1,5 +1,5 @@
 "use client";
-import { ConfirmationDialog } from "@/app/(components)/ConfirmationDialog";
+import { ConfirmationDialog } from "@/components/ConfirmationDialog";
 import { useNavigation } from "@/hooks/navigation";
 import { useToast } from "@/hooks/toast";
 import { Quiz } from "@/interfaces/Quiz";

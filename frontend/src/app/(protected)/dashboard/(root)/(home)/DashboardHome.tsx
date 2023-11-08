@@ -1,6 +1,6 @@
 "use client";
 
-import { PageHeading } from "@/app/(components)/PageHeading";
+import { PageHeading } from "@/components/PageHeading";
 import { User } from "@/interfaces/User";
 import replacePlaceholders from "@/utils/replacePlaceholders";
 import Alert from "@mui/material/Alert";

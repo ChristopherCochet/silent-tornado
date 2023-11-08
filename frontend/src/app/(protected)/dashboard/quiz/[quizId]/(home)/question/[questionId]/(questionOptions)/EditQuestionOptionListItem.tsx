@@ -1,8 +1,8 @@
 "use client";
 
-import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
-import { SelectController } from "@/app/(components)/(input)/SelectController";
-import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import { useAutosaveForm } from "@/components/input/Autosave";
+import { SelectController } from "@/components/input/SelectController";
+import { TextFieldController } from "@/components/input/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
 import { useToast } from "@/hooks/toast";
 import { QuestionOption } from "@/interfaces/QuestionOption";

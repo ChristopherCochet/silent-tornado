@@ -1,8 +1,8 @@
 "use client";
-import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
-import { LexicalControllerProps } from "@/app/(components)/(input)/LexicalController";
-import { SliderRangeController } from "@/app/(components)/(input)/SliderRangeController";
-import Tabs from "@/app/(components)/(tabs)/Tabs";
+import { useAutosaveForm } from "@/components/input/Autosave";
+import { LexicalControllerProps } from "@/components/input/LexicalController";
+import { SliderRangeController } from "@/components/input/SliderRangeController";
+import Tabs from "@/components/tabs/Tabs";
 import { useNavigation } from "@/hooks/navigation";
 import { useToast } from "@/hooks/toast";
 import { Quiz } from "@/interfaces/Quiz";
@@ -20,7 +20,7 @@ import { useQuizContext } from "../QuizContext";
 
 const LexicalController = dynamic(
   () =>
-    import("@/app/(components)/(input)/LexicalController").then(
+    import("@/components/input/LexicalController").then(
       (mod) => mod.LexicalController
     ),
   {

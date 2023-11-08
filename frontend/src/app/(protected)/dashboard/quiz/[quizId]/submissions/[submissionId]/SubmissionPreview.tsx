@@ -1,6 +1,6 @@
 "use client";
-import QuestionPreview from "@/app/(components)/(question)/QuestionPreview";
-import { PageHeading } from "@/app/(components)/PageHeading";
+import { PageHeading } from "@/components/PageHeading";
+import QuestionPreview from "@/components/question/QuestionPreview";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";

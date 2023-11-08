@@ -1,7 +1,7 @@
 "use client";
 
-import StepperNextButton from "@/app/(components)/(stepper)/StepperNextButton";
-import StepperPreviousButton from "@/app/(components)/(stepper)/StepperPreviousButton";
+import StepperNextButton from "@/components/stepper/StepperNextButton";
+import StepperPreviousButton from "@/components/stepper/StepperPreviousButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import t from "./translations";

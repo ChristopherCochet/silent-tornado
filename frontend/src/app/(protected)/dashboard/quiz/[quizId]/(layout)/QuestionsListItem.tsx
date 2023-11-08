@@ -1,5 +1,5 @@
-import { CircledNumberIcon } from "@/app/(components)/CircledNumberIcon";
-import { ConfirmationDialog } from "@/app/(components)/ConfirmationDialog";
+import { CircledNumberIcon } from "@/components/CircledNumberIcon";
+import { ConfirmationDialog } from "@/components/ConfirmationDialog";
 import { useNavigation } from "@/hooks/navigation";
 import { useToast } from "@/hooks/toast";
 import { Question } from "@/interfaces/Question";

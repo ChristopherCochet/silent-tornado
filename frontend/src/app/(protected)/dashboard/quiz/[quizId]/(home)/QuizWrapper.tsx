@@ -1,5 +1,5 @@
 "use client";
-import { PageHeading } from "@/app/(components)/PageHeading";
+import { PageHeading } from "@/components/PageHeading";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";

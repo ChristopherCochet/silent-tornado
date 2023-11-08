@@ -3,8 +3,8 @@
 import {
   DrawerLayout,
   DrawerLayoutProps,
-} from "@/app/(components)/(layout)/DrawerLayout";
-import { theme } from "@/app/(providers)/(styles)/theme";
+} from "@/components/layout/DrawerLayout";
+import { theme } from "@/components/providers/styles/theme";
 import { Quiz } from "@/interfaces/Quiz";
 import { User } from "@/interfaces/User";
 import useMediaQuery from "@mui/material/useMediaQuery";

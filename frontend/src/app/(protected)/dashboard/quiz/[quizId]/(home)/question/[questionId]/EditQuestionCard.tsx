@@ -1,7 +1,7 @@
 "use client";
 
-import { useAutosaveForm } from "@/app/(components)/(input)/Autosave";
-import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import { useAutosaveForm } from "@/components/input/Autosave";
+import { TextFieldController } from "@/components/input/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
 import { useToast } from "@/hooks/toast";
 import { Question } from "@/interfaces/Question";

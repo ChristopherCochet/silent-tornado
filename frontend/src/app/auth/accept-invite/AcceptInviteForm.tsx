@@ -1,6 +1,6 @@
 "use client";
-import { EmailAddressController } from "@/app/(components)/(input)/EmailAddressController";
-import { TextFieldController } from "@/app/(components)/(input)/TextFieldController";
+import { EmailAddressController } from "@/components/input/EmailAddressController";
+import { TextFieldController } from "@/components/input/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
 import { useToast } from "@/hooks/toast";
 import { acceptInvite, AcceptInviteInput } from "@/services/user.client";

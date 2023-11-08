@@ -1,5 +1,5 @@
 "use client";
-import { theme } from "@/app/(providers)/(styles)/theme";
+import { theme } from "@/components/providers/styles/theme";
 import { type Mark } from "@mui/base/useSlider";
 import Slider, { type SliderProps } from "@mui/material/Slider";
 import useMediaQuery from "@mui/material/useMediaQuery";

@@ -18,10 +18,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 
 const ImagePicker = dynamic(
-  () =>
-    import("@/app/(components)/(image)/ImagePicker").then(
-      (mod) => mod.ImagePicker
-    ),
+  () => import("@/components/image/ImagePicker").then((mod) => mod.ImagePicker),
   {
     loading: () => (
       <Skeleton
