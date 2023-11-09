@@ -56,11 +56,11 @@ class Settings(BaseSettings):
     REDOC_URL: str = "/redoc"
     # Auth
     AUTH_PROVIDERS: set = auth_providers
-    AUTH_TOKEN_COOKIE_NAME: str
+    AUTH_TOKEN_COOKIE_NAME: str = "auth_token"
     ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_SECRET_KEY: str
+    ACCESS_TOKEN_SECRET_KEY: str = "J3gWSn3zTL/cOryi5BjzNaNUxm2J9klvgKc9MJVv86w="
     ACCESS_TOKEN_EXPIRE_DAYS: int = 30
-    INVITE_TOKEN_SECRET_KEY: str
+    INVITE_TOKEN_SECRET_KEY: str = "IRCBwaEXG4zsyPdJw7YHB6dV5BE5HdVmfH5eJO3cdDk="
     INVITE_TOKEN_EXPIRE_MINUTES: int = 5
     # Sendgrid
     SENDGRID_API_KEY: str = None
@@ -70,16 +70,16 @@ class Settings(BaseSettings):
     SENDGRID_INVITE_TEMPLATE_ID: str = None
     SENDGRID_TIER_PDF_TEMPLATE_ID: str = None
     # Database
-    DB_USER: str
-    DB_PASSWORD: str
-    DB_HOST: str
-    DB_PORT: int
-    DB_NAME: str
+    DB_USER: str = "postgres"
+    DB_PASSWORD: str = "postgres"
+    DB_HOST: str = "dbs"
+    DB_PORT: int = 5432
+    DB_NAME: str = "postgres"
     DB_PRIVATE_IP: str = None
     # Google Cloud Storage
     GOOGLE_STORAGE_BUCKET: str = None
     GOOGLE_CLOUD_PROJECT: str = None
-    MAX_FILE_SIZE: int
+    MAX_FILE_SIZE: int = 4000000
     # Github OAuth
     GITHUB_CLIENT_ID: str = None
     GITHUB_CLIENT_SECRET: str = None
