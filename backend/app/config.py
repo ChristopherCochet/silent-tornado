@@ -72,7 +72,7 @@ class Settings(BaseSettings):
     # Database
     DB_USER: str = "postgres"
     DB_PASSWORD: str = "postgres"
-    DB_HOST: str = "dbs"
+    DB_HOST: str = "db"
     DB_PORT: int = 5432
     DB_NAME: str = "postgres"
     DB_PRIVATE_IP: str = None
