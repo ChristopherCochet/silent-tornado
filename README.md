@@ -47,7 +47,9 @@ GITHUB_CLIENT_SECRET=
 
 ### Installing dependencies and running the app
 
-You can use docker-compose to run the app locally. The docker-compose file runs three containers: frontend, backend, and database. The database is a PostgreSQL database. The frontend and backend containers are built using the Dockerfiles in the frontend and backend folders. The frontend container uses the Next.js development server and the backend container uses uvicorn to run the FastAPI server.
+First, you need to install Docker Desktop using this [link](https://www.docker.com/get-started/). Open Docker Desktop, as it will need to be running in the background.
+
+You can then use docker-compose to run the app locally. The docker-compose file runs three containers: frontend, backend, and database. The database is a PostgreSQL database. The frontend and backend containers are built using the Dockerfiles in the frontend and backend folders. The frontend container uses the Next.js development server and the backend container uses uvicorn to run the FastAPI server.
 
 Run the following command to build the containers:
 
@@ -58,15 +60,23 @@ COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker compose build
 Run the following command to start the containers:
 
 ```
-docker compose up -d
+docker compose up
 ```
 
-#### Running on Apple Silicon
+Once the containers are running and ready, you can access the frontend at http://app.leadspotr.local:3000 and the backend at http://api.leadspotr.local:8000/docs.
+
+#### Warning for Apple Silicon
 
 If you are using a machine with an Apple Silicon, you need to add the following argument to the start of the docker compose commands:
 
 ```
-DOCKER_DEFAULT_PLATFORM=linux/amd64
+DOCKER_DEFAULT_PLATFORM=linux/amd64 COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker compose build
+```
+
+and
+
+```
+DOCKER_DEFAULT_PLATFORM=linux/amd64 docker compose up
 ```
 
 There is a caveat adding this argument. This will force docker to use the amd64 architecture instead of the arm64 architecture. This causes Next.js to run significantly slower than on local development.

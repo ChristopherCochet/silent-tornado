@@ -16,6 +16,7 @@ RUN apt-get update \
         python3-brotli \
         libpango-1.0-0 \
         libpangoft2-1.0-0 \
+        alembic \
         && rm -rf /var/lib/apt/lists/*
 
 # Copy only the necessary files for Poetry installation
