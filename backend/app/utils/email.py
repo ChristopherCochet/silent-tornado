@@ -1,6 +1,5 @@
 import json
 from abc import ABC, abstractmethod
-from typing import Dict, List
 
 from sendgrid import SendGridAPIClient
 from sendgrid.helpers.mail import Attachment as SendgridAttachment
@@ -67,11 +66,11 @@ class EmailSender(ABC):
     def send_email(
         self,
         from_address: str,
-        to_addresses: List[str],
+        to_addresses: list[str],
         subject: str,
-        data: Dict,
+        data: dict,
         template_id: str = None,
-        attachments: List[Attachment] = None,
+        attachments: list[Attachment] = None,
     ):
         """
         Send email using the configured email sender
@@ -89,11 +88,11 @@ class SendGridClient(EmailSender):
     def send_email(
         self,
         from_address: str,
-        to_addresses: List[str],
+        to_addresses: list[str],
         subject: str,
-        data: Dict,
+        data: dict,
         template_id: str = None,
-        attachments: List[Attachment] = None,
+        attachments: list[Attachment] = None,
     ):
         mail = self.setup_email(
             from_address, to_addresses, subject, data, template_id, attachments
@@ -103,11 +102,11 @@ class SendGridClient(EmailSender):
     def setup_email(
         self,
         from_address: str,
-        to_addresses: List[str],
+        to_addresses: list[str],
         subject: str,
-        data: Dict,
+        data: dict,
         template_id: str,
-        attachments: List[Attachment],
+        attachments: list[Attachment],
     ):
         if not to_addresses or not data:
             raise ValueError("Recipients and data cannot be empty")
@@ -126,7 +125,7 @@ class SendGridClient(EmailSender):
 
         return mail
 
-    def add_attachments(self, mail, attachments: List[Attachment]):
+    def add_attachments(self, mail, attachments: list[Attachment]):
         for attachment in attachments:
             logger.info("Adding attachment: %s", attachment.get_filename())
             mail.attachment = SendgridAttachment(
@@ -145,11 +144,11 @@ class FakeEmailClient(EmailSender):
     def send_email(
         self,
         from_address: str,
-        to_addresses: List[str],
+        to_addresses: list[str],
         subject: str,
-        data: Dict,
+        data: dict,
         template_id: str = None,
-        attachments: List[Attachment] = None,
+        attachments: list[Attachment] = None,
     ):
         # Log the email details to a file or console for verification
         email_details = {
@@ -175,11 +174,11 @@ class EmailClient:
 
     def send_mail(
         self,
-        recipients: List[str],
+        recipients: list[str],
         subject: str,
-        data: Dict,
+        data: dict,
         template_id: str = None,
-        attachments: List[Attachment] = None,
+        attachments: list[Attachment] = None,
     ):
         self.sender.send_email(
             settings.NO_REPLY_EMAIL, recipients, subject, data, template_id, attachments
@@ -189,5 +188,7 @@ class EmailClient:
 fake_email_client = FakeEmailClient()
 sendgrid_client = SendGridClient()
 email_client = EmailClient(
-    sendgrid_client if settings.SENDGRID_API_KEY and settings.ENVIRONMENT == "production" else fake_email_client
+    sendgrid_client
+    if settings.SENDGRID_API_KEY and settings.ENVIRONMENT == "production"
+    else fake_email_client
 )
