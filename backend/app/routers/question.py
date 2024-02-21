@@ -16,7 +16,7 @@ from ..db.schemas.question import Question, QuestionCreate, QuestionUpdate
 from ..db.schemas.question_option import QuestionOptionCreate
 from ..db.schemas.user import User
 from ..dependencies.authentication import get_current_user
-from ..utils.router import APIRouter
+from .router import APIRouter
 
 router = APIRouter()
 

@@ -14,11 +14,11 @@ from ..db.schemas.image import Crop
 from ..db.schemas.user import User, UserCreate, UserInviteInput
 from ..dependencies.authentication import get_current_user
 from ..dependencies.authorization import PermissionChecker, PermissionEnum
+from ..utils.email import email_client
 from ..utils.file import delete_uploaded_file, upload_file
 from ..utils.image import crop_image
-from ..utils.email import email_client
-from ..utils.router import APIRouter
 from ..utils.string import random_string
+from .router import APIRouter
 
 router = APIRouter()
 
@@ -89,12 +89,16 @@ def update(
 
     return db_company
 
+
 if settings.FEATURES["upload_file"]:
+
     @router.post(
         "/logo",
         response_model=Company,
         dependencies=[
-            Depends(PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY]))
+            Depends(
+                PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY])
+            )
         ],
     )
     def upload_logo(
@@ -126,11 +130,15 @@ if settings.FEATURES["upload_file"]:
 
         return db_company
 
+
 if settings.FEATURES["upload_file"]:
+
     @router.delete(
         "/logo",
         dependencies=[
-            Depends(PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY]))
+            Depends(
+                PermissionChecker(required_permissions=[PermissionEnum.UPDATE_COMPANY])
+            )
         ],
     )
     def delete_logo(
