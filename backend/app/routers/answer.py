@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from ..db import database
 from ..db.crud.answer import get_answer_by_id, update_answer
 from ..db.schemas.answer import Answer, AnswerUpdate
-from ..utils.router import APIRouter
+from .router import APIRouter
 
 router = APIRouter()
 

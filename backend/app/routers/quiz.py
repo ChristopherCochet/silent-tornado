@@ -1,9 +1,9 @@
 from uuid import UUID
-from ..config import settings
 
 from fastapi import Body, Depends, File, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
+from ..config import settings
 from ..db import database
 from ..db.crud.quiz import (
     create_quiz,
@@ -19,7 +19,7 @@ from ..db.schemas.user import User
 from ..dependencies.authentication import get_current_user
 from ..utils.file import delete_uploaded_file, upload_file
 from ..utils.image import crop_image
-from ..utils.router import APIRouter
+from .router import APIRouter
 
 router = APIRouter()
 
@@ -93,6 +93,7 @@ async def delete(
 # Background image endpoints
 
 if settings.FEATURES["upload_file"]:
+
     @router.post("/{id}/background-image")
     def upload_background_image(
         id: UUID,
@@ -128,6 +129,7 @@ if settings.FEATURES["upload_file"]:
 
 
 if settings.FEATURES["upload_file"]:
+
     @router.delete("/{id}/background-image")
     def delete_background_image(
         id: UUID,
@@ -144,7 +146,10 @@ if settings.FEATURES["upload_file"]:
         # Update the background_image_url of the quiz to None
         update_data = {"background_image_url": None}
         db_quiz = update_quiz(
-            db, id=id, quiz_update_input=QuizUpdate(**update_data), user_id=current_user.id
+            db,
+            id=id,
+            quiz_update_input=QuizUpdate(**update_data),
+            user_id=current_user.id,
         )
 
         return db_quiz

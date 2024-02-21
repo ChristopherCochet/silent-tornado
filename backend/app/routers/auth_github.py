@@ -16,8 +16,8 @@ from ..dependencies.authentication import (
     get_github_access_token,
     get_github_user,
 )
-from ..utils.router import APIRouter
 from ..utils.security import create_access_token, set_auth_cookie
+from .router import APIRouter
 
 router = APIRouter()
 
