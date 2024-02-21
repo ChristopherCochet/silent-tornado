@@ -8,7 +8,6 @@ from ..db import database
 from ..db.crud.quiz import (
     create_quiz,
     delete_quiz,
-    get_all_quizzes_by_user,
     get_quiz_by_id,
     get_quiz_by_slug,
     update_quiz,

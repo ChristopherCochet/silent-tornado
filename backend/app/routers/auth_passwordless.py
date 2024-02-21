@@ -27,7 +27,7 @@ router.prefix = "/auth/passwordless"
 
 @router.post("/signup")
 def register_user(
-    current_user: Annotated[User, Depends(get_current_user)],
+    current_user: Annotated[User | None, Depends(get_current_user)],
     registration_data: UserRegister,
     db: Session = Depends(database.get_db),
 ) -> dict:
@@ -75,7 +75,7 @@ def register_user(
 
 @router.post("/request-login")
 def request_passwordless_login(
-    current_user: Annotated[User, Depends(get_current_user)],
+    current_user: Annotated[User | None, Depends(get_current_user)],
     email: str,
     db: Session = Depends(database.get_db),
 ) -> dict:
@@ -112,7 +112,9 @@ def request_passwordless_login(
 
 @router.get("/verify-login")
 def verify_passwordless_login(
-    token: str, response: Response, current_user: User = Depends(get_current_user)
+    token: str,
+    response: Response,
+    current_user: Annotated[User | None, Depends(get_current_user)],
 ) -> dict:
     if current_user is not None:
         raise HTTPException(status_code=400, detail="Already logged in")
