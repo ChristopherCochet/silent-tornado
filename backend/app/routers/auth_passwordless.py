@@ -114,7 +114,7 @@ def request_passwordless_login(
 def verify_passwordless_login(
     token: str,
     response: Response,
-    current_user: User | None = Depends(get_current_user),
+    current_user: Annotated[User | None, Depends(get_current_user)],
 ) -> dict:
     if current_user is not None:
         raise HTTPException(status_code=400, detail="Already logged in")

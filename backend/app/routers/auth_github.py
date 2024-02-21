@@ -39,9 +39,9 @@ def request_github_login(
 
 @router.get("/verify-login")
 def verify_github_login(
+    current_user: Annotated[User | None, Depends(get_current_user)],
     code: str,
     db: Session = Depends(database.get_db),
-    current_user: User | None = Depends(get_current_user),
 ) -> RedirectResponse:
     if current_user is not None:
         raise HTTPException(status_code=400, detail="Already logged in")
