@@ -1,5 +1,5 @@
 import requests
-from fastapi import Depends, HTTPException, Request
+from fastapi import Depends, Request
 from sqlalchemy.orm import Session
 
 from ..config import settings

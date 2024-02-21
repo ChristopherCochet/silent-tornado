@@ -1,5 +1,4 @@
 from enum import Enum
-from typing import Any, List
 
 from fastapi import Depends, HTTPException
 
@@ -28,12 +27,12 @@ role_permissions = {
 }
 
 
-def get_permissions_by_role(role: RoleEnum) -> List[PermissionEnum]:
+def get_permissions_by_role(role: RoleEnum) -> list[PermissionEnum]:
     return role_permissions.get(role, [])
 
 
 class PermissionChecker:
-    def __init__(self, required_permissions: List[PermissionEnum]) -> None:
+    def __init__(self, required_permissions: list[PermissionEnum]) -> None:
         self.required_permissions = required_permissions
 
     def __call__(self, current_user: User = Depends(get_current_user)) -> bool:
