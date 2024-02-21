@@ -26,7 +26,7 @@ router.prefix = "/auth/github"
 
 @router.get("/request-login")
 def request_github_login(
-    current_user: Annotated[User, Depends(get_current_user)],
+    current_user: Annotated[User | None, Depends(get_current_user)],
 ):
     if current_user is not None:
         raise HTTPException(status_code=400, detail="Already logged in")
@@ -41,7 +41,7 @@ def request_github_login(
 def verify_github_login(
     code: str,
     db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User | None = Depends(get_current_user),
 ) -> RedirectResponse:
     if current_user is not None:
         raise HTTPException(status_code=400, detail="Already logged in")

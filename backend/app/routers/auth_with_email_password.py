@@ -26,7 +26,7 @@ router.prefix = "/auth/with-email-password"
 @router.post("/signup")
 def register_user(
     response: Response,
-    current_user: Annotated[User, Depends(get_current_user)],
+    current_user: Annotated[User | None, Depends(get_current_user)],
     registration_data: UserRegister,
     db: Session = Depends(database.get_db),
 ) -> dict:
