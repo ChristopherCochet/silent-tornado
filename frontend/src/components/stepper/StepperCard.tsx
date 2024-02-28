@@ -50,7 +50,7 @@ const StepperCard = (props: StepperCardProps) => {
             <Box sx={{ width: "100%" }}>
               <LinearProgress
                 variant="determinate"
-                value={(currentStep / (numberOfSteps - 1)) * 100}
+                value={(currentStep / numberOfSteps) * 100}
                 sx={{
                   height: 12,
                   borderRadius: 2,

@@ -7,20 +7,16 @@ import Typography from "@mui/material/Typography";
 import t from "./translations";
 import { ActiveStepProps } from "./types";
 
-type StepperButtonProps = ButtonProps &
+type StepButtonProps = ButtonProps &
   ActiveStepProps & {
     direction: "next" | "previous";
+    handleClick: () => void;
   };
 
-const StepperButton = (props: StepperButtonProps) => {
-  const { activeStep, setActiveStep, totalSteps, direction, ...rest } = props;
+const StepButton = (props: StepButtonProps) => {
+  const { activeStep, handleClick, totalSteps, direction, ...rest } = props;
 
   const isNext = direction === "next";
-
-  const handleClick = () => {
-    const newStep = isNext ? activeStep + 1 : activeStep - 1;
-    setActiveStep(newStep);
-  };
 
   const disabled = isNext ? activeStep === totalSteps : activeStep === 0;
 
@@ -43,4 +39,4 @@ const StepperButton = (props: StepperButtonProps) => {
   );
 };
 
-export default StepperButton;
+export default StepButton;
