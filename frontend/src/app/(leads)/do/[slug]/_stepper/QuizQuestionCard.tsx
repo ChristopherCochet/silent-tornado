@@ -1,36 +1,45 @@
 "use client";
 import QuestionPreview from "@/components/question/QuestionPreview";
+import StepperButton from "@/components/stepper/StepperButton";
 import StepperCard from "@/components/stepper/StepperCard";
-import StepperNextButton from "@/components/stepper/StepperNextButton";
+import useStepper from "@/hooks/useStepper";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
 
 type Props = {
   quiz: Quiz;
   submission: Submission;
-  activeStep: number;
-  totalSteps: number;
-  handleStepChange: (step: number) => void;
 };
 
-const QuizQuestionCard = (props: Props) => {
-  const { quiz, submission, activeStep, totalSteps, handleStepChange } = props;
+const QuizQuestionCard = ({ quiz, submission }: Props) => {
+  const { setStep, prevStep, nextStep, currentStep, numberOfSteps } =
+    useStepper();
   const { questions = [] } = quiz;
 
   return (
     <StepperCard
-      title={`Question ${activeStep}`}
-      activeStep={activeStep}
-      setActiveStep={handleStepChange}
-      totalSteps={totalSteps}
+      title={`Question ${currentStep}`}
+      activeStep={currentStep}
+      setActiveStep={setStep}
+      totalSteps={numberOfSteps}
+      leftAction={
+        <StepperButton
+          direction="previous"
+          activeStep={currentStep}
+          setActiveStep={prevStep}
+          totalSteps={numberOfSteps}
+          disabled={currentStep === 1}
+        />
+      }
       rightAction={
-        <StepperNextButton
-          activeStep={activeStep}
-          setActiveStep={handleStepChange}
-          totalSteps={totalSteps}
+        <StepperButton
+          direction="next"
+          activeStep={currentStep}
+          setActiveStep={nextStep}
+          totalSteps={numberOfSteps}
           disabled={
             !(submission.answers || []).find(
-              (answer) => answer.questionId === questions[activeStep - 1].id
+              (answer) => answer.questionId === questions[currentStep - 1]?.id
             )
           }
         />
@@ -47,7 +56,7 @@ const QuizQuestionCard = (props: Props) => {
       }}
     >
       <QuestionPreview
-        question={questions[activeStep - 1]}
+        question={questions[currentStep - 1]}
         submission={submission}
       />
     </StepperCard>

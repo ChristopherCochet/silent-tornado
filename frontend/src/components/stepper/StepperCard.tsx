@@ -1,5 +1,6 @@
 "use client";
 
+import useStepper from "@/hooks/useStepper";
 import Box from "@mui/material/Box";
 import Card, { CardProps } from "@mui/material/Card";
 import CardActions from "@mui/material/CardActions";
@@ -22,17 +23,15 @@ type StepperCardProps = ActiveStepProps & {
 
 const StepperCard = (props: StepperCardProps) => {
   const {
-    activeStep,
-    setActiveStep,
-    totalSteps,
     title,
     children,
     leftAction = null,
     rightAction = null,
     hideProgressBar = false,
-    progressValue = (activeStep / (totalSteps - 1)) * 100,
     cardProps,
   } = props;
+
+  const { currentStep, numberOfSteps } = useStepper();
 
   return (
     <Card {...cardProps}>
@@ -51,7 +50,7 @@ const StepperCard = (props: StepperCardProps) => {
             <Box sx={{ width: "100%" }}>
               <LinearProgress
                 variant="determinate"
-                value={progressValue}
+                value={(currentStep / (numberOfSteps - 1)) * 100}
                 sx={{
                   height: 12,
                   borderRadius: 2,
