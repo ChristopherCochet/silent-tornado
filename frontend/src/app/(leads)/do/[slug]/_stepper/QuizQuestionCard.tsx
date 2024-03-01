@@ -1,7 +1,7 @@
 "use client";
 import QuestionPreview from "@/components/question/QuestionPreview";
+import StepperButton from "@/components/stepper/StepperButton";
 import StepperCard from "@/components/stepper/StepperCard";
-import StepperNextButton from "@/components/stepper/StepperNextButton";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
 
@@ -23,8 +23,22 @@ const QuizQuestionCard = (props: Props) => {
       activeStep={activeStep}
       setActiveStep={handleStepChange}
       totalSteps={totalSteps}
+      leftAction={
+        <StepperButton
+          direction="previous"
+          activeStep={activeStep}
+          setActiveStep={handleStepChange}
+          totalSteps={totalSteps}
+          disabled={
+            !(submission.answers || []).find(
+              (answer) => answer.questionId === questions[activeStep - 1].id
+            )
+          }
+        />
+      }
       rightAction={
-        <StepperNextButton
+        <StepperButton
+          direction="next"
           activeStep={activeStep}
           setActiveStep={handleStepChange}
           totalSteps={totalSteps}
