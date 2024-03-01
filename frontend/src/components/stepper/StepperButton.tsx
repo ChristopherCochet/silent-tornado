@@ -23,17 +23,17 @@ const StepperButton = (props: StepperButton) => {
       ? setActiveStep(activeStep - 1)
       : setActiveStep(activeStep + 1);
 
-  const icon =
-    direction == "previous"
-      ? { startIcon: <ChevronLeft /> }
-      : { endIcon: <ChevronRight /> };
+  const isNext = direction === "next";
+
+  const disabled = isNext ? activeStep === totalSteps : activeStep === 0;
 
   return (
     <Button
       size="small"
       onClick={handleClick}
-      disabled={activeStep === totalSteps}
-      {...icon}
+      endIcon={isNext ? <ChevronRight /> : null}
+      startIcon={!isNext ? <ChevronLeft /> : null}
+      disabled={disabled}
       {...rest}
     >
       <Typography
