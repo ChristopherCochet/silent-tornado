@@ -1,6 +1,6 @@
 import { StepperContext } from "@/contexts/StepperContext";
 import { useNavigation } from "@/hooks/navigation";
-import { FC, ReactNode, useMemo, useState } from "react";
+import { FC, ReactNode, useCallback, useMemo, useState } from "react";
 
 interface StepperProviderProps {
   numberOfSteps: number;
@@ -14,41 +14,40 @@ export const StepperProvider: FC<StepperProviderProps> = ({
   children,
 }) => {
   const [currentStep, setCurrentStep] = useState<number>(startStep);
-
   const router = useNavigation();
 
-  const updateURL = (step: number) => {
-    let url = router.pathName;
-    if (step !== 0) url += "?step=" + step;
-    return url;
-  };
+  const updateURL = useCallback(
+    (step: number) => {
+      const newPath =
+        step === 0 ? router.pathName : `${router.pathName}?step=${step}`;
+      router.replace(newPath);
+    },
+    [router]
+  );
 
-  const nextStep = () =>
+  const nextStep = useCallback(() => {
     setCurrentStep((prev) => {
-      const newStep = prev + 1;
-
-      const newUrl = updateURL(newStep);
-      router.replace(newUrl);
-
+      const newStep = Math.min(prev + 1, numberOfSteps - 1);
+      updateURL(newStep);
       return newStep;
     });
+  }, [numberOfSteps, updateURL]);
 
-  const prevStep = () =>
+  const prevStep = useCallback(() => {
     setCurrentStep((prev) => {
       const newStep = Math.max(0, prev - 1);
-
-      const newUrl = updateURL(newStep);
-      router.replace(newUrl);
-
+      updateURL(newStep);
       return newStep;
     });
+  }, [updateURL]);
 
-  const setStep = (step: number) => {
-    const newUrl = updateURL(step);
-    router.replace(newUrl);
-
-    setCurrentStep(step);
-  };
+  const setStep = useCallback(
+    (step: number) => {
+      setCurrentStep(step);
+      updateURL(step);
+    },
+    [updateURL]
+  );
 
   const contextValue = useMemo(
     () => ({
@@ -58,7 +57,7 @@ export const StepperProvider: FC<StepperProviderProps> = ({
       prevStep,
       numberOfSteps,
     }),
-    [currentStep]
+    [currentStep, setStep, nextStep, prevStep, numberOfSteps]
   );
 
   return (
