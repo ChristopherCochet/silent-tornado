@@ -1,6 +1,7 @@
 "use client";
 
 import { config } from "@/config";
+import useStepper from "@/hooks/useStepper";
 import { Quiz } from "@/interfaces/Quiz";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -14,11 +15,13 @@ import t from "../translations";
 
 type Props = {
   quiz: Quiz;
-  handleStepChange: (step: number) => void;
 };
 
 const QuizIntroductionCard = (props: Props) => {
-  const { quiz, handleStepChange } = props;
+  const { quiz } = props;
+
+  const { setStep } = useStepper();
+
   return (
     <Card
       sx={(theme) => ({
@@ -56,7 +59,7 @@ const QuizIntroductionCard = (props: Props) => {
             <Button
               size="large"
               onClick={() => {
-                handleStepChange(1);
+                setStep(1);
               }}
               variant="contained"
             >

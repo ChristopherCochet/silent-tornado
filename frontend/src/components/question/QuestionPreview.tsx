@@ -28,11 +28,7 @@ const QuestionPreview = (props: Props) => {
   const [isPending, startTransition] = useTransition();
   const router = useNavigation();
 
-  const [answer, setAnswer] = useState<Partial<Answer | undefined>>(
-    (submission?.answers || []).find(
-      (answer) => answer.questionId === question.id
-    )
-  );
+  const [answer, setAnswer] = useState<Partial<Answer | undefined>>({});
 
   const { showErrorToast } = useToast();
 
@@ -64,10 +60,10 @@ const QuestionPreview = (props: Props) => {
   useEffect(() => {
     setAnswer(
       (submission?.answers || []).find(
-        (answer) => answer.questionId === question.id
+        (answer) => answer.questionId === question?.id
       )
     );
-  }, [question.id]);
+  }, [question]);
 
   return (
     <Stack spacing={1}>

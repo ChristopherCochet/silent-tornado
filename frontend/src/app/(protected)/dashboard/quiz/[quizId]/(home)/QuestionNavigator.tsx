@@ -1,14 +1,13 @@
 "use client";
 
-import StepperNextButton from "@/components/stepper/StepperNextButton";
-import StepperPreviousButton from "@/components/stepper/StepperPreviousButton";
+import StepButton from "@/components/stepper/StepButton";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import t from "./translations";
 
 type QuestionNavigatorProps = {
   activeStep: number;
-  setActiveStep: (step: number) => void;
+  setActiveStep: () => void;
   totalSteps: number;
 };
 
@@ -22,9 +21,10 @@ const QuestionNavigator = (props: QuestionNavigatorProps) => {
       alignItems="center"
       width="100%"
     >
-      <StepperPreviousButton
+      <StepButton
+        direction="previous"
         activeStep={activeStep}
-        setActiveStep={setActiveStep}
+        handleClick={setActiveStep}
         totalSteps={totalSteps}
         color="secondary"
       />
@@ -35,9 +35,10 @@ const QuestionNavigator = (props: QuestionNavigatorProps) => {
           : `${t.question.title} ${activeStep}`}
       </Typography>
 
-      <StepperNextButton
+      <StepButton
+        direction="next"
         activeStep={activeStep}
-        setActiveStep={setActiveStep}
+        handleClick={setActiveStep}
         totalSteps={totalSteps}
         disabled={activeStep === totalSteps - 1}
         sx={{

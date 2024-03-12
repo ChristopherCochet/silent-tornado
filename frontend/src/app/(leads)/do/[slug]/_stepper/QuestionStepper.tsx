@@ -1,9 +1,9 @@
 "use client";
 
+import { StepperProvider } from "@/components/providers/StepperProvider";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
-import { useEffect, useState } from "react";
 import QuizIntroductionCard from "./QuizIntroductionCard";
 import QuizQuestionCard from "./QuizQuestionCard";
 import QuizSubmitCard from "./QuizSubmitCard";
@@ -17,42 +17,22 @@ const QuestionStepper = (props: Props) => {
   const { quiz, submission } = props;
   const { questions = [] } = quiz;
 
-  const router = useNavigation();
-  const searchParams = router.searchParams;
-
-  const [activeStep, setActiveStep] = useState(0);
   const totalSteps = questions.length + 1;
 
-  const handleStepChange = (step: number) => {
-    setActiveStep(step);
-    let url = router.pathName;
-    if (step !== 0) url += "?step=" + step;
-    router.replace(url);
-  };
+  const { searchParams } = useNavigation();
 
-  useEffect(() => {
-    const step = parseInt(searchParams.get("step") || "0");
-    setActiveStep(step);
-  }, [searchParams]);
+  const activeStep = parseInt(searchParams.get("step") || "0");
 
   return (
-    <>
-      {activeStep === 0 && (
-        <QuizIntroductionCard quiz={quiz} handleStepChange={handleStepChange} />
-      )}
+    <StepperProvider startStep={activeStep} numberOfSteps={totalSteps}>
+      {activeStep === 0 && <QuizIntroductionCard quiz={quiz} />}
 
       {activeStep > 0 && activeStep < totalSteps && (
-        <QuizQuestionCard
-          quiz={quiz}
-          submission={submission}
-          activeStep={activeStep}
-          totalSteps={totalSteps}
-          handleStepChange={handleStepChange}
-        />
+        <QuizQuestionCard quiz={quiz} submission={submission} />
       )}
 
       {activeStep === totalSteps && <QuizSubmitCard submission={submission} />}
-    </>
+    </StepperProvider>
   );
 };
 
