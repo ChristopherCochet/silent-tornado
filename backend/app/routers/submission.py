@@ -24,7 +24,8 @@ from ..db.schemas.answer import AnswerCreate
 from ..db.schemas.submission import Submission, SubmissionCreate, SubmissionUpdate
 from ..db.schemas.user import User
 from ..dependencies.authentication import get_current_user
-from ..utils.email import SendGridAttachmentWrapper, email_client
+from ..email import email_client
+from ..email.attachment import SendGridAttachmentWrapper
 from ..utils.file import encode_file_to_base64
 from ..utils.submission import compute_submission_score, generate_tier_pdf
 from .router import APIRouter
