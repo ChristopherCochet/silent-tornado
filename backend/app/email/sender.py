@@ -10,38 +10,14 @@ from ..config import settings
 
 
 class EmailSender:
-    def __init__(self, use_fake_client=False):
-        self.use_fake_client = use_fake_client
-        if not self.use_fake_client:
-            self.client = SendGridAPIClient(settings.SENDGRID_API_KEY)
-
-    def send_email(
-        self,
-        from_address: str,
-        to_addresses: list[str],
-        subject: str,
-        data: dict,
-        template_id: str = None,
-        attachments: list[Attachment] = None,
-    ):
-        if self.use_fake_client:
-            self.log_email(
-                from_address, to_addresses, subject, data, template_id, attachments
-            )
-        else:
-            mail = self.setup_email(
-                from_address, to_addresses, subject, data, template_id, attachments
-            )
-            self.client.send(mail)
-
     def setup_email(
         self,
         from_address: str,
         to_addresses: list[str],
         subject: str,
-        data: dict,
-        template_id: str,
-        attachments: list[Attachment],
+        data: str,
+        template_id: str = None,
+        attachments: list[Attachment] = None,
     ):
         if not to_addresses or not data:
             raise ValueError("Recipients and data cannot be empty")
@@ -56,21 +32,43 @@ class EmailSender:
         mail.dynamic_template_data = data
 
         if attachments:
-            self.add_attachments(mail, attachments)
+            for attachment in attachments:
+                mail.add_attachment(attachment.to_sendgrid_attachment())
 
         return mail
 
-    def add_attachments(self, mail, attachments: list[Attachment]):
+    def add_attachments(self, mail: Mail, attachments: list[Attachment]):
         for attachment in attachments:
             logger.info("Adding attachment: %s", attachment.get_filename())
             mail.add_attachment(attachment.to_sendgrid_attachment())
 
-    def log_email(
+
+class SendGridSender(EmailSender):
+    def __init__(self):
+        self.client = SendGridAPIClient(settings.SENDGRID_API_KEY)
+
+    def send_email(
         self,
         from_address: str,
         to_addresses: list[str],
         subject: str,
-        data: dict,
+        data: str,
+        template_id: str = None,
+        attachments: list[Attachment] = None,
+    ):
+        mail = self.setup_email(
+            from_address, to_addresses, subject, data, template_id, attachments
+        )
+        self.client.send(mail)
+
+
+class FakeSender(EmailSender):
+    def send_email(
+        self,
+        from_address: str,
+        to_addresses: list[str],
+        subject: str,
+        data: str,
         template_id: str = None,
         attachments: list[Attachment] = None,
     ):

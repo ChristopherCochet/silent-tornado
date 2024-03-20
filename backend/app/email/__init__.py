@@ -1,10 +1,17 @@
-from app.email.client import EmailClient
-from app.email.sender import EmailSender
+from app.email.sender import EmailSender, FakeSender, SendGridSender
 
 from ..config import settings
 
-email_client = EmailClient(
-    EmailSender()
-    if settings.SENDGRID_API_KEY and settings.ENVIRONMENT == "production"
-    else EmailSender(use_fake_client=True)
-)
+
+def is_production_environment():
+    return settings.ENVIRONMENT == "production"
+
+
+def create_email_sender() -> EmailSender:
+    if settings.SENDGRID_API_KEY and is_production_environment():
+        return SendGridSender()
+    else:
+        return FakeSender()
+
+
+email_client = create_email_sender()
