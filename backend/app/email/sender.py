@@ -2,66 +2,15 @@ import json
 from abc import ABC, abstractmethod
 
 from sendgrid import SendGridAPIClient
-from sendgrid.helpers.mail import Attachment as SendgridAttachment
 from sendgrid.helpers.mail import Mail
 
+from app.email.attachment import Attachment
+from app.utils.logger import logger
+
 from ..config import settings
-from .logger import logger
-
-
-class Attachment(ABC):
-    """
-    Abstract class for email attachment
-    """
-
-    @abstractmethod
-    def get_content(self) -> str:
-        pass
-
-    @abstractmethod
-    def get_filename(self) -> str:
-        pass
-
-    @abstractmethod
-    def get_file_type(self) -> str:
-        pass
-
-    @abstractmethod
-    def get_disposition(self) -> str:
-        pass
-
-
-class SendGridAttachmentWrapper(Attachment):
-    """
-    Wrapper class for SendGrid attachment
-    """
-
-    def __init__(self, file_content, file_name, file_type, disposition):
-        self.attachment = SendgridAttachment(
-            file_content=file_content,
-            file_name=file_name,
-            file_type=file_type,
-            disposition=disposition,
-        )
-
-    def get_content(self) -> str:
-        return self.attachment.file_content.get()
-
-    def get_filename(self) -> str:
-        return self.attachment.file_name.get()
-
-    def get_file_type(self) -> str:
-        return self.attachment.file_type.get()
-
-    def get_disposition(self) -> str:
-        return self.attachment.disposition.get()
 
 
 class EmailSender(ABC):
-    """
-    Abstract class for email sender
-    """
-
     @abstractmethod
     def send_email(
         self,
@@ -77,7 +26,7 @@ class EmailSender(ABC):
         """
 
 
-class SendGridClient(EmailSender):
+class SendGridSender(EmailSender):
     """
     SendGrid email sender client implementation using SendGrid API
     """
@@ -128,7 +77,7 @@ class SendGridClient(EmailSender):
     def add_attachments(self, mail, attachments: list[Attachment]):
         for attachment in attachments:
             logger.info("Adding attachment: %s", attachment.get_filename())
-            mail.attachment = SendgridAttachment(
+            mail.attachment = Attachment(
                 file_content=attachment.get_content(),
                 file_name=attachment.get_filename(),
                 file_type=attachment.get_file_type(),
@@ -162,33 +111,3 @@ class FakeEmailClient(EmailSender):
             ],
         }
         print(json.dumps(email_details, indent=2))  # Or write to a file
-
-
-class EmailClient:
-    """
-    Email client to send emails using the configured email sender
-    """
-
-    def __init__(self, sender: EmailSender):
-        self.sender = sender
-
-    def send_mail(
-        self,
-        recipients: list[str],
-        subject: str,
-        data: dict,
-        template_id: str = None,
-        attachments: list[Attachment] = None,
-    ):
-        self.sender.send_email(
-            settings.NO_REPLY_EMAIL, recipients, subject, data, template_id, attachments
-        )
-
-
-fake_email_client = FakeEmailClient()
-sendgrid_client = SendGridClient()
-email_client = EmailClient(
-    sendgrid_client
-    if settings.SENDGRID_API_KEY and settings.ENVIRONMENT == "production"
-    else fake_email_client
-)

@@ -11,7 +11,7 @@ from ..db.models import RoleEnum
 from ..db.schemas.company import CompanyCreate
 from ..db.schemas.user import User, UserCreate, UserRegister
 from ..dependencies.authentication import get_current_user
-from ..utils.email import email_client
+from ..email import email_client
 from ..utils.security import (
     create_access_token,
     create_invite_token,

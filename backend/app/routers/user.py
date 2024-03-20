@@ -9,7 +9,7 @@ from ..db.crud.company import get_company_by_user_id
 from ..db.crud.user import get_user_by_email, get_user_by_id, update_user
 from ..db.schemas.user import User, UserUpdate
 from ..dependencies.authentication import get_current_user
-from ..utils.email import email_client
+from ..email import email_client
 from ..utils.security import create_invite_token, delete_auth_cookie
 from .router import APIRouter
 
