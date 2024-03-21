@@ -1,16 +1,14 @@
 from app.email.attachment import Attachment
 from app.email.sender import EmailSender
+from backend.app.email.composer import EmailComposer
 
 from ..config import settings
 
 
 class EmailClient:
-    """
-    Email client to send emails using the configured email sender
-    """
-
-    def __init__(self, sender: EmailSender):
+    def __init__(self, sender: EmailSender, composer: EmailComposer = EmailComposer()):
         self.sender = sender
+        self.composer = composer
 
     def send_mail(
         self,
@@ -20,6 +18,7 @@ class EmailClient:
         template_id: str = None,
         attachments: list[Attachment] = None,
     ):
-        self.sender.send_email(
+        mail = self.composer.compose_email(
             settings.NO_REPLY_EMAIL, recipients, subject, data, template_id, attachments
         )
+        self.sender.send_email(mail=mail)

@@ -1,87 +1,32 @@
 import json
+from typing import Protocol
 
 from sendgrid import SendGridAPIClient
 from sendgrid.helpers.mail import Mail
 
-from app.email.attachment import Attachment
-from app.utils.logger import logger
-
 from ..config import settings
 
 
-class EmailSender:
-    def __init__(self, use_fake_client=False):
-        self.use_fake_client = use_fake_client
-        if not self.use_fake_client:
-            self.client = SendGridAPIClient(settings.SENDGRID_API_KEY)
+class EmailSender(Protocol):
+    def send_email(self, mail: Mail): ...
 
-    def send_email(
-        self,
-        from_address: str,
-        to_addresses: list[str],
-        subject: str,
-        data: dict,
-        template_id: str = None,
-        attachments: list[Attachment] = None,
-    ):
-        if self.use_fake_client:
-            self.log_email(
-                from_address, to_addresses, subject, data, template_id, attachments
-            )
-        else:
-            mail = self.setup_email(
-                from_address, to_addresses, subject, data, template_id, attachments
-            )
-            self.client.send(mail)
 
-    def setup_email(
-        self,
-        from_address: str,
-        to_addresses: list[str],
-        subject: str,
-        data: dict,
-        template_id: str,
-        attachments: list[Attachment],
-    ):
-        if not to_addresses or not data:
-            raise ValueError("Recipients and data cannot be empty")
+class SendGridSender:
+    def __init__(self):
+        self.client = SendGridAPIClient(settings.SENDGRID_API_KEY)
 
-        mail = Mail(
-            from_email=from_address,
-            to_emails=to_addresses,
-            subject=subject,
-        )
+    def send_email(self, mail: Mail):
+        self.client.send(mail)
 
-        mail.template_id = template_id
-        mail.dynamic_template_data = data
 
-        if attachments:
-            self.add_attachments(mail, attachments)
-
-        return mail
-
-    def add_attachments(self, mail, attachments: list[Attachment]):
-        for attachment in attachments:
-            logger.info("Adding attachment: %s", attachment.get_filename())
-            mail.add_attachment(attachment.to_sendgrid_attachment())
-
-    def log_email(
-        self,
-        from_address: str,
-        to_addresses: list[str],
-        subject: str,
-        data: dict,
-        template_id: str = None,
-        attachments: list[Attachment] = None,
-    ):
+class FakeSender:
+    def send_email(self, mail: Mail):
+        # Log the email details to a file or console for verification
         email_details = {
-            "from": from_address,
-            "to": to_addresses,
-            "subject": subject,
-            "data": data,
-            "template_id": template_id,
-            "attachments": [
-                attachment.get_filename() for attachment in (attachments or [])
-            ],
+            "from": mail.from_email,
+            "to": mail.to,
+            "subject": mail.to,
+            "content": mail.dynamic_template_data,
+            "template_id": mail.template_id,
         }
-        logger.info(json.dumps(email_details, indent=2))
+        print(json.dumps(email_details, indent=2))  # Or write to a file
