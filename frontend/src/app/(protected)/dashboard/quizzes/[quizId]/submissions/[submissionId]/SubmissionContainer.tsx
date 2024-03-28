@@ -1,4 +1,4 @@
-import SubmissionPreview from "@/app/(protected)/dashboard/quiz/[quizId]/submissions/[submissionId]/SubmissionPreview";
+import SubmissionPreview from "@/app/(protected)/dashboard/quizzes/[quizId]/submissions/[submissionId]/SubmissionPreview";
 import { Quiz } from "@/interfaces/Quiz";
 import { Submission } from "@/interfaces/Submission";
 

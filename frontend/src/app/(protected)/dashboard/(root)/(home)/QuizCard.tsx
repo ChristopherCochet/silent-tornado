@@ -25,7 +25,9 @@ const QuizCard = (props: Props) => {
         width: { xs: "100%", lg: "33%" },
       }}
     >
-      <CardActionArea onClick={() => router.push(`/dashboard/quiz/${quiz.id}`)}>
+      <CardActionArea
+        onClick={() => router.push(`/dashboard/quizzes/${quiz.id}`)}
+      >
         <CardMedia
           component="img"
           height="140"
@@ -51,7 +53,7 @@ const QuizCard = (props: Props) => {
       >
         <Button
           startIcon={<EditIcon />}
-          onClick={() => router.push(`/dashboard/quiz/${quiz.id}`)}
+          onClick={() => router.push(`/dashboard/quizzes/${quiz.id}`)}
         >
           {t.common.edit}
         </Button>
