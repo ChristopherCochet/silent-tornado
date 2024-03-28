@@ -11,7 +11,7 @@ export const updateCompany = async (
   data: Partial<Company>
 ): Promise<Company> => {
   const response = await clientSideFetch({
-    url: `/company`,
+    url: `/companies`,
     data: JSON.stringify({
       ...data,
     }),
@@ -25,7 +25,7 @@ export const uploadCompanyLogo = async (
   formData: FormData
 ): Promise<Company> => {
   const response = await clientSideFetch({
-    url: `/company/logo`,
+    url: `/companies/logo`,
     data: formData,
     method: "POST",
     withCredentials: true,
@@ -38,7 +38,7 @@ export const uploadCompanyLogo = async (
 
 export const deleteCompanyLogo = async (): Promise<Company> => {
   const response = await clientSideFetch({
-    url: `/company/logo`,
+    url: `/companies/logo`,
     method: "DELETE",
     withCredentials: true,
   });
@@ -47,7 +47,7 @@ export const deleteCompanyLogo = async (): Promise<Company> => {
 
 export const inviteUser = async (data: SendInviteInput): Promise<Company> => {
   const response = await clientSideFetch({
-    url: `/company/invite`,
+    url: `/companies/invite`,
     data: JSON.stringify({
       ...data,
     }),

@@ -20,7 +20,7 @@ from .router import APIRouter
 
 router = APIRouter()
 
-router.prefix = "/question"
+router.prefix = "/questions"
 
 
 @router.get("/{id}", response_model=Question)

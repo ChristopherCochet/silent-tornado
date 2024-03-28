@@ -6,7 +6,7 @@ export const getQuizById = cache(
   async (quizId: string): Promise<Quiz | undefined> => {
     try {
       const response = await serverSideFetch({
-        url: `/quiz/${quizId}`,
+        url: `/quizzes/${quizId}`,
       });
       const quiz = (await response.data) as Quiz;
       return quiz;
@@ -19,7 +19,7 @@ export const getQuizById = cache(
 
 export const getQuizBySlug = cache(async (slug: string): Promise<Quiz> => {
   try {
-    const response = await serverSideFetch({ url: `/quiz/slug/${slug}` });
+    const response = await serverSideFetch({ url: `/quizzes/slug/${slug}` });
     const quiz = (await response.data) as Quiz;
     return quiz;
   } catch (error) {

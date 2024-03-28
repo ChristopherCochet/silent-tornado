@@ -3,7 +3,7 @@ import clientSideFetch from "@/utils/clientSideFetch";
 
 export const updateAnswer = async (data: Partial<Answer>) => {
   const response = await clientSideFetch({
-    url: `/answer/${data?.id}`,
+    url: `/answers/${data?.id}`,
     method: "PUT",
     data: JSON.stringify(data),
   });

@@ -5,7 +5,7 @@ export const addQuestionOption = async (
   questionId: string
 ): Promise<QuestionOption> => {
   const response = await clientSideFetch({
-    url: `/question-option`,
+    url: `/question-options`,
     method: "POST",
     data: JSON.stringify({ questionId }),
     withCredentials: true,
@@ -19,7 +19,7 @@ export const updateQuestionOption = async (
   data: Partial<QuestionOption>
 ): Promise<QuestionOption> => {
   const response = await clientSideFetch({
-    url: `/question-option/${questionOptionId}`,
+    url: `/question-options/${questionOptionId}`,
     method: "PUT",
     data: JSON.stringify(data),
     withCredentials: true,
@@ -32,7 +32,7 @@ export const deleteQuestionOption = async (
   questionOptionId: string
 ): Promise<any> => {
   const response = await clientSideFetch({
-    url: `/question-option/${questionOptionId}`,
+    url: `/question-options/${questionOptionId}`,
     method: "DELETE",
     withCredentials: true,
   });
@@ -45,7 +45,7 @@ export const moveQuestionOptionToIndex = async (
   position: number
 ): Promise<QuestionOption> => {
   const response = await clientSideFetch({
-    url: `/question-option/${questionOptionId}/move-to-position`,
+    url: `/question-options/${questionOptionId}/move-to-position`,
     method: "PUT",
     data: JSON.stringify({ position }),
     withCredentials: true,
