@@ -46,15 +46,15 @@ def get_github_user(access_token: str) -> dict:
     return github_user
 
 
-async def get_auth_token(request: Request) -> str:
+async def get_auth_token(request: Request) -> str | None:
     """This dependency retrieves the auth token from the request"""
     auth_token = request.cookies.get(settings.AUTH_TOKEN_COOKIE_NAME)
-    return auth_token
+    return auth_token or None
 
 
 async def get_current_user(
     request: Request,
-    auth_token: str = Depends(get_auth_token),
+    auth_token: str | None = Depends(get_auth_token),
     db: Session = Depends(database.get_db),
 ) -> User | None:
     """This is a dependency to check the current user and make the route protected"""
