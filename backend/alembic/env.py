@@ -3,9 +3,10 @@ from logging.config import fileConfig
 
 from alembic import context
 from app.config import Environment, settings
-from app.db.connectors import connect_to_cloud_sql, connect_to_local_db
+from app.db.connectors import connect_to_db, connect_to_local_db
 from app.db.models import Base
 from dotenv import load_dotenv
+from sqlalchemy import text
 
 load_dotenv()
 
@@ -46,12 +47,18 @@ def run_migrations_online() -> None:
     """
 
     if settings.ENVIRONMENT == Environment.PRODUCTION.value:
-        connectable, session = connect_to_cloud_sql()
+        connectable, session = connect_to_db()
     else:
         connectable, session = connect_to_local_db()
 
+    session.begin()
+
     with connectable.connect() as connection:
-        context.configure(connection=connection, target_metadata=target_metadata)
+        context.configure(
+            connection=connection,
+            target_metadata=target_metadata,
+            version_table_schema="leadspotr",
+        )
 
         with context.begin_transaction():
             context.run_migrations()

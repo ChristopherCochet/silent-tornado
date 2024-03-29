@@ -32,20 +32,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    command:
-      [
-        "poetry",
-        "run",
-        "uvicorn",
-        "main:app",
-        "--log-level",
-        "info",
-        "--host",
-        "api.leadspotr.local",
-        "--port",
-        "8000",
-        "--reload",
-      ]
+    command: bash -c "alembic upgrade head && poetry run uvicorn main:app --log-level info --host api.leadspotr.local --port 8000 --reload"
 
   frontend:
     container_name: frontend
