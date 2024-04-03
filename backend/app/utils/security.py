@@ -20,20 +20,19 @@ def get_password_hash(password):
 
 def generate_jwt(
     data: dict,
-    algorithm: str = settings.ALGORITHM,
-    secret_key: str = settings.ACCESS_TOKEN_SECRET_KEY,
-    expires_delta: timedelta = timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS),
+    algorithm: str,
+    secret_key: str,
+    expires_delta: timedelta,
 ) -> str:
-    for key, value in data.items():
-        if isinstance(value, uuid.UUID):
-            data[key] = str(value)
+    expire = datetime.now(datetime.UTC) + expires_delta
 
-    to_encode = data.copy()
-    expire = datetime.utcnow() + expires_delta
+    payload = {
+        key: str(value) for key, value in data.items() if isinstance(value, uuid.UUID)
+    }
 
-    to_encode.update({"exp": expire})
-    encoded_jwt = jwt.encode(to_encode, secret_key, algorithm)
-    return encoded_jwt
+    payload.update({"exp": expire})
+
+    return jwt.encode(payload, secret_key, algorithm)
 
 
 def decode_jwt(
@@ -49,7 +48,12 @@ def decode_jwt(
 
 
 def create_access_token(data: dict) -> str:
-    return generate_jwt(data)
+    return generate_jwt(
+        payload=data,
+        algorithm=settings.ALGORITHM,
+        secret_key=settings.ACCESS_TOKEN_SECRET_KEY,
+        expires_delta=timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_DAYS),
+    )
 
 
 def decode_access_token(token: str) -> dict:
@@ -58,7 +62,7 @@ def decode_access_token(token: str) -> dict:
 
 def create_invite_token(data: dict) -> str:
     return generate_jwt(
-        data,
+        payload=data,
         algorithm=settings.ALGORITHM,
         secret_key=settings.INVITE_TOKEN_SECRET_KEY,
         expires_delta=timedelta(minutes=settings.INVITE_TOKEN_EXPIRE_MINUTES),
