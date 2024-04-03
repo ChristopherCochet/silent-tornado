@@ -6,7 +6,7 @@ export const getUsersByCompany = cache(
   async (): Promise<User[] | undefined> => {
     try {
       const response = await serverSideFetch({
-        url: `/company/users`,
+        url: `/companies/users`,
       });
       const users = (await response.data) as User[];
       return users;

@@ -10,7 +10,7 @@ export interface UpdateQuizInput extends Partial<CreateQuizInput> {}
 
 export const createQuiz = async (input: CreateQuizInput): Promise<Quiz> => {
   const response = await clientSideFetch({
-    url: `/quiz`,
+    url: `/quizzes`,
     method: "POST",
     withCredentials: true,
     data: JSON.stringify(input),
@@ -24,7 +24,7 @@ export const updateQuiz = async (
   data: UpdateQuizInput
 ): Promise<Quiz> => {
   const response = await clientSideFetch({
-    url: `/quiz/${quizId}`,
+    url: `/quizzes/${quizId}`,
     method: "PUT",
     withCredentials: true,
     data: JSON.stringify(data),
@@ -35,7 +35,7 @@ export const updateQuiz = async (
 
 export const deleteQuiz = async (quizId: string): Promise<any> => {
   const response = await clientSideFetch({
-    url: `/quiz/${quizId}`,
+    url: `/quizzes/${quizId}`,
     method: "DELETE",
     withCredentials: true,
   });
@@ -47,7 +47,7 @@ export const uploadQuizBackground = async (
   formData: any
 ): Promise<Quiz> => {
   const response = await clientSideFetch({
-    url: `/quiz/${quizId}/background-image`,
+    url: `/quizzes/${quizId}/background-image`,
     data: formData,
     headers: {
       "Content-Type": "multipart/form-data",
@@ -60,7 +60,7 @@ export const uploadQuizBackground = async (
 
 export const deleteQuizBackground = async (quizId: string): Promise<Quiz> => {
   const response = await clientSideFetch({
-    url: `/quiz/${quizId}/background-image`,
+    url: `/quizzes/${quizId}/background-image`,
     method: "DELETE",
     withCredentials: true,
   });

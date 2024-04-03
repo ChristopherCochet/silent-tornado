@@ -6,7 +6,7 @@ export const createSubmissionForQuiz = async (
   quizSlug: string
 ): Promise<Submission> => {
   const response = await clientSideFetch({
-    url: `/submission`,
+    url: `/submissions`,
     method: "POST",
     data: JSON.stringify({
       quizSlug,
@@ -20,7 +20,7 @@ export const getSubmissionById = async (
   submissionId: string
 ): Promise<Submission> => {
   const response = await clientSideFetch({
-    url: `/submission/${submissionId}`,
+    url: `/submissions/${submissionId}`,
   });
   const submission = (await response.data) as Submission;
   return submission;
@@ -31,7 +31,7 @@ export const submitQuiz = async (
   data: Partial<Submission>
 ): Promise<Submission> => {
   const response = await clientSideFetch({
-    url: `/submission/${submissionId}`,
+    url: `/submissions/${submissionId}`,
     method: "POST",
     data: JSON.stringify(data),
   });
@@ -41,7 +41,7 @@ export const submitQuiz = async (
 
 export const deleteSubmission = async (submissionId: string): Promise<any> => {
   const response = await clientSideFetch({
-    url: `/submission/${submissionId}`,
+    url: `/submissions/${submissionId}`,
     method: "DELETE",
     withCredentials: true,
   });

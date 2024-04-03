@@ -9,7 +9,7 @@ export interface AcceptInviteInput {
 
 export const updateMe = async (userId: string, data: Partial<User>) => {
   const response = await clientSideFetch({
-    url: `/user/${userId}`,
+    url: `/users/${userId}`,
     method: "PUT",
     data: JSON.stringify(data),
     withCredentials: true,
@@ -20,7 +20,7 @@ export const updateMe = async (userId: string, data: Partial<User>) => {
 
 export const logout = async (): Promise<any> => {
   const response = await clientSideFetch({
-    url: `/user/logout`,
+    url: `/users/logout`,
     method: "POST",
     withCredentials: true,
   });
@@ -29,7 +29,7 @@ export const logout = async (): Promise<any> => {
 
 export const acceptInvite = async (data: AcceptInviteInput): Promise<any> => {
   const response = await clientSideFetch({
-    url: `/user/accept-invite`,
+    url: `/users/accept-invite`,
     data: JSON.stringify(data),
     method: "POST",
     withCredentials: true,

@@ -4,16 +4,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import AuthProviders, settings
 from .db import database, models
 from .routers import (
-    answer,
+    answers,
     auth_github,
     auth_passwordless,
     auth_with_email_password,
-    company,
-    question,
-    question_option,
-    quiz,
-    submission,
-    user,
+    companies,
+    question_options,
+    questions,
+    quizzes,
+    submissions,
+    users,
 )
 from .utils.logger import setup_logger
 
@@ -49,10 +49,10 @@ if AuthProviders.GITHUB.value in auth_providers:
 if AuthProviders.WITH_EMAIL_PASSWORD.value in auth_providers:
     app.include_router(auth_with_email_password.router)
 
-app.include_router(user.router)
-app.include_router(company.router)
-app.include_router(quiz.router)
-app.include_router(question.router)
-app.include_router(question_option.router)
-app.include_router(answer.router)
-app.include_router(submission.router)
+app.include_router(users.router)
+app.include_router(companies.router)
+app.include_router(quizzes.router)
+app.include_router(questions.router)
+app.include_router(question_options.router)
+app.include_router(answers.router)
+app.include_router(submissions.router)

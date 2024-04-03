@@ -3,6 +3,8 @@ from uuid import UUID
 from fastapi import Body, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
 
+from app.utils.logger import logger
+
 from ..config import settings
 from ..db import database
 from ..db.crud.company import get_company_by_user_id
@@ -16,7 +18,7 @@ from .router import APIRouter
 router = APIRouter()
 
 
-@router.get("/user/{id}", response_model=User)
+@router.get("/users/{id}", response_model=User)
 def get(
     id: UUID,
     db: Session = Depends(database.get_db),
@@ -30,7 +32,7 @@ def get(
     return db_user
 
 
-@router.put("/user/{id}", response_model=User)
+@router.put("/users/{id}", response_model=User)
 def update(
     id: UUID,
     user_update_data: UserUpdate,
@@ -61,7 +63,7 @@ def get_me(
     return current_user
 
 
-@router.post("/user/logout")
+@router.post("/users/logout")
 def logout(
     response: Response,
     current_user: User = Depends(get_current_user),
@@ -76,7 +78,7 @@ def logout(
 
 # Accept invite
 @router.post(
-    "/user/accept-invite",
+    "/users/accept-invite",
 )
 def accept_invite(
     inviteCode: str = Body(...),

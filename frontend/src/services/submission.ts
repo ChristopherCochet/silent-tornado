@@ -6,7 +6,7 @@ export const getSubmissionsByQuizId = cache(
   async (quizId: string): Promise<Submission[]> => {
     try {
       const response = await serverSideFetch({
-        url: `/submission?quizId=${quizId}`,
+        url: `/submissions?quizId=${quizId}`,
       });
 
       const submissions = (await response.data) as Submission[];
@@ -22,7 +22,7 @@ export const getSubmissionById = cache(
   async (submissionId: string): Promise<Submission | undefined> => {
     try {
       const response = await serverSideFetch({
-        url: `/submission/${submissionId}`,
+        url: `/submissions/${submissionId}`,
       });
       const submission = (await response.data) as Submission;
       return submission;

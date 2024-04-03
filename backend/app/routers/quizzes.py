@@ -22,7 +22,7 @@ from .router import APIRouter
 
 router = APIRouter()
 
-router.prefix = "/quiz"
+router.prefix = "/quizzes"
 
 
 @router.post("/", response_model=Quiz)

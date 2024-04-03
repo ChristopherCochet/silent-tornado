@@ -32,7 +32,7 @@ from .router import APIRouter
 
 router = APIRouter()
 
-router.prefix = "/submission"
+router.prefix = "/submissions"
 
 
 def has_reached_submission_limit(db: Session, user_id: UUID) -> bool:
