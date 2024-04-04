@@ -61,8 +61,14 @@ async def get_current_user(
     if not auth_token:
         return None
     payload = decode_access_token(auth_token)
+
+    if payload is None:
+        return None
+
     id = payload.get("id")
+
     user = get_user_by_id(db=db, id=id)
+
     if not user:
         return None
     return user

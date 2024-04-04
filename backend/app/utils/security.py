@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from fastapi import Response
 from jose import jwt
@@ -24,7 +24,7 @@ def generate_jwt(
     secret_key: str,
     expires_delta: timedelta,
 ) -> str:
-    expire = datetime.now(datetime.UTC) + expires_delta
+    expire = datetime.now(timezone.utc) + expires_delta
 
     payload = {
         key: str(value) for key, value in data.items() if isinstance(value, uuid.UUID)
@@ -49,7 +49,7 @@ def decode_jwt(
 
 def create_access_token(data: dict) -> str:
     return generate_jwt(
-        payload=data,
+        data=data,
         algorithm=settings.ALGORITHM,
         secret_key=settings.ACCESS_TOKEN_SECRET_KEY,
         expires_delta=timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_DAYS),
@@ -62,7 +62,7 @@ def decode_access_token(token: str) -> dict:
 
 def create_invite_token(data: dict) -> str:
     return generate_jwt(
-        payload=data,
+        data=data,
         algorithm=settings.ALGORITHM,
         secret_key=settings.INVITE_TOKEN_SECRET_KEY,
         expires_delta=timedelta(minutes=settings.INVITE_TOKEN_EXPIRE_MINUTES),
