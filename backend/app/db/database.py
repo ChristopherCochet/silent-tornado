@@ -1,4 +1,4 @@
-from sqlalchemy import Column, DateTime, func
+from sqlalchemy import Column, DateTime, MetaData, func
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import Session
 
@@ -12,6 +12,10 @@ engine, SessionLocal = (
 )
 
 
+metadata_obj = MetaData(schema="leadspotr")
+dec_base = declarative_base(metadata=metadata_obj)
+
+
 def get_db() -> Session:
     db = SessionLocal()
     try:
@@ -20,7 +24,7 @@ def get_db() -> Session:
         db.close()
 
 
-class Base(declarative_base()):
+class Base(dec_base):
     __abstract__ = True
     created_at = Column(DateTime(timezone=True), default=func.now())
     updated_at = Column(
