@@ -37,7 +37,7 @@ export function CreateQuizFormDialog(props: CreateQuizFormDialogProps) {
       startTransition(() => {
         router.refresh();
       });
-      router.push(`/dashboard/quiz/${quiz.id}`);
+      router.push(`/dashboard/quizzes/${quiz.id}`);
     },
     onError: () => {
       showErrorToast(t.createQuizDialog.toast.error);

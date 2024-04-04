@@ -35,7 +35,7 @@ const SubmissionPreview = (props: Props) => {
               <Button
                 startIcon={<ChevronLeft />}
                 onClick={() =>
-                  router.push(`/dashboard/quiz/${quiz.id}/submissions`)
+                  router.push(`/dashboard/quizzes/${quiz.id}/submissions`)
                 }
               >
                 Submissions

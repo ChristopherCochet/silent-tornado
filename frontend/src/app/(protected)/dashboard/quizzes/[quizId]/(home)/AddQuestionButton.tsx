@@ -26,7 +26,7 @@ const AddQuestionButton = (props: Props) => {
       startTransition(() => {
         router.refresh();
         showSuccessToast(t.addQuestion.toast.success);
-        router.push(`/dashboard/quiz/${quiz.id}/question/${question.id}`);
+        router.push(`/dashboard/quizzes/${quiz.id}/questions/${question.id}`);
       });
     },
     onError: () => {

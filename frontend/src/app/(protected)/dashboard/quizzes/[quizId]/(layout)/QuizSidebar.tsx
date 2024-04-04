@@ -30,7 +30,7 @@ type QuizSidebarProps = {
 
 const QuizSidebar = (props: QuizSidebarProps) => {
   const { quiz } = props;
-  const urlPrefix = `/dashboard/quiz/${quiz.id}`;
+  const urlPrefix = `/dashboard/quizzes/${quiz.id}`;
 
   const { pathName } = useNavigation();
 

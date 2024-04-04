@@ -27,12 +27,12 @@ const QuestionPage = (props: Props) => {
     }
 
     if (newStep === 0) {
-      router.push(`/dashboard/quiz/${quiz.id}`);
+      router.push(`/dashboard/quizzes/${quiz.id}`);
       return;
     }
 
     const question = quiz.questions[newStep - 1];
-    router.push(`/dashboard/quiz/${quiz.id}/question/${question.id}`);
+    router.push(`/dashboard/quizzes/${quiz.id}/questions/${question.id}`);
   };
 
   return (

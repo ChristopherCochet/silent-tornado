@@ -49,7 +49,8 @@ const QuestionsListItem = (props: Props) => {
 
   const isMutating = isLoading || isPending;
 
-  const isSelected = router.pathName === urlPrefix + `/question/${question.id}`;
+  const isSelected =
+    router.pathName === urlPrefix + `/questions/${question.id}`;
 
   const handleMouseEnter = () => {
     setHovered(true);
@@ -70,7 +71,7 @@ const QuestionsListItem = (props: Props) => {
   return (
     <ListItemButton
       sx={{ pl: 4 }}
-      onClick={() => router.push(urlPrefix + `/question/${question.id}`)}
+      onClick={() => router.push(urlPrefix + `/questions/${question.id}`)}
       selected={isSelected}
       autoFocus={isSelected}
       onMouseEnter={handleMouseEnter}
