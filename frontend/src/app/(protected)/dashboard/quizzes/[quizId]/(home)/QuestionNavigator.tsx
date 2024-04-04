@@ -7,7 +7,7 @@ import t from "./translations";
 
 type QuestionNavigatorProps = {
   activeStep: number;
-  setActiveStep: () => void;
+  setActiveStep: (step: number) => void;
   totalSteps: number;
 };
 
@@ -24,7 +24,7 @@ const QuestionNavigator = (props: QuestionNavigatorProps) => {
       <StepButton
         direction="previous"
         activeStep={activeStep}
-        handleClick={setActiveStep}
+        handleClick={() => setActiveStep(activeStep - 1)}
         totalSteps={totalSteps}
         color="secondary"
       />
@@ -38,7 +38,7 @@ const QuestionNavigator = (props: QuestionNavigatorProps) => {
       <StepButton
         direction="next"
         activeStep={activeStep}
-        handleClick={setActiveStep}
+        handleClick={() => setActiveStep(activeStep + 1)}
         totalSteps={totalSteps}
         disabled={activeStep === totalSteps - 1}
         sx={{
