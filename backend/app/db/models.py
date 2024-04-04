@@ -22,7 +22,9 @@ class User(Base):
     name = Column(String)
     email = Column(String, unique=True, index=True)
     company_id = Column(UUID(as_uuid=True), ForeignKey("companies.id"))
-    role = Column(pgEnum(RoleEnum, name="role"), default=RoleEnum.user)
+    role = Column(
+        pgEnum(RoleEnum, name="role", inherit_schema=True), default=RoleEnum.user
+    )
     hashed_password = Column(String, nullable=True)
     active = Column(Boolean, default=True)
 

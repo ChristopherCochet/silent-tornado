@@ -3,7 +3,7 @@ from logging.config import fileConfig
 
 from alembic import context
 from app.config import Environment, settings
-from app.db.connectors import connect_to_cloud_sql, connect_to_local_db
+from app.db.connectors import connect_to_db, connect_to_local_db
 from app.db.models import Base
 from dotenv import load_dotenv
 
@@ -30,7 +30,6 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 target_metadata = Base.metadata
-
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
 # my_important_option = config.get_main_option("my_important_option")
@@ -45,15 +44,23 @@ def run_migrations_online() -> None:
 
     """
 
-    if settings.ENVIRONMENT == Environment.PRODUCTION.value:
-        connectable, session = connect_to_cloud_sql()
-    else:
-        connectable, session = connect_to_local_db()
+    # if settings.ENVIRONMENT == Environment.PRODUCTION.value:
+    connectable, session = connect_to_db()
+    # else:
+    #     connectable, session = connect_to_local_db()
+
+    session.begin()
 
     with connectable.connect() as connection:
-        context.configure(connection=connection, target_metadata=target_metadata)
+        context.configure(
+            connection=connection,
+            target_metadata=target_metadata,
+            version_table_schema="leadspotr",
+            include_schemas=True,
+        )
 
         with context.begin_transaction():
+            context.execute("SET search_path TO leadspotr")
             context.run_migrations()
 
 

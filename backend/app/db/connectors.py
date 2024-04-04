@@ -1,5 +1,6 @@
 import os
 
+import psycopg2
 from dotenv import load_dotenv
 from google.cloud.sql.connector import Connector, IPTypes
 from sqlalchemy import create_engine
@@ -17,6 +18,39 @@ if settings.ENVIRONMENT == Environment.DEVELOPMENT.value:
     os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "../../service-account.json"
     )
+
+
+def connect_to_db():
+    """
+    Connects to the database based on the environment.
+    """
+    db_pass = settings.DB_PASSWORD
+    db_user = settings.DB_USER
+    db_name = settings.DB_NAME
+    db_host = settings.DB_HOST
+    db_port = settings.DB_PORT
+
+    conn = psycopg2.connect(
+        database=db_name,
+        user=db_user,
+        password=db_pass,
+        host=db_host,
+        port=db_port,
+    )
+
+    database_url = f"postgresql://{db_user}:{db_pass}@{db_host}:{db_port}/{db_name}"
+
+    engine = create_engine(
+        url=database_url,
+        poolclass=QueuePool,
+        pool_size=5,
+        max_overflow=10,
+        pool_pre_ping=True,
+    )
+
+    SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+    return engine, SessionLocal
 
 
 def connect_to_cloud_sql() -> Engine:
