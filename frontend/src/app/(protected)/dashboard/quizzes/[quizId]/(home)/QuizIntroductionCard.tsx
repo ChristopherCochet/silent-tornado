@@ -65,7 +65,9 @@ const QuizIntroductionCard = () => {
       return;
     }
 
-    router.push(`/dashboard/quiz/${quiz.id}/question/${quiz.questions[0].id}`);
+    router.push(
+      `/dashboard/quizzes/${quiz.id}/questions/${quiz.questions[0].id}`
+    );
   };
 
   const totalSteps = (quiz?.questions || []).length + 1;

@@ -137,7 +137,7 @@ const SubmissionsTable = (props: Props) => {
       showToolbar
       loading={isMutating}
       onRowClick={(params: GridRowParams<Submission>) =>
-        router.push(`/dashboard/quiz/${quizId}/submissions/${params.row.id}`)
+        router.push(`/dashboard/quizzes/${quizId}/submissions/${params.row.id}`)
       }
     />
   );
