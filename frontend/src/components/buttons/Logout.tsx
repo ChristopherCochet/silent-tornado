@@ -1,4 +1,5 @@
 "use client";
+import { buttonMessages as msgs } from "@/components/buttons";
 import { useNavigation } from "@/hooks/navigation";
 import { useToast } from "@/hooks/toast";
 import { logout } from "@/services/user.client";
@@ -9,13 +10,12 @@ import MenuItem from "@mui/material/MenuItem";
 import { useMutation } from "@tanstack/react-query";
 import { useState, useTransition } from "react";
 import { ConfirmationDialog } from "../ConfirmationDialog";
-import t from "./translations";
 
 type Props = {
   onMenuClose?: () => void;
 };
 
-const LogoutMenuItem = (props: Props) => {
+const Logout = (props: Props) => {
   const { onMenuClose } = props;
   const [_, startTransition] = useTransition();
   const { showSuccessToast, showErrorToast } = useToast();
@@ -25,13 +25,13 @@ const LogoutMenuItem = (props: Props) => {
   const { mutateAsync } = useMutation({
     mutationFn: logout,
     onSuccess: () => {
-      showSuccessToast(t.menu.logout.dialog.toast.success);
+      showSuccessToast(msgs.logout.dialog.toast.success);
       startTransition(() => {
         router.refresh();
       });
     },
     onError: () => {
-      showErrorToast(t.menu.logout.dialog.toast.error);
+      showErrorToast(msgs.logout.dialog.toast.error);
     },
     onSettled: () => {
       setConfirmLogoutDialogOpen(false);
@@ -55,12 +55,12 @@ const LogoutMenuItem = (props: Props) => {
         <ListItemIcon>
           <ExitToAppIcon />
         </ListItemIcon>
-        <ListItemText primary={t.menu.logout.title} />
+        <ListItemText primary={msgs.logout.title} />
       </MenuItem>
       <ConfirmationDialog
         open={confirmLogoutDialogOpen}
-        title={t.menu.logout.dialog.title}
-        message={t.menu.logout.dialog.message}
+        title={msgs.logout.dialog.title}
+        message={msgs.logout.dialog.message}
         onCancel={() => {
           setConfirmLogoutDialogOpen(false);
           if (onMenuClose) {
@@ -74,4 +74,4 @@ const LogoutMenuItem = (props: Props) => {
   );
 };
 
-export default LogoutMenuItem;
+export default Logout;

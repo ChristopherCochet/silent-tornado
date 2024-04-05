@@ -1,4 +1,4 @@
-import { PageHeading } from "@/components/PageHeading";
+import { PageHeader } from "@/components/header";
 import { Submission } from "@/interfaces/Submission";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
@@ -13,7 +13,7 @@ const SubmissionsPage = (props: Props) => {
 
   return (
     <Stack spacing={1} alignItems="center">
-      <PageHeading
+      <PageHeader
         title="Submissions"
         description="The submissions of the users for the quiz is displayed here."
       />

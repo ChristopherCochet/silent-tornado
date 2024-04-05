@@ -1,4 +1,8 @@
 "use client";
+
+import { LogoutButton } from "@/components/buttons";
+import { headerMessages as msgs } from "@/components/header";
+import NameAvatar from "@/components/layout/NameAvatar";
 import { useNavigation } from "@/hooks/navigation";
 import { User } from "@/interfaces/User";
 import DomainIcon from "@mui/icons-material/Domain";
@@ -11,15 +15,12 @@ import ListItemText from "@mui/material/ListItemText";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { useState } from "react";
-import LogoutMenuItem from "./LogoutMenuItem";
-import NameAvatar from "./NameAvatar";
-import t from "./translations";
 
 export interface HeaderMenuProps {
   me?: User;
 }
 
-export function HeaderMenu(props: HeaderMenuProps) {
+const HeaderMenu = (props: HeaderMenuProps) => {
   const { me } = props;
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const isMenuOpen = Boolean(anchorEl);
@@ -78,32 +79,34 @@ export function HeaderMenu(props: HeaderMenuProps) {
 
         <MenuItem
           onClick={() => {
-            router.push("/dashboard/user");
+            router.push("/dashboard/users");
             setAnchorEl(null);
           }}
         >
           <ListItemIcon>
             <PersonIcon />
           </ListItemIcon>
-          <ListItemText primary={t.menu.personalSettings} />
+          <ListItemText primary={msgs.menu.personalSettings} />
         </MenuItem>
         {me?.company && (
           <MenuItem
             onClick={() => {
-              router.push("/dashboard/company");
+              router.push("/dashboard/companies");
               setAnchorEl(null);
             }}
           >
             <ListItemIcon>
               <DomainIcon />
             </ListItemIcon>
-            <ListItemText primary={t.menu.companySettings} />
+            <ListItemText primary={msgs.menu.companySettings} />
           </MenuItem>
         )}
         <Divider />
 
-        <LogoutMenuItem onMenuClose={handleMenuClose} />
+        <LogoutButton onMenuClose={handleMenuClose} />
       </Menu>
     </>
   );
-}
+};
+
+export default HeaderMenu;

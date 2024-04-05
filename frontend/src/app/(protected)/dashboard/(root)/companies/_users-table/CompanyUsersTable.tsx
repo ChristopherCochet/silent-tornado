@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 
-import { DataTableProps } from "@/components/data-table/DataTable";
+import { DataTableProps } from "@/components/DataTable/DataTable";
 import { User } from "@/interfaces/User";
 import { Permission, getPermission } from "@/utils/permission";
 import CheckIcon from "@mui/icons-material/Check";
@@ -15,7 +15,7 @@ import { useState } from "react";
 import { InviteCompanyUserDialog } from "./InviteCompanyUser";
 
 const DataTable = dynamic(
-  () => import("@/components/data-table/DataTable").then((mod) => mod.default),
+  () => import("@/components/DataTable").then((mod) => mod.DataTable),
   {
     loading: () => <Skeleton variant="rounded" height={500} />,
   }

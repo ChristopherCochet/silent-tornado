@@ -1,6 +1,6 @@
 "use client";
 
-import { PageHeading } from "@/components/PageHeading";
+import { PageHeader } from "@/components/header";
 import { User } from "@/interfaces/User";
 import replacePlaceholders from "@/utils/replacePlaceholders";
 import Alert from "@mui/material/Alert";
@@ -29,7 +29,7 @@ export const DashboardHome = (props: Props) => {
         width: "100%",
       }}
     >
-      <PageHeading
+      <PageHeader
         title={t.heading.title}
         description={replacePlaceholders(t.heading.description, {
           quizCap: quizzesCap.toString(),

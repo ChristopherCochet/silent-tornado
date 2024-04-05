@@ -1,4 +1,6 @@
 "use client";
+import { Bar } from "@/components/bar";
+import { HeaderMenu, headerMessages as msgs } from "@/components/header";
 import { colors } from "@/components/providers/styles/theme";
 import { User } from "@/interfaces/User";
 import MenuIcon from "@mui/icons-material/Menu";
@@ -10,9 +12,6 @@ import Typography from "@mui/material/Typography";
 import { useTheme } from "@mui/material/styles";
 import styled from "@mui/material/styles/styled";
 import Link from "next/link";
-import { ColoredAppBar } from "./ColoredAppBar";
-import { HeaderMenu } from "./HeaderMenu";
-import t from "./translations";
 
 export interface HeaderProps {
   onDrawerOpen?: () => void;
@@ -21,7 +20,7 @@ export interface HeaderProps {
 
 const Offset = styled("div")(({ theme }) => theme.mixins.toolbar);
 
-export function Header(props: HeaderProps) {
+const Header = (props: HeaderProps) => {
   const { me, onDrawerOpen } = props;
 
   const theme = useTheme();
@@ -32,7 +31,7 @@ export function Header(props: HeaderProps) {
 
   return (
     <>
-      <ColoredAppBar
+      <Bar
         position="fixed"
         sx={{
           backgroundColor: backgroundColor,
@@ -91,7 +90,7 @@ export function Header(props: HeaderProps) {
                     color: appBarContrastColor,
                   }}
                 >
-                  {t.brand.title}
+                  {msgs.brand.title}
                 </Typography>
               </Box>
             </Grid>
@@ -103,8 +102,10 @@ export function Header(props: HeaderProps) {
             )}
           </Grid>
         </Toolbar>
-      </ColoredAppBar>
+      </Bar>
       <Offset />
     </>
   );
-}
+};
+
+export default Header;

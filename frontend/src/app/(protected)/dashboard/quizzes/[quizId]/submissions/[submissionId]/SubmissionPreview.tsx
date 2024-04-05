@@ -1,5 +1,5 @@
 "use client";
-import { PageHeading } from "@/components/PageHeading";
+import { PageHeader } from "@/components/header";
 import QuestionPreview from "@/components/question/QuestionPreview";
 import { useNavigation } from "@/hooks/navigation";
 import { Quiz } from "@/interfaces/Quiz";
@@ -26,7 +26,7 @@ const SubmissionPreview = (props: Props) => {
 
   return (
     <Stack spacing={1} alignItems="center">
-      <PageHeading
+      <PageHeader
         title={"Submission Details"}
         description={
           <Stack spacing={1}>

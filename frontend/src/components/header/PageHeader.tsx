@@ -6,14 +6,14 @@ import Typography from "@mui/material/Typography";
 import isString from "lodash/isString";
 import { ReactNode } from "react";
 
-export interface PageHeadingProps extends PaperProps {
+export interface PageHeaderProps extends PaperProps {
   loading?: boolean;
   index?: number;
   title?: string;
   description?: string | ReactNode;
 }
 
-export function PageHeading(props: PageHeadingProps) {
+const PageHeader = (props: PageHeaderProps) => {
   const {
     loading,
     index,
@@ -86,4 +86,6 @@ export function PageHeading(props: PageHeadingProps) {
       />
     </Paper>
   );
-}
+};
+
+export default PageHeader;

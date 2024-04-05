@@ -1,5 +1,5 @@
 "use client";
-import { PageHeading } from "@/components/PageHeading";
+import { PageHeader } from "@/components/header";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
@@ -21,7 +21,7 @@ const QuizWrapper = (props: Props) => {
 
   return (
     <Stack spacing={1} alignItems="center">
-      <PageHeading
+      <PageHeader
         title={t.heading.title}
         description={
           <Stack spacing={1}>
