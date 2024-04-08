@@ -1,4 +1,4 @@
-import { PageHeading } from "@/components/PageHeading";
+import { PageHeader } from "@/components/header";
 import { config } from "@/config";
 import { User } from "@/interfaces/User";
 import { Permission, getPermission } from "@/utils/permission";
@@ -29,10 +29,7 @@ const CompanySettings = (props: Props) => {
 
   return (
     <Stack spacing={1}>
-      <PageHeading
-        title={t.heading.title}
-        description={t.heading.description}
-      />
+      <PageHeader title={t.heading.title} description={t.heading.description} />
       <Box>
         <Button
           startIcon={<ChevronLeft />}

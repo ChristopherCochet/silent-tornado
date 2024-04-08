@@ -5,13 +5,14 @@ import CardActions from "@mui/material/CardActions";
 import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 
+import { NoRowsOverlay } from "@/components/DataTable/NoRowsOverlay";
+
 import {
   DataGrid,
   DataGridProps,
   GridColDef,
   GridToolbar,
 } from "@mui/x-data-grid";
-import { NoRowsOverlay } from "./NoRowsOverlay";
 
 export interface DataTableProps<T> extends DataGridProps {
   rows: T[];

@@ -1,11 +1,11 @@
 "use client";
+import { Header } from "@/components/header";
 import { useWindowSize } from "@/hooks/window";
 import { User } from "@/interfaces/User";
 import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ReactNode, useState } from "react";
 import DesktopDrawer from "./DesktopDrawer";
-import { Header } from "./Header";
 import MobileDrawer from "./MobileDrawer";
 
 const drawerWidth = 240;

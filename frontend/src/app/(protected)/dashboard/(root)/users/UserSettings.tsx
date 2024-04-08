@@ -1,6 +1,6 @@
 "use client";
 
-import { PageHeading } from "@/components/PageHeading";
+import { PageHeader } from "@/components/header";
 import { useAutosaveForm } from "@/components/input/Autosave";
 import { TextFieldController } from "@/components/input/TextFieldController";
 import { useNavigation } from "@/hooks/navigation";
@@ -55,10 +55,7 @@ const UserSettings = (props: Props) => {
 
   return (
     <Stack spacing={1}>
-      <PageHeading
-        title={t.heading.title}
-        description={t.heading.description}
-      />
+      <PageHeader title={t.heading.title} description={t.heading.description} />
       <Box>
         <Button
           startIcon={<ChevronLeft />}
