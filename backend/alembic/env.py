@@ -44,10 +44,10 @@ def run_migrations_online() -> None:
 
     """
 
-    # if settings.ENVIRONMENT == Environment.PRODUCTION.value:
-    connectable, session = connect_to_db()
-    # else:
-    #     connectable, session = connect_to_local_db()
+    if settings.ENVIRONMENT == Environment.PRODUCTION.value:
+        connectable, session = connect_to_db()
+    else:
+        connectable, session = connect_to_local_db()
 
     session.begin()
 
