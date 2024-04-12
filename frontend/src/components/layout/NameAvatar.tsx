@@ -6,14 +6,9 @@ type Props = {
 
 function stringAvatar(name: string) {
   if (name.split(" ").length < 2) {
-    return {
-      children: `${name[0]}`,
-    };
+    return `${name[0]}`;
   }
-
-  return {
-    children: `${name?.split(" ")[0][0]}${name?.split(" ")[1][0]}`,
-  };
+  return `${name?.split(" ")[0][0]}${name?.split(" ")[1][0]}`;
 }
 
 const NameAvatar = (props: Props) => {
@@ -23,8 +18,9 @@ const NameAvatar = (props: Props) => {
       sx={{
         bgcolor: "secondary.main",
       }}
-      {...stringAvatar(name)}
-    />
+    >
+      {stringAvatar(name)}
+    </Avatar>
   );
 };
 
