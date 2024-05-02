@@ -1,9 +1,8 @@
+from typing import Any
 from uuid import UUID
 
 from fastapi import Body, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
-
-from app.utils.logger import logger
 
 from ..config import settings
 from ..db import database
@@ -37,7 +36,7 @@ def update(
     id: UUID,
     user_update_data: UserUpdate,
     db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User | None = Depends(get_current_user),
 ) -> User:
     if current_user is None:
         raise HTTPException(status_code=400, detail="Not logged in")
@@ -55,7 +54,7 @@ def update(
 
 @router.get("/me", response_model=User | None)
 def get_me(
-    current_user: User = Depends(get_current_user),
+    current_user: User | None = Depends(get_current_user),
 ) -> User | None:
     if current_user is None:
         return None
@@ -66,8 +65,8 @@ def get_me(
 @router.post("/users/logout")
 def logout(
     response: Response,
-    current_user: User = Depends(get_current_user),
-) -> dict:
+    current_user: User | None = Depends(get_current_user),
+) -> dict[str, Any]:
     if current_user is None:
         raise HTTPException(status_code=400, detail="Not logged in")
     # Delete token

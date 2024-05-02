@@ -17,7 +17,7 @@ class UserBase(BaseModel):
 
 class UserCreate(UserBase):
     company_id: UUID
-    hashed_password: str = None
+    hashed_password: str | None = None
     role: RoleEnum = RoleEnum.user
 
     class Config:
@@ -27,8 +27,8 @@ class UserCreate(UserBase):
 
 class UserUpdate(BaseModel):
     name: str
-    email: str = None
-    active: bool = None
+    email: str | None = None
+    active: bool | None = None
 
     class Config:
         alias_generator = camelize
@@ -54,7 +54,7 @@ class UserInviteInput(BaseModel):
 
 class UserRegister(UserBase):
     company_name: str
-    password: str = None
+    password: str | None = None
 
     class Config:
         alias_generator = camelize

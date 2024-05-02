@@ -7,14 +7,14 @@ from pydantic import BaseModel
 
 class CompanyBase(BaseModel):
     name: str
-    website: str = None
-    logo_url: str = None
-    stripe_customer_id: str = None
-    api_key: str = None
-    api_secret: str = None
+    website: str | None = None
+    logo_url: str | None = None
+    stripe_customer_id: str | None = None
+    api_key: str | None = None
+    api_secret: str | None = None
     quizzes_cap: int = 5
     submissions_cap: int = 10
-    invite_code: str = None
+    invite_code: str | None = None
 
 
 class CompanyCreate(BaseModel):
@@ -26,13 +26,13 @@ class CompanyCreate(BaseModel):
 
 
 class CompanyUpdate(BaseModel):
-    name: str = None
-    website: str = None
-    logo_url: str = None
-    stripe_customer_id: str = None
-    api_key: str = None
-    api_secret: str = None
-    invite_code: str = None
+    name: str | None = None
+    website: str | None = None
+    logo_url: str | None = None
+    stripe_customer_id: str | None = None
+    api_key: str | None = None
+    api_secret: str | None = None
+    invite_code: str | None = None
 
     class Config:
         alias_generator = camelize

@@ -28,8 +28,8 @@ router.prefix = "/companies"
 @router.get("/", response_model=Company)
 def get_company_by_user(
     db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
-) -> Company:
+    current_user: User | None = Depends(get_current_user),
+) -> Company | None:
     if current_user is None:
         return None
 
@@ -56,8 +56,8 @@ def get_company_by_user(
 )
 def get_users_by_company(
     db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
-) -> list[User]:
+    current_user: User | None = Depends(get_current_user),
+) -> list[User] | None:
     if current_user is None:
         return None
 
@@ -103,10 +103,13 @@ if settings.FEATURES["upload_file"]:
     )
     def upload_logo(
         crop: Crop = Body(...),
-        logo: UploadFile = File(...),
+        logo: UploadFile | None = File(...),
         db: Session = Depends(database.get_db),
         current_user: User = Depends(get_current_user),
-    ) -> Company:
+    ) -> Company | None:
+        if logo is None:
+            raise HTTPException(status_code=400, detail="No file provided")
+
         db_company = get_company_by_user_id(db, user_id=current_user.id)
         if db_company is None:
             raise HTTPException(status_code=404, detail="Company not found")
@@ -117,9 +120,14 @@ if settings.FEATURES["upload_file"]:
 
         file_data = crop_image(image=logo, crop=crop)
 
+        content_type = logo.content_type
+
+        if content_type is None:
+            raise HTTPException(status_code=400, detail="Invalid file type")
+
         url = upload_file(
             file_data=file_data,
-            content_type=logo.content_type,
+            content_type=content_type,
             folder_name="company-logos",
         )
 
@@ -144,12 +152,16 @@ if settings.FEATURES["upload_file"]:
     def delete_logo(
         db: Session = Depends(database.get_db),
         current_user: User = Depends(get_current_user),
-    ) -> Company:
+    ) -> Company | None:
         db_company = get_company_by_user_id(db, user_id=current_user.id)
         if db_company is None:
             raise HTTPException(status_code=404, detail="Company not found")
 
         url = db_company.logo_url
+
+        if url is None:
+            raise HTTPException(status_code=404, detail="Logo not found")
+
         delete_uploaded_file(url)
 
         # Update the logo_url of the company to None using the update_company helper
@@ -173,6 +185,7 @@ def invite_user(
     current_user: User = Depends(get_current_user),
 ):
     db_company = get_company_by_user_id(db, user_id=current_user.id)
+
     if db_company is None:
         raise HTTPException(status_code=404, detail="Company not found")
 

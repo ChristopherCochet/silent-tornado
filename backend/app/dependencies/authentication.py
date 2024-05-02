@@ -1,3 +1,4 @@
+from typing import Any
 from uuid import UUID
 
 import requests
@@ -32,7 +33,7 @@ def get_github_access_token(code: str) -> str:
     return access_token
 
 
-def get_github_user(access_token: str) -> dict[str, str | int | float | bool | None]:
+def get_github_user(access_token: str) -> dict[str, Any]:
     """This function retrieves the user data from Github"""
     response = requests.get(
         url="https://api.github.com/user",
@@ -55,7 +56,7 @@ async def get_auth_token(request: Request) -> str | None:
 
 
 async def get_current_user(
-    request: Request,
+    _request: Request,
     auth_token: str | None = Depends(get_auth_token),
     db: Session = Depends(database.get_db),
 ) -> User | None:
@@ -67,7 +68,10 @@ async def get_current_user(
     if payload is None:
         return None
 
-    id: UUID = payload.get("id")
+    id: UUID | None = payload.get("id")
+
+    if id is None:
+        return None
 
     user = get_user_by_id(db=db, id=id)
 

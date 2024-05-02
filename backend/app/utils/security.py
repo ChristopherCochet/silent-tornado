@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime, timedelta, timezone
+from typing import Any
 
 from fastapi import Response
 from jose import jwt
@@ -15,12 +16,14 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     return pwd_context.verify(plain_password, hashed_password)
 
 
-def get_password_hash(password: str) -> str:
+def get_password_hash(password: str | None) -> str:
+    if password is None:
+        raise ValueError("Password cannot be None")
     return pwd_context.hash(password)
 
 
 def generate_jwt(
-    data: dict[str, str | int | float | bool | None | uuid.UUID],
+    data: dict[str, Any],
     algorithm: str,
     secret_key: str,
     expires_delta: timedelta,
@@ -40,7 +43,7 @@ def decode_jwt(
     token: str,
     algorithm: str = settings.ALGORITHM,
     secret_key: str = settings.ACCESS_TOKEN_SECRET_KEY,
-) -> dict[str, str | int | float | bool | None | uuid.UUID] | None:
+) -> dict[str, Any] | None:
     try:
         payload = jwt.decode(token, secret_key, algorithms=[algorithm])
         return payload
@@ -49,7 +52,7 @@ def decode_jwt(
 
 
 def create_access_token(
-    data: dict[str, str | int | float | bool | None | uuid.UUID],
+    data: dict[str, Any],
 ) -> str:
     return generate_jwt(
         data=data,
@@ -61,12 +64,12 @@ def create_access_token(
 
 def decode_access_token(
     token: str,
-) -> dict[str, str | int | float | bool | None | uuid.UUID] | None:
+) -> dict[str, Any] | None:
     return decode_jwt(token)
 
 
 def create_invite_token(
-    data: dict[str, str | int | float | bool | None | uuid.UUID],
+    data: dict[str, Any],
 ) -> str:
     return generate_jwt(
         data=data,
@@ -78,7 +81,7 @@ def create_invite_token(
 
 def decode_invite_token(
     token: str,
-) -> dict[str, str | int | float | bool | None | uuid.UUID] | None:
+) -> dict[str, Any] | None:
     return decode_jwt(
         token, algorithm=settings.ALGORITHM, secret_key=settings.INVITE_TOKEN_SECRET_KEY
     )

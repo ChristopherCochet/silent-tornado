@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import Depends, HTTPException, Response
 from sqlalchemy.orm import Session
@@ -29,7 +29,7 @@ def register_user(
     current_user: Annotated[User | None, Depends(get_current_user)],
     registration_data: UserRegister,
     db: Session = Depends(database.get_db),
-) -> dict:
+) -> dict[str, Any]:
     if current_user is not None:
         raise HTTPException(status_code=400, detail="Already logged in")
 
@@ -69,7 +69,7 @@ def request_login(
     current_user: Annotated[User | None, Depends(get_current_user)],
     login_data: UserLogin,
     db: Session = Depends(database.get_db),
-) -> dict:
+) -> dict[str, Any]:
     if current_user is not None:
         raise HTTPException(status_code=400, detail="Already logged in")
 

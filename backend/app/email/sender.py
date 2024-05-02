@@ -1,5 +1,6 @@
 import json
 from abc import ABC, abstractmethod
+from typing import Any
 
 from sendgrid import SendGridAPIClient
 from sendgrid.helpers.mail import Mail
@@ -17,7 +18,7 @@ class EmailSender(ABC):
         from_address: str,
         to_addresses: list[str],
         subject: str,
-        data: dict[str, str | int | float | bool | None],
+        data: dict[str, Any],
         template_id: str | None = None,
         attachments: list[Attachment] | None = None,
     ):
@@ -39,7 +40,7 @@ class SendGridSender(EmailSender):
         from_address: str,
         to_addresses: list[str],
         subject: str,
-        data: dict[str, str | int | float | bool | None],
+        data: dict[str, Any],
         template_id: str | None = None,
         attachments: list[Attachment] | None = None,
     ) -> None:
@@ -56,7 +57,7 @@ class SendGridSender(EmailSender):
         from_address: str,
         to_addresses: list[str],
         subject: str,
-        data: dict[str, str | int | float | bool | None],
+        data: dict[str, Any],
         template_id: str,
         attachments: list[Attachment] | None,
     ) -> Mail:
@@ -98,7 +99,7 @@ class FakeEmailClient(EmailSender):
         from_address: str,
         to_addresses: list[str],
         subject: str,
-        data: dict[str, str | int | float | bool | None],
+        data: dict[str, Any],
         template_id: str | None = None,
         attachments: list[Attachment] | None = None,
     ) -> None:

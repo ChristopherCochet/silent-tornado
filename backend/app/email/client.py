@@ -1,3 +1,5 @@
+from typing import Any
+
 from app.email.attachment import Attachment
 from app.email.sender import EmailSender
 
@@ -16,7 +18,7 @@ class EmailClient:
         self,
         recipients: list[str],
         subject: str,
-        data: dict[str, str | int | float | bool | None],
+        data: dict[str, Any],
         template_id: str | None = None,
         attachments: list[Attachment] | None = None,
     ):

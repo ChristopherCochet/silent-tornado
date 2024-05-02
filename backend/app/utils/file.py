@@ -41,7 +41,7 @@ def upload_file(file_data: bytes, content_type: str, folder_name: str) -> str:
     )
 
     blob = construct_blob(file_url)
-    blob.upload_from_string(data=file_data, content_type=content_type)
+    blob.upload_from_string(data=file_data, content_type=content_type)  # type: ignore
 
     logger.info("Uploaded %s to %s bucket", file_url, settings.GOOGLE_STORAGE_BUCKET)
 
