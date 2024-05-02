@@ -16,9 +16,9 @@ class EmailClient:
         self,
         recipients: list[str],
         subject: str,
-        data: dict,
-        template_id: str = None,
-        attachments: list[Attachment] = None,
+        data: dict[str, str | int | float | bool | None],
+        template_id: str | None = None,
+        attachments: list[Attachment] | None = None,
     ):
         self.sender.send_email(
             settings.NO_REPLY_EMAIL, recipients, subject, data, template_id, attachments
