@@ -5,6 +5,7 @@ description = "Leadspotr is a marketing tool that allows companies to attract le
 authors = ["Anon <>"]
 license = "MIT"
 readme = "README.md"
+package-mode = false
 
 [tool.poetry.dependencies]
 python = "^3.11"
@@ -13,8 +14,8 @@ uvicorn = "^0.21.1"
 sqlalchemy = "^2.0.7"
 psycopg2-binary = "^2.9.5"
 sendgrid = "^6.10.0"
-python-jose = {extras = ["cryptography"], version = "^3.3.0"}
-pydantic = {extras = ["dotenv"], version = "^1.10.7"}
+python-jose = { extras = ["cryptography"], version = "^3.3.0" }
+pydantic = { extras = ["dotenv"], version = "^1.10.7" }
 pg8000 = "^1.29.4"
 cloud-sql-python-connector = "^1.2.2"
 python-dotenv = "^1.0.0"
