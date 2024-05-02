@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 
 from fastapi import Response
 from jose import jwt
+from jose.exceptions import JWTError
 from passlib.context import CryptContext
 
 from ..config import Environment, settings
@@ -10,16 +11,16 @@ from ..config import Environment, settings
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
-def verify_password(plain_password, hashed_password):
+def verify_password(plain_password: str, hashed_password: str) -> bool:
     return pwd_context.verify(plain_password, hashed_password)
 
 
-def get_password_hash(password):
+def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
 
 
 def generate_jwt(
-    data: dict,
+    data: dict[str, str | int | float | bool | None | uuid.UUID],
     algorithm: str,
     secret_key: str,
     expires_delta: timedelta,
@@ -39,15 +40,17 @@ def decode_jwt(
     token: str,
     algorithm: str = settings.ALGORITHM,
     secret_key: str = settings.ACCESS_TOKEN_SECRET_KEY,
-) -> dict:
+) -> dict[str, str | int | float | bool | None | uuid.UUID] | None:
     try:
         payload = jwt.decode(token, secret_key, algorithms=[algorithm])
         return payload
-    except jwt.JWTError:
+    except JWTError:
         return None
 
 
-def create_access_token(data: dict) -> str:
+def create_access_token(
+    data: dict[str, str | int | float | bool | None | uuid.UUID],
+) -> str:
     return generate_jwt(
         data=data,
         algorithm=settings.ALGORITHM,
@@ -56,11 +59,15 @@ def create_access_token(data: dict) -> str:
     )
 
 
-def decode_access_token(token: str) -> dict:
+def decode_access_token(
+    token: str,
+) -> dict[str, str | int | float | bool | None | uuid.UUID] | None:
     return decode_jwt(token)
 
 
-def create_invite_token(data: dict) -> str:
+def create_invite_token(
+    data: dict[str, str | int | float | bool | None | uuid.UUID],
+) -> str:
     return generate_jwt(
         data=data,
         algorithm=settings.ALGORITHM,
@@ -69,7 +76,9 @@ def create_invite_token(data: dict) -> str:
     )
 
 
-def decode_invite_token(token: str) -> dict:
+def decode_invite_token(
+    token: str,
+) -> dict[str, str | int | float | bool | None | uuid.UUID] | None:
     return decode_jwt(
         token, algorithm=settings.ALGORITHM, secret_key=settings.INVITE_TOKEN_SECRET_KEY
     )
@@ -85,7 +94,7 @@ def set_auth_cookie(response: Response, token: str) -> None:
         samesite=settings.ENVIRONMENT == Environment.PRODUCTION.value
         and "None"
         or None,
-        max_age=timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS).total_seconds(),
+        max_age=int(timedelta(days=settings.ACCESS_TOKEN_EXPIRE_DAYS).total_seconds()),
     )
 
 

@@ -35,7 +35,7 @@ class PermissionChecker:
     def __init__(self, required_permissions: list[PermissionEnum]) -> None:
         self.required_permissions = required_permissions
 
-    def __call__(self, current_user: User = Depends(get_current_user)) -> bool:
+    def __call__(self, current_user: User | None = Depends(get_current_user)) -> bool:
         if current_user is None:
             raise HTTPException(status_code=403, detail="Not authenticated")
 

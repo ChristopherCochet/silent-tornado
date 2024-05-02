@@ -1,3 +1,5 @@
+from uuid import UUID
+
 import requests
 from fastapi import Depends, Request
 from sqlalchemy.orm import Session
@@ -30,7 +32,7 @@ def get_github_access_token(code: str) -> str:
     return access_token
 
 
-def get_github_user(access_token: str) -> dict:
+def get_github_user(access_token: str) -> dict[str, str | int | float | bool | None]:
     """This function retrieves the user data from Github"""
     response = requests.get(
         url="https://api.github.com/user",
@@ -65,7 +67,7 @@ async def get_current_user(
     if payload is None:
         return None
 
-    id = payload.get("id")
+    id: UUID = payload.get("id")
 
     user = get_user_by_id(db=db, id=id)
 
