@@ -9,10 +9,13 @@ from ..crud.question import delete_question
 from ..schemas.quiz import Quiz, QuizCreate, QuizUpdate
 
 
-def get_quiz_by_id(db: Session, id: UUID, user_id: UUID)-> Quiz :
+def get_quiz_by_id(db: Session, id: UUID, user_id: UUID) -> Quiz | None:
     # Check if the quiz belongs to the user
     db_user = db.query(models.User).filter(models.User.id == user_id).first()
     db_quiz = db.query(models.Quiz).filter(models.Quiz.id == id).first()
+
+    if db_quiz or db_user is None:
+        return None
 
     if db_quiz.user_id != db_user.id:
         raise Exception("You do not have permission to view this quiz")
@@ -23,7 +26,7 @@ def get_quiz_by_id(db: Session, id: UUID, user_id: UUID)-> Quiz :
     return db_quiz
 
 
-def get_quiz_by_slug(db: Session, slug: str) -> Quiz:
+def get_quiz_by_slug(db: Session, slug: str) -> Quiz | None:
     db_quiz = db.query(models.Quiz).filter(models.Quiz.slug == slug).first()
 
     # Retrieve the company logo
@@ -36,7 +39,7 @@ def get_quiz_by_slug(db: Session, slug: str) -> Quiz:
 
 def get_all_quizzes_by_user(
     db: Session, user_id: UUID, skip: int = 0, limit: int = 100
-) -> list[Quiz]:
+) -> list[Quiz] | None:
     return (
         db.query(models.Quiz)
         .filter(models.Quiz.user_id == user_id)
@@ -47,18 +50,28 @@ def get_all_quizzes_by_user(
     )
 
 
-def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100) -> list[Quiz]:
+def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100) -> list[Quiz] | None:
     return (
         db.query(models.Quiz).order_by(models.Quiz.id).offset(skip).limit(limit).all()
     )
 
 
-def create_quiz(db: Session, quiz_create_input: QuizCreate, user_id: UUID) -> Quiz:
+def create_quiz(
+    db: Session, quiz_create_input: QuizCreate, user_id: UUID
+) -> Quiz | None:
     # Check if the user has reached their quiz cap
     db_user = db.query(models.User).filter(models.User.id == user_id).first()
+
+    if db_user is None:
+        return None
+
     db_company = (
         db.query(models.Company).filter(models.Company.id == db_user.company_id).first()
     )
+
+    if db_company is None:
+        return None
+
     if len(db_user.quizzes) >= db_company.quizzes_cap:
         logger.error("User %s has reached their quiz cap", db_user.id)
         raise Exception("You have reached your quiz cap")
@@ -79,13 +92,17 @@ def create_quiz(db: Session, quiz_create_input: QuizCreate, user_id: UUID) -> Qu
     return db_quiz
 
 
-def update_quiz(db: Session, id: UUID, quiz_update_input: QuizUpdate, user_id: UUID) -> Quiz:
+def update_quiz(
+    db: Session, id: UUID, quiz_update_input: QuizUpdate, user_id: UUID
+) -> Quiz:
     # Check if quiz belongs to user
     db_user = db.query(models.User).filter(models.User.id == user_id).first()
     db_quiz = get_quiz_by_id(db, id=id, user_id=user_id)
 
     if db_quiz.user_id != db_user.id:
-        logger.error("User %s does not have permission to update quiz %s", db_user.id, db_quiz.id)
+        logger.error(
+            "User %s does not have permission to update quiz %s", db_user.id, db_quiz.id
+        )
         raise Exception("You do not have permission to update this quiz")
 
     for attr, value in quiz_update_input.dict(exclude_unset=True).items():
@@ -102,7 +119,9 @@ def delete_quiz(db: Session, id: UUID, user_id: UUID) -> Quiz:
     db_quiz = get_quiz_by_id(db, id=id, user_id=user_id)
 
     if db_quiz.user_id != db_user.id:
-        logger.error("User %s does not have permission to delete quiz %s", db_user.id, db_quiz.id)
+        logger.error(
+            "User %s does not have permission to delete quiz %s", db_user.id, db_quiz.id
+        )
         raise Exception("You do not have permission to delete this quiz")
 
     db.delete(db_quiz)
