@@ -1,3 +1,4 @@
+from typing import Any
 from uuid import UUID
 
 from fastapi import Body, Depends, File, HTTPException, UploadFile
@@ -110,13 +111,16 @@ if settings.FEATURES["upload_file"]:
 
         file_data = crop_image(image=background_image, crop=crop)
 
+        if background_image.content_type is None:
+            raise HTTPException(status_code=400, detail="Invalid image file")
+
         background_image_url = upload_file(
             file_data=file_data,
             content_type=background_image.content_type,
             folder_name="quiz-backgrounds",
         )
 
-        update_data = {"background_image_url": background_image_url}
+        update_data: dict[str, Any] = {"background_image_url": background_image_url}
         db_quiz = update_quiz(
             db,
             id=id,

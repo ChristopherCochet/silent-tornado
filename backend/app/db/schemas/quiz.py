@@ -8,21 +8,21 @@ from .question import Question
 
 
 class QuizBase(BaseModel):
-    title: str
-    slug: str = None
-    introduction: str = None
+    title: str | None
+    slug: str | None = None
+    introduction: str | None = None
     show_company_logo: bool = False
-    background_image_url: str = None
-    main_color: str = None
-    low_score_text: str = None
-    medium_score_text: str = None
-    high_score_text: str = None
-    low_medium_cutoff: int = None
-    medium_high_cutoff: int = None
+    background_image_url: str | None = None
+    main_color: str | None = None
+    low_score_text: str | None = None
+    medium_score_text: str | None = None
+    high_score_text: str | None = None
+    low_medium_cutoff: int | None = None
+    medium_high_cutoff: int | None = None
 
 
 class QuizCreate(BaseModel):
-    title: str = None
+    title: str | None = None
 
     class Config:
         alias_generator = camelize
@@ -30,17 +30,17 @@ class QuizCreate(BaseModel):
 
 
 class QuizUpdate(BaseModel):
-    title: str = None
-    slug: str = None
-    introduction: str = None
-    show_company_logo: bool = False
-    background_image_url: str = None
-    main_color: str = None
-    low_score_text: str = None
-    medium_score_text: str = None
-    high_score_text: str = None
-    low_medium_cutoff: int = None
-    medium_high_cutoff: int = None
+    title: str | None = None
+    slug: str | None = None
+    introduction: str | None = None
+    show_company_logo: bool | None = False
+    background_image_url: str | None = None
+    main_color: str | None = None
+    low_score_text: str | None = None
+    medium_score_text: str | None = None
+    high_score_text: str | None = None
+    low_medium_cutoff: int | None = None
+    medium_high_cutoff: int | None = None
 
     class Config:
         alias_generator = camelize
@@ -52,7 +52,7 @@ class Quiz(QuizBase):
     questions: list[Question] = []
     created_at: datetime
     updated_at: datetime
-    company_logo_url: str = None
+    company_logo_url: str | None | None = None
 
     class Config:
         orm_mode = True
