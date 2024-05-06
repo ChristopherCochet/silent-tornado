@@ -41,6 +41,9 @@ def register_user(
         company=CompanyCreate(name=registration_data.company_name),
     )
 
+    if registration_data.password is None:
+        raise HTTPException(status_code=400, detail="Password not provided")
+
     hashed_password = get_password_hash(registration_data.password)
 
     user_registration_data = UserCreate(
