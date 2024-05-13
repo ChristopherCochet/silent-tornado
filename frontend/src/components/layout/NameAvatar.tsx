@@ -4,7 +4,7 @@ type Props = {
   name: string;
 };
 
-function stringAvatar(name: string) {
+function getInitials(name: string) {
   if (name.split(" ").length < 2) {
     return `${name[0]}`;
   }
@@ -19,7 +19,7 @@ const NameAvatar = (props: Props) => {
         bgcolor: "secondary.main",
       }}
     >
-      {stringAvatar(name)}
+      {getInitials(name)}
     </Avatar>
   );
 };
