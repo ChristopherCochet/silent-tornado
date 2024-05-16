@@ -6,14 +6,17 @@ Leadspotr is a lead-generation marketing tool empowering companies to create eng
 
 ## Table of Contents
 
-- [Installation](#installation)
-
-  - [Setting up hosts](#setting-up-hosts)
-  - [Setting up database](#setting-up-database)
-  - [Setting up email client](#setting-up-email-client)
-  - [Installing dependencies and running the app](#installing-dependencies-and-running-the-app)
-
-- [License](#license)
+- [LeadSpotr](#leadspotr)
+  - [Description](#description)
+  - [Table of Contents](#table-of-contents)
+  - [Installation](#installation)
+    - [Setting up hosts](#setting-up-hosts)
+    - [Setting up database](#setting-up-database)
+    - [Setting up email client](#setting-up-email-client)
+    - [Authentication](#authentication)
+    - [Installing dependencies and running the app](#installing-dependencies-and-running-the-app)
+      - [Warning for Apple Silicon](#warning-for-apple-silicon)
+  - [License](#license)
 
 ## Installation
 
@@ -34,7 +37,7 @@ We highly recommend setting up a database for the backend. The backend is config
 
 ### Setting up email client
 
-The backend uses a email client to send emails. By default, we use a FakeEmailClient to json dump the emails to the console [email.py](./backend/app/utils/email.py). If you would like to use a real email client, we also have an example of a SendGrid client.
+The backend uses a email client to send emails. By default, we use a FakeSender to json dump the emails to the console [email.py](./backend/app/utils/email.py). If you would like to use a real email client, we also have an example of a SendGrid client.
 
 ### Authentication
 

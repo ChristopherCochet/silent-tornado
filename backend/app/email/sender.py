@@ -89,7 +89,7 @@ class SendGridSender(EmailSender):
             )
 
 
-class FakeEmailClient(EmailSender):
+class FakeSender(EmailSender):
     """
     Fake email sender client implementation for testing.
     """

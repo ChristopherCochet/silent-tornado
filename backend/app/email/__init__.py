@@ -1,9 +1,9 @@
 from app.email.client import EmailClient
-from app.email.sender import FakeEmailClient, SendGridSender
+from app.email.sender import FakeSender, SendGridSender
 
 from ..config import settings
 
-fake_email_client = FakeEmailClient()
+fake_email_client = FakeSender()
 sendgrid_sender = SendGridSender()
 email_client = EmailClient(
     sendgrid_sender
