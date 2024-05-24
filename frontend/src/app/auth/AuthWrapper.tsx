@@ -1,6 +1,7 @@
 "use client";
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
+import Link from "@mui/material/Link";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import { usePathname } from "next/navigation";
@@ -62,16 +63,29 @@ export default function AuthWrapper(props: PropsWithChildren) {
           variant="h2"
           component="div"
           sx={{
-            color: "rgb(0, 211, 150)",
+            color: "white",
             textAlign: "center",
             padding: 2,
             backgroundColor: "rgba(0, 0, 0, 0.7)",
             borderRadius: 2,
           }}
         >
-          Leadspotr is a test platform used for educational purposes offered by
-          ArjanCodes. The data is regularly deleted and the product is not
-          suitable for real usage.
+          Leadspotr is a test platform used for educational purposes offered by{" "}
+          <Link
+            sx={{
+              color: "rgb(0, 211, 150)",
+              textDecoration: "none",
+              "&:hover": {
+                textDecoration: "underline",
+              },
+            }}
+            href="https://www.arjancodes.com/"
+            underline="none"
+          >
+            ArjanCodes
+          </Link>{" "}
+          The data is regularly deleted and the product is not suitable for real
+          usage.
         </Typography>
       </Grid>
     </Grid>
