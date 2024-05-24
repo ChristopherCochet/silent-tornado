@@ -2,6 +2,7 @@
 import Container from "@mui/material/Container";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
 import { usePathname } from "next/navigation";
 import { PropsWithChildren } from "react";
 
@@ -38,8 +39,41 @@ export default function AuthWrapper(props: PropsWithChildren) {
           backgroundImage: `url(/images/backgrounds/${pathname}.webp)`,
           backgroundRepeat: "no-repeat",
           backgroundSize: "cover",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          flexDirection: "column",
         }}
-      />
+      >
+        <Typography
+          variant="h1"
+          component="div"
+          sx={{
+            color: "red",
+            fontWeight: "bold",
+            textAlign: "center",
+            padding: 2,
+            borderRadius: 2,
+          }}
+        >
+          Warning
+        </Typography>
+        <Typography
+          variant="h2"
+          component="div"
+          sx={{
+            color: "rgb(0, 211, 150)",
+            textAlign: "center",
+            padding: 2,
+            backgroundColor: "rgba(0, 0, 0, 0.7)",
+            borderRadius: 2,
+          }}
+        >
+          Leadspotr is a test platform used for educational purposes offered by
+          ArjanCodes. The data is regularly deleted and the product is not
+          suitable for real usage.
+        </Typography>
+      </Grid>
     </Grid>
   );
 }
