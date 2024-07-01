@@ -1,9 +1,11 @@
 import json
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Crop(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
     x: int = Field(0, ge=0)
     y: int = Field(0, ge=0)
     width: int = Field(0, ge=0)

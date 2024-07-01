@@ -99,6 +99,9 @@ def update_quiz(
     db_user = db.query(models.User).filter(models.User.id == user_id).first()
     db_quiz = get_quiz_by_id(db, id=id, user_id=user_id)
 
+    if db_quiz is None:
+        raise Exception("Quiz not found")
+
     if db_quiz.user_id != db_user.id:
         logger.error(
             "User %s does not have permission to update quiz %s", db_user.id, db_quiz.id

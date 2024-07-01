@@ -38,7 +38,7 @@ def get(
 def create(
     question_create_input: QuestionCreate,
     db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User | None = Depends(get_current_user),
 ) -> Question:
     if current_user is None:
         raise HTTPException(status_code=401, detail="Unauthorized")
@@ -52,7 +52,7 @@ def create(
 
     db_question = create_question(db=db, question_create_input=question_create_input)
 
-    for i in range(4):
+    for _i in range(4):
         default_question_option = QuestionOptionCreate(
             question_id=db_question.id, text="", score=0
         )
@@ -69,7 +69,7 @@ def update(
     id: UUID,
     question_update_input: QuestionUpdate,
     db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User | None = Depends(get_current_user),
 ) -> Question:
     if current_user is None:
         raise HTTPException(status_code=401, detail="Unauthorized")
@@ -91,7 +91,7 @@ def update(
 def delete(
     id: UUID,
     db: Session = Depends(database.get_db),
-    current_user: User = Depends(get_current_user),
+    current_user: User | None = Depends(get_current_user),
 ):
     if current_user is None:
         raise HTTPException(status_code=401, detail="Unauthorized")
