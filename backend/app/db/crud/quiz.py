@@ -1,3 +1,4 @@
+from typing import Sequence
 from uuid import UUID, uuid4
 
 from sqlalchemy.orm import Session
@@ -39,7 +40,7 @@ def get_quiz_by_slug(db: Session, slug: str) -> Quiz | None:
 
 def get_all_quizzes_by_user(
     db: Session, user_id: UUID, skip: int = 0, limit: int = 100
-) -> list[Quiz] | None:
+) -> Sequence[Quiz]:
     return (
         db.query(models.Quiz)
         .filter(models.Quiz.user_id == user_id)
@@ -50,7 +51,7 @@ def get_all_quizzes_by_user(
     )
 
 
-def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100) -> list[Quiz] | None:
+def get_all_quizzes(db: Session, skip: int = 0, limit: int = 100) -> Sequence[Quiz]:
     return (
         db.query(models.Quiz).order_by(models.Quiz.id).offset(skip).limit(limit).all()
     )
@@ -120,6 +121,9 @@ def delete_quiz(db: Session, id: UUID, user_id: UUID) -> Quiz:
     # Check if quiz belongs to user
     db_user = db.query(models.User).filter(models.User.id == user_id).first()
     db_quiz = get_quiz_by_id(db, id=id, user_id=user_id)
+
+    if db_quiz is None:
+        raise Exception("Quiz not found")
 
     if db_quiz.user_id != db_user.id:
         logger.error(
