@@ -1,5 +1,5 @@
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum, auto
 from uuid import UUID
 
 from humps import camelize
@@ -8,20 +8,19 @@ from pydantic import BaseModel
 from .answer import Answer
 
 
-# Create enum for tier
-class Tier(str, Enum):
-    low = "low"
-    medium = "medium"
-    high = "high"
+class Tier(StrEnum):
+    LOW = auto()
+    MEDIUM = auto()
+    HIGH = auto()
 
 
 class SubmissionBase(BaseModel):
     quiz_slug: str
-    email: str = None
-    submitted_date: datetime = None
-    score: int = None
-    points: int = None
-    tier: Tier = None
+    email: str | None = None
+    submitted_date: datetime | None = None
+    score: int | None = None
+    points: int | None = None
+    tier: Tier | None = None
 
 
 class SubmissionCreate(BaseModel):
@@ -33,9 +32,9 @@ class SubmissionCreate(BaseModel):
 
 
 class SubmissionUpdate(BaseModel):
-    email: str = None
-    submitted_date: datetime = None
-    score: int = None
+    email: str | None = None
+    submitted_date: datetime | None = None
+    score: int | None = None
 
     class Config:
         alias_generator = camelize
@@ -44,7 +43,7 @@ class SubmissionUpdate(BaseModel):
 
 class Submission(SubmissionBase):
     id: UUID
-    score: int = None
+    score: int | None = None
     answers: list[Answer] = []
     created_at: datetime
     updated_at: datetime
