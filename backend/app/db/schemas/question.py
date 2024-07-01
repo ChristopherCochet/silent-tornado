@@ -8,7 +8,7 @@ from .question_option import QuestionOption
 
 
 class QuestionBase(BaseModel):
-    text: str = None
+    text: str | None = None
 
 
 class QuestionCreate(QuestionBase):

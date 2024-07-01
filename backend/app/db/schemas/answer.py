@@ -19,7 +19,7 @@ class AnswerCreate(AnswerBase):
 
 
 class AnswerUpdate(AnswerBase):
-    question_option_id: UUID = None
+    question_option_id: UUID | None = None
 
     class Config:
         alias_generator = camelize
@@ -29,7 +29,7 @@ class AnswerUpdate(AnswerBase):
 class Answer(AnswerBase):
     id: UUID
     question_id: UUID
-    question_option_id: UUID = None
+    question_option_id: UUID | None = None
     created_at: datetime
     updated_at: datetime
 

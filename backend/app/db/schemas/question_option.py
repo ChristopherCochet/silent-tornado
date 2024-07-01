@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Any
 from uuid import UUID
 
 from humps import camelize
@@ -9,11 +10,11 @@ max = 5
 
 
 class QuestionOptionBase(BaseModel):
-    text: str = None
+    text: str | None = None
     score: int = 0
 
     @validator("score")
-    def score_range(cls, v):
+    def score_range(cls, v: Any) -> Any:
         if v < min or v > max:
             raise ValueError(f"score must be between {min} and {max}")
         return v
