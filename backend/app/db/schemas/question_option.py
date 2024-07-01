@@ -5,8 +5,8 @@ from uuid import UUID
 from humps import camelize
 from pydantic import BaseModel, validator
 
-min = 0
-max = 5
+MIN = 0
+MAX = 5
 
 
 class QuestionOptionBase(BaseModel):
@@ -15,8 +15,8 @@ class QuestionOptionBase(BaseModel):
 
     @validator("score")
     def score_range(cls, v: Any) -> Any:
-        if v < min or v > max:
-            raise ValueError(f"score must be between {min} and {max}")
+        if v < MIN or v > MAX:
+            raise ValueError(f"score must be between {MIN} and {MAX}")
         return v
 
 
