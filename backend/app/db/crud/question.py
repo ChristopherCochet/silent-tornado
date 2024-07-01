@@ -7,7 +7,7 @@ from .. import models
 from ..schemas.question import Question, QuestionCreate, QuestionUpdate
 
 
-def get_question_by_id(db: Session, id: UUID) -> Question:
+def get_question_by_id(db: Session, id: UUID) -> Question | None:
     return db.query(models.Question).filter(models.Question.id == id).first()
 
 
@@ -24,8 +24,12 @@ def update_question(
     db: Session,
     id: UUID,
     question_update_input: QuestionUpdate,
-) -> Question:
+) -> Question | None:
     db_question = get_question_by_id(db, id=id)
+
+    if db_question is None:
+        raise ValueError(f"Question {id} not found")
+
     for attr, value in question_update_input.dict(exclude_unset=True).items():
         setattr(db_question, attr, value)
     db.commit()

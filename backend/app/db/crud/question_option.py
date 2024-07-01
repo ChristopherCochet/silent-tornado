@@ -1,4 +1,5 @@
 import uuid
+from typing import Sequence
 
 from sqlalchemy.orm import Session
 
@@ -18,7 +19,9 @@ def get_question_option_by_id(db: Session, id: uuid.UUID) -> QuestionOption:
     )
 
 
-def get_question_option_by_question_id(db: Session, question_id: uuid.UUID) -> list[QuestionOption]:
+def get_question_option_by_question_id(
+    db: Session, question_id: uuid.UUID
+) -> Sequence[QuestionOption]:
     return (
         db.query(models.QuestionOption)
         .filter(models.QuestionOption.question_id == question_id)
@@ -29,7 +32,7 @@ def get_question_option_by_question_id(db: Session, question_id: uuid.UUID) -> l
 
 def create_question_option(
     db: Session, question_option_create_input: QuestionOptionCreate
-) -> QuestionOption:
+) -> QuestionOption | None:
     db_question = get_question_by_id(db, id=question_option_create_input.question_id)
     if db_question is None:
         return None
@@ -99,11 +102,11 @@ def update_question_option_position(
     return db_question_option
 
 
-def delete_question_option(db: Session, id: uuid.UUID) -> QuestionOption:
+def delete_question_option(db: Session, id: uuid.UUID) -> QuestionOption | None:
     db_question_option = get_question_option_by_id(db, id=id)
     db_question = get_question_by_id(db, id=db_question_option.question_id)
     if db_question is None:
-        return None
+        raise ValueError(f"Question {db_question_option.question_id} not found")
 
     db_question_effected_options = (
         db.query(models.QuestionOption)
