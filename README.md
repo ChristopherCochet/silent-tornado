@@ -87,7 +87,7 @@ There is a caveat adding this argument. This will force docker to use the amd64 
 
 ## How to use LeadSpotr
 
-LeadSpotr offers both a web application and a RESTful API. If you ran `docker compose up` a database will be created and configured automatically. You can then access the web interface at http://app.leadspotr.local:3000. You can create an account at http://localhost:3000/auth/signup and get started with creating quizzes.
+LeadSpotr offers both a web application and a RESTful API. If you ran `docker compose up` a database will be created and configured automatically. You can then access the web interface at http://app.leadspotr.local:3000. You can create an account at http://app.leadspotr.local:3000/auth/signup and get started with creating quizzes.
 
 For developers who prefer working directly with the API, comprehensive documentation is available through Swagger UI at http://api.leadspotr.local:8000/docs. This interactive interface enables you to test endpoints directly or generate curl commands for your own implementations.
 
