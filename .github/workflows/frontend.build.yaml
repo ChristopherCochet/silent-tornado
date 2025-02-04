@@ -1,12 +1,15 @@
 name: Frontend Docker Build
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "frontend/**"
-      - ".github/workflows/frontend.build.yaml"
+  # Only trigger the workflow on manual trigger
+  workflow_dispatch
+  # Uncomment the following lines to trigger the workflow on push
+  # push:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - "frontend/**"
+  #     - ".github/workflows/frontend.build.yaml"
 
 env:
   GCP_PROJECT_ID: leadspotr
