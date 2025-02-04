@@ -16,6 +16,7 @@ Leadspotr is a lead-generation marketing tool empowering companies to create eng
     - [Authentication](#authentication)
     - [Installing dependencies and running the app](#installing-dependencies-and-running-the-app)
       - [Warning for Apple Silicon](#warning-for-apple-silicon)
+  - [How to use the LeadSpotr](#how-to-use-leadspotr)
   - [License](#license)
 
 ## Installation
@@ -83,6 +84,22 @@ DOCKER_DEFAULT_PLATFORM=linux/amd64 docker compose up
 ```
 
 There is a caveat adding this argument. This will force docker to use the amd64 architecture instead of the arm64 architecture. This causes Next.js to run significantly slower than on local development.
+
+## How to use LeadSpotr
+
+LeadSpotr offers both a web application and a RESTful API. If you ran `docker compose up` a database will be created and configured automatically. You can then access the web interface at http://app.leadspotr.local:3000. You can create an account at http://localhost:3000/auth/signup and get started with creating quizzes.
+
+For developers who prefer working directly with the API, comprehensive documentation is available through Swagger UI at http://api.leadspotr.local:8000/docs. This interactive interface enables you to test endpoints directly or generate curl commands for your own implementations.
+
+Before making API calls, you'll need to authenticate using one of these endpoints:
+
+```http
+POST /auth/passwordless/signup
+POST /auth/with-email-password/signup
+GET /auth/github/request-login
+```
+
+Once authenticated, you can verify your session status by sending a request to `/me`. The API provides all the functionality needed to manage quizzes programmatically, making it suitable for both web and programmatic access.
 
 ## License
 
