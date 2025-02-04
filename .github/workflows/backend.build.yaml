@@ -1,69 +1,72 @@
 name: Backend Docker Build
 
 on:
-    push:
-        branches:
-            - main
-        paths:
-            - "backend/**"
-            - ".github/workflows/backend.build.yaml"
+  # Only trigger the workflow on manual trigger
+  workflow_dispatch
+  # Uncomment the following lines to trigger the workflow on push
+  # push:
+  #     branches:
+  #         - main
+  #     paths:
+  #         - "backend/**"
+  #         - ".github/workflows/backend.build.yaml"
 
 env:
-    GCP_PROJECT_ID: leadspotr
-    GCP_SERVICE_NAME: backend
-    GCP_ZONE: europe-west1
-    BACKEND_ENV_FILE_CONTENTS: ${{ secrets.BACKEND_ENV_FILE_CONTENTS }}
-    GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
-    APP_ENV: production
+  GCP_PROJECT_ID: leadspotr
+  GCP_SERVICE_NAME: backend
+  GCP_ZONE: europe-west1
+  BACKEND_ENV_FILE_CONTENTS: ${{ secrets.BACKEND_ENV_FILE_CONTENTS }}
+  GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+  APP_ENV: production
 
 jobs:
-    build:
-        runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v3
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
 
-            # Authenticate with Google Cloud
-            - name: Authenticate with Google Cloud
-              uses: google-github-actions/auth@v1
-              with:
-                  credentials_json: ${{ secrets.GCP_SA_KEY }}
+      # Authenticate with Google Cloud
+      - name: Authenticate with Google Cloud
+        uses: google-github-actions/auth@v1
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-            # Configure Docker to use the gcloud command-line tool as a credential
-            # helper for authentication
-            - run: |-
-                  gcloud --quiet auth configure-docker ${{ env.GCP_ZONE}}-docker.pkg.dev --project=${{ env.GCP_PROJECT_ID }}
+      # Configure Docker to use the gcloud command-line tool as a credential
+      # helper for authentication
+      - run: |-
+          gcloud --quiet auth configure-docker ${{ env.GCP_ZONE}}-docker.pkg.dev --project=${{ env.GCP_PROJECT_ID }}
 
-            - name: Validate Repository Existence
-              run: |
-                  gcloud artifacts repositories describe ${{ env.GCP_SERVICE_NAME }} --location=${{ env.GCP_ZONE }} --project=${{ env.GCP_PROJECT_ID }} || gcloud artifacts repositories create ${{ env.GCP_SERVICE_NAME }} --location=${{ env.GCP_ZONE }} --project=${{ env.GCP_PROJECT_ID }}
+      - name: Validate Repository Existence
+        run: |
+          gcloud artifacts repositories describe ${{ env.GCP_SERVICE_NAME }} --location=${{ env.GCP_ZONE }} --project=${{ env.GCP_PROJECT_ID }} || gcloud artifacts repositories create ${{ env.GCP_SERVICE_NAME }} --location=${{ env.GCP_ZONE }} --project=${{ env.GCP_PROJECT_ID }}
 
-            # Prepare the environment
-            - name: Prepare
-              run: |
-                  echo "${{env.BACKEND_ENV_FILE_CONTENTS}}" | base64 --decode > backend/.env
-                  export IMAGE_NAME=${{env.GCP_ZONE}}-docker.pkg.dev/${{ env.GCP_PROJECT_ID }}/${{ env.GCP_SERVICE_NAME }}/${{ env.APP_ENV }}
-                  export IMAGE_NAME_DEPLOY=$IMAGE_NAME.$GITHUB_SHA.$(date +%s)
-                  echo "IMAGE_NAME=$IMAGE_NAME" >> $GITHUB_ENV
-                  echo "IMAGE_NAME_DEPLOY=$IMAGE_NAME_DEPLOY" >> $GITHUB_ENV
+      # Prepare the environment
+      - name: Prepare
+        run: |
+          echo "${{env.BACKEND_ENV_FILE_CONTENTS}}" | base64 --decode > backend/.env
+          export IMAGE_NAME=${{env.GCP_ZONE}}-docker.pkg.dev/${{ env.GCP_PROJECT_ID }}/${{ env.GCP_SERVICE_NAME }}/${{ env.APP_ENV }}
+          export IMAGE_NAME_DEPLOY=$IMAGE_NAME.$GITHUB_SHA.$(date +%s)
+          echo "IMAGE_NAME=$IMAGE_NAME" >> $GITHUB_ENV
+          echo "IMAGE_NAME_DEPLOY=$IMAGE_NAME_DEPLOY" >> $GITHUB_ENV
 
-            # Build the artifact
-            - name: Build
-              run: |
-                  cd backend
-                  docker build -f Dockerfile -t $IMAGE_NAME:latest -t $IMAGE_NAME_DEPLOY .
+      # Build the artifact
+      - name: Build
+        run: |
+          cd backend
+          docker build -f Dockerfile -t $IMAGE_NAME:latest -t $IMAGE_NAME_DEPLOY .
 
-            # Publish the artifact
-            - name: Publish
-              run: |
-                  docker push $IMAGE_NAME_DEPLOY
-                  docker push $IMAGE_NAME:latest
+      # Publish the artifact
+      - name: Publish
+        run: |
+          docker push $IMAGE_NAME_DEPLOY
+          docker push $IMAGE_NAME:latest
 
-            - name: Deploy to Cloud Run
-              run: |
-                  gcloud run deploy backend \
-                      --image=$IMAGE_NAME:latest \
-                      --platform=managed \
-                      --region=${{ env.GCP_ZONE }} \
-                      --project=${{ env.GCP_PROJECT_ID }}
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy backend \
+              --image=$IMAGE_NAME:latest \
+              --platform=managed \
+              --region=${{ env.GCP_ZONE }} \
+              --project=${{ env.GCP_PROJECT_ID }}
